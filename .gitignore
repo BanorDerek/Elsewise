@@ -44,3 +44,7 @@ out/
 
 # Metro
 .metro-health-check*
+
+# Ruby / Bundler
+vendor/bundle/
+.bundle/
