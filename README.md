@@ -1,97 +1,106 @@
-This is a new [**React Native**](https://reactnative.dev) project, bootstrapped using [`@react-native-community/cli`](https://github.com/react-native-community/cli).
+# Naija Nights — story engine v2 (backgrounds + face-card dialogue)
 
-# Getting Started
+React Native CLI starter for a "Choices"-style interactive fiction app:
+background images per scene, narration revealed in bits via a "Next" tap,
+and character face cards (5 expressions each) shown whenever someone speaks.
 
-> **Note**: Make sure you have completed the [Set Up Your Environment](https://reactnative.dev/docs/set-up-your-environment) guide before proceeding.
+## Install (into a fresh RN CLI project)
 
-## Step 1: Start Metro
-
-First, you will need to run **Metro**, the JavaScript build tool for React Native.
-
-To start the Metro dev server, run the following command from the root of your React Native project:
-
-```sh
-# Using npm
-npm start
-
-# OR using Yarn
-yarn start
+```bash
+npx react-native init NaijaNights
+cd NaijaNights
+npm install @react-native-async-storage/async-storage
 ```
 
-## Step 2: Build and run your app
+Then copy in from this project:
+- `App.tsx` (overwrite the generated one)
+- `src/` (engine, screens, components, stories, assets maps)
+- `assets/` (your art goes here)
 
-With Metro running, open a new terminal window/pane from the root of your React Native project, and use one of the following commands to build and run your Android or iOS app:
-
-### Android
-
-```sh
-# Using npm
-npm run android
-
-# OR using Yarn
-yarn android
+```bash
+npx react-native run-ios      # or run-android
 ```
 
-### iOS
+If you're dropping this into an **existing** RN CLI project instead, just
+run the one npm install above and copy `src/` + `assets/` in.
 
-For iOS, remember to install CocoaPods dependencies (this only needs to be run on first clone or after updating native deps).
+No extra native linking is needed for anything here — plain RN `Image` /
+`ImageBackground` is used on purpose so there's nothing else to configure
+before you can run it.
 
-The first time you create a new project, run the Ruby bundler to install CocoaPods itself:
+## Where your art goes
 
-```sh
-bundle install
+```
+assets/
+  backgrounds/
+    ikoyi_mansion_day.jpg
+    lawyers_office.jpg
+    mansion_hallway_night.jpg
+    freedom_park.jpg
+  characters/
+    amaka/    normal.png happy.png sad.png angry.png confused.png
+    tunde/    normal.png happy.png sad.png angry.png confused.png
+    obi/      normal.png happy.png sad.png angry.png confused.png
+    folake/   normal.png happy.png sad.png angry.png confused.png
 ```
 
-Then, and every time you update your native dependencies, run:
+Every one of those files currently exists as a **1x1 placeholder** so the
+project builds immediately. Replace them with your real art using the exact
+same filenames and everything just works — no code changes needed.
 
-```sh
-bundle exec pod install
+To add a brand-new character or background: drop the files in following the
+same naming pattern, then add one entry for it in `src/assets/characters.ts`
+or `src/assets/backgrounds.ts` (RN's `require()` needs a static path per
+file, so every asset needs one explicit line in these two map files — that's
+the only "registration" step).
+
+## How a scene is built
+
+```ts
+ch1_intro: {
+  id: 'ch1_intro',
+  background: 'ikoyi_mansion_day',   // key into backgrounds.ts
+  beats: [
+    { id: 'b1', type: 'narration', text: '...' },
+    { id: 'b2', type: 'dialogue', speakerId: 'folake', expression: 'sad', text: '...' },
+  ],
+  choices: [ /* up to 4 — see below */ ],
+  // OR, if it's a linear scene with no decision point:
+  // nextSceneId: 'ch1_funeral',
+}
 ```
 
-For more information, please visit [CocoaPods Getting Started guide](https://guides.cocoapods.org/using/getting-started.html).
+- Each `beat` is one screen of the "tap Next to continue" narration you
+  described. `narration` beats show plain text. `dialogue` beats show the
+  speaking character's face card for that beat's `expression`
+  (`normal` / `happy` / `sad` / `angry` / `confused`) next to their line.
+- Choices only appear after the **last** beat in a scene.
+- A choice is a normal free option unless you explicitly set
+  `premium: true` — nothing defaults to gem-locked. Use `premium` sparingly,
+  on the specific bold/advantageous options you want gated, exactly like in
+  the story bible doc.
+- `setsWardrobe` is already on the `Choice` type as a hook for the
+  clothing-matters mechanic you mentioned — not wired to anything yet.
+  When you're ready: add a `wardrobe: string` stat, set it via
+  `setsWardrobe` on the relevant choices, and gate later scenes/dialogue
+  with a `condition` the same way `senatorSuspicion` is gated in the story
+  bible's finale chapter.
 
-```sh
-# Using npm
-npm run ios
+## What's built vs. what's a template to copy
 
-# OR using Yarn
-yarn ios
-```
+- **Built and working**: the engine (`StoryEngine.ts`), both components
+  (`DialogueBox`, `ChoiceList`), the screens, and Chapter 1 of "Blood of the
+  Orísà" fully converted into this format, playable start to finish (ending
+  in a "Chapter 2 goes here" placeholder scene).
+- **Template to copy**: everything from Chapter 2 onward in the story bible
+  doc I wrote earlier — same shape as `ch1_intro`/`ch1_funeral` in
+  `src/stories/bloodOfOrisha.ts`, just more scenes.
 
-If everything is set up correctly, you should see your new app running in the Android Emulator, iOS Simulator, or your connected device.
+## Next steps
 
-This is one way to run your app — you can also build it directly from Android Studio or Xcode.
-
-## Step 3: Modify your app
-
-Now that you have successfully run the app, let's make changes!
-
-Open `App.tsx` in your text editor of choice and make some changes. When you save, your app will automatically update and reflect these changes — this is powered by [Fast Refresh](https://reactnative.dev/docs/fast-refresh).
-
-When you want to forcefully reload, for example to reset the state of your app, you can perform a full reload:
-
-- **Android**: Press the <kbd>R</kbd> key twice or select **"Reload"** from the **Dev Menu**, accessed via <kbd>Ctrl</kbd> + <kbd>M</kbd> (Windows/Linux) or <kbd>Cmd ⌘</kbd> + <kbd>M</kbd> (macOS).
-- **iOS**: Press <kbd>R</kbd> in iOS Simulator.
-
-## Congratulations! :tada:
-
-You've successfully run and modified your React Native App. :partying_face:
-
-### Now what?
-
-- If you want to add this new React Native code to an existing application, check out the [Integration guide](https://reactnative.dev/docs/integration-with-existing-apps).
-- If you're curious to learn more about React Native, check out the [docs](https://reactnative.dev/docs/getting-started).
-
-# Troubleshooting
-
-If you're having issues getting the above steps to work, see the [Troubleshooting](https://reactnative.dev/docs/troubleshooting) page.
-
-# Learn More
-
-To learn more about React Native, take a look at the following resources:
-
-- [React Native Website](https://reactnative.dev) - learn more about React Native.
-- [Getting Started](https://reactnative.dev/docs/environment-setup) - an **overview** of React Native and how setup your environment.
-- [Learn the Basics](https://reactnative.dev/docs/getting-started) - a **guided tour** of the React Native **basics**.
-- [Blog](https://reactnative.dev/blog) - read the latest official React Native **Blog** posts.
-- [`@facebook/react-native`](https://github.com/facebook/react-native) - the Open Source; GitHub **repository** for React Native.
+1. Drop in your real background images and face cards using the filenames above.
+2. Convert Chapter 2 ("The Detective") into the same beat format, replacing
+   the `ch1_to_be_continued` placeholder scene's `nextSceneId`.
+3. Decide on a real gem/currency store (a simple number in AsyncStorage is
+   enough to start) and pass it into `ChoiceList`'s `gemBalance` prop so
+   premium choices actually lock when the player is out of gems.
