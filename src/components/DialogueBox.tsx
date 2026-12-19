@@ -22,12 +22,22 @@ const { width: SCREEN_WIDTH } = Dimensions.get('window');
 
 type Props = {
   beat: Beat;
+  /** The beat's text after variants are applied. Defaults to beat.text. */
+  text?: string;
   speakerName?: string;
   faceImage?: any;
+  /** Dev builds: the face file the app looked for and did not find. */
+  missingArtPath?: string;
   onNext: () => void;
 };
 
-export default function DialogueBox({ beat, speakerName, faceImage, onNext }: Props) {
+function initialsOf(name?: string) {
+  if (!name) return '?';
+  const parts = name.replace(/[^\p{L}\s]/gu, '').trim().split(/\s+/);
+  return (parts[0]?.[0] ?? '?').toUpperCase() + (parts[1]?.[0] ?? '').toUpperCase();
+}
+
+export default function DialogueBox({ beat, text, speakerName, faceImage, missingArtPath, onNext }: Props) {
   const { theme } = useTheme();
   const isDialogue = beat.type === 'dialogue';
   const effect = beat.effect || 'none';
@@ -213,7 +223,7 @@ export default function DialogueBox({ beat, speakerName, faceImage, onNext }: Pr
   return (
     <TouchableOpacity activeOpacity={0.92} onPress={onNext} style={styles.container}>
       {/* Large Portrait - prominent and elegant */}
-      {isDialogue && faceImage && (
+      {isDialogue && (
         <Animated.View
           style={[
             styles.portraitWrap,
@@ -229,7 +239,13 @@ export default function DialogueBox({ beat, speakerName, faceImage, onNext }: Pr
         >
           <View style={[styles.portraitContainer, { shadowColor: theme.accent }]}>
             <View style={[styles.portraitGlow, { backgroundColor: theme.accent + '0A', shadowColor: theme.accent }]} />
-            <Image source={faceImage} style={styles.portraitImage} resizeMode="cover" />
+            {faceImage ? (
+              <Image source={faceImage} style={styles.portraitImage} resizeMode="cover" />
+            ) : (
+              <View style={[styles.portraitImage, styles.initials, { borderColor: theme.accent + '55' }]}>
+                <Text style={[styles.initialsText, { color: theme.accent }]}>{initialsOf(speakerName)}</Text>
+              </View>
+            )}
             <View style={[styles.portraitAccent, { borderColor: theme.accent + '33' }]} />
             {showGlitch && <View style={styles.portraitGlitchOverlay} />}
           </View>
@@ -239,7 +255,7 @@ export default function DialogueBox({ beat, speakerName, faceImage, onNext }: Pr
       <Animated.View
         style={[
           styles.box,
-          isDialogue && faceImage && styles.boxWithPortrait,
+          isDialogue && styles.boxWithPortrait,
           {
             opacity: boxOpacity,
             transform,
@@ -275,8 +291,11 @@ export default function DialogueBox({ beat, speakerName, faceImage, onNext }: Pr
               effect === 'glitch' && styles.glitchText,
             ]}
           >
-            {beat.text}
+            {text ?? beat.text}
           </Animated.Text>
+          {__DEV__ && missingArtPath && (
+            <Text style={styles.missingArt}>art missing: {missingArtPath}</Text>
+          )}
         </View>
 
         {showFlash && (
@@ -338,6 +357,21 @@ const styles = StyleSheet.create({
     shadowOffset: { width: 0, height: 0 },
     shadowOpacity: 0.15,
     shadowRadius: 30,
+  },
+  initials: {
+    alignItems: 'center',
+    justifyContent: 'center',
+    borderWidth: 1,
+  },
+  initialsText: {
+    fontSize: 40,
+    fontWeight: '700',
+    letterSpacing: 2,
+  },
+  missingArt: {
+    marginTop: 6,
+    fontSize: 10,
+    color: '#FF8A80',
   },
   portraitImage: {
     width: '100%',

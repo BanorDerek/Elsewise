@@ -56,7 +56,7 @@ export class StoryModel {
     );
   }
 
-  static async getAccessibleForUser(userId: string): Promise<StoryMetadata[]> {
+  static async getAccessibleForUser(_userId: string): Promise<StoryMetadata[]> {
     // Get all stories, then filter in service layer
     return this.findAll();
   }

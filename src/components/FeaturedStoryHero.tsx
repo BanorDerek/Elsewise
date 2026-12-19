@@ -24,10 +24,10 @@ interface Props {
   story: StoryMetadata;
   previewText?: string;
   onPress: () => void;
-  imageUrl?: string; // Optional image URL from the story data
+  image: ImageSourcePropType;
 }
 
-export default function FeaturedStoryHero({ story, previewText, onPress, imageUrl }: Props) {
+export default function FeaturedStoryHero({ story, previewText, onPress, image }: Props) {
   // ALL HOOKS MUST BE AT THE TOP LEVEL
   const { theme } = useTheme();
   const [expanded, setExpanded] = useState(false);
@@ -82,28 +82,6 @@ export default function FeaturedStoryHero({ story, previewText, onPress, imageUr
   // Determine if we're in dark mode
   const isDarkMode = theme.background === '#15111C';
 
-  // Get the image source - use provided imageUrl or fallback to default
-  const getImageSource = (): ImageSourcePropType => {
-    // Check for imageUrl from props first, then from story.coverImage
-    const finalImageUrl = imageUrl || story.coverImage;
-    
-    console.log(`🎯 FeaturedStoryHero [${story.id}]:`, {
-      imageUrlProp: imageUrl,
-      storyCoverImage: story.coverImage,
-      finalImageUrl: finalImageUrl,
-      hasImage: !!finalImageUrl
-    });
-    
-    if (finalImageUrl) {
-      console.log(`✅ Featured story has image URL:`, finalImageUrl);
-      return { uri: finalImageUrl };
-    }
-    
-    console.log(`❌ Featured story has NO image URL, using placeholder`);
-    // Return a placeholder that will show as broken image
-    return { uri: 'https://via.placeholder.com/800x420/1a1520/666?text=No+Cover+Image' };
-  };
-
   // Get progress text
   const getProgressText = (percent: number) => {
     if (percent < 25) return 'Just started';
@@ -116,7 +94,7 @@ export default function FeaturedStoryHero({ story, previewText, onPress, imageUr
   // Determine button text
   const buttonText = hasProgress ? 'Continue Reading' : 'Begin Reading';
 
-  const imageSource = getImageSource();
+  const imageSource = image;
 
   return (
     <Animated.View
@@ -135,13 +113,10 @@ export default function FeaturedStoryHero({ story, previewText, onPress, imageUr
         style={styles.image}
         imageStyle={styles.imageStyle}
         onError={(e) => {
-          console.log(`❌ Featured image load error for ${story.id}:`, e.nativeEvent.error);
+          console.warn(`Featured image failed for ${story.id}:`, e.nativeEvent.error);
           setImageLoadError(true);
         }}
-        onLoad={() => {
-          console.log(`✅ Featured image loaded for ${story.id}`);
-          setImageLoadError(false);
-        }}
+        onLoad={() => setImageLoadError(false)}
       >
         {/* Dynamic scrims based on theme */}
         <View style={[styles.scrimTop, { 

@@ -3,7 +3,7 @@ import { Response } from 'express';
 import { AuthRequest } from '../middleware/auth';
 import { ProgressModel } from '../models/Progress';
 import { UserModel } from '../models/User';
-import { HTTP_STATUS, ERROR_CODES } from '../utils/constants';
+import { HTTP_STATUS } from '../utils/constants';
 import Joi from 'joi';
 
 // Validation schemas
@@ -27,7 +27,7 @@ export class ProgressController {
         });
       }
 
-      const { storyId } = req.params;
+      const storyId = String(req.params.storyId);
 
       const progress = await ProgressModel.findByUserAndStory(req.user.id, storyId);
       
@@ -109,7 +109,7 @@ export class ProgressController {
         });
       }
 
-      const { storyId } = req.params;
+      const storyId = String(req.params.storyId);
       
       // Validate input
       const { error, value } = saveProgressSchema.validate(req.body);
@@ -190,7 +190,7 @@ export class ProgressController {
         });
       }
 
-      const { storyId } = req.params;
+      const storyId = String(req.params.storyId);
 
       await ProgressModel.delete(req.user.id, storyId);
 
@@ -216,7 +216,7 @@ export class ProgressController {
         });
       }
 
-      const { storyId } = req.params;
+      const storyId = String(req.params.storyId);
 
       await ProgressModel.markCompleted(req.user.id, storyId);
 

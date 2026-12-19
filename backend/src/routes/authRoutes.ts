@@ -9,6 +9,7 @@ const router = Router();
 // Public routes (with rate limiting)
 router.post('/register', rateLimit(10), AuthController.register);
 router.post('/login', rateLimit(10), AuthController.login);
+router.post('/device', rateLimit(20), AuthController.device);
 
 // Protected routes
 router.get('/me', authenticate, AuthController.getMe);

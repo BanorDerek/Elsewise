@@ -1,31 +1,52 @@
 // src/screens/GemPurchaseScreen.tsx
-import React from 'react';
-import { View, Text, TouchableOpacity, StyleSheet, SafeAreaView } from 'react-native';
+// Real gem packs from the App Store / Google Play, verified by our server
+// before the gems are added. See src/services/PurchaseService.ts.
+import React, { useEffect, useState } from 'react';
+import { View, Text, TouchableOpacity, StyleSheet, SafeAreaView, ActivityIndicator, Alert } from 'react-native';
 import { Gem, X, Sparkles } from 'lucide-react-native';
 import { useTheme } from '../context/ThemeContext';
-
-interface GemPackage {
-  id: string;
-  gems: number;
-  price: number;
-  bonus?: number;
-}
-
-const GEM_PACKAGES: GemPackage[] = [
-  { id: 'small', gems: 50, price: 4.99 },
-  { id: 'medium', gems: 120, price: 9.99, bonus: 20 },
-  { id: 'large', gems: 300, price: 19.99, bonus: 50 },
-  { id: 'mega', gems: 800, price: 49.99, bonus: 150 },
-];
+import PurchaseService, { GemPack } from '../services/PurchaseService';
+import UserDataService from '../services/UserDataService';
 
 type Props = {
   onClose: () => void;
-  onPurchase: (packageId: string) => void;
-  currentBalance?: number;
 };
 
-export default function GemPurchaseScreen({ onClose, onPurchase, currentBalance = 0 }: Props) {
+export default function GemPurchaseScreen({ onClose }: Props) {
   const { theme } = useTheme();
+  const [balance, setBalance] = useState(UserDataService.getGems());
+  const [packs, setPacks] = useState<GemPack[] | null>(null);
+  const [buying, setBuying] = useState<string | null>(null);
+
+  useEffect(() => {
+    let alive = true;
+    PurchaseService.getPacks().then((p) => alive && setPacks(p));
+    const unsubscribe = UserDataService.subscribe((u) => setBalance(u.gems));
+    return () => {
+      alive = false;
+      unsubscribe();
+    };
+  }, []);
+
+  const buy = async (pack: GemPack) => {
+    if (buying) return;
+    setBuying(pack.productId);
+    const outcome = await PurchaseService.buy(pack.productId);
+    setBuying(null);
+    switch (outcome.status) {
+      case 'success':
+        Alert.alert('Gems added', `+${outcome.gemsAdded} gems. Your balance is now ${outcome.balance}.`);
+        break;
+      case 'pending':
+        Alert.alert('Payment pending', 'Your gems will be added as soon as the payment goes through.');
+        break;
+      case 'error':
+        Alert.alert('Purchase not completed', outcome.message);
+        break;
+      case 'cancelled':
+        break;
+    }
+  };
 
   return (
     <SafeAreaView style={[styles.container, { backgroundColor: theme.background }]}>
@@ -34,70 +55,63 @@ export default function GemPurchaseScreen({ onClose, onPurchase, currentBalance 
           <Gem size={22} color={theme.premium} strokeWidth={2.2} />
           <Text style={[styles.title, { color: theme.textPrimary }]}>Get More Gems</Text>
         </View>
-        <TouchableOpacity 
-          onPress={onClose} 
-          style={[styles.closeButton, { backgroundColor: theme.surface }]}
-        >
+        <TouchableOpacity accessibilityLabel="Close" onPress={onClose} style={[styles.closeButton, { backgroundColor: theme.surface }]}>
           <X size={18} color={theme.textSecondary} strokeWidth={2.2} />
         </TouchableOpacity>
       </View>
 
-      <View style={[
-        styles.balanceContainer, 
-        { 
-          backgroundColor: theme.premiumSoft, 
-          borderColor: theme.border 
-        }
-      ]}>
+      <View style={[styles.balanceContainer, { backgroundColor: theme.premiumSoft, borderColor: theme.border }]}>
         <Text style={[styles.balanceLabel, { color: theme.textMuted }]}>Your Balance</Text>
         <View style={styles.balanceRow}>
           <Gem size={26} color={theme.premium} strokeWidth={2} />
-          <Text style={[styles.balanceValue, { color: theme.premium }]}>{currentBalance}</Text>
+          <Text style={[styles.balanceValue, { color: theme.premium }]}>{balance}</Text>
         </View>
       </View>
 
-      <View style={styles.packagesContainer}>
-        {GEM_PACKAGES.map((pkg) => (
-          <TouchableOpacity
-            key={pkg.id}
-            style={[
-              styles.packageCard, 
-              { 
-                backgroundColor: theme.surface, 
-                borderColor: theme.border 
-              }
-            ]}
-            onPress={() => onPurchase(pkg.id)}
-            activeOpacity={0.85}
-          >
-            <View style={styles.packageLeft}>
-              <View style={[styles.packageIconWrap, { backgroundColor: theme.premiumSoft }]}>
-                <Gem size={18} color={theme.premium} strokeWidth={2} />
+      {!packs ? (
+        <ActivityIndicator color={theme.premium} style={{ marginTop: 24 }} />
+      ) : (
+        <View style={styles.packagesContainer}>
+          {packs.map((pkg) => (
+            <TouchableOpacity
+              key={pkg.productId}
+              accessibilityRole="button"
+              accessibilityLabel={`${pkg.gems + pkg.bonus} gems for ${pkg.displayPrice}`}
+              disabled={!pkg.available || !!buying}
+              style={[styles.packageCard, { backgroundColor: theme.surface, borderColor: theme.border, opacity: pkg.available ? 1 : 0.5 }]}
+              onPress={() => buy(pkg)}
+              activeOpacity={0.85}
+            >
+              <View style={styles.packageLeft}>
+                <View style={[styles.packageIconWrap, { backgroundColor: theme.premiumSoft }]}>
+                  <Gem size={18} color={theme.premium} strokeWidth={2} />
+                </View>
+                <View>
+                  <Text style={[styles.packageGems, { color: theme.textPrimary }]}>{pkg.gems} gems</Text>
+                  {pkg.bonus > 0 && (
+                    <View style={styles.bonusRow}>
+                      <Sparkles size={11} color={theme.free} strokeWidth={2.2} />
+                      <Text style={[styles.packageBonus, { color: theme.free }]}>+{pkg.bonus} bonus</Text>
+                    </View>
+                  )}
+                </View>
               </View>
-              <View>
-                <Text style={[styles.packageGems, { color: theme.textPrimary }]}>
-                  {pkg.gems} gems
-                </Text>
-                {pkg.bonus && (
-                  <View style={styles.bonusRow}>
-                    <Sparkles size={11} color={theme.free} strokeWidth={2.2} />
-                    <Text style={[styles.packageBonus, { color: theme.free }]}>
-                      +{pkg.bonus} bonus
-                    </Text>
-                  </View>
-                )}
-              </View>
-            </View>
-            <Text style={[styles.packagePrice, { color: theme.premium }]}>
-              ${pkg.price.toFixed(2)}
-            </Text>
-          </TouchableOpacity>
-        ))}
-      </View>
+              {buying === pkg.productId ? (
+                <ActivityIndicator color={theme.premium} />
+              ) : (
+                <Text style={[styles.packagePrice, { color: theme.premium }]}>{pkg.displayPrice}</Text>
+              )}
+            </TouchableOpacity>
+          ))}
+        </View>
+      )}
 
-      <Text style={[styles.footerText, { color: theme.textMuted }]}>
-        Gems are non-refundable and never expire.
-      </Text>
+      {packs && packs.every((p) => !p.available) && (
+        <Text style={[styles.footerText, { color: theme.textMuted }]}>
+          The store isn't available right now. Check your connection and try again.
+        </Text>
+      )}
+      <Text style={[styles.footerText, { color: theme.textMuted }]}>Gems are non-refundable and never expire.</Text>
     </SafeAreaView>
   );
 }

@@ -1,6 +1,6 @@
 // src/models/Purchase.ts
 import { query } from '../config/database';
-import { v4 as uuidv4 } from 'uuid';
+import { randomUUID } from 'crypto';
 
 export interface Purchase {
   id: string;
@@ -19,7 +19,7 @@ export interface CreatePurchaseInput {
 export class PurchaseModel {
   static async create(input: CreatePurchaseInput): Promise<Purchase> {
     const { userId, storyId, price } = input;
-    const id = uuidv4();
+    const id = randomUUID();
 
     const result = await query(
       `INSERT INTO purchases (id, user_id, story_id, price)

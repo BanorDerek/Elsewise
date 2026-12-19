@@ -19,6 +19,7 @@ import { Search, Tag } from 'lucide-react-native';
 import StoryStorageService from '../services/StoryStorageService';
 import UserDataService from '../services/UserDataService';
 import { StoryMetadata } from '../engine/types';
+import { getCover } from '../assets';
 import { useTheme } from '../context/ThemeContext';
 
 import TopBar from '../components/TopBar';
@@ -33,12 +34,7 @@ type Props = {
 };
 
 // Helper function to get image source (this is not a hook, it's fine)
-const getImageSource = (story: StoryMetadata): ImageSourcePropType => {
-  if (story.coverImage) {
-    return { uri: story.coverImage };
-  }
-  return require('../../assets/backgrounds/bookcover.png');
-};
+const getImageSource = (story: StoryMetadata): ImageSourcePropType => getCover(story.id, story.coverImage).source;
 
 export default function DiscoverScreen({
   onSelectStory,

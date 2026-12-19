@@ -1,0 +1,54 @@
+# StoryLoom API
+
+Node + Express + Postgres + Redis. Holds player accounts, the gem balance,
+verified store purchases and synced progress.
+
+## Run it locally
+
+```bash
+cp .env.example .env
+npm install
+npm run migrate
+npm run seed
+npm run dev
+```
+
+Before `seed`, export the stories from the app folder with
+`npm run stories:export`. That writes `backend/stories/<id>.json`, which the
+server uses to price premium choices and check chapter endings.
+
+## How gems work
+
+- New players sign in anonymously with their install id (`POST /api/auth/device`) and start with 100 gems.
+- **Only the server adds gems:** the daily reward, a reward the first time a player reaches each ending, and verified store purchases. There is no "earn" endpoint.
+- **Spending:** the app sends the story, scene and choice, and the server looks up the price in the story file. Every spend carries an idempotency key, so a retry is never charged twice. Spends made offline are queued in the app and sent to `POST /api/gems/sync`.
+- A balance can never go below zero. That is enforced inside a database transaction.
+
+| Route | What it does |
+|---|---|
+| `POST /api/auth/device` | Anonymous sign-in, creating the account the first time |
+| `GET /api/gems/balance` | Current balance |
+| `POST /api/gems/spend` | Pay for one premium choice |
+| `POST /api/gems/sync` | Apply queued offline spends and return the balance |
+| `POST /api/gems/chapter-reward` | +10 gems the first time a player reaches each ending |
+| `POST /api/gems/daily` | +5 gems once per UTC day |
+| `POST /api/purchases/gems` | Verify a store purchase and credit the gems once |
+
+## In-app purchases
+
+1. Create four **consumable** products with these exact ids in App Store Connect and in the Play Console. The gem amounts live in `src/utils/constants.ts` (`GEM_PRODUCTS`).
+   - `com.banorinc.storyloom.gems.small`: 50 gems
+   - `com.banorinc.storyloom.gems.medium`: 120 + 20 bonus
+   - `com.banorinc.storyloom.gems.large`: 300 + 50 bonus
+   - `com.banorinc.storyloom.gems.mega`: 800 + 150 bonus
+2. **iOS:** put `AppleRootCA-G3.cer` in `certs/apple/`, and set `APPLE_BUNDLE_ID`. For production, also set `APPLE_APP_ID` (the numeric id in App Store Connect) and `APPLE_ENVIRONMENT=Production`.
+3. **Android:** create a Google Cloud service account, give it access in Play Console → Users and permissions, and enable the Google Play Android Developer API. Save its JSON key and point `GOOGLE_SERVICE_ACCOUNT_FILE` at it. Never commit the key.
+4. **Local testing without a store:** set `IAP_DEV_PURCHASES=true` here, and `DEV_PURCHASES=true` in the app's `.env`. The server always refuses dev purchases when `NODE_ENV=production`.
+
+## Tests
+
+With the server running against a real Postgres and Redis, and `IAP_DEV_PURCHASES=true`:
+
+```bash
+BASE_URL=http://localhost:3000/api npm run test:smoke
+```

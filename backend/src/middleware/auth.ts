@@ -7,7 +7,7 @@ import { HTTP_STATUS, ERROR_CODES } from '../utils/constants';
 export interface AuthRequest extends Request {
   user?: {
     id: string;
-    email: string;
+    email: string | null;
   };
 }
 
@@ -15,7 +15,7 @@ export const authenticate = async (
   req: AuthRequest,
   res: Response,
   next: NextFunction
-) => {
+): Promise<any> => {
   try {
     const authHeader = req.headers.authorization;
     if (!authHeader) {
@@ -41,7 +41,7 @@ export const authenticate = async (
 
     const decoded = jwt.verify(token, config.jwt.secret) as {
       id: string;
-      email: string;
+      email: string | null;
     };
 
     req.user = decoded;
@@ -69,7 +69,7 @@ export const authenticate = async (
 
 export const optionalAuth = async (
   req: AuthRequest,
-  res: Response,
+  _res: Response,
   next: NextFunction
 ) => {
   try {
@@ -79,7 +79,7 @@ export const optionalAuth = async (
       if (token) {
         const decoded = jwt.verify(token, config.jwt.secret) as {
           id: string;
-          email: string;
+          email: string | null;
         };
         req.user = decoded;
       }

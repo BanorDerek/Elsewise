@@ -1,6 +1,6 @@
 // src/models/Transaction.ts
 import { query } from '../config/database';
-import { v4 as uuidv4 } from 'uuid';
+import { randomUUID } from 'crypto';
 
 export interface GemTransaction {
   id: string;
@@ -26,7 +26,7 @@ export interface CreateTransactionInput {
 export class TransactionModel {
   static async create(input: CreateTransactionInput): Promise<GemTransaction> {
     const { userId, amount, reason, storyId, choiceId, metadata } = input;
-    const id = uuidv4();
+    const id = randomUUID();
 
     const result = await query(
       `INSERT INTO transactions (id, user_id, amount, reason, story_id, choice_id, metadata, synced)

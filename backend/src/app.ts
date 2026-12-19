@@ -25,7 +25,7 @@ if (config.nodeEnv === 'development') {
 }
 
 // Health check
-app.get('/health', (req, res) => {
+app.get('/health', (_req, res) => {
   res.status(200).json({
     status: 'ok',
     timestamp: new Date().toISOString(),
@@ -37,7 +37,7 @@ app.get('/health', (req, res) => {
 app.use('/api', routes);
 
 // 404 handler
-app.use((req, res) => {
+app.use((_req, res) => {
   res.status(404).json({
     success: false,
     error: { message: 'Route not found' },
@@ -45,7 +45,7 @@ app.use((req, res) => {
 });
 
 // Error handler
-app.use((err: any, req: any, res: any, next: any) => {
+app.use((err: any, _req: any, res: any, _next: any) => {
   console.error('Unhandled error:', err);
   res.status(500).json({
     success: false,
