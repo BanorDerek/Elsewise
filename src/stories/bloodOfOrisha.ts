@@ -7,220 +7,118 @@
 // - Premium (gem) choices are reserved for moments where Amaka goes above and beyond
 // - Gem costs range from 10-30 gems based on impact
 // - Stats track relationships, knowledge, and the supernatural bond
-// - Stat requirements unlock special choices based on relationship/ability levels
 // - No filler choices — each one reveals character or advances the mystery
-// - Only significant choices award stats — minor choices are about character, not stats
 
 import { Story } from '../engine/types';
 
-// Helper function for dynamic stranger dialogue - FIXED for continuity
-export function getStrangerDialogue(pathChoice: number, answeredCall: number): string {
-  // If Amaka never answered any call
-  if (answeredCall === 0) {
-    return "You shouldn't have let it ring last night. You should have answered.";
-  }
-  
-  // If she did answer, the dialogue depends on what she did with the pendant
-  switch (pathChoice) {
-    case 1: return "You shouldn't have put it on last night.";
-    case 2: return "You shouldn't have locked it away. Now you can't protect it.";
-    case 3: return "You shouldn't have told her what you heard.";
-    case 4: return "You shouldn't have gone to see him last night.";
-    default: return "You shouldn't have made that call last night.";
-  }
-}
+const path = (n: number) => ({ stat: 'pathChoice', equals: n });
 
 export const bloodOfOrisha: Story = {
   id: 'blood-of-orisha',
   title: 'Blood of the Orísà',
   tagline: 'Season 1: The Awakening',
-  coverImage: 'ikoyi_bedroom_night',
+  synopsis:
+    'Three days after her grandmother dies, Amaka inherits a bronze pendant that is warm to the touch and heavier than it should be. ' +
+    'By the funeral, a stranger knows her name, a detective she grew up with is asking questions, and something old has woken up in Lagos.',
+  genre: ['Supernatural', 'Thriller'],
+  coverImage: 'bookcover',
+  chapter: { number: 1, title: 'The Inheritance' },
+  estimatedPlayTime: 30,
+  matureContent: false,
   startSceneId: 'ch1_title',
-  
-  // ============ STORY TRANSITION CONFIG ============
+
   transition: {
     type: 'blood',
     duration: 2500,
-    colors: {
-      primary: '#8B0000',
-      secondary: '#CC0000',
-      accent: '#FF4444',
-    },
+    colors: { primary: '#8B0000', secondary: '#CC0000', accent: '#FF4444' },
     title: 'Blood of the Orísà',
     subtitle: 'Season 1: The Awakening',
   },
 
-  // ============ CHARACTER UNLOCKS ============
-  characterUnlocks: [
-    {
-      id: 'amaka_awakened',
-      name: 'Amaka (Awakened)',
-      description: 'You have taken your first step into a world of secrets, magic, and danger.',
-      icon: '⚡',
-      condition: (stats) => stats.ancestralBond >= 1,
-    },
-    {
-      id: 'pendant_voice',
-      name: 'The Pendant\'s Voice',
-      description: 'A whisper from the ancient bronze. It speaks in Yoruba, guiding and warning.',
-      icon: '🗣️',
-      condition: (stats) => stats.pathChoice === 1,
-    },
-    {
-      id: 'pendant_presence',
-      name: 'The Pendant\'s Presence',
-      description: 'Even locked away, you feel it watching. The pendant refuses to be ignored.',
-      icon: '👁️',
-      condition: (stats) => stats.pathChoice === 2,
-    },
-    {
-      id: 'folake_informed',
-      name: 'Aunty Folake (Informed)',
-      description: 'Folake now knows the truth. She is your ally, but she is also in danger.',
-      icon: '📞',
-      condition: (stats) => stats.pathChoice === 3,
-    },
-    {
-      id: 'the_network',
-      name: 'The Network',
-      description: 'A hidden organization connected to your grandmother. They are watching you.',
-      icon: '🌐',
-      condition: (stats) => stats.hasStrangerCard === 1 || stats.pathChoice === 3,
-    },
-    {
-      id: 'professor_ally',
-      name: 'Professor Eze (Reluctant Ally)',
-      description: 'A man who knows more than he says. He is afraid, but he wants to help.',
-      icon: '📚',
-      condition: (stats) => stats.pathChoice === 4,
-    },
-    {
-      id: 'senator_people',
-      name: 'The Senator\'s People',
-      description: 'They are watching you now. The pursuit of knowledge has made you visible.',
-      icon: '🔍',
-      condition: (stats) => stats.pathChoice === 4,
-    },
-    {
-      id: 'the_stranger',
-      name: 'The Stranger (Contact)',
-      description: 'A guardian from your grandmother\'s past. He gave you a card with a dead man\'s number.',
-      icon: '🃏',
-      condition: (stats) => stats.hasStrangerCard === 1,
-    },
-    {
-      id: 'tunde_committed',
-      name: 'Detective Tunde (Fully Committed)',
-      description: 'Tunde now knows about the card and the dead man. He is fully invested in protecting you.',
-      icon: '🕵️',
-      condition: (stats) => stats.toldTundeAboutCard === 1,
-    },
-    {
-      id: 'the_dead_man',
-      name: 'The Dead Man',
-      description: 'A man who has been dead for ten years — but his number is on the card. Who is he?',
-      icon: '💀',
-      condition: (stats) => stats.toldTundeAboutCard === 1,
-    },
-    {
-      id: 'the_collector',
-      name: 'The Collector',
-      description: 'A mysterious figure who has begun asking the Professor about the pendant.',
-      icon: '🏛️',
-      condition: (stats) => stats.professorTrust >= 3,
-    },
-    {
-      id: 'folake_contact',
-      name: 'Aunty Folake',
-      description: 'Your mother\'s sister. She knows something about the pendant and is trying to protect you.',
-      icon: '👩',
-      condition: (stats) => stats.answeredCall === 1,
-    },
-    {
-      id: 'tunde_ally',
-      name: 'Detective Tunde',
-      description: 'A childhood friend turned detective. He\'s investigating your grandmother\'s death and has become your ally.',
-      icon: '👮',
-      condition: (stats) => stats.trustTunde >= 1,
-    },
+  stats: [
+    { id: 'ancestralBond', label: 'Ancestral Bond', color: '#C9A66B', icon: 'bond', hud: true,
+      description: 'How strongly Amaka is tied to her grandmother and the pendant.' },
+    { id: 'trustTunde', label: 'Trust: Tunde', color: '#4A90D9', icon: 'heart', hud: true,
+      description: 'How much Detective Tunde trusts Amaka, and she him.' },
+    { id: 'professorTrust', label: 'Trust: Professor', color: '#E8C84A', icon: 'star', hud: true,
+      description: 'How much Professor Eze is willing to tell her.' },
+    { id: 'awakeningLevel', label: 'Awakening', color: '#D4A5F5', icon: 'spark', hud: true,
+      description: 'How far the pendant has woken something in her.' },
+    { id: 'pendantKnowledge', label: 'Pendant Lore', color: '#B07CFF', icon: 'key',
+      description: 'What she has learned about the pendant.' },
+    { id: 'senatorSuspicion', label: "Senator's Suspicion", color: '#E05555', icon: 'eye',
+      description: 'How much attention she has drawn from the Senator\'s people.' },
+    { id: 'trustObi', label: 'Trust: Obi', color: '#5FB49C', icon: 'heart', hidden: true },
+    { id: 'pathChoice', label: 'Path', color: '#888888', icon: 'mask', hidden: true },
+    { id: 'answeredCall', label: 'Answered the call', color: '#888888', icon: 'mask', hidden: true },
+    { id: 'hasStrangerCard', label: "Stranger's card", color: '#888888', icon: 'mask', hidden: true },
+    { id: 'toldTundeAboutCard', label: 'Told Tunde', color: '#888888', icon: 'mask', hidden: true },
   ],
 
-  initialStats: {
-    // Relationship stats
-    trustTunde: 0,
-    trustObi: 0,
-    professorTrust: 0,
-    
-    // Supernatural stats
-    ancestralBond: 0,
-    pathChoice: 0,
-    answeredCall: 0,
-    
-    // Story state stats
-    senatorSuspicion: 0,
-    hasStrangerCard: 0,
-    toldTundeAboutCard: 0,
-    pendantKnowledge: 0,
-    awakeningLevel: 0,
+  characters: {
+    amaka: { id: 'amaka', name: 'Amaka', role: 'Heir to her grandmother\'s pendant. Late twenties, Lagos born and raised.' },
+    folake: { id: 'folake', name: 'Aunty Folake', role: 'Her mother\'s sister. Warm, watchful, knows more than she says.' },
+    professor: { id: 'professor', name: 'Professor Eze', role: 'Historian of West African bronzes at UNILAG. Frightened, honest.' },
+    tunde: { id: 'tunde', name: 'Detective Tunde', role: 'Childhood friend turned police detective, looking into the death.' },
+    stranger: { id: 'stranger', name: '???', role: 'A man in a dark agbada who appears and vanishes at the funeral.' },
+    cousin: { id: 'cousin', name: 'Cousin', role: 'A cousin at the funeral reception.' },
   },
 
-  characters: {
-    folake: {
-      id: 'folake',
-      name: 'Aunty Folake',
-      expressions: {
-        normal: 'folake_normal', happy: 'folake_happy', sad: 'folake_sad',
-        angry: 'folake_angry', confused: 'folake_confused', shocked: 'folake_shocked',
-      },
-    },
-    amaka: {
-      id: 'amaka',
-      name: 'Amaka',
-      expressions: {
-        normal: 'amaka_normal', happy: 'amaka_happy', sad: 'amaka_sad',
-        angry: 'amaka_angry', confused: 'amaka_confused', shocked: 'amaka_shocked',
-      },
-    },
-    professor: {
-      id: 'professor',
-      name: 'Professor Eze',
-      expressions: {
-        normal: 'professor_normal', happy: 'professor_happy', sad: 'professor_sad',
-        angry: 'professor_angry', confused: 'professor_confused', shocked: 'professor_shocked',
-      },
-    },
-    tunde: {
-      id: 'tunde',
-      name: 'Detective Tunde',
-      expressions: {
-        normal: 'tunde_normal', happy: 'tunde_happy', sad: 'tunde_sad',
-        angry: 'tunde_angry', confused: 'tunde_confused', shocked: 'tunde_shocked',
-      },
-    },
-    stranger: {
-      id: 'stranger',
-      name: '???',
-      expressions: {
-        normal: 'stranger_normal', 
-        happy: 'stranger_happy', 
-        sad: 'stranger_sad',
-        angry: 'stranger_angry', 
-        confused: 'stranger_confused', 
-        shocked: 'stranger_shocked',
-        haunting: 'stranger_haunting',
-      },
-    },
-    cousin: {
-      id: 'cousin',
-      name: 'Cousin',
-      expressions: {
-        normal: 'cousin_normal',
-        happy: 'cousin_happy',
-        sad: 'cousin_sad',
-        confused: 'cousin_confused',
-      },
+  endings: {
+    'chapter-1-end': {
+      id: 'chapter-1-end',
+      title: 'The Inheritance',
+      description: 'Your journey has just begun.',
+      variants: [
+        { condition: path(1), text: 'You put on the pendant and embraced the unknown. The supernatural has touched you, and you are now marked.' },
+        { condition: path(2), text: 'You locked the pendant away, trying to bury the mystery. But some things refuse to stay hidden.' },
+        { condition: path(3), text: 'You stayed connected to Folake, choosing family over fear. Your aunt is now marked too.' },
+        { condition: path(4), text: 'You sought knowledge from Professor Eze. But the pursuit of truth has put others in danger.' },
+      ],
     },
   },
+
+  unlocks: [
+    { id: 'amaka_awakened', name: 'Amaka (Awakened)', icon: '⚡',
+      description: 'You have taken your first step into a world of secrets, magic, and danger.',
+      condition: { stat: 'ancestralBond', min: 1 } },
+    { id: 'pendant_voice', name: "The Pendant's Voice", icon: '🗣️',
+      description: 'A whisper from the ancient bronze. It speaks in Yoruba, guiding and warning.',
+      condition: path(1) },
+    { id: 'pendant_presence', name: "The Pendant's Presence", icon: '👁️',
+      description: 'Even locked away, you feel it watching. The pendant refuses to be ignored.',
+      condition: path(2) },
+    { id: 'folake_informed', name: 'Aunty Folake (Informed)', icon: '📞',
+      description: 'Folake now knows the truth. She is your ally, but she is also in danger.',
+      condition: path(3) },
+    { id: 'the_network', name: 'The Network', icon: '🌐',
+      description: 'A hidden organization connected to your grandmother. They are watching you.',
+      condition: { any: [{ stat: 'hasStrangerCard', equals: 1 }, path(3)] } },
+    { id: 'professor_ally', name: 'Professor Eze (Reluctant Ally)', icon: '📚',
+      description: 'A man who knows more than he says. He is afraid, but he wants to help.',
+      condition: path(4) },
+    { id: 'senator_people', name: "The Senator's People", icon: '🔍',
+      description: 'They are watching you now. The pursuit of knowledge has made you visible.',
+      condition: path(4) },
+    { id: 'the_stranger', name: 'The Stranger (Contact)', icon: '🃏',
+      description: "A guardian from your grandmother's past. He gave you a card with a dead man's number.",
+      condition: { stat: 'hasStrangerCard', equals: 1 } },
+    { id: 'tunde_committed', name: 'Detective Tunde (Fully Committed)', icon: '🕵️',
+      description: 'Tunde now knows about the card and the dead man. He is fully invested in protecting you.',
+      condition: { stat: 'toldTundeAboutCard', equals: 1 } },
+    { id: 'the_dead_man', name: 'The Dead Man', icon: '💀',
+      description: 'A man who has been dead for ten years — but his number is on the card. Who is he?',
+      condition: { stat: 'toldTundeAboutCard', equals: 1 } },
+    { id: 'the_collector', name: 'The Collector', icon: '🏛️',
+      description: 'A mysterious figure who has begun asking the Professor about the pendant.',
+      condition: { stat: 'professorTrust', min: 3 } },
+    { id: 'folake_contact', name: 'Aunty Folake', icon: '👩',
+      description: "Your mother's sister. She knows something about the pendant and is trying to protect you.",
+      condition: { stat: 'answeredCall', equals: 1 } },
+    { id: 'tunde_ally', name: 'Detective Tunde', icon: '👮',
+      description: "A childhood friend turned detective. He's investigating your grandmother's death and has become your ally.",
+      condition: { stat: 'trustTunde', min: 1 } },
+  ],
 
   scenes: {
     // ============ CHAPTER CARD ============
@@ -723,7 +621,14 @@ export const bloodOfOrisha: Story = {
           type: 'dialogue', 
           speakerId: 'stranger', 
           expression: 'haunting',
-          text: '{{strangerDialogue}}',
+          text: "You shouldn't have made that call last night.",
+          variants: [
+            { condition: { stat: 'answeredCall', equals: 0 }, text: "You shouldn't have let it ring last night. You should have answered." },
+            { condition: path(1), text: "You shouldn't have put it on last night." },
+            { condition: path(2), text: "You shouldn't have locked it away. Now you can't protect it." },
+            { condition: path(3), text: "You shouldn't have told her what you heard." },
+            { condition: path(4), text: "You shouldn't have gone to see him last night." },
+          ],
           effect: 'glitch'
         },
         { 

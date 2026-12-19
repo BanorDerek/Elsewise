@@ -5,12 +5,11 @@ import { PurchaseModel } from '../models/Purchase';
 import { SubscriptionModel } from '../models/Subscription';
 import { AuthRequest } from '../middleware/auth';
 import { HTTP_STATUS, ERROR_CODES, STORY_ACCESS_TYPES } from '../utils/constants';
-import { config } from '../config/environment';
 import fs from 'fs';
 import path from 'path';
 
 export class StoryController {
-  static async getAll(req: Request, res: Response) {
+  static async getAll(_req: Request, res: Response) {
     try {
       const stories = await StoryModel.findAll();
       
@@ -27,7 +26,7 @@ export class StoryController {
     }
   }
 
-  static async getMetadata(req: Request, res: Response) {
+  static async getMetadata(_req: Request, res: Response) {
     try {
       const stories = await StoryModel.findAll();
       
@@ -68,7 +67,7 @@ export class StoryController {
 
   static async getById(req: Request, res: Response) {
     try {
-      const { id } = req.params;
+      const id = String(req.params.id);
       
       const story = await StoryModel.findById(id);
       if (!story) {
@@ -96,7 +95,7 @@ export class StoryController {
 
   static async getFullStory(req: AuthRequest, res: Response) {
     try {
-      const { id } = req.params;
+      const id = String(req.params.id);
       
       // Check if story exists
       const story = await StoryModel.findById(id);
@@ -125,6 +124,9 @@ export class StoryController {
       }
 
       // Load story JSON from file
+      if (!/^[a-z0-9-]+$/.test(id)) {
+        return res.status(HTTP_STATUS.BAD_REQUEST).json({ success: false, error: { message: 'Invalid story id' } });
+      }
       const storyPath = path.join(__dirname, '../../stories', `${id}.json`);
       if (!fs.existsSync(storyPath)) {
         return res.status(HTTP_STATUS.NOT_FOUND).json({

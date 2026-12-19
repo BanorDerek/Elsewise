@@ -7,6 +7,19 @@ export const GEM_CONSTANTS = {
   MAX_PREMIUM_COST: 30,
   STORY_PRICE_MIN: 50,
   STORY_PRICE_MAX: 100,
+  CHAPTER_REWARD: 10,
+};
+
+/**
+ * Gem packs sold in the App Store and Google Play. The product ids must
+ * match the ones you create in App Store Connect and the Play Console.
+ * The server, never the app, decides how many gems a product is worth.
+ */
+export const GEM_PRODUCTS: Record<string, { gems: number; bonus: number }> = {
+  'com.banorinc.storyloom.gems.small': { gems: 50, bonus: 0 },
+  'com.banorinc.storyloom.gems.medium': { gems: 120, bonus: 20 },
+  'com.banorinc.storyloom.gems.large': { gems: 300, bonus: 50 },
+  'com.banorinc.storyloom.gems.mega': { gems: 800, bonus: 150 },
 };
 
 export const SUBSCRIPTION_TIERS = {

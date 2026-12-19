@@ -4,40 +4,26 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import NetInfo from '@react-native-community/netinfo';
 import Config from 'react-native-config';
 import { Story, StoryMetadata } from '../engine/types';
-import { bloodOfOrisha } from '../stories/bloodOfOrisha';
+import { BUNDLED_METADATA, STORIES_BY_ID } from '../stories';
 
 const API_URL = Config.API_URL || 'http://localhost:3000/api';
-
-const BUNDLE_STORIES: Record<string, Story> = {
-  'blood-of-orisha': bloodOfOrisha,
-};
 
 const STORY_METADATA_KEY = 'storyloom:stories:metadata';
 const DOWNLOADED_STORIES_KEY = 'storyloom:stories:downloaded';
 
-const DEFAULT_METADATA: StoryMetadata[] = [
-  {
-    id: 'blood-of-orisha',
-    title: 'Blood of the Orísà',
-    tagline: 'Season 1: The Awakening',
-    coverImage: 'ikoyi_bedroom_night',
-    accessType: 'base',
-    offlineCapable: true,
-    downloadable: false,
-    downloadSize: 0,
-    requiresInternetOnPlay: false,
-    price: 0,
-    subscriptionTier: 'none',
-    version: '1.0.0',
-    lastUpdated: '2024-07-01',
-    updateType: 'optional',
-    chapters: 1,
-    estimatedPlayTime: 45,
-    genre: ['Supernatural', 'Thriller', 'Horror'],
-    matureContent: false,
-    isDownloaded: true,
-  },
-];
+/**
+ * Bundled stories always appear, whatever is cached or returned by the API.
+ * Server entries can add stories or override price/access for bundled ones.
+ */
+function mergeWithBundled(list: StoryMetadata[]): StoryMetadata[] {
+  const byId = new Map<string, StoryMetadata>();
+  for (const meta of BUNDLED_METADATA) byId.set(meta.id, { ...meta });
+  for (const meta of list) {
+    const bundled = byId.get(meta.id);
+    byId.set(meta.id, bundled ? { ...bundled, accessType: meta.accessType, price: meta.price } : meta);
+  }
+  return Array.from(byId.values());
+}
 
 // Define API response types
 interface ApiResponse<T = any> {
@@ -91,7 +77,7 @@ class StoryStorageService {
   private authToken: string | null = null;
 
   private constructor() {
-    this.loadBundleStories();
+    mergeWithBundled([]).forEach((m) => this.metadataCache.set(m.id, m));
   }
 
   static getInstance(): StoryStorageService {
@@ -130,8 +116,6 @@ class StoryStorageService {
     };
   }
 
-  private loadBundleStories() {}
-
   // ============ METADATA MAPPING ============
 
   private mapApiMetadata(apiStories: ApiStoryMetadata[]): StoryMetadata[] {
@@ -167,12 +151,10 @@ class StoryStorageService {
     try {
       const stored = await AsyncStorage.getItem(STORY_METADATA_KEY);
       if (stored) {
-        const parsed = JSON.parse(stored) as StoryMetadata[];
+        const merged = mergeWithBundled(JSON.parse(stored) as StoryMetadata[]);
         this.metadataCache.clear();
-        parsed.forEach((meta: StoryMetadata) => {
-          this.metadataCache.set(meta.id, meta);
-        });
-        return parsed;
+        merged.forEach((meta) => this.metadataCache.set(meta.id, meta));
+        return merged;
       }
     } catch (e) {
       console.warn('Failed to load metadata', e);
@@ -182,7 +164,7 @@ class StoryStorageService {
   }
 
   private async setDefaultMetadata(): Promise<StoryMetadata[]> {
-    const metadata: StoryMetadata[] = [...DEFAULT_METADATA];
+    const metadata: StoryMetadata[] = mergeWithBundled([]);
     
     try {
       const downloaded = await this.loadDownloadedStoriesInfo();
@@ -225,9 +207,9 @@ class StoryStorageService {
         if (response.ok) {
           const data = await response.json() as ApiResponse<ApiMetadataResponse>;
           if (data.success && data.data?.stories) {
-            const mapped = this.mapApiMetadata(data.data.stories);
-            await this.saveMetadata(mapped);
-            return mapped;
+            const merged = mergeWithBundled(this.mapApiMetadata(data.data.stories));
+            await this.saveMetadata(merged);
+            return merged;
           } else {
             console.warn('Metadata response missing expected shape', data);
           }
@@ -349,11 +331,11 @@ class StoryStorageService {
   // ============ STORY RETRIEVAL ============
 
   isBundleStory(storyId: string): boolean {
-    return !!BUNDLE_STORIES[storyId];
+    return !!STORIES_BY_ID[storyId];
   }
 
   getBundleStory(storyId: string): Story | undefined {
-    return BUNDLE_STORIES[storyId];
+    return STORIES_BY_ID[storyId];
   }
 
   async getStory(storyId: string): Promise<Story | null> {

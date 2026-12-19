@@ -1,0 +1,1556 @@
+{
+  "id": "the-fourth-floor",
+  "title": "The Fourth Floor",
+  "tagline": "Chapter 1: Dormant Accounts",
+  "synopsis": "Zainab is a junior compliance analyst at PayVault, the fintech everybody in Lagos wants to work for. On Monday her mentor disappears, and her resignation email arrives at 2 a.m. Funmi's last voice note says: check the dormant pool. And never go to the fourth floor alone.",
+  "genre": [
+    "Thriller",
+    "Mystery"
+  ],
+  "coverImage": "cover",
+  "chapter": {
+    "number": 1,
+    "title": "Dormant Accounts"
+  },
+  "estimatedPlayTime": 25,
+  "matureContent": false,
+  "startSceneId": "ff_title",
+  "transition": {
+    "type": "vortex",
+    "duration": 2200,
+    "colors": {
+      "primary": "#0D47A1",
+      "secondary": "#00BCD4",
+      "accent": "#80DEEA"
+    },
+    "title": "The Fourth Floor",
+    "subtitle": "Chapter 1: Dormant Accounts"
+  },
+  "stats": [
+    {
+      "id": "evidence",
+      "label": "Evidence",
+      "color": "#80DEEA",
+      "icon": "key",
+      "hud": true,
+      "description": "What Zainab can actually prove."
+    },
+    {
+      "id": "suspicion",
+      "label": "Suspicion",
+      "color": "#EF5350",
+      "icon": "eye",
+      "hud": true,
+      "description": "How closely PayVault is watching her. Higher is worse."
+    },
+    {
+      "id": "nerve",
+      "label": "Nerve",
+      "color": "#FFCA28",
+      "icon": "shield",
+      "hud": true,
+      "description": "Her courage under pressure."
+    },
+    {
+      "id": "trustTobi",
+      "label": "Tobi",
+      "color": "#AB47BC",
+      "icon": "heart",
+      "hud": true,
+      "description": "How much she and Tobi from IT trust each other."
+    },
+    {
+      "id": "toldTobi",
+      "label": "Told Tobi about the voice note",
+      "color": "#888",
+      "icon": "mask",
+      "hidden": true
+    },
+    {
+      "id": "copiedDrive",
+      "label": "Copied logs to a drive",
+      "color": "#888",
+      "icon": "mask",
+      "hidden": true
+    },
+    {
+      "id": "mirrorScript",
+      "label": "Hidden mirror script",
+      "color": "#888",
+      "icon": "mask",
+      "hidden": true
+    },
+    {
+      "id": "askedCEO",
+      "label": "Asked the CEO about Lekki Horizon",
+      "color": "#888",
+      "icon": "mask",
+      "hidden": true
+    },
+    {
+      "id": "planFourth",
+      "label": "Planned the fourth floor with Tobi",
+      "color": "#888",
+      "icon": "mask",
+      "hidden": true
+    },
+    {
+      "id": "ceoBadge",
+      "label": "Pulled the CEO's badge logs",
+      "color": "#888",
+      "icon": "mask",
+      "hidden": true
+    },
+    {
+      "id": "halimaCard",
+      "label": "Has Agent Halima's card",
+      "color": "#888",
+      "icon": "mask",
+      "hidden": true
+    },
+    {
+      "id": "toldHalima",
+      "label": "Told Halima everything",
+      "color": "#888",
+      "icon": "mask",
+      "hidden": true
+    },
+    {
+      "id": "suleAlly",
+      "label": "Baba Sule is an ally",
+      "color": "#888",
+      "icon": "mask",
+      "hidden": true
+    },
+    {
+      "id": "tobiConfessed",
+      "label": "Tobi confessed",
+      "color": "#888",
+      "icon": "mask",
+      "hidden": true
+    },
+    {
+      "id": "night",
+      "label": "Where she went that night",
+      "color": "#888",
+      "icon": "mask",
+      "hidden": true,
+      "description": "1 fourth floor alone, 2 fourth floor with Tobi, 3 went home"
+    }
+  ],
+  "characters": {
+    "zainab": {
+      "id": "zainab",
+      "name": "Zainab",
+      "role": "Zainab Bello, 26. Junior compliance analyst at PayVault. Quiet, precise, braver than she knows."
+    },
+    "funmi": {
+      "id": "funmi",
+      "name": "Funmi",
+      "role": "Funmi Alade, 41. Head of Risk and Zainab's mentor. Missing since Monday, 2 a.m."
+    },
+    "tobi": {
+      "id": "tobi",
+      "name": "Tobi",
+      "role": "Tobi Lawal, 28. Infrastructure engineer. Funny, nervous, hiding something."
+    },
+    "obiano": {
+      "id": "obiano",
+      "name": "Mr. Obiano",
+      "role": "Chukwuma Obiano, 50. PayVault founder and CEO. Charming on stage. Unreadable up close."
+    },
+    "halima": {
+      "id": "halima",
+      "name": "Agent Halima",
+      "role": "Halima Musa, 38. Financial Crimes Unit investigator. Patient, blunt, always one step ahead."
+    },
+    "sule": {
+      "id": "sule",
+      "name": "Baba Sule",
+      "role": "Night security supervisor, 60s. Has seen everything in that building and said nothing. Until now."
+    }
+  },
+  "endings": {
+    "the-whistleblower": {
+      "id": "the-whistleblower",
+      "title": "The Whistleblower",
+      "description": "You walked into a Financial Crimes Unit office with everything you had. Agent Halima did not smile. She did close the door."
+    },
+    "the-insider": {
+      "id": "the-insider",
+      "title": "The Insider",
+      "description": "You badged in on Wednesday like nothing happened. Inside PayVault, smiling, watching. The most dangerous place to be, and the only place the answers are.",
+      "variants": [
+        {
+          "condition": {
+            "stat": "suspicion",
+            "min": 5
+          },
+          "text": "You badged in on Wednesday like nothing happened. The guard at the gate looked at his screen a second too long. They are watching you as closely as you are watching them."
+        }
+      ]
+    },
+    "the-leak": {
+      "id": "the-leak",
+      "title": "The Leak",
+      "description": "At 3:14 a.m. you sent everything to three journalists and one anonymous account. By 7 a.m., PayVault's name was trending. By 8, somebody was knocking on your door."
+    }
+  },
+  "unlocks": [
+    {
+      "id": "dormant_pool",
+      "name": "The Dormant Pool",
+      "icon": "🏦",
+      "description": "312 sleeping accounts that wake up every night at 3:14 a.m. and move billions.",
+      "condition": {
+        "stat": "evidence",
+        "min": 1
+      }
+    },
+    {
+      "id": "lekki_horizon",
+      "name": "Lekki Horizon Ltd",
+      "icon": "🏗️",
+      "description": "A company with no staff, no office, and ₦4.2 billion a night.",
+      "condition": {
+        "stat": "evidence",
+        "min": 2
+      }
+    },
+    {
+      "id": "agent_halima",
+      "name": "Agent Halima Musa",
+      "icon": "🪪",
+      "description": "Funmi called her before she disappeared.",
+      "condition": {
+        "any": [
+          {
+            "stat": "halimaCard",
+            "equals": 1
+          },
+          {
+            "stat": "toldHalima",
+            "equals": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "baba_sule",
+      "name": "Baba Sule (Ally)",
+      "icon": "🔦",
+      "description": "He saw Funmi leave the building. Alive.",
+      "condition": {
+        "stat": "suleAlly",
+        "equals": 1
+      }
+    },
+    {
+      "id": "tobi_truth",
+      "name": "Tobi's Secret",
+      "icon": "📱",
+      "description": "Someone has been asking Tobi where you are.",
+      "condition": {
+        "stat": "tobiConfessed",
+        "equals": 1
+      }
+    }
+  ],
+  "scenes": {
+    "ff_title": {
+      "id": "ff_title",
+      "background": "cover",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "CHAPTER 1",
+          "effect": "fade"
+        },
+        {
+          "id": "b2",
+          "type": "narration",
+          "text": "DORMANT ACCOUNTS"
+        }
+      ],
+      "nextSceneId": "ff_intro"
+    },
+    "ff_intro": {
+      "id": "ff_intro",
+      "background": "third_mainland_morning",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "Monday, 7:12 a.m. Third Mainland Bridge. The lagoon is silver and the traffic has not moved in eleven minutes."
+        },
+        {
+          "id": "b2",
+          "type": "narration",
+          "text": "Your phone shows one unheard voice note. From Funmi. Sent at 2:07 a.m."
+        },
+        {
+          "id": "b3",
+          "type": "narration",
+          "text": "Funmi does not send voice notes at 2 a.m. Funmi is asleep by ten with her reading glasses on her face. You have teased her about it for two years."
+        },
+        {
+          "id": "b4",
+          "type": "narration",
+          "text": "You don't play it. You don't know why. Something about the time makes your thumb stop."
+        },
+        {
+          "id": "b5",
+          "type": "narration",
+          "text": "8:01 a.m. PayVault Tower, Victoria Island. Glass, steel, and a lobby screen that says WE MOVE AFRICA'S MONEY.",
+          "background": "payvault_open_office"
+        },
+        {
+          "id": "b6",
+          "type": "narration",
+          "text": "Funmi's desk is empty. Not empty like she is late. Empty like she was never here.",
+          "background": "funmi_empty_desk",
+          "effect": "fade"
+        },
+        {
+          "id": "b7",
+          "type": "narration",
+          "text": "Her plant is gone. Her photo of her twins is gone. The sticky note that said \"Zee, eat lunch\" is gone.",
+          "background": "funmi_empty_desk"
+        },
+        {
+          "id": "b8",
+          "type": "dialogue",
+          "speakerId": "zainab",
+          "expression": "confused",
+          "text": "Where is Funmi's stuff?"
+        },
+        {
+          "id": "b9",
+          "type": "narration",
+          "text": "Somebody from HR passes with a coffee and a face full of practised sympathy.",
+          "background": "funmi_empty_desk"
+        },
+        {
+          "id": "b10",
+          "type": "narration",
+          "text": "\"Funmi resigned. Email came in at 2 a.m. Personal reasons. We're all very sad.\"",
+          "background": "funmi_empty_desk"
+        },
+        {
+          "id": "b11",
+          "type": "narration",
+          "text": "2 a.m. Seven minutes before the voice note.",
+          "background": "funmi_empty_desk",
+          "effect": "pulse"
+        }
+      ],
+      "choices": [
+        {
+          "id": "listen_desk",
+          "text": "Put in one earbud and play the voice note right here at your desk.",
+          "nextSceneId": "ff_voicenote",
+          "effects": {
+            "nerve": 1,
+            "suspicion": 1
+          }
+        },
+        {
+          "id": "listen_private",
+          "text": "Go to the bathroom. Lock the stall. Listen there.",
+          "nextSceneId": "ff_voicenote",
+          "effects": {
+            "evidence": 1
+          }
+        }
+      ]
+    },
+    "ff_voicenote": {
+      "id": "ff_voicenote",
+      "background": "office_bathroom",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "Funmi's voice is low. There is a car engine behind it."
+        },
+        {
+          "id": "b2",
+          "type": "dialogue",
+          "speakerId": "funmi",
+          "expression": "sad",
+          "text": "Zee. If you're hearing this, I'm okay. I need you to believe that. But I can't come back."
+        },
+        {
+          "id": "b3",
+          "type": "dialogue",
+          "speakerId": "funmi",
+          "expression": "normal",
+          "text": "Don't trust the dashboard. Pull the raw logs for the dormant pool. Look at 3:14. Every night, 3:14."
+        },
+        {
+          "id": "b4",
+          "type": "dialogue",
+          "speakerId": "funmi",
+          "expression": "sad",
+          "text": "And whatever you do, don't go to the fourth floor alone. Promise me."
+        },
+        {
+          "id": "b5",
+          "type": "narration",
+          "text": "The recording ends with a click. Someone else's hand on her phone.",
+          "effect": "glitch"
+        },
+        {
+          "id": "b6",
+          "type": "narration",
+          "text": "When you get back to your desk, someone is already sitting on it.",
+          "background": "payvault_open_office"
+        },
+        {
+          "id": "b7",
+          "type": "dialogue",
+          "speakerId": "tobi",
+          "expression": "happy",
+          "text": "Morning, compliance. Has anybody told you your desk is the only one on this floor with a working fan?",
+          "background": "payvault_open_office"
+        },
+        {
+          "id": "b8",
+          "type": "dialogue",
+          "speakerId": "tobi",
+          "expression": "normal",
+          "text": "Listen, I'm supposed to collect Funmi's laptop. She had it at home over the weekend. Have you heard from her?",
+          "background": "payvault_open_office"
+        },
+        {
+          "id": "b9",
+          "type": "narration",
+          "text": "Tobi Lawal from Infrastructure. You have shared exactly four conversations and one plate of small chops at the Christmas party. He is smiling. His hands are not.",
+          "background": "payvault_open_office"
+        }
+      ],
+      "choices": [
+        {
+          "id": "lie_tobi",
+          "text": "\"No. Nothing since Friday.\" Keep your face still.",
+          "nextSceneId": "ff_dashboard",
+          "effects": {
+            "nerve": 1
+          }
+        },
+        {
+          "id": "tell_tobi",
+          "text": "Tell him about the voice note. You need somebody on your side.",
+          "nextSceneId": "ff_dashboard",
+          "effects": {
+            "trustTobi": 2,
+            "suspicion": 1
+          },
+          "set": {
+            "toldTobi": 1
+          }
+        },
+        {
+          "id": "question_tobi",
+          "text": "\"Why does IT need her laptop at 8 a.m. on a Monday?\"",
+          "nextSceneId": "ff_dashboard",
+          "effects": {
+            "nerve": 1,
+            "evidence": 1
+          }
+        }
+      ]
+    },
+    "ff_dashboard": {
+      "id": "ff_dashboard",
+      "background": "dashboard_screen",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "Tobi leaves.",
+          "variants": [
+            {
+              "condition": {
+                "stat": "toldTobi",
+                "equals": 1
+              },
+              "text": "Tobi goes very quiet. \"Don't tell anybody else about that note,\" he says, and leaves without the laptop."
+            }
+          ]
+        },
+        {
+          "id": "b2",
+          "type": "narration",
+          "text": "You open the compliance dashboard. Everything is green. Everything is always green."
+        },
+        {
+          "id": "b3",
+          "type": "narration",
+          "text": "Then you do what Funmi said. You go around the dashboard and pull the raw transaction logs for the dormant pool."
+        },
+        {
+          "id": "b4",
+          "type": "narration",
+          "text": "Three hundred and twelve accounts. Nobody has touched them in years. Dead customers, abandoned businesses, school fees accounts for children who grew up."
+        },
+        {
+          "id": "b5",
+          "type": "narration",
+          "text": "At 3:14 a.m. every night, all 312 of them wake up.",
+          "effect": "flash"
+        },
+        {
+          "id": "b6",
+          "type": "narration",
+          "text": "Money comes in from a dozen shell companies. Money goes out to one: LEKKI HORIZON LTD."
+        },
+        {
+          "id": "b7",
+          "type": "narration",
+          "text": "Last night's total: ₦4.2 billion. The dashboard says zero."
+        },
+        {
+          "id": "b8",
+          "type": "dialogue",
+          "speakerId": "zainab",
+          "expression": "shocked",
+          "text": "Oh, Funmi. What did you find?"
+        },
+        {
+          "id": "b9",
+          "type": "narration",
+          "text": "The log viewer shows a small grey line at the bottom: \"Session recorded.\""
+        }
+      ],
+      "choices": [
+        {
+          "id": "screenshot",
+          "text": "Take photos of the screen with your phone. Quick and quiet.",
+          "nextSceneId": "ff_ceo",
+          "effects": {
+            "evidence": 1,
+            "suspicion": 1
+          }
+        },
+        {
+          "id": "export_drive",
+          "text": "Export the full log to the flash drive on your keychain.",
+          "nextSceneId": "ff_ceo",
+          "effects": {
+            "evidence": 2,
+            "suspicion": 2
+          },
+          "set": {
+            "copiedDrive": 1
+          }
+        },
+        {
+          "id": "mirror_script",
+          "text": "Write a tiny script that quietly copies the logs to a hidden folder every night.",
+          "nextSceneId": "ff_ceo",
+          "premium": true,
+          "gemCost": 15,
+          "effects": {
+            "evidence": 3
+          },
+          "set": {
+            "mirrorScript": 1
+          }
+        }
+      ]
+    },
+    "ff_ceo": {
+      "id": "ff_ceo",
+      "background": "payvault_open_office",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "At 11:30, the open-plan office goes quiet the way a forest goes quiet. Chukwuma Obiano is walking the floor."
+        },
+        {
+          "id": "b2",
+          "type": "narration",
+          "text": "You have seen him on CNN. On a billboard on Ozumba Mbadiwe. On a panel telling young Nigerians the future is theirs. You have never seen him on the third floor."
+        },
+        {
+          "id": "b3",
+          "type": "narration",
+          "text": "He stops at your desk."
+        },
+        {
+          "id": "b4",
+          "type": "dialogue",
+          "speakerId": "obiano",
+          "expression": "happy",
+          "text": "Zainab Bello. Compliance. Funmi always said you were the sharpest person in this building. Including her."
+        },
+        {
+          "id": "b5",
+          "type": "dialogue",
+          "speakerId": "zainab",
+          "expression": "shocked",
+          "text": "Good morning, sir."
+        },
+        {
+          "id": "b6",
+          "type": "dialogue",
+          "speakerId": "obiano",
+          "expression": "sad",
+          "text": "Terrible about Funmi. She was tired. She needed rest. We all push too hard here, don't we?"
+        },
+        {
+          "id": "b7",
+          "type": "dialogue",
+          "speakerId": "obiano",
+          "expression": "normal",
+          "text": "Have you heard from her at all? Even a message? We'd like to send flowers."
+        },
+        {
+          "id": "b8",
+          "type": "narration",
+          "text": "He is smiling. He is looking at your screen. The log viewer is minimised. You are almost sure it is minimised."
+        }
+      ],
+      "choices": [
+        {
+          "id": "say_no",
+          "text": "Smile. \"No, sir. Nothing.\"",
+          "nextSceneId": "ff_lunch",
+          "effects": {
+            "nerve": 1
+          }
+        },
+        {
+          "id": "mention_message",
+          "text": "\"Just one strange message, sir. I think she was upset.\"",
+          "nextSceneId": "ff_lunch",
+          "effects": {
+            "suspicion": 2
+          }
+        },
+        {
+          "id": "ask_lekki",
+          "text": "\"Sir, what is Lekki Horizon Limited?\"",
+          "nextSceneId": "ff_lunch",
+          "effects": {
+            "suspicion": 3,
+            "evidence": 1
+          },
+          "set": {
+            "askedCEO": 1
+          },
+          "statRequirement": {
+            "stat": "nerve",
+            "minValue": 2
+          }
+        }
+      ]
+    },
+    "ff_lunch": {
+      "id": "ff_lunch",
+      "background": "buka_lunch",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "Mama Ronke's buka across the road. Plastic chairs, amala, ewedu, and the only place near the tower without a PayVault Wi-Fi network.",
+          "variants": [
+            {
+              "condition": {
+                "stat": "askedCEO",
+                "equals": 1
+              },
+              "text": "Mama Ronke's buka across the road. Your hands are still shaking from the way Obiano's smile stayed exactly the same when you said \"Lekki Horizon\", and his eyes did not."
+            }
+          ]
+        },
+        {
+          "id": "b2",
+          "type": "narration",
+          "text": "Tobi sits down opposite you without asking. He has not touched his food."
+        },
+        {
+          "id": "b3",
+          "type": "dialogue",
+          "speakerId": "tobi",
+          "expression": "sad",
+          "text": "I pulled the badge logs. I wasn't supposed to. Funmi badged into the building at 1:58 a.m. Monday."
+        },
+        {
+          "id": "b4",
+          "type": "dialogue",
+          "speakerId": "tobi",
+          "expression": "normal",
+          "text": "Not our floor. The fourth floor."
+        },
+        {
+          "id": "b5",
+          "type": "dialogue",
+          "speakerId": "zainab",
+          "expression": "confused",
+          "text": "Nobody goes to the fourth floor. It's just servers."
+        },
+        {
+          "id": "b6",
+          "type": "dialogue",
+          "speakerId": "tobi",
+          "expression": "sad",
+          "text": "It's servers and one office. I've been in this company three years and I have never seen inside that office."
+        },
+        {
+          "id": "b7",
+          "type": "dialogue",
+          "speakerId": "tobi",
+          "expression": "normal",
+          "text": "She badged in at 1:58. She never badged out."
+        }
+      ],
+      "choices": [
+        {
+          "id": "plan_fourth",
+          "text": "Ask him to help you get onto the fourth floor tonight.",
+          "nextSceneId": "ff_lobby",
+          "effects": {
+            "trustTobi": 1
+          },
+          "set": {
+            "planFourth": 1
+          }
+        },
+        {
+          "id": "protect_tobi",
+          "text": "Tell him to stop digging. This is too dangerous for both of you.",
+          "nextSceneId": "ff_lobby",
+          "effects": {
+            "trustTobi": 1
+          }
+        },
+        {
+          "id": "ceo_badge",
+          "text": "Ask him to pull one more set of badge logs: Obiano's.",
+          "nextSceneId": "ff_lobby",
+          "premium": true,
+          "gemCost": 12,
+          "effects": {
+            "evidence": 2,
+            "trustTobi": 1
+          },
+          "set": {
+            "ceoBadge": 1
+          }
+        }
+      ]
+    },
+    "ff_lobby": {
+      "id": "ff_lobby",
+      "background": "tower_lobby",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "Back in the lobby, a woman in a plain navy abaya falls into step beside you on the way to the lifts.",
+          "variants": [
+            {
+              "condition": {
+                "stat": "ceoBadge",
+                "equals": 1
+              },
+              "text": "Your phone buzzes as you cross the lobby. Tobi: \"Obiano badged onto 4 at 1:40 Monday. Out at 3:20.\" Then a woman in a plain navy abaya falls into step beside you."
+            }
+          ]
+        },
+        {
+          "id": "b2",
+          "type": "dialogue",
+          "speakerId": "halima",
+          "expression": "normal",
+          "text": "Zainab Bello. Don't stop walking."
+        },
+        {
+          "id": "b3",
+          "type": "dialogue",
+          "speakerId": "zainab",
+          "expression": "shocked",
+          "text": "Who are you?"
+        },
+        {
+          "id": "b4",
+          "type": "dialogue",
+          "speakerId": "halima",
+          "expression": "normal",
+          "text": "Halima Musa. Financial Crimes Unit. Your friend Funmi called me last Tuesday. And Wednesday. And Friday."
+        },
+        {
+          "id": "b5",
+          "type": "dialogue",
+          "speakerId": "halima",
+          "expression": "sad",
+          "text": "Then she stopped calling."
+        },
+        {
+          "id": "b6",
+          "type": "narration",
+          "text": "She presses a plain white card into your hand. Just a name and a number."
+        },
+        {
+          "id": "b7",
+          "type": "dialogue",
+          "speakerId": "halima",
+          "expression": "normal",
+          "text": "You have a face that's been looking at things it shouldn't. Call me before they notice."
+        }
+      ],
+      "choices": [
+        {
+          "id": "take_card",
+          "text": "Take the card. Say nothing.",
+          "nextSceneId": "ff_townhall",
+          "set": {
+            "halimaCard": 1
+          }
+        },
+        {
+          "id": "tell_halima",
+          "text": "Tell her everything: the voice note, 3:14, Lekki Horizon.",
+          "nextSceneId": "ff_townhall",
+          "set": {
+            "halimaCard": 1,
+            "toldHalima": 1
+          },
+          "effects": {
+            "evidence": 1,
+            "suspicion": 1
+          }
+        },
+        {
+          "id": "refuse_card",
+          "text": "Refuse it. Anyone can print a card.",
+          "nextSceneId": "ff_townhall",
+          "effects": {
+            "nerve": 1
+          }
+        }
+      ]
+    },
+    "ff_townhall": {
+      "id": "ff_townhall",
+      "background": "payvault_open_office",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "6 p.m. The town hall. Three hundred staff on beanbags and folding chairs, free shawarma, a DJ who will not stop playing Asake."
+        },
+        {
+          "id": "b2",
+          "type": "dialogue",
+          "speakerId": "obiano",
+          "expression": "happy",
+          "text": "PayVault family! This quarter we moved four trillion naira for the people of Africa. Four. Trillion."
+        },
+        {
+          "id": "b3",
+          "type": "narration",
+          "text": "Applause. Phones up. You clap with everyone else. Your hands are cold."
+        },
+        {
+          "id": "b4",
+          "type": "dialogue",
+          "speakerId": "obiano",
+          "expression": "sad",
+          "text": "Before we celebrate, a word about our sister Funmi Alade, who has stepped away to rest. Funmi built our risk team. We wish her peace."
+        },
+        {
+          "id": "b5",
+          "type": "narration",
+          "text": "Behind him, the screen shows the Risk team photo from last year's retreat. You were standing next to Funmi in that picture. You are still there. She has been cropped out.",
+          "effect": "pulse"
+        },
+        {
+          "id": "b6",
+          "type": "dialogue",
+          "speakerId": "obiano",
+          "expression": "normal",
+          "text": "And remember, family: what happens at PayVault stays in PayVault. Our customers trust us with their lives. Let's not give anyone a reason to doubt that."
+        },
+        {
+          "id": "b7",
+          "type": "narration",
+          "text": "He is not looking at you. Everybody around you is looking at him. You have never felt so visible."
+        },
+        {
+          "id": "b8",
+          "type": "dialogue",
+          "speakerId": "tobi",
+          "expression": "normal",
+          "text": "(whispering, beside you) Did you see the photo?",
+          "condition": {
+            "stat": "trustTobi",
+            "min": 1
+          }
+        }
+      ],
+      "choices": [
+        {
+          "id": "record_speech",
+          "text": "Keep clapping, and quietly record the rest of the speech on your phone.",
+          "nextSceneId": "ff_night",
+          "effects": {
+            "evidence": 1,
+            "nerve": 1
+          }
+        },
+        {
+          "id": "slip_away",
+          "text": "Slip out while everyone is cheering and check Funmi's staff locker.",
+          "nextSceneId": "ff_locker",
+          "effects": {
+            "nerve": 1
+          }
+        },
+        {
+          "id": "blend_in",
+          "text": "Blend in. Eat the shawarma, laugh at the jokes, and give them nothing.",
+          "nextSceneId": "ff_night",
+          "effects": {
+            "suspicion": -1
+          }
+        }
+      ]
+    },
+    "ff_locker": {
+      "id": "ff_locker",
+      "background": "office_night_empty",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "The staff locker room is empty. Funmi's locker, number 41, has a fresh HR seal across it. Somebody got here first."
+        },
+        {
+          "id": "b2",
+          "type": "narration",
+          "text": "But Funmi never trusted lockers. She trusted her spare umbrella, the ugly orange one she kept behind the water dispenser, in case of \"Lagos rain or Lagos wahala.\""
+        },
+        {
+          "id": "b3",
+          "type": "narration",
+          "text": "You unscrew the handle. Rolled up inside it: a single sheet of paper. A list of twelve account names in Funmi's handwriting, and at the bottom, underlined twice: \"ALL ROADS → LH. Ask Halima about the 2019 case.\"",
+          "effect": "flash"
+        },
+        {
+          "id": "b4",
+          "type": "dialogue",
+          "speakerId": "zainab",
+          "expression": "shocked",
+          "text": "Funmi, you genius."
+        }
+      ],
+      "choices": [
+        {
+          "id": "take_list",
+          "text": "Photograph it and put it back exactly where it was.",
+          "nextSceneId": "ff_night",
+          "effects": {
+            "evidence": 2
+          }
+        },
+        {
+          "id": "keep_list",
+          "text": "Take the original. If something happens to you, someone should find it on you.",
+          "nextSceneId": "ff_night",
+          "effects": {
+            "evidence": 2,
+            "suspicion": 1,
+            "nerve": 1
+          }
+        }
+      ]
+    },
+    "ff_night": {
+      "id": "ff_night",
+      "background": "office_night_empty",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "9:40 p.m. The third floor is empty. The cleaners have gone. The air conditioning hums like it's holding its breath."
+        },
+        {
+          "id": "b2",
+          "type": "narration",
+          "text": "Above your head is the fourth floor."
+        },
+        {
+          "id": "b3",
+          "type": "narration",
+          "text": "Funmi's voice in your memory: \"Don't go to the fourth floor alone. Promise me.\""
+        },
+        {
+          "id": "b4",
+          "type": "narration",
+          "text": "Your phone lights up. Tobi: \"Still here. Server room badge works till 11. Your call.\"",
+          "condition": {
+            "any": [
+              {
+                "stat": "planFourth",
+                "equals": 1
+              },
+              {
+                "stat": "trustTobi",
+                "min": 2
+              }
+            ]
+          }
+        }
+      ],
+      "choices": [
+        {
+          "id": "go_alone",
+          "text": "Go up alone. Now, before you lose your nerve.",
+          "nextSceneId": "ff_fourth",
+          "set": {
+            "night": 1
+          },
+          "effects": {
+            "nerve": 1
+          }
+        },
+        {
+          "id": "go_tobi",
+          "text": "Text Tobi: \"Meet me at the stairwell.\"",
+          "nextSceneId": "ff_fourth_tobi",
+          "set": {
+            "night": 2
+          },
+          "condition": {
+            "any": [
+              {
+                "stat": "planFourth",
+                "equals": 1
+              },
+              {
+                "stat": "trustTobi",
+                "min": 2
+              }
+            ]
+          }
+        },
+        {
+          "id": "go_home",
+          "text": "Go home. You promised her.",
+          "nextSceneId": "ff_home",
+          "set": {
+            "night": 3
+          }
+        }
+      ]
+    },
+    "ff_fourth": {
+      "id": "ff_fourth",
+      "background": "fourth_floor_server_room",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "The stairwell door to the fourth floor opens with a click that sounds like a gunshot in the silence.",
+          "effect": "shake"
+        },
+        {
+          "id": "b2",
+          "type": "narration",
+          "text": "Blue light. Racks of servers breathing warm air. And at the far end, behind frosted glass, the office."
+        },
+        {
+          "id": "b3",
+          "type": "narration",
+          "text": "The door is unlocked. Inside: a desk, a whiteboard wiped almost clean, and on the floor, half under the chair, a green silk scarf."
+        },
+        {
+          "id": "b4",
+          "type": "narration",
+          "text": "Funmi's scarf. You bought it for her birthday in Balogun market. She argued with the seller for twenty minutes for fun.",
+          "effect": "pulse"
+        },
+        {
+          "id": "b5",
+          "type": "narration",
+          "text": "On the whiteboard, under the smear of a wiped marker, you can still read: \"3:14 — LH — after election.\""
+        },
+        {
+          "id": "b6",
+          "type": "narration",
+          "text": "A torch beam hits you full in the face.",
+          "effect": "flash"
+        },
+        {
+          "id": "b7",
+          "type": "dialogue",
+          "speakerId": "sule",
+          "expression": "angry",
+          "text": "Who is there? This floor is closed!"
+        },
+        {
+          "id": "b8",
+          "type": "narration",
+          "text": "Baba Sule. Night security. He has called you \"my daughter\" every evening for two years and shared his groundnuts with you during the 2023 fuel scarcity."
+        }
+      ],
+      "choices": [
+        {
+          "id": "truth_sule",
+          "text": "Tell him the truth. Show him the scarf.",
+          "nextSceneId": "ff_escape",
+          "effects": {
+            "evidence": 1
+          },
+          "set": {
+            "suleAlly": 1
+          }
+        },
+        {
+          "id": "bluff_sule",
+          "text": "Bluff: \"Mr. Obiano sent me to collect a file.\"",
+          "nextSceneId": "ff_escape",
+          "effects": {
+            "suspicion": 2,
+            "nerve": 1
+          }
+        }
+      ]
+    },
+    "ff_fourth_tobi": {
+      "id": "ff_fourth_tobi",
+      "background": "fourth_floor_server_room",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "Tobi badges you through. The fourth floor is blue light and breathing servers, and an office behind frosted glass."
+        },
+        {
+          "id": "b2",
+          "type": "dialogue",
+          "speakerId": "tobi",
+          "expression": "normal",
+          "text": "Two minutes. The cameras loop every two minutes on this floor. I set it up myself. Don't ask why."
+        },
+        {
+          "id": "b3",
+          "type": "narration",
+          "text": "Inside the office, you find Funmi's green silk scarf under the chair. On the whiteboard, under a smear of wiped marker: \"3:14 — LH — after election.\""
+        },
+        {
+          "id": "b4",
+          "type": "narration",
+          "text": "Tobi plugs a cable into the rack behind the desk and pulls a folder: forty-one scanned contracts, all signed by Obiano."
+        },
+        {
+          "id": "b5",
+          "type": "narration",
+          "text": "Then his phone lights up on the desk between you. You see the preview before he grabs it.",
+          "effect": "glitch"
+        },
+        {
+          "id": "b6",
+          "type": "narration",
+          "text": "\"Is she with you? — O.\""
+        },
+        {
+          "id": "b7",
+          "type": "dialogue",
+          "speakerId": "tobi",
+          "expression": "shocked",
+          "text": "Zainab, I can explain."
+        }
+      ],
+      "choices": [
+        {
+          "id": "confront_tobi",
+          "text": "\"Then explain. Right now.\"",
+          "nextSceneId": "ff_tobi_truth",
+          "effects": {
+            "evidence": 2
+          }
+        },
+        {
+          "id": "pretend_tobi",
+          "text": "Pretend you didn't see it. Take the folder and leave.",
+          "nextSceneId": "ff_escape",
+          "effects": {
+            "evidence": 2,
+            "nerve": 1,
+            "trustTobi": -1
+          }
+        }
+      ]
+    },
+    "ff_tobi_truth": {
+      "id": "ff_tobi_truth",
+      "background": "fourth_floor_server_room",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "dialogue",
+          "speakerId": "tobi",
+          "expression": "sad",
+          "text": "Obiano paid my mother's hospital bills last year. Eleven million naira. He said it was a gift."
+        },
+        {
+          "id": "b2",
+          "type": "dialogue",
+          "speakerId": "tobi",
+          "expression": "sad",
+          "text": "Last week he said I could pay it back by telling him who opens the dormant logs. That's it. Just names."
+        },
+        {
+          "id": "b3",
+          "type": "dialogue",
+          "speakerId": "tobi",
+          "expression": "angry",
+          "text": "I haven't told him your name. I swear to God I haven't. That's why he's asking."
+        },
+        {
+          "id": "b4",
+          "type": "narration",
+          "text": "He turns the phone around so you can see. Six messages from \"O.\" He has answered none of them."
+        }
+      ],
+      "choices": [
+        {
+          "id": "trust_tobi",
+          "text": "Believe him. Tell him you'll get out of this together.",
+          "nextSceneId": "ff_escape",
+          "effects": {
+            "trustTobi": 3
+          },
+          "set": {
+            "tobiConfessed": 1
+          }
+        },
+        {
+          "id": "doubt_tobi",
+          "text": "Take the folder. \"We'll see, Tobi.\"",
+          "nextSceneId": "ff_escape",
+          "effects": {
+            "trustTobi": -1,
+            "nerve": 1
+          },
+          "set": {
+            "tobiConfessed": 1
+          }
+        }
+      ]
+    },
+    "ff_home": {
+      "id": "ff_home",
+      "background": "yaba_flat_night",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "Your flat in Yaba. Third floor, no lift, a neighbour who plays gospel music at volume eleven."
+        },
+        {
+          "id": "b2",
+          "type": "narration",
+          "text": "The door is locked, the way you left it. But your laptop is open on the table, and you closed it this morning. You always close it.",
+          "effect": "pulse"
+        },
+        {
+          "id": "b3",
+          "type": "narration",
+          "text": "Your phone rings. A number with no caller ID."
+        },
+        {
+          "id": "b4",
+          "type": "dialogue",
+          "speakerId": "funmi",
+          "expression": "sad",
+          "text": "Zee. Don't say my name."
+        },
+        {
+          "id": "b5",
+          "type": "dialogue",
+          "speakerId": "funmi",
+          "expression": "normal",
+          "text": "They're checking who opened the dormant pool today. Tell me it wasn't you."
+        },
+        {
+          "id": "b6",
+          "type": "dialogue",
+          "speakerId": "zainab",
+          "expression": "shocked",
+          "text": "Where are you? Are you safe?"
+        },
+        {
+          "id": "b7",
+          "type": "dialogue",
+          "speakerId": "funmi",
+          "expression": "sad",
+          "text": "I'm safe as long as I stay gone. Listen. It isn't theft, Zee. It isn't stealing. It's hiding."
+        },
+        {
+          "id": "b8",
+          "type": "narration",
+          "text": "The line goes dead.",
+          "effect": "glitch"
+        }
+      ],
+      "nextSceneId": "ff_morning"
+    },
+    "ff_escape": {
+      "id": "ff_escape",
+      "background": "bridge_car_night",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "Midnight. You are on the bridge, the lagoon black on both sides, when the same headlights pass the same streetlight behind you for the third time.",
+          "variants": [
+            {
+              "condition": {
+                "stat": "suleAlly",
+                "equals": 1
+              },
+              "text": "Midnight. Baba Sule showed you the CCTV: Funmi walked out of the loading bay at 2:30 a.m. Monday, between two men, alive and angry. Now you are on the bridge, and the same headlights have been behind you for three exits."
+            }
+          ]
+        },
+        {
+          "id": "b2",
+          "type": "narration",
+          "text": "A black SUV. No plates you can read."
+        },
+        {
+          "id": "b3",
+          "type": "narration",
+          "text": "Your heart is going so hard you can feel it in your teeth."
+        }
+      ],
+      "choices": [
+        {
+          "id": "keep_driving",
+          "text": "Keep driving. Eyes on the mirror. Don't give them a reason.",
+          "nextSceneId": "ff_morning",
+          "effects": {
+            "nerve": 1
+          }
+        },
+        {
+          "id": "call_halima",
+          "text": "Call the number on Agent Halima's card.",
+          "nextSceneId": "ff_morning",
+          "condition": {
+            "stat": "halimaCard",
+            "equals": 1
+          },
+          "set": {
+            "toldHalima": 1
+          },
+          "effects": {
+            "evidence": 1
+          }
+        },
+        {
+          "id": "lose_them",
+          "text": "Swing off at the last second and lose them in the Lekki toll traffic.",
+          "nextSceneId": "ff_morning",
+          "premium": true,
+          "gemCost": 20,
+          "effects": {
+            "nerve": 2,
+            "suspicion": -1
+          }
+        }
+      ]
+    },
+    "ff_morning": {
+      "id": "ff_morning",
+      "background": "payvault_gate_morning",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "Tuesday, 7:55 a.m. PayVault Tower."
+        },
+        {
+          "id": "b2",
+          "type": "narration",
+          "text": "Your badge works. The guard waves you in.",
+          "variants": [
+            {
+              "condition": {
+                "stat": "suspicion",
+                "min": 5
+              },
+              "text": "Your badge flashes red. The guard looks at his screen, then at you, then makes a phone call with his back turned. \"Small system issue, madam. Go in.\""
+            }
+          ]
+        },
+        {
+          "id": "b3",
+          "type": "narration",
+          "text": "Funmi's desk has a new person at it. A young man with a lanyard that says ACQUISITIONS."
+        },
+        {
+          "id": "b4",
+          "type": "narration",
+          "text": "In your inbox: an email from the CEO's office. \"Mr. Obiano would like to invite you to lunch on Friday. Just a chat about your future.\""
+        },
+        {
+          "id": "b5",
+          "type": "narration",
+          "text": "Everything you have is on your phone, your keychain and in your head.",
+          "variants": [
+            {
+              "condition": {
+                "stat": "evidence",
+                "min": 4
+              },
+              "text": "Everything you have: the logs, the whiteboard, the scarf, and the names. It is enough to start a fire. You are not sure yet whether you'd be standing in it."
+            }
+          ]
+        }
+      ],
+      "choices": [
+        {
+          "id": "go_halima",
+          "text": "Leave. Go straight to Agent Halima.",
+          "nextSceneId": "ff_end_whistle",
+          "condition": {
+            "any": [
+              {
+                "stat": "halimaCard",
+                "equals": 1
+              },
+              {
+                "stat": "toldHalima",
+                "equals": 1
+              }
+            ]
+          }
+        },
+        {
+          "id": "stay_inside",
+          "text": "Sit down. Smile. Accept the lunch. Play the long game.",
+          "nextSceneId": "ff_end_inside"
+        },
+        {
+          "id": "leak",
+          "text": "Send everything to the press. Tonight. At 3:14.",
+          "nextSceneId": "ff_end_leak",
+          "condition": {
+            "stat": "evidence",
+            "min": 3
+          }
+        }
+      ]
+    },
+    "ff_end_whistle": {
+      "id": "ff_end_whistle",
+      "background": "tower_lobby",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "You walk out of the tower without looking back. You don't take the lift. You take the stairs, all twelve flights, because you need to feel your own legs moving."
+        },
+        {
+          "id": "b2",
+          "type": "dialogue",
+          "speakerId": "halima",
+          "expression": "normal",
+          "text": "Sit down, Zainab. Start with 3:14."
+        },
+        {
+          "id": "b3",
+          "type": "narration",
+          "text": "When you're done, Halima is quiet for a long time."
+        },
+        {
+          "id": "b4",
+          "type": "dialogue",
+          "speakerId": "halima",
+          "expression": "sad",
+          "text": "The account at the end of all that money. Lekki Horizon. It belongs to a man who is going to be on a ballot next year."
+        },
+        {
+          "id": "b5",
+          "type": "dialogue",
+          "speakerId": "halima",
+          "expression": "normal",
+          "text": "You understand what that means? This is not a fraud case anymore. Now you need protection."
+        }
+      ],
+      "isEnding": true,
+      "endingId": "the-whistleblower"
+    },
+    "ff_end_inside": {
+      "id": "ff_end_inside",
+      "background": "payvault_open_office",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "You reply to the CEO's office: \"Thank you. I would be honoured.\""
+        },
+        {
+          "id": "b2",
+          "type": "narration",
+          "text": "You eat lunch at your desk. You laugh at a joke from Acquisitions. You do not look at the ceiling."
+        },
+        {
+          "id": "b3",
+          "type": "narration",
+          "text": "At 3:14 a.m., in your dark bedroom, your phone buzzes once."
+        },
+        {
+          "id": "b4",
+          "type": "narration",
+          "text": "A message from a number with no name. \"Good girl. Keep smiling. — F.\"",
+          "effect": "glitch"
+        },
+        {
+          "id": "b5",
+          "type": "narration",
+          "text": "Funmi. Or someone who wants you to think so."
+        }
+      ],
+      "isEnding": true,
+      "endingId": "the-insider"
+    },
+    "ff_end_leak": {
+      "id": "ff_end_leak",
+      "background": "yaba_flat_night",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "3:14 a.m. You attach everything. Logs, photos, the contracts, a transcript of the voice note with Funmi's name taken out."
+        },
+        {
+          "id": "b2",
+          "type": "narration",
+          "text": "Three journalists. One anonymous account with two million followers. You press send before you can think about it."
+        },
+        {
+          "id": "b3",
+          "type": "narration",
+          "text": "By 7 a.m., #PayVault is the top trend in Nigeria."
+        },
+        {
+          "id": "b4",
+          "type": "narration",
+          "text": "By 8 a.m., someone is knocking on your door. Polite. Patient. Not stopping.",
+          "effect": "shake"
+        }
+      ],
+      "isEnding": true,
+      "endingId": "the-leak"
+    }
+  }
+}

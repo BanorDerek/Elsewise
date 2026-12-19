@@ -1,9 +1,8 @@
 // src/controllers/authController.ts
 import { Request, Response } from 'express';
-import jwt from 'jsonwebtoken';
+import { signToken } from '../utils/token';
 import { UserModel } from '../models/User';
 import { AuthRequest } from '../middleware/auth';
-import { config } from '../config/environment';
 import { HTTP_STATUS, ERROR_CODES } from '../utils/constants';
 import Joi from 'joi';
 
@@ -60,11 +59,7 @@ export class AuthController {
       const user = await UserModel.create({ email, password, username });
 
       // Generate token
-      const token = jwt.sign(
-        { id: user.id, email: user.email },
-        config.jwt.secret,
-        { expiresIn: config.jwt.expiresIn }
-      );
+      const token = signToken(user);
 
       // Remove password hash from response
       const { password_hash, ...userResponse } = user;
@@ -82,6 +77,31 @@ export class AuthController {
         success: false,
         error: { message: 'Internal server error' },
       });
+    }
+  }
+
+  /**
+   * Sign in with the app's install id. Creates an account with the starting
+   * gems the first time. Lets gems and purchases live on the server without
+   * asking the player to make an account.
+   */
+  static async device(req: Request, res: Response) {
+    try {
+      const { error, value } = Joi.object({
+        deviceId: Joi.string().pattern(/^[A-Za-z0-9-]{16,100}$/).required(),
+      }).validate(req.body);
+      if (error) {
+        return res.status(HTTP_STATUS.BAD_REQUEST).json({ success: false, error: { message: error.details[0].message } });
+      }
+      const user = await UserModel.findOrCreateByDevice(value.deviceId);
+      const token = signToken(user);
+      return res.status(HTTP_STATUS.OK).json({
+        success: true,
+        data: { token, user: { id: user.id, gems: user.gems } },
+      });
+    } catch (error) {
+      console.error('Device sign-in error:', error);
+      return res.status(HTTP_STATUS.INTERNAL_SERVER_ERROR).json({ success: false, error: { message: 'Internal server error' } });
     }
   }
 
@@ -126,11 +146,7 @@ export class AuthController {
       await UserModel.updateLastActive(user.id);
 
       // Generate token
-      const token = jwt.sign(
-        { id: user.id, email: user.email },
-        config.jwt.secret,
-        { expiresIn: config.jwt.expiresIn }
-      );
+      const token = signToken(user);
 
       // Remove password hash from response
       const { password_hash, ...userResponse } = user;
@@ -186,7 +202,7 @@ export class AuthController {
     }
   }
 
-  static async logout(req: AuthRequest, res: Response) {
+  static async logout(_req: AuthRequest, res: Response) {
     // JWT is stateless, so we just respond with success
     return res.status(HTTP_STATUS.OK).json({
       success: true,
@@ -214,11 +230,7 @@ export class AuthController {
         });
       }
 
-      const token = jwt.sign(
-        { id: user.id, email: user.email },
-        config.jwt.secret,
-        { expiresIn: config.jwt.expiresIn }
-      );
+      const token = signToken(user);
 
       return res.status(HTTP_STATUS.OK).json({
         success: true,

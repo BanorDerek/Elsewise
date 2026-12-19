@@ -32,6 +32,8 @@ import UserDataService from '../services/UserDataService';
 import ContinuePlayingService, { ContinueEntry } from '../services/ContinuePlayingService';
 import { StoryAccessChecker, StoryAccessStatus } from '../utils/StoryAccessChecker';
 import { StoryMetadata } from '../engine/types';
+import { getCover } from '../assets';
+import { FEATURED_STORY_ID } from '../stories';
 import StoryDownloadModal from '../components/StoryDownloadModal';
 import FeaturedStoryHero from '../components/FeaturedStoryHero';
 import TopBar from '../components/TopBar';
@@ -57,29 +59,8 @@ type StorySection = {
   accentSoft: string;
 };
 
-const FEATURED_STORY_ID = 'blood-of-orisha';
-
-const FEATURED_PREVIEW_TEXT =
-  "Lagos. Three days of rain, and it hasn't once let up. You haven't told anyone this, but you've counted the days because counting is easier than thinking about what they mean.";
-
-// Helper function to get image source - uses only coverImage from StoryMetadata
-const getImageSource = (story: StoryMetadata): ImageSourcePropType => {
-  const imageUrl = story.coverImage;
-  
-  console.log(`🔍 [${story.id}] Image debug:`, {
-    title: story.title,
-    coverImage: story.coverImage,
-    hasImage: !!imageUrl
-  });
-  
-  if (imageUrl) {
-    return { uri: imageUrl };
-  }
-  
-  console.log(`📸 No image for ${story.id}, using placeholder`);
-  // Return a placeholder to show that no image is available
-  return { uri: 'https://via.placeholder.com/300x450/1a1520/666?text=No+Cover' };
-};
+// Covers come from each story's bundled art (or a URL for server stories).
+const getImageSource = (story: StoryMetadata): ImageSourcePropType => getCover(story.id, story.coverImage).source;
 
 // ============ VERTICAL CAROUSEL CARD ============
 const CarouselCard: React.FC<{
@@ -96,8 +77,7 @@ const CarouselCard: React.FC<{
         source={imageSource}
         style={styles.carouselImage}
         imageStyle={styles.carouselImageStyle}
-        onError={(e) => console.log(`❌ Image load error for ${story.id}:`, e.nativeEvent.error)}
-        onLoad={() => console.log(`✅ Image loaded for ${story.id}`)}
+        onError={(e) => console.warn(`❌ Image load error for ${story.id}:`, e.nativeEvent.error)}
       >
         <View style={styles.carouselScrim} />
         <View style={[styles.carouselBadge, { backgroundColor: badge.bg }]}>
@@ -167,8 +147,7 @@ const ContinueCard: React.FC<{
         source={imageSource}
         style={styles.continueImage}
         imageStyle={styles.continueImageStyle}
-        onError={(e) => console.log(`❌ Continue image error for ${entry.metadata.id}:`, e.nativeEvent.error)}
-        onLoad={() => console.log(`✅ Continue image loaded for ${entry.metadata.id}`)}
+        onError={(e) => console.warn(`❌ Continue image error for ${entry.metadata.id}:`, e.nativeEvent.error)}
       >
         <View style={styles.continueScrim} />
         <View style={[styles.continuePlayButton, { backgroundColor: theme.accent }]}>
@@ -228,34 +207,12 @@ export default function HomeScreen({
     await StoryStorageService.initialize();
     await UserDataService.initialize();
 
-    const userData = UserDataService.getUserData();
-    if (userData) setGemBalance(userData.gems);
+    setGemBalance(UserDataService.getUserData().gems);
 
     const allStories = StoryStorageService.getAllMetadata();
     
-    // Log all stories with their image data for debugging
-    console.log('📚 ===== ALL STORIES FROM DB =====');
-    allStories.forEach((story, index) => {
-      console.log(`📚 Story ${index + 1}:`, {
-        id: story.id,
-        title: story.title,
-        coverImage: story.coverImage,
-        hasImage: !!story.coverImage,
-        allKeys: Object.keys(story)
-      });
-    });
-    console.log('📚 ===== END STORIES =====');
-
-    // Log the first story in detail
-    if (allStories.length > 0) {
-      console.log('📚 First story FULL DATA:', JSON.stringify(allStories[0], null, 2));
-    }
-
     // Find featured story
     const featured = allStories.find((s) => s.id === FEATURED_STORY_ID) ?? null;
-    if (featured) {
-      console.log('⭐ Featured story image:', featured.coverImage);
-    }
     setFeaturedStory(featured);
 
     // Organize stories by type
@@ -395,9 +352,9 @@ export default function HomeScreen({
         {featuredStory && (
           <FeaturedStoryHero
             story={featuredStory}
-            previewText={FEATURED_PREVIEW_TEXT}
+            previewText={featuredStory.synopsis}
             onPress={() => handleStoryPress(featuredStory)}
-            imageUrl={featuredStory.coverImage}
+            image={getImageSource(featuredStory)}
           />
         )}
 

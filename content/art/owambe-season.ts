@@ -1,0 +1,61 @@
+// content/art/owambe-season.ts
+import { ArtManifest } from './types';
+
+export const art: ArtManifest = {
+  storyId: 'owambe-season',
+  backgroundStyle:
+    'warm romantic-comedy visual novel illustration, semi-realistic digital painting, golden-hour and festive lighting, rich Lagos colours (coral, gold, emerald), soft depth of field, cinematic',
+  characterStyle:
+    'semi-realistic digital painting, visual novel character portrait, warm rim light, crisp detail on face and fabric, consistent character design',
+  negative: 'text, watermark, logo, extra fingers, distorted face, cartoon, blurry, lowres',
+  backgrounds: {
+    cover:
+      'Key art for a Lagos wedding romance: a confident young Nigerian woman event planner in a bold coral ankara jumpsuit standing at the centre of a lavish owambe party at night, guests in coral and gold aso-ebi with tall geles behind her, fairy lights, canopies and a lagoon glittering in the background, clear space in the top third for a title',
+    yaba_office_morning:
+      'A tiny one-room event-planning office above a phone-repair shop in Yaba, Lagos at early morning: cluttered desk with a laptop, mood boards of wedding decor pinned to the wall, fabric swatches, a mug of tea, a landlord notice on the desk, dusty window with morning light and generator smoke outside',
+    ikoyi_mansion_parlour:
+      'A grand parlour in an Ikoyi mansion: polished marble floor, cream leather sofas, gold-framed family portraits, a crystal chandelier, tall windows onto a manicured garden, intimidating and very wealthy',
+    lagoon_pavilion_day:
+      'An empty luxury glass event pavilion on Victoria Island beside the lagoon during the day, white floors, high ceilings, sunlight on the water, staging and floor-plan markings for a wedding setup in progress',
+    tasting_room:
+      "A private tasting room set up for a wedding menu tasting: long table with Nigerian party dishes in elegant serving bowls (smoky party jollof rice, asun, peppered snails, ofada rice with green sauce), chef's tasting spoons, white linen, warm lighting",
+    yaba_office_night:
+      'The same small Yaba event-planning office at night: desk lamp glow, laptop showing a seating chart, takeaway food containers, phone lit up on the desk, city lights through the window',
+    hotel_rooftop_night:
+      'A stylish hotel rooftop bar in Victoria Island at night: low lounge seating, warm lanterns, a glowing bar, the Lagos skyline and lagoon lights spread below, romantic and quiet',
+    suya_shop_night:
+      'A narrow roadside suya shop in Surulere at night: a glowing charcoal grill with skewers of spiced meat, smoke drifting in the street light, a hand-painted sign reading nothing legible, a danfo bus passing, warm orange glow',
+    party_canopy_chaos:
+      'The courtyard of an Ikoyi mansion hours before a party: half-built canopy frames, stacked chairs, tangled fairy lights, workers rushing, empty stage with no band, harsh midday sun, a sense of chaos',
+    introduction_ceremony:
+      'A joyful Nigerian traditional introduction ceremony in a mansion courtyard: hundreds of guests in coral and gold aso-ebi, women in tall gele headwraps, decorated canopies, a highlife band on a small stage, money being sprayed in the air, celebration and colour',
+    ceremony_night_carpark:
+      'The quiet driveway of an Ikoyi mansion at midnight after a party: empty canopies still strung with warm fairy lights, a few parked cars, a catering van, scattered confetti on the paving, soft romantic glow',
+  },
+  characters: {
+    ada: {
+      look:
+        'Ada Nwosu, a 29-year-old Nigerian Igbo woman with dark brown skin, shoulder-length box braids with a few gold cuffs, expressive eyes, small gold hoop earrings, wearing a bold coral ankara top',
+    },
+    chioma: {
+      look:
+        'Chioma, a 27-year-old Nigerian woman with deep brown skin, round face, short curly natural hair dyed copper at the tips, big personality, wearing a bright yellow blouse and a headset clipped to her collar',
+    },
+    kelechi: {
+      look:
+        'Kelechi Okafor, a 31-year-old Nigerian man with medium brown skin, neat low-cut hair and a trimmed beard, gentle eyes, wearing a tailored navy suit with an open collar, London polish',
+    },
+    damola: {
+      look:
+        'Damola Bankole, a 32-year-old Nigerian Yoruba man with dark skin, short twists, strong eyebrows, a small burn scar on his knuckles, wearing a black chef\'s jacket with the sleeves rolled up',
+    },
+    mummy: {
+      look:
+        'Mrs. Remi Adebayo-Coker, a 58-year-old elegant Nigerian Yoruba matriarch with light brown skin, an immaculate tall gele in gold, heavy coral bead necklace, diamond earrings, regal and intimidating',
+    },
+    tolani: {
+      look:
+        'Tolani Adebayo-Coker, a 27-year-old glamorous Nigerian bride-to-be with light brown skin, long sleek straight hair, flawless glam makeup, wearing a sequinned pink dress, bubbly',
+    },
+  },
+};

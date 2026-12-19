@@ -1,6 +1,6 @@
 // src/models/Progress.ts
 import { query } from '../config/database';
-import { v4 as uuidv4 } from 'uuid';
+import { randomUUID } from 'crypto';
 
 export interface StoryProgress {
   id: string;
@@ -34,7 +34,7 @@ export class ProgressModel {
     const existing = await this.findByUserAndStory(userId, storyId);
     if (existing) return existing;
 
-    const id = uuidv4();
+    const id = randomUUID();
     const result = await query(
       `INSERT INTO progress (id, user_id, story_id, scene_id, beat_index, stats, choices, gem_choices, unlocked_characters)
        VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9)

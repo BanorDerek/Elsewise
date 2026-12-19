@@ -7,12 +7,62 @@ import { UserModel } from '../models/User';
 import { TransactionModel } from '../models/Transaction';
 import { HTTP_STATUS, ERROR_CODES, STORY_ACCESS_TYPES } from '../utils/constants';
 import Joi from 'joi';
+import { GEM_PRODUCTS } from '../utils/constants';
+import { Ledger } from '../services/ledger';
+import { PurchaseVerificationError, verifyPurchase } from '../services/storeVerifier';
+
+const gemPurchaseSchema = Joi.object({
+  platform: Joi.string().valid('ios', 'android', 'dev').required(),
+  productId: Joi.string().valid(...Object.keys(GEM_PRODUCTS)).required(),
+  /** iOS: StoreKit 2 signed transaction (JWS). Android: purchase token. */
+  proof: Joi.string().max(20000).required(),
+});
 
 const purchaseStorySchema = Joi.object({
   storyId: Joi.string().required(),
 });
 
 export class PurchaseController {
+  /**
+   * Credit gems for a store purchase after Apple or Google confirms it.
+   * The gem amount comes from GEM_PRODUCTS on the server, never the app.
+   * Credited once per store transaction, however many times the app retries.
+   */
+  static async verifyGemPurchase(req: AuthRequest, res: Response) {
+    try {
+      if (!req.user) {
+        return res.status(HTTP_STATUS.UNAUTHORIZED).json({ success: false, error: { message: 'Not authenticated' } });
+      }
+      const { error, value } = gemPurchaseSchema.validate(req.body);
+      if (error) {
+        return res.status(HTTP_STATUS.BAD_REQUEST).json({ success: false, error: { message: error.details[0].message } });
+      }
+      const verified = await verifyPurchase(value.platform, value.productId, value.proof);
+      const product = GEM_PRODUCTS[verified.productId];
+      const result = await Ledger.creditStorePurchase({
+        userId: req.user.id,
+        platform: value.platform,
+        storeTransactionId: verified.storeTransactionId,
+        productId: verified.productId,
+        gems: product.gems + product.bonus,
+        environment: verified.environment,
+      });
+      if (!result.ok) {
+        return res.status(HTTP_STATUS.BAD_REQUEST).json({ success: false, error: { message: result.reason } });
+      }
+      return res.status(HTTP_STATUS.OK).json({
+        success: true,
+        data: { gemsAdded: result.duplicate ? 0 : product.gems + product.bonus, newBalance: result.balance, duplicate: result.duplicate },
+      });
+    } catch (e) {
+      if (e instanceof PurchaseVerificationError) {
+        return res.status(e.status).json({ success: false, error: { message: e.message } });
+      }
+      console.error('Verify gem purchase error:', e);
+      return res.status(HTTP_STATUS.INTERNAL_SERVER_ERROR).json({ success: false, error: { message: 'Internal server error' } });
+    }
+  }
+
   static async purchaseStory(req: AuthRequest, res: Response) {
     try {
       if (!req.user) {
@@ -197,7 +247,7 @@ export class PurchaseController {
         });
       }
 
-      const { storyId } = req.params;
+      const storyId = String(req.params.storyId);
 
       const purchase = await PurchaseModel.findByUserAndStory(req.user.id, storyId);
       const story = await StoryModel.findById(storyId);

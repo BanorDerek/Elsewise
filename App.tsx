@@ -1,6 +1,11 @@
 // App.tsx
-import React, { useState } from 'react';
-import { SafeAreaView, StatusBar } from 'react-native';
+//
+// Navigation is deliberately tiny: three tabs, a full-screen story player on
+// top, and the gem store / settings as modals so an open story stays exactly
+// where the player left it. Android's back button closes the top layer.
+
+import React, { useCallback, useEffect, useState } from 'react';
+import { BackHandler, Modal, SafeAreaView } from 'react-native';
 import { ThemeProvider, useTheme } from './src/context/ThemeContext';
 import HomeScreen from './src/screens/HomeScreen';
 import StoryScreen from './src/screens/StoryScreen';
@@ -9,119 +14,76 @@ import ProfileScreen from './src/screens/ProfileScreen';
 import GemPurchaseScreen from './src/screens/GemPurchaseScreen';
 import SettingsScreen from './src/screens/SettingsScreen';
 import { TabKey } from './src/components/Bottombar';
+import UserDataService from './src/services/UserDataService';
+import PurchaseService from './src/services/PurchaseService';
 
-type Screen = 'story' | 'gemPurchase' | 'settings';
+type ModalKind = 'gems' | 'settings' | null;
 
-// Main app content wrapped with theme
 function AppContent() {
   const { theme } = useTheme();
   const [activeTab, setActiveTab] = useState<TabKey>('home');
-  const [activeStoryId, setActiveStoryId] = useState<string | null>(null);
-  const [activeScreen, setActiveScreen] = useState<Screen | null>(null);
-  const [returnToStory, setReturnToStory] = useState(false);
+  const [storyId, setStoryId] = useState<string | null>(null);
+  const [modal, setModal] = useState<ModalKind>(null);
 
-  const handleSelectStory = (storyId: string) => {
-    setActiveStoryId(storyId);
-    setReturnToStory(false);
+  useEffect(() => {
+    void UserDataService.initialize();
+    // Starting the store connection early lets it hand back any purchase
+    // that was paid for but not yet credited (e.g. the app was closed mid-purchase).
+    void PurchaseService.start();
+    return () => {
+      void PurchaseService.stop();
+    };
+  }, []);
+
+  const openGems = useCallback(() => setModal('gems'), []);
+  const openSettings = useCallback(() => setModal('settings'), []);
+  const closeModal = useCallback(() => setModal(null), []);
+  const exitStory = useCallback(() => setStoryId(null), []);
+
+  useEffect(() => {
+    const sub = BackHandler.addEventListener('hardwareBackPress', () => {
+      if (modal) {
+        setModal(null);
+        return true;
+      }
+      if (storyId) {
+        setStoryId(null);
+        return true;
+      }
+      if (activeTab !== 'home') {
+        setActiveTab('home');
+        return true;
+      }
+      return false;
+    });
+    return () => sub.remove();
+  }, [modal, storyId, activeTab]);
+
+  const tabProps = {
+    activeTab,
+    onTabPress: setActiveTab,
+    onGemPress: openGems,
+    onSettingsPress: openSettings,
   };
 
-  const handleGemPress = () => {
-    console.log('🔶 handleGemPress called, setting activeScreen to gemPurchase');
-    setActiveScreen('gemPurchase');
-  };
-
-  const handleSettingsPress = () => {
-    setActiveScreen('settings');
-  };
-
-  const handleTabPress = (tab: TabKey) => {
-    setActiveTab(tab);
-  };
-
-  const handleGemPurchaseClose = () => {
-    console.log('🔶 Closing gem purchase screen');
-    setActiveScreen(null);
-    // If we were in a story, we want to return to it
-    if (activeStoryId) {
-      setReturnToStory(true);
-    }
-  };
-
-  const handlePurchaseComplete = (id: string) => {
-    console.log('Purchased:', id);
-    setActiveScreen(null);
-    // If we were in a story, we want to return to it
-    if (activeStoryId) {
-      setReturnToStory(true);
-    }
-  };
-
-  // FIRST: Check if we should render gem purchase screen
-  // This must come BEFORE the story check
-  if (activeScreen === 'gemPurchase') {
-    return (
-      <GemPurchaseScreen
-        onClose={handleGemPurchaseClose}
-        onPurchase={handlePurchaseComplete}
-        currentBalance={100}
-      />
-    );
-  }
-
-  // SECOND: Check if we should render story screen
-  if (activeStoryId) {
-    return (
-      <StoryScreen
-        storyId={activeStoryId}
-        onExit={() => {
-          setActiveStoryId(null);
-          setReturnToStory(false);
-        }}
-        onGemPurchase={handleGemPress}
-      />
-    );
-  }
-
-  // THIRD: Check if we should render settings screen
-  if (activeScreen === 'settings') {
-    return (
-      <SettingsScreen
-        onClose={() => setActiveScreen(null)}
-      />
-    );
-  }
-
-  // Render main app with tabs
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: theme.background }}>
-      {activeTab === 'home' && (
-        <HomeScreen
-          onSelectStory={handleSelectStory}
-          activeTab={activeTab}
-          onTabPress={handleTabPress}
-          onGemPress={handleGemPress}
-          onSettingsPress={handleSettingsPress}
-        />
+      {storyId ? (
+        <StoryScreen storyId={storyId} onExit={exitStory} onGemPurchase={openGems} />
+      ) : (
+        <>
+          {activeTab === 'home' && <HomeScreen onSelectStory={setStoryId} {...tabProps} />}
+          {activeTab === 'shelf' && <DiscoverScreen onSelectStory={setStoryId} {...tabProps} />}
+          {activeTab === 'profile' && <ProfileScreen {...tabProps} />}
+        </>
       )}
-      
-      {activeTab === 'shelf' && (
-        <DiscoverScreen
-          onSelectStory={handleSelectStory}
-          activeTab={activeTab}
-          onTabPress={handleTabPress}
-          onGemPress={handleGemPress}
-          onSettingsPress={handleSettingsPress}
-        />
-      )}
-      
-      {activeTab === 'profile' && (
-        <ProfileScreen
-          activeTab={activeTab}
-          onTabPress={handleTabPress}
-          onGemPress={handleGemPress}
-          onSettingsPress={handleSettingsPress}
-        />
-      )}
+
+      <Modal visible={modal === 'gems'} animationType="slide" presentationStyle="pageSheet" onRequestClose={closeModal}>
+        <GemPurchaseScreen onClose={closeModal} />
+      </Modal>
+      <Modal visible={modal === 'settings'} animationType="slide" presentationStyle="pageSheet" onRequestClose={closeModal}>
+        <SettingsScreen onClose={closeModal} />
+      </Modal>
     </SafeAreaView>
   );
 }

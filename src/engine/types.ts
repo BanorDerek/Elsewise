@@ -1,47 +1,87 @@
 // src/engine/types.ts
+//
+// Story data model (engine v3).
+//
+// Everything a story needs lives in its data: stats, endings, unlocks and
+// text variants are all declared in the story file, so the engine and the
+// screens never need to know which story is being played. Every field is
+// plain JSON (no functions), which means a story can be bundled in the app,
+// exported to the backend, or downloaded later without any code changes.
 
-export interface Condition {
+// ─────────────────────────────────────────────────────────────────────────────
+// Conditions
+// ─────────────────────────────────────────────────────────────────────────────
+
+/** Compare one stat. All bounds given must pass. */
+export interface StatCondition {
   stat: string;
   min?: number;
   max?: number;
   equals?: number;
 }
 
+/**
+ * A serialisable condition. Combine with all / any / not, e.g.
+ *   { any: [{ stat: 'pathChoice', equals: 3 }, { stat: 'hasCard', equals: 1 }] }
+ */
+export type Condition =
+  | StatCondition
+  | { all: Condition[] }
+  | { any: Condition[] }
+  | { not: Condition };
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Beats, choices, scenes
+// ─────────────────────────────────────────────────────────────────────────────
+
+export type BeatEffect = 'flash' | 'glitch' | 'shake' | 'pulse' | 'fade' | 'none';
+
+/** Alternative text for a beat. The first variant whose condition passes wins. */
+export interface TextVariant {
+  condition: Condition;
+  text: string;
+}
+
 export interface Beat {
   id: string;
   type: 'narration' | 'dialogue';
   text: string;
+  variants?: TextVariant[];
   speakerId?: string;
   expression?: string;
+  /** Overrides the scene background for this beat only. */
   background?: string;
+  /** The beat is skipped when this fails. */
   condition?: Condition;
-  effect?: 'flash' | 'glitch' | 'shake' | 'pulse' | 'fade' | 'none';
-  statChange?: StatChange; // NEW: Show stat change on this beat
+  effect?: BeatEffect;
 }
 
-export interface StatChange {
+export interface StatRequirement {
   stat: string;
-  value: number;
-  icon?: string;
-  color?: string;
+  minValue: number;
 }
 
 export interface Choice {
   id: string;
   text: string;
   nextSceneId: string;
+  /** Added to stats, e.g. { trustKelechi: 2 }. */
   effects?: Record<string, number>;
+  /** Overwrites stats, e.g. { pathChoice: 3 }. Use for flags and paths. */
+  set?: Record<string, number>;
+  /** The choice is hidden when this fails. */
   condition?: Condition;
+  /** Gem-gated choice. Requires gemCost. */
   premium?: boolean;
   gemCost?: number;
-  statRequirement?: StatRequirement; // NEW: Require a stat to choose this
+  /** Shown but locked until the stat is high enough. */
+  statRequirement?: StatRequirement;
 }
 
-export interface StatRequirement {
-  stat: string;
-  minValue: number;
-  alternativeCost?: number; // If not enough stat, alternative gem cost
-  alternativeText?: string; // Text for alternative
+/** Automatic routing at the end of a linear scene: the first passing branch wins. */
+export interface SceneBranch {
+  condition: Condition;
+  nextSceneId: string;
 }
 
 export interface Scene {
@@ -49,19 +89,72 @@ export interface Scene {
   background: string;
   beats: Beat[];
   choices?: Choice[];
+  /** Checked before nextSceneId when the scene has no choices. */
+  branches?: SceneBranch[];
   nextSceneId?: string;
   isEnding?: boolean;
   endingId?: string;
 }
 
+// ─────────────────────────────────────────────────────────────────────────────
+// Story-level definitions
+// ─────────────────────────────────────────────────────────────────────────────
+
+export type StatIconName =
+  | 'bond'
+  | 'heart'
+  | 'star'
+  | 'spark'
+  | 'eye'
+  | 'shield'
+  | 'flame'
+  | 'coin'
+  | 'key'
+  | 'mask';
+
+export interface StatDef {
+  id: string;
+  label: string;
+  color: string;
+  icon: StatIconName;
+  /** Plain-language explanation, used in the docs and ending summary. */
+  description?: string;
+  /** Flags and path markers: never shown to the player. */
+  hidden?: boolean;
+  /** Show in the in-story header (max 4 are shown). */
+  hud?: boolean;
+  initial?: number;
+}
+
 export interface CharacterDef {
   id: string;
   name: string;
-  expressions: Record<string, string>;
+  /** One line about who they are (used in docs and prompts). */
+  role?: string;
+  /**
+   * Folder under assets/stories/<storyId>/characters/ holding this
+   * character's face cards. Defaults to the character id.
+   */
+  artId?: string;
+}
+
+export interface EndingDef {
+  id: string;
+  title: string;
+  description: string;
+  variants?: TextVariant[];
+}
+
+export interface UnlockDef {
+  id: string;
+  name: string;
+  description: string;
+  icon?: string;
+  condition: Condition;
 }
 
 export interface StoryTransition {
-  type: 'vortex' | 'fade' | 'particle' | 'glitch' | 'ink' | 'blood' | 'dream' | 'none';
+  type: 'vortex' | 'fade' | 'blood' | 'dream' | 'none';
   duration?: number;
   colors?: {
     primary: string;
@@ -72,18 +165,85 @@ export interface StoryTransition {
   subtitle?: string;
 }
 
-export interface CharacterUnlock {
+export interface Story {
   id: string;
-  name: string;
-  description: string;
-  icon?: string;
-  condition: (stats: Stats) => boolean;
+  title: string;
+  tagline: string;
+  synopsis: string;
+  genre: string[];
+  /** Background key used as the cover in lists. */
+  coverImage: string;
+  chapter: { number: number; title: string };
+  estimatedPlayTime: number;
+  matureContent?: boolean;
+  startSceneId: string;
+  stats: StatDef[];
+  characters: Record<string, CharacterDef>;
+  scenes: Record<string, Scene>;
+  endings: Record<string, EndingDef>;
+  unlocks?: UnlockDef[];
+  transition?: StoryTransition;
 }
+
+export type Stats = Record<string, number>;
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Save state and summaries
+// ─────────────────────────────────────────────────────────────────────────────
+
+export interface ChoiceRecord {
+  sceneId: string;
+  choiceId: string;
+  choiceText: string;
+}
+
+export interface ChoicePoint {
+  sceneId: string;
+  beatIndex: number;
+  choiceId: string;
+}
+
+export interface GemChoiceTransaction {
+  choiceId: string;
+  choiceText: string;
+  cost: number;
+  sceneId: string;
+  timestamp: string;
+}
+
+export interface SaveState {
+  version: 3;
+  storyId: string;
+  currentSceneId: string;
+  beatIndex: number;
+  stats: Stats;
+  history: string[];
+  completed: boolean;
+  choicePoints: ChoicePoint[];
+  choicesMade: ChoiceRecord[];
+  gemChoices: GemChoiceTransaction[];
+  updatedAt?: string;
+}
+
+export interface EndingSummary {
+  endingId: string;
+  title: string;
+  description: string;
+  stats: { def: StatDef; value: number }[];
+  unlocked: UnlockDef[];
+  choicesMade: ChoiceRecord[];
+  gemsSpent: number;
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Catalog, user data, progress (shared with services)
+// ─────────────────────────────────────────────────────────────────────────────
 
 export interface StoryMetadata {
   id: string;
   title: string;
   tagline: string;
+  synopsis?: string;
   coverImage: string;
   accessType: 'base' | 'free' | 'premium' | 'subscription' | 'live';
   offlineCapable: boolean;
@@ -100,57 +260,6 @@ export interface StoryMetadata {
   genre: string[];
   matureContent: boolean;
   isDownloaded: boolean;
-}
-
-export interface Story {
-  id: string;
-  title: string;
-  tagline?: string;
-  coverImage?: string;
-  startSceneId: string;
-  initialStats: Stats;
-  characters?: Record<string, CharacterDef>;
-  scenes: Record<string, Scene>;
-  transition?: StoryTransition;
-  characterUnlocks?: CharacterUnlock[];
-}
-
-export interface Stats {
-  [key: string]: number;
-}
-
-export interface SaveState {
-  storyId: string;
-  currentSceneId: string;
-  beatIndex: number;
-  stats: Stats;
-  history: string[];
-  completed: boolean;
-  choicePoints: ChoicePoint[];
-  choicesMade?: {
-    sceneId: string;
-    choiceId: string;
-    choiceText: string;
-  }[];
-  gemChoices?: GemChoiceTransaction[];
-}
-
-export interface ChoicePoint {
-  sceneId: string;
-  beatIndex: number;
-  choiceId: string;
-}
-
-export interface EndingSummary {
-  stats: Stats;
-  unlockedCharacters: CharacterUnlock[];
-  pathName: string;
-  pathDescription: string;
-  choicesMade: {
-    sceneId: string;
-    choiceId: string;
-    choiceText: string;
-  }[];
 }
 
 export interface UserData {
@@ -170,17 +279,10 @@ export interface GemTransaction {
   amount: number;
   reason: string;
   storyId: string;
+  sceneId?: string;
   choiceId?: string;
   timestamp: string;
   synced: boolean;
-}
-
-export interface GemChoiceTransaction {
-  choiceId: string;
-  choiceText: string;
-  cost: number;
-  sceneId: string;
-  timestamp: string;
 }
 
 export interface StoryProgress {

@@ -1,27 +1,27 @@
 // src/screens/StoryScreen.tsx
-import React, { useEffect, useState, useRef } from 'react';
-import { View, Text, TouchableOpacity, StyleSheet, SafeAreaView, ImageBackground, Animated, Easing, Alert } from 'react-native';
-import { StoryEngine } from '../engine/StoryEngine';
-import { Story } from '../engine/types';
-import { getBackground } from '../assets/backgrounds';
-import { getFace } from '../assets/faces';
+//
+// Plays any story. Everything story-specific (stats in the header, endings,
+// unlocks, art) comes from the story data and the asset registry.
+
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { View, Text, TouchableOpacity, StyleSheet, SafeAreaView, ImageBackground, Alert } from 'react-native';
+import { Gem, ArrowLeft, X } from 'lucide-react-native';
+import { PremiumChoiceNotPaidError, StoryEngine, isGemChoice } from '../engine/StoryEngine';
+import { asyncSaveStorage } from '../engine/storage';
+import { Story, StatDef, StoryTransition as TransitionConfig } from '../engine/types';
+import { getBackground, getFace } from '../assets';
 import DialogueBox from '../components/DialogueBox';
 import ChoiceList from '../components/ChoiceList';
 import EndingSummaryScreen from '../components/EndingSummaryScreen';
 import StatPopup, { StatPopupData } from '../components/StatPopup';
+import StatIcon from '../components/StatIcon';
+import { FlashEffect, GlitchEffect, ShakeEffect, PulseEffect, FadeEffect } from '../components/ScreenEffects';
 import { VortexTransition, BloodTransition, DreamTransition, FadeTransition } from '../components/transitions';
-import { bloodOfOrisha, getStrangerDialogue } from '../stories/bloodOfOrisha';
 import StoryStorageService from '../services/StoryStorageService';
 import UserDataService from '../services/UserDataService';
 import ContinuePlayingService from '../services/ContinuePlayingService';
-import { StoryAccessChecker, StoryAccessStatus } from '../utils/StoryAccessChecker';
+import { StoryAccessChecker } from '../utils/StoryAccessChecker';
 import { useTheme } from '../context/ThemeContext';
-import { Gem, ArrowLeft, X } from 'lucide-react-native';
-import Svg, { Path, Circle, G, Defs, LinearGradient, Stop, Rect } from 'react-native-svg';
-
-const STORY_MAP: Record<string, typeof bloodOfOrisha> = {
-  [bloodOfOrisha.id]: bloodOfOrisha,
-};
 
 type Props = {
   storyId: string;
@@ -29,852 +29,300 @@ type Props = {
   onGemPurchase?: () => void;
 };
 
-// ============ STATS THAT SHOULD NEVER SHOW POPUPS ============
-const HIDDEN_STATS = [
-  'answeredCall',
-  'pathChoice',
-  'hasStrangerCard',
-  'toldTundeAboutCard',
-];
+type Effect = 'flash' | 'glitch' | 'shake' | 'pulse' | 'fade' | 'none';
 
-// ============ SVG ICONS FOR STATS ============
-const AncestralBondIcon = ({ size = 16, color = '#C9A66B' }) => (
-  <Svg width={size} height={size} viewBox="0 0 24 24" fill="none">
-    <Defs>
-      <LinearGradient id="ancestralGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-        <Stop offset="0%" stopColor={color} stopOpacity="1" />
-        <Stop offset="100%" stopColor="#F5D9A0" stopOpacity="1" />
-      </LinearGradient>
-    </Defs>
-    <Circle cx="12" cy="12" r="10" stroke={color} strokeWidth="1.5" opacity="0.2" />
-    <Circle cx="12" cy="12" r="7" stroke={color} strokeWidth="1.5" />
-    <Path d="M12 2 L12 8 M12 16 L12 22" stroke={color} strokeWidth="1.2" opacity="0.6" />
-    <Path d="M2 12 L8 12 M16 12 L22 12" stroke={color} strokeWidth="1.2" opacity="0.6" />
-    <Path d="M5 5 L9 9 M15 15 L19 19" stroke={color} strokeWidth="1.2" opacity="0.4" />
-    <Path d="M19 5 L15 9 M9 15 L5 19" stroke={color} strokeWidth="1.2" opacity="0.4" />
-    <Circle cx="12" cy="12" r="3" fill={color} opacity="0.3" />
-    <Circle cx="12" cy="12" r="1" fill={color} />
-  </Svg>
-);
-
-const TrustIcon = ({ size = 16, color = '#4A90D9' }) => (
-  <Svg width={size} height={size} viewBox="0 0 24 24" fill="none">
-    <Defs>
-      <LinearGradient id="trustGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-        <Stop offset="0%" stopColor={color} stopOpacity="1" />
-        <Stop offset="100%" stopColor="#6BB5FF" stopOpacity="1" />
-      </LinearGradient>
-    </Defs>
-    <Path d="M12 21 C12 21 4 16 4 9.5 C4 6 7 4 10 4.5 C11.5 4.8 12 5.5 12 5.5 C12 5.5 12.5 4.8 14 4.5 C17 4 20 6 20 9.5 C20 16 12 21 12 21Z" stroke={color} strokeWidth="1.5" fill="none" />
-    <Path d="M12 8 L12 14 M9 11 L15 11" stroke={color} strokeWidth="1.2" opacity="0.5" />
-    <Path d="M8 7 L10 9 M14 15 L16 17" stroke={color} strokeWidth="0.8" opacity="0.3" />
-    <Circle cx="12" cy="12" r="2" stroke={color} strokeWidth="1" fill={color} opacity="0.2" />
-  </Svg>
-);
-
-const ProfessorTrustIcon = ({ size = 16, color = '#E8C84A' }) => (
-  <Svg width={size} height={size} viewBox="0 0 24 24" fill="none">
-    <Defs>
-      <LinearGradient id="profGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-        <Stop offset="0%" stopColor={color} stopOpacity="1" />
-        <Stop offset="100%" stopColor="#F5E07A" stopOpacity="1" />
-      </LinearGradient>
-    </Defs>
-    <Path d="M12 2 L14 8 L20 8 L15.5 12.5 L17.5 18.5 L12 14.5 L6.5 18.5 L8.5 12.5 L4 8 L10 8 L12 2Z" stroke={color} strokeWidth="1.5" fill="none" />
-    <Circle cx="12" cy="10" r="1.5" fill={color} opacity="0.3" />
-    <Path d="M12 5 L12 7 M12 13 L12 15" stroke={color} strokeWidth="0.8" opacity="0.4" />
-    <Path d="M8.5 9 L10.5 9 M13.5 9 L15.5 9" stroke={color} strokeWidth="0.6" opacity="0.3" />
-  </Svg>
-);
-
-const AwakeningIcon = ({ size = 16, color = '#D4A5F5' }) => (
-  <Svg width={size} height={size} viewBox="0 0 24 24" fill="none">
-    <Defs>
-      <LinearGradient id="awakeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-        <Stop offset="0%" stopColor={color} stopOpacity="1" />
-        <Stop offset="100%" stopColor="#E8C4FF" stopOpacity="1" />
-      </LinearGradient>
-    </Defs>
-    <Circle cx="12" cy="12" r="9" stroke={color} strokeWidth="1.5" opacity="0.3" />
-    <Circle cx="12" cy="12" r="6" stroke={color} strokeWidth="1.5" />
-    <Path d="M12 3 L12 6 M12 18 L12 21 M3 12 L6 12 M18 12 L21 12" stroke={color} strokeWidth="1.2" opacity="0.6" />
-    <Path d="M5.5 5.5 L7.5 7.5 M16.5 16.5 L18.5 18.5" stroke={color} strokeWidth="1" opacity="0.4" />
-    <Path d="M18.5 5.5 L16.5 7.5 M7.5 16.5 L5.5 18.5" stroke={color} strokeWidth="1" opacity="0.4" />
-    <Circle cx="12" cy="12" r="2.5" stroke={color} strokeWidth="1.2" fill="none" />
-    <Circle cx="12" cy="12" r="1" fill={color} opacity="0.6" />
-    <Path d="M12 9 L12 11 M12 13 L12 15" stroke={color} strokeWidth="0.6" opacity="0.4" />
-  </Svg>
-);
-
-// ============ EFFECT COMPONENTS ============
-const FlashEffect: React.FC<{ active: boolean }> = ({ active }) => {
-  const opacity = useRef(new Animated.Value(0)).current;
-
-  useEffect(() => {
-    if (active) {
-      opacity.setValue(1);
-      Animated.timing(opacity, {
-        toValue: 0,
-        duration: 400,
-        useNativeDriver: true,
-        easing: Easing.ease,
-      }).start();
-    }
-  }, [active]);
-
-  if (!active) return null;
-
-  return (
-    <Animated.View
-      style={[
-        styles.effectOverlay,
-        {
-          backgroundColor: 'rgba(255, 255, 255, 0.6)',
-          opacity,
-        },
-      ]}
-    />
-  );
-};
-
-const GlitchEffect: React.FC<{ active: boolean }> = ({ active }) => {
-  const translateX = useRef(new Animated.Value(0)).current;
-  const translateY = useRef(new Animated.Value(0)).current;
-  const opacity = useRef(new Animated.Value(0)).current;
-
-  useEffect(() => {
-    if (active) {
-      opacity.setValue(1);
-      
-      const glitchSequence = Animated.sequence([
-        Animated.parallel([
-          Animated.timing(translateX, {
-            toValue: 12,
-            duration: 40,
-            useNativeDriver: true,
-          }),
-          Animated.timing(translateY, {
-            toValue: -6,
-            duration: 40,
-            useNativeDriver: true,
-          }),
-        ]),
-        Animated.parallel([
-          Animated.timing(translateX, {
-            toValue: -10,
-            duration: 40,
-            useNativeDriver: true,
-          }),
-          Animated.timing(translateY, {
-            toValue: 4,
-            duration: 40,
-            useNativeDriver: true,
-          }),
-        ]),
-        Animated.parallel([
-          Animated.timing(translateX, {
-            toValue: 6,
-            duration: 40,
-            useNativeDriver: true,
-          }),
-          Animated.timing(translateY, {
-            toValue: -3,
-            duration: 40,
-            useNativeDriver: true,
-          }),
-        ]),
-        Animated.parallel([
-          Animated.timing(translateX, {
-            toValue: -4,
-            duration: 40,
-            useNativeDriver: true,
-          }),
-          Animated.timing(translateY, {
-            toValue: 2,
-            duration: 40,
-            useNativeDriver: true,
-          }),
-        ]),
-        Animated.parallel([
-          Animated.timing(translateX, {
-            toValue: 0,
-            duration: 40,
-            useNativeDriver: true,
-          }),
-          Animated.timing(translateY, {
-            toValue: 0,
-            duration: 40,
-            useNativeDriver: true,
-          }),
-        ]),
-      ]);
-
-      Animated.parallel([
-        glitchSequence,
-        Animated.timing(opacity, {
-          toValue: 0,
-          duration: 300,
-          delay: 200,
-          useNativeDriver: true,
-        }),
-      ]).start();
-    }
-  }, [active]);
-
-  if (!active) return null;
-
-  return (
-    <Animated.View
-      style={[
-        styles.effectOverlay,
-        {
-          backgroundColor: 'rgba(0, 0, 0, 0.15)',
-          transform: [{ translateX }, { translateY }],
-          opacity,
-        },
-      ]}
-    />
-  );
-};
-
-const ShakeEffect: React.FC<{ active: boolean }> = ({ active }) => {
-  const shakeAnim = useRef(new Animated.Value(0)).current;
-
-  useEffect(() => {
-    if (active) {
-      shakeAnim.setValue(0);
-      Animated.sequence([
-        Animated.timing(shakeAnim, {
-          toValue: 1,
-          duration: 60,
-          useNativeDriver: true,
-        }),
-        Animated.timing(shakeAnim, {
-          toValue: -1,
-          duration: 60,
-          useNativeDriver: true,
-        }),
-        Animated.timing(shakeAnim, {
-          toValue: 1,
-          duration: 60,
-          useNativeDriver: true,
-        }),
-        Animated.timing(shakeAnim, {
-          toValue: -1,
-          duration: 60,
-          useNativeDriver: true,
-        }),
-        Animated.timing(shakeAnim, {
-          toValue: 0.5,
-          duration: 60,
-          useNativeDriver: true,
-        }),
-        Animated.timing(shakeAnim, {
-          toValue: -0.5,
-          duration: 60,
-          useNativeDriver: true,
-        }),
-        Animated.timing(shakeAnim, {
-          toValue: 0,
-          duration: 60,
-          useNativeDriver: true,
-        }),
-      ]).start();
-    }
-  }, [active]);
-
-  if (!active) return null;
-
-  const translateX = shakeAnim.interpolate({
-    inputRange: [-1, -0.5, 0, 0.5, 1],
-    outputRange: [-10, -5, 0, 5, 10],
-  });
-
-  const translateY = shakeAnim.interpolate({
-    inputRange: [-1, -0.5, 0, 0.5, 1],
-    outputRange: [5, 2, 0, -2, -5],
-  });
-
-  return (
-    <Animated.View
-      style={[
-        styles.effectOverlay,
-        {
-          backgroundColor: 'rgba(0, 0, 0, 0.08)',
-          transform: [{ translateX }, { translateY }],
-        },
-      ]}
-    />
-  );
-};
-
-const PulseEffect: React.FC<{ active: boolean }> = ({ active }) => {
-  const scale = useRef(new Animated.Value(1)).current;
-  const opacity = useRef(new Animated.Value(0)).current;
-
-  useEffect(() => {
-    if (active) {
-      opacity.setValue(0.5);
-      Animated.sequence([
-        Animated.timing(scale, {
-          toValue: 1.03,
-          duration: 300,
-          useNativeDriver: true,
-        }),
-        Animated.timing(scale, {
-          toValue: 0.97,
-          duration: 300,
-          useNativeDriver: true,
-        }),
-        Animated.timing(scale, {
-          toValue: 1,
-          duration: 300,
-          useNativeDriver: true,
-        }),
-        Animated.timing(opacity, {
-          toValue: 0,
-          duration: 200,
-          useNativeDriver: true,
-        }),
-      ]).start();
-    }
-  }, [active]);
-
-  if (!active) return null;
-
-  return (
-    <Animated.View
-      style={[
-        styles.effectOverlay,
-        {
-          backgroundColor: 'rgba(201, 166, 107, 0.08)',
-          transform: [{ scale }],
-          opacity,
-        },
-      ]}
-    />
-  );
-};
-
-const FadeEffect: React.FC<{ active: boolean }> = ({ active }) => {
-  const opacity = useRef(new Animated.Value(0)).current;
-
-  useEffect(() => {
-    if (active) {
-      Animated.sequence([
-        Animated.timing(opacity, {
-          toValue: 0.3,
-          duration: 200,
-          useNativeDriver: true,
-        }),
-        Animated.timing(opacity, {
-          toValue: 0,
-          duration: 300,
-          useNativeDriver: true,
-        }),
-      ]).start();
-    }
-  }, [active]);
-
-  if (!active) return null;
-
-  return (
-    <Animated.View
-      style={[
-        styles.effectOverlay,
-        {
-          backgroundColor: 'rgba(0, 0, 0, 0.2)',
-          opacity,
-        },
-      ]}
-    />
-  );
-};
-
-// ============ MAIN COMPONENT ============
-export default function StoryScreen({ storyId, onExit, onGemPurchase }: Props) {
-  console.log('StoryScreen rendered with onGemPurchase:', !!onGemPurchase);
-  // ALL HOOKS MUST BE CALLED AT THE TOP LEVEL, BEFORE ANY CONDITIONAL RETURNS
-  const { theme } = useTheme();
-  const [story, setStory] = useState<Story | null>(STORY_MAP[storyId] ?? null);
-  const [engine, setEngine] = useState<StoryEngine | null>(null);
-  const [, forceRender] = useState(0);
-  const [activeEffect, setActiveEffect] = useState<'flash' | 'glitch' | 'shake' | 'pulse' | 'fade' | 'none'>('none');
-  const [effectKey, setEffectKey] = useState(0);
-  const [showTransition, setShowTransition] = useState(true);
-  const [showEndingSummary, setShowEndingSummary] = useState(false);
-  const [gemBalance, setGemBalance] = useState(0);
-  const [isLoading, setIsLoading] = useState(true);
-  const [storyAccess, setStoryAccess] = useState<StoryAccessStatus | null>(null);
-  const [statPopup, setStatPopup] = useState<StatPopupData | null>(null);
-  const [currentStats, setCurrentStats] = useState<Record<string, number>>({});
-  const [displayStats, setDisplayStats] = useState<Record<string, number>>({
-    ancestralBond: 0,
-    trustTunde: 0,
-    professorTrust: 0,
-    awakeningLevel: 0,
-    pendantKnowledge: 0,
-  });
-
-  // Helper function to update display stats
-  const updateDisplayStats = (stats: Record<string, number>) => {
-    setDisplayStats({
-      ancestralBond: stats.ancestralBond || 0,
-      trustTunde: stats.trustTunde || 0,
-      professorTrust: stats.professorTrust || 0,
-      awakeningLevel: stats.awakeningLevel || 0,
-      pendantKnowledge: stats.pendantKnowledge || 0,
-    });
+function Transition({ story, onDone }: { story: Story; onDone: () => void }) {
+  const config: TransitionConfig = story.transition ?? { type: 'vortex' };
+  const common = {
+    onComplete: onDone,
+    colors: config.colors,
+    title: config.title ?? story.title,
+    subtitle: config.subtitle ?? story.tagline,
   };
+  switch (config.type) {
+    case 'none':
+      onDone();
+      return null;
+    case 'blood':
+      return <BloodTransition {...common} duration={config.duration ?? 2500} />;
+    case 'dream':
+      return <DreamTransition {...common} duration={config.duration ?? 2500} />;
+    case 'fade':
+      return <FadeTransition {...common} duration={config.duration ?? 2000} />;
+    default:
+      return <VortexTransition {...common} duration={config.duration ?? 2200} />;
+  }
+}
 
-  // Initialize services and load story
+/** The first visible stat a choice changed, for the floating popup. */
+function popupFor(story: Story, before: Record<string, number>, after: Record<string, number>): StatPopupData | null {
+  for (const def of story.stats) {
+    if (def.hidden) continue;
+    const delta = (after[def.id] ?? 0) - (before[def.id] ?? 0);
+    if (delta !== 0) return { def, value: delta };
+  }
+  return null;
+}
+
+export default function StoryScreen({ storyId, onExit, onGemPurchase }: Props) {
+  const { theme } = useTheme();
+  const [story, setStory] = useState<Story | null>(null);
+  const [engine, setEngine] = useState<StoryEngine | null>(null);
+  const [, setTick] = useState(0);
+  const [loading, setLoading] = useState(true);
+  const [showTransition, setShowTransition] = useState(true);
+  const [showSummary, setShowSummary] = useState(false);
+  const [gemBalance, setGemBalance] = useState(0);
+  const [busy, setBusy] = useState(false);
+  const [statPopup, setStatPopup] = useState<StatPopupData | null>(null);
+  const [effect, setEffect] = useState<{ type: Effect; key: number }>({ type: 'none', key: 0 });
+  const effectKey = useRef(0);
+
+  // ── load ────────────────────────────────────────────────────────────────
   useEffect(() => {
-    const initializeStory = async () => {
-      setIsLoading(true);
-      
+    let unsubscribe = () => {};
+    let cancelled = false;
+
+    (async () => {
+      setLoading(true);
       await StoryStorageService.initialize();
       await UserDataService.initialize();
-      
-      const userData = UserDataService.getUserData();
-      if (userData) {
-        setGemBalance(userData.gems);
-      }
-      
+      if (cancelled) return;
+      setGemBalance(UserDataService.getUserData().gems);
+
       const access = await StoryAccessChecker.checkAccess(storyId);
-      setStoryAccess(access.status);
-      
       if (!access.canPlay) {
-        Alert.alert(
-          'Cannot Play Story',
-          access.reason,
-          [{ text: 'OK', onPress: onExit }]
-        );
-        setIsLoading(false);
+        Alert.alert('Cannot play story', access.reason, [{ text: 'OK', onPress: onExit }]);
+        setLoading(false);
         return;
       }
-      
-      let storyData: Story | null = STORY_MAP[storyId] ?? null;
-      
-      if (!StoryStorageService.isBundleStory(storyId)) {
-        const downloaded = await StoryStorageService.loadDownloadedStory(storyId);
-        if (downloaded) {
-          storyData = downloaded.storyData;
-        }
-      }
-      
-      if (!storyData) {
-        Alert.alert(
-          'Error',
-          'Could not load story content.',
-          [{ text: 'OK', onPress: onExit }]
-        );
-        setIsLoading(false);
+      const data = await StoryStorageService.getStory(storyId);
+      if (!data) {
+        Alert.alert('Error', 'Could not load story content.', [{ text: 'OK', onPress: onExit }]);
+        setLoading(false);
         return;
       }
-      
-      setStory(storyData);
-      
-      let unsubscribe = () => {};
-      StoryEngine.load(storyData).then((loadedEngine) => {
-        setEngine(loadedEngine);
-        unsubscribe = loadedEngine.subscribe(() => {
-          forceRender((n) => n + 1);
-          if (loadedEngine.isCompleted()) {
-            setShowEndingSummary(true);
-          }
-          const stats = loadedEngine.getStats();
-          setCurrentStats(stats);
-          updateDisplayStats(stats);
-        });
-        const stats = loadedEngine.getStats();
-        setCurrentStats(stats);
-        updateDisplayStats(stats);
-        setIsLoading(false);
-      });
-      
-      return () => unsubscribe();
+      const loaded = await StoryEngine.load(data, asyncSaveStorage);
+      if (cancelled) return;
+      unsubscribe = loaded.subscribe(() => setTick((n) => n + 1));
+      setStory(data);
+      setEngine(loaded);
+      setShowSummary(loaded.isCompleted() && loaded.isOnLastBeat());
+      setLoading(false);
+    })();
+
+    const unsubscribeGems = UserDataService.subscribe((user) => setGemBalance(user.gems));
+    return () => {
+      cancelled = true;
+      unsubscribe();
+      unsubscribeGems();
     };
-    
-    initializeStory();
-  }, [storyId]);
+  }, [storyId, onExit]);
 
-  // Update gem balance
+  // ── beat effects ──────────────────────────────────────────────────────────
+  const beatKey = engine ? `${engine.getCurrentSceneId()}:${engine.getBeatIndex()}` : '';
   useEffect(() => {
     if (!engine) return;
-    
-    const updateGems = async () => {
-      const userData = UserDataService.getUserData();
-      if (userData) {
-        setGemBalance(userData.gems);
-      }
-    };
-    updateGems();
-  }, [engine, forceRender]);
+    const beat = engine.getCurrentBeat();
+    if (!beat.effect || beat.effect === 'none') return;
+    effectKey.current += 1;
+    setEffect({ type: beat.effect, key: effectKey.current });
+    const timer = setTimeout(() => setEffect((e) => ({ ...e, type: 'none' })), 600);
+    return () => clearTimeout(timer);
+  }, [engine, beatKey]);
 
-  // Trigger effects when beat changes
-  useEffect(() => {
+  const hudStats: StatDef[] = useMemo(
+    () => (story ? story.stats.filter((s) => s.hud && !s.hidden).slice(0, 4) : []),
+    [story],
+  );
+
+  // ── actions ───────────────────────────────────────────────────────────────
+  const handleNext = useCallback(() => {
     if (!engine) return;
-    
-    try {
-      const beat = engine.getCurrentBeat();
-      if (beat.effect && beat.effect !== 'none') {
-        setActiveEffect(beat.effect);
-        setEffectKey(prev => prev + 1);
-        const timer = setTimeout(() => {
-          setActiveEffect('none');
-        }, 600);
-        return () => clearTimeout(timer);
-      } else {
-        setActiveEffect('none');
-      }
-    } catch (e) {
-      // Beat might not be available yet
+    const scene = engine.getCurrentScene();
+    if (scene.isEnding && engine.isOnLastBeat()) {
+      setShowSummary(true);
+      void UserDataService.claimChapterReward(storyId, scene.endingId ?? scene.id);
+      void ContinuePlayingService.refresh();
+      return;
     }
-  }, [engine, forceRender]);
+    engine.advance();
+  }, [engine, storyId]);
 
-  // ============ CHECK FOR STAT CHANGES ============
-  useEffect(() => {
-    if (!engine) return;
-    
-    try {
-      const beat = engine.getCurrentBeat();
-      if (beat.statChange && beat.statChange.value !== 0) {
-        if (!HIDDEN_STATS.includes(beat.statChange.stat)) {
-          setStatPopup({
-            stat: beat.statChange.stat,
-            value: beat.statChange.value,
-            icon: beat.statChange.icon,
-            color: beat.statChange.color,
-          });
-        }
-        const stats = engine.getStats();
-        setCurrentStats(stats);
-        updateDisplayStats(stats);
-      }
-    } catch (e) {
-      // Beat might not be available yet
-    }
-  }, [engine, forceRender]);
-
-  const handleTransitionComplete = () => {
-    setShowTransition(false);
-  };
-
-  const renderTransition = () => {
-    if (!story) return null;
-    const config = story.transition || { type: 'vortex' };
-    
-    switch (config.type) {
-      case 'blood':
-        return (
-          <BloodTransition
-            onComplete={handleTransitionComplete}
-            duration={config.duration || 2500}
-            colors={config.colors}
-            title={config.title || story.title}
-            subtitle={config.subtitle || story.tagline || ''}
-          />
-        );
-      case 'dream':
-        return (
-          <DreamTransition
-            onComplete={handleTransitionComplete}
-            duration={config.duration || 2500}
-            colors={config.colors}
-            title={config.title || story.title}
-            subtitle={config.subtitle || story.tagline || ''}
-          />
-        );
-      case 'fade':
-        return (
-          <FadeTransition
-            onComplete={handleTransitionComplete}
-            duration={config.duration || 2000}
-            colors={config.colors}
-            title={config.title || story.title}
-            subtitle={config.subtitle || story.tagline || ''}
-          />
-        );
-      case 'vortex':
-      default:
-        return (
-          <VortexTransition
-            onComplete={handleTransitionComplete}
-            duration={config.duration || 2200}
-            colors={config.colors}
-            title={config.title || story.title}
-            subtitle={config.subtitle || story.tagline || ''}
-          />
-        );
-    }
-  };
-
-  const handleEndingRestart = async () => {
-    if (engine) {
-      await UserDataService.restartStory(storyId);
-      engine.restart();
-      setShowEndingSummary(false);
-      setShowTransition(true);
-      const stats = engine.getStats();
-      setCurrentStats(stats);
-      updateDisplayStats(stats);
-      // Refresh continue entries after restart
-      await ContinuePlayingService.refresh();
-    }
-  };
-
-  const handleEndingExit = () => {
-    setShowEndingSummary(false);
-    onExit();
-  };
-
-  // ============ HANDLE CHOICE ============
-  const handleChoice = async (choiceId: string) => {
-    if (!engine) return;
-    
-    try {
+  const handleChoice = useCallback(
+    async (choiceId: string) => {
+      if (!engine || !story || busy) return;
       const scene = engine.getCurrentScene();
-      const choice = scene.choices?.find(c => c.id === choiceId);
+      const choice = engine.getAvailableChoices().find((c) => c.id === choiceId);
       if (!choice) return;
-      
-      // Check if premium choice
-      if (choice.premium && choice.gemCost) {
-        const userData = UserDataService.getUserData();
-        const currentGems = userData?.gems ?? 0;
-        
-        if (currentGems < choice.gemCost) {
-          Alert.alert(
-            '💎 Out of Gems',
-            `You need ${choice.gemCost} gems for this choice. You have ${currentGems}.`,
-            [
-              { 
-                text: 'Get More Gems', 
-                onPress: () => {
-                  // Navigate to gem purchase screen
-                  console.log('Navigate to gem purchase');
-                },
-                style: 'default'
-              },
-              { text: 'Cancel', style: 'cancel' }
-            ]
-          );
-          return;
-        }
-        
-        const success = await UserDataService.spendGems(
-          choice.gemCost,
-          storyId,
-          choiceId,
-          choice.text
-        );
-        
-        if (!success) {
-          Alert.alert('Error', 'Failed to spend gems. Please try again.');
-          return;
-        }
-        
-        const updatedUserData = UserDataService.getUserData();
-        if (updatedUserData) {
-          setGemBalance(updatedUserData.gems);
-        }
-      }
-      
-      // Make the choice
-      engine.choose(choiceId);
-      
-      // ============ REFRESH CONTINUE PLAYING ============
-      // After making a choice, refresh the continue entries
-      await ContinuePlayingService.refresh();
-      
-      // Show stat popup
-      if (choice.effects) {
-        const entries = Object.entries(choice.effects);
-        const nonZero = entries.find(
-          ([stat, value]) => value !== 0 && !HIDDEN_STATS.includes(stat)
-        );
-        if (nonZero) {
-          const [stat, value] = nonZero;
-          setStatPopup({
-            stat,
-            value,
+      const before = engine.getStats();
+      setBusy(true);
+      try {
+        if (isGemChoice(choice)) {
+          const cost = choice.gemCost ?? 0;
+          if (UserDataService.getUserData().gems < cost) {
+            Alert.alert('💎 Not enough gems', `This choice costs ${cost} gems. You have ${UserDataService.getUserData().gems}.`, [
+              { text: 'Get more gems', onPress: onGemPurchase },
+              { text: 'Cancel', style: 'cancel' },
+            ]);
+            return;
+          }
+          const paid = await UserDataService.spendGems({
+            amount: cost,
+            storyId,
+            sceneId: scene.id,
+            choiceId,
           });
+          if (!paid) {
+            Alert.alert('Something went wrong', 'Your gems were not spent. Please try again.');
+            return;
+          }
+          engine.choose(choiceId, { paid: true });
+        } else {
+          engine.choose(choiceId);
         }
-        const stats = engine.getStats();
-        setCurrentStats(stats);
-        updateDisplayStats(stats);
+        setStatPopup(popupFor(story, before, engine.getStats()));
+        void ContinuePlayingService.refresh();
+      } catch (e) {
+        if (e instanceof PremiumChoiceNotPaidError) return;
+        Alert.alert('Error', e instanceof Error ? e.message : 'Could not make that choice');
+      } finally {
+        setBusy(false);
       }
-      
-    } catch (error: any) {
-      Alert.alert('Error', error.message || 'Failed to make choice');
-    }
-  };
+    },
+    [engine, story, busy, storyId, onGemPurchase],
+  );
 
-  // ============ CONDITIONAL RETURNS (after all Hooks) ============
-  
-  // Show ending summary if completed
-  if (showEndingSummary && engine && story) {
+  const handleRestart = useCallback(async () => {
+    if (!engine) return;
+    engine.restart();
+    setShowSummary(false);
+    setShowTransition(true);
+    await ContinuePlayingService.refresh();
+  }, [engine]);
+
+  // ── render ────────────────────────────────────────────────────────────────
+  if (loading || !engine || !story) {
+    return (
+      <SafeAreaView style={[styles.safe, { backgroundColor: theme.background }]}>
+        <Text style={[styles.loading, { color: theme.textPrimary }]}>Loading story…</Text>
+      </SafeAreaView>
+    );
+  }
+
+  const background = getBackground(story.id, engine.getCurrentBackground());
+
+  if (showSummary) {
     const summary = engine.getEndingSummary();
     if (summary) {
       return (
         <EndingSummaryScreen
           summary={summary}
-          onRestart={handleEndingRestart}
-          onExit={handleEndingExit}
           storyTitle={story.title}
+          chapterNumber={story.chapter.number}
+          background={background.source}
+          onRestart={handleRestart}
+          onExit={onExit}
         />
       );
     }
   }
 
-  // Show loading state
-  if (isLoading || !engine || !story) {
-    return (
-      <SafeAreaView style={[styles.safe, { backgroundColor: theme.background }]}>
-        <Text style={[styles.loading, { color: theme.textPrimary }]}>Loading story...</Text>
-      </SafeAreaView>
-    );
-  }
-
-  // ============ RENDER MAIN CONTENT ============
   const scene = engine.getCurrentScene();
   const beat = engine.getCurrentBeat();
+  const stats = engine.getStats();
+  const speaker = beat.type === 'dialogue' ? engine.getSpeaker(beat.speakerId) : undefined;
+  const face = speaker ? getFace(story.id, speaker.artId ?? speaker.id, beat.expression) : null;
+  const missingArt = speaker && (!face || face.missing) ? face?.expectedPath ?? `assets/stories/${story.id}/characters/${speaker.artId ?? speaker.id}/${beat.expression ?? 'normal'}.png` : background.missing ? background.expectedPath : undefined;
   const showChoices = engine.shouldShowChoices();
-  const choices = engine.getAvailableChoices();
-  const backgroundKey = engine.getCurrentBackground();
   const canGoBack = engine.canGoBack();
 
-  // Resolve dynamic text for stranger dialogue
-  let resolvedText = beat.text;
-  if (beat.id === 'b3' && beat.text === '{{strangerDialogue}}') {
-    const stats = engine.getStats();
-    resolvedText = getStrangerDialogue(stats.pathChoice, stats.answeredCall);
-  }
-
-  const resolvedBeat = {
-    ...beat,
-    text: resolvedText,
-  };
-
-  const speaker = beat.type === 'dialogue' ? engine.getSpeaker(beat.speakerId) : undefined;
-  const expressionKey = beat.expression ?? 'normal';
-  const faceAssetKey = speaker?.expressions?.[expressionKey];
-  const faceImage = getFace(faceAssetKey);
-
-  const handleBack = () => {
-    if (canGoBack) {
-      engine.goBack();
-    }
-  };
-
-  const backgroundImage = getBackground(backgroundKey);
-
   return (
-    <ImageBackground source={backgroundImage} style={[styles.background, { backgroundColor: theme.background }]} resizeMode="cover">
-      {/* Stat Popup */}
+    <ImageBackground source={background.source} style={[styles.background, { backgroundColor: theme.background }]} resizeMode="cover">
       {statPopup && <StatPopup data={statPopup} onComplete={() => setStatPopup(null)} />}
-
-      {showTransition && renderTransition()}
-
-      {activeEffect === 'flash' && <FlashEffect key={effectKey} active={true} />}
-      {activeEffect === 'glitch' && <GlitchEffect key={effectKey} active={true} />}
-      {activeEffect === 'shake' && <ShakeEffect key={effectKey} active={true} />}
-      {activeEffect === 'pulse' && <PulseEffect key={effectKey} active={true} />}
-      {activeEffect === 'fade' && <FadeEffect key={effectKey} active={true} />}
+      {showTransition && <Transition story={story} onDone={() => setShowTransition(false)} />}
+      {effect.type === 'flash' && <FlashEffect key={effect.key} active />}
+      {effect.type === 'glitch' && <GlitchEffect key={effect.key} active />}
+      {effect.type === 'shake' && <ShakeEffect key={effect.key} active />}
+      {effect.type === 'pulse' && <PulseEffect key={effect.key} active />}
+      {effect.type === 'fade' && <FadeEffect key={effect.key} active />}
 
       <SafeAreaView style={styles.overlay}>
         <View style={[styles.headerContainer, { backgroundColor: theme.surface + 'E6' }]}>
-          {/* Header Top Row */}
           <View style={styles.headerTopRow}>
             <View style={styles.headerLeft}>
-              <TouchableOpacity onPress={onExit} style={[styles.headerButton, { borderColor: theme.border }]}>
+              <TouchableOpacity accessibilityLabel="Close story" onPress={onExit} style={[styles.headerButton, { borderColor: theme.border }]}>
                 <X size={18} color={theme.textPrimary} strokeWidth={2} />
               </TouchableOpacity>
-              {canGoBack && !scene.isEnding && (
-                <TouchableOpacity onPress={handleBack} style={[styles.headerButton, styles.backButton, { borderColor: theme.border }]}>
+              {canGoBack && (
+                <TouchableOpacity
+                  accessibilityLabel="Previous line"
+                  onPress={() => engine.goBack()}
+                  style={[styles.headerButton, styles.backButton, { borderColor: theme.border }]}
+                >
                   <ArrowLeft size={18} color={theme.accent} strokeWidth={2} />
                 </TouchableOpacity>
               )}
             </View>
-            
             <View style={styles.headerCenter}>
-              <Text style={[styles.storyTitle, { color: theme.textPrimary }]} numberOfLines={1}>{story.title}</Text>
+              <Text style={[styles.storyTitle, { color: theme.textPrimary }]} numberOfLines={1}>
+                {story.title}
+              </Text>
             </View>
-            
-            <View style={styles.headerRight}>
+            <TouchableOpacity accessibilityLabel={`${gemBalance} gems. Get more`} onPress={onGemPurchase} style={styles.headerRight}>
               <View style={[styles.gemDisplay, { backgroundColor: theme.premiumSoft, borderColor: theme.border }]}>
                 <Gem size={14} color={theme.premium} strokeWidth={2.2} />
                 <Text style={[styles.gemBalance, { color: theme.premium }]}>{gemBalance}</Text>
               </View>
-            </View>
+            </TouchableOpacity>
           </View>
 
-          {/* Stats Row inside header */}
-          <View style={styles.statsRow}>
-            <View style={styles.statChip}>
-              <AncestralBondIcon size={15} color={theme.accent} />
-              <Text style={[styles.statChipValue, { color: theme.accent }]}>{displayStats.ancestralBond || 0}</Text>
+          {hudStats.length > 0 && (
+            <View style={styles.statsRow}>
+              {hudStats.map((def, i) => (
+                <View key={def.id} accessibilityLabel={`${def.label} ${stats[def.id] ?? 0}`} style={[styles.statChip, i > 0 && styles.statDivider]}>
+                  <StatIcon name={def.icon} size={15} color={def.color} />
+                  <Text style={[styles.statChipValue, { color: def.color }]}>{stats[def.id] ?? 0}</Text>
+                </View>
+              ))}
             </View>
-            <View style={[styles.statChip, styles.statDivider]}>
-              <TrustIcon size={15} color="#4A90D9" />
-              <Text style={[styles.statChipValue, { color: '#4A90D9' }]}>{displayStats.trustTunde || 0}</Text>
-            </View>
-            <View style={[styles.statChip, styles.statDivider]}>
-              <ProfessorTrustIcon size={15} color="#E8C84A" />
-              <Text style={[styles.statChipValue, { color: '#E8C84A' }]}>{displayStats.professorTrust || 0}</Text>
-            </View>
-            <View style={[styles.statChip, styles.statDivider]}>
-              <AwakeningIcon size={15} color="#D4A5F5" />
-              <Text style={[styles.statChipValue, { color: '#D4A5F5' }]}>{displayStats.awakeningLevel || 0}</Text>
-            </View>
-          </View>
+          )}
         </View>
 
         <View style={styles.flexFill} />
 
-        {scene.isEnding ? (
-          <View style={[styles.endingBox, { backgroundColor: theme.surface, borderColor: theme.border }]}>
-            <Text style={[styles.endingLabel, { color: theme.accent }]}>— THE END —</Text>
-            <Text style={[styles.endingText, { color: theme.textPrimary }]}>{resolvedBeat.text}</Text>
-            <TouchableOpacity style={[styles.restartButton, { backgroundColor: theme.accent }]} onPress={() => {
-              engine.restart();
-              setShowEndingSummary(false);
-              setShowTransition(true);
-              const stats = engine.getStats();
-              setCurrentStats(stats);
-              updateDisplayStats(stats);
-            }}>
-              <Text style={[styles.restartText, { color: theme.background }]}>↻ Play Again</Text>
-            </TouchableOpacity>
-            <TouchableOpacity onPress={onExit} style={{ marginTop: 12 }}>
-              <Text style={[styles.exitText, { color: theme.accent }]}>Back to stories</Text>
-            </TouchableOpacity>
-          </View>
-        ) : showChoices ? (
-          <View>
-            <DialogueBox beat={resolvedBeat} speakerName={speaker?.name} faceImage={faceImage} onNext={() => {}} />
-            <ChoiceList 
-              choices={choices} 
+        <View>
+          <DialogueBox
+            key={beatKey}
+            beat={beat}
+            text={engine.getCurrentText()}
+            speakerName={speaker?.name}
+            faceImage={face?.source}
+            missingArtPath={missingArt}
+            onNext={showChoices ? () => {} : handleNext}
+          />
+          {showChoices && (
+            <ChoiceList
+              choices={engine.getAvailableChoices()}
               onChoose={handleChoice}
               gemBalance={gemBalance}
-              stats={currentStats}
-              showGemCosts={true}
+              stats={stats}
+              statDefs={story.stats}
               onGemPurchasePress={onGemPurchase}
+              disabled={busy}
             />
-          </View>
-        ) : (
-          <DialogueBox
-            beat={resolvedBeat}
-            speakerName={speaker?.name}
-            faceImage={faceImage}
-            onNext={() => engine.advance()}
-          />
-        )}
+          )}
+          {scene.isEnding && engine.isOnLastBeat() && (
+            <Text style={[styles.endHint, { color: theme.accent }]}>Tap to see your chapter summary</Text>
+          )}
+        </View>
       </SafeAreaView>
     </ImageBackground>
   );
 }
 
 const styles = StyleSheet.create({
+  endHint: { textAlign: 'center', fontSize: 12, marginBottom: 12, letterSpacing: 0.5 },
   safe: { flex: 1 },
   loading: { textAlign: 'center', marginTop: 40, fontSize: 16 },
   background: { flex: 1 },

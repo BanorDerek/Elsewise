@@ -1,6 +1,6 @@
 // src/models/Subscription.ts
 import { query } from '../config/database';
-import { v4 as uuidv4 } from 'uuid';
+import { randomUUID } from 'crypto';
 
 export interface Subscription {
   id: string;
@@ -23,7 +23,7 @@ export interface CreateSubscriptionInput {
 export class SubscriptionModel {
   static async create(input: CreateSubscriptionInput): Promise<Subscription> {
     const { userId, tier, durationDays = 30, paymentId } = input;
-    const id = uuidv4();
+    const id = randomUUID();
     const endDate = new Date();
     endDate.setDate(endDate.getDate() + durationDays);
 

@@ -1,0 +1,1388 @@
+{
+  "id": "the-bronze-job",
+  "title": "The Bronze Job",
+  "tagline": "Chapter 1: Seventy-Two Hours",
+  "synopsis": "Osaro restores art in the basement of a London auction house. Then a crate arrives holding a bronze Queen Mother taken from Benin City in 1897, the one from her great-grandmother's stories. It will be sold to an anonymous buyer in 72 hours. The courts will take 18 months. She has three days, a forger, a security expert with debts, and an auntie from Peckham who knows everybody.",
+  "genre": [
+    "Heist",
+    "Thriller",
+    "Adventure"
+  ],
+  "coverImage": "cover",
+  "chapter": {
+    "number": 1,
+    "title": "Seventy-Two Hours"
+  },
+  "estimatedPlayTime": 25,
+  "matureContent": false,
+  "startSceneId": "bj_title",
+  "transition": {
+    "type": "fade",
+    "duration": 2400,
+    "colors": {
+      "primary": "#B8860B",
+      "secondary": "#3E2723",
+      "accent": "#FFD180"
+    },
+    "title": "The Bronze Job",
+    "subtitle": "Chapter 1: Seventy-Two Hours"
+  },
+  "stats": [
+    {
+      "id": "crew",
+      "label": "Crew Trust",
+      "color": "#FFB74D",
+      "icon": "heart",
+      "hud": true,
+      "description": "How much the crew trusts Osaro, and each other."
+    },
+    {
+      "id": "cover",
+      "label": "Cover",
+      "color": "#90A4AE",
+      "icon": "mask",
+      "hud": true,
+      "description": "How intact Osaro's cover at the auction house is."
+    },
+    {
+      "id": "planQuality",
+      "label": "The Plan",
+      "color": "#FFD54F",
+      "icon": "key",
+      "hud": true,
+      "description": "How good the plan is. Better plans leave more ways out."
+    },
+    {
+      "id": "risk",
+      "label": "Risk",
+      "color": "#EF5350",
+      "icon": "flame",
+      "hud": true,
+      "description": "How exposed the crew is. Higher is worse."
+    },
+    {
+      "id": "recruited",
+      "label": "Who she called first",
+      "color": "#888",
+      "icon": "mask",
+      "hidden": true,
+      "description": "1 Bisi, 2 Marcus, 3 everyone"
+    },
+    {
+      "id": "efeSecret",
+      "label": "Learned Auntie Efe's secret",
+      "color": "#888",
+      "icon": "mask",
+      "hidden": true
+    },
+    {
+      "id": "plan",
+      "label": "The plan",
+      "color": "#888",
+      "icon": "mask",
+      "hidden": true,
+      "description": "1 the gala, 2 the van, 3 the sewer"
+    },
+    {
+      "id": "lostWax",
+      "label": "Used the lost-wax method",
+      "color": "#888",
+      "icon": "mask",
+      "hidden": true
+    },
+    {
+      "id": "knowsBuyer",
+      "label": "Knows who the buyer is",
+      "color": "#888",
+      "icon": "mask",
+      "hidden": true
+    },
+    {
+      "id": "marcusFate",
+      "label": "What happened with Marcus",
+      "color": "#888",
+      "icon": "mask",
+      "hidden": true,
+      "description": "1 kept, 2 cut loose, 3 paid his debt"
+    }
+  ],
+  "characters": {
+    "osaro": {
+      "id": "osaro",
+      "name": "Osaro",
+      "role": "Osaro Igbinedion, 30. Art conservator from Benin City, working in London. Patient hands, impatient heart."
+    },
+    "bisi": {
+      "id": "bisi",
+      "name": "Bisi",
+      "role": "Bisi \"Ghost\" Akande, 27. Forger and hacker from Peckham. Can copy anything except good manners."
+    },
+    "marcus": {
+      "id": "marcus",
+      "name": "Marcus",
+      "role": "Marcus Bell, 38. Designed half the security systems in Mayfair. Owes the wrong people money."
+    },
+    "efe": {
+      "id": "efe",
+      "name": "Auntie Efe",
+      "role": "Auntie Efe Osagie, 60s. Runs a Nigerian restaurant in Peckham. Knows everyone. Forgets nothing."
+    },
+    "voss": {
+      "id": "voss",
+      "name": "Ms. Voss",
+      "role": "Clara Voss, 45. Head of security for the collector. Former Interpol. Never blinks first."
+    },
+    "ashcombe": {
+      "id": "ashcombe",
+      "name": "Sir Julian",
+      "role": "Sir Julian Ashcombe, 70. Collector. Grandson of an officer on the 1897 expedition. Thinks of himself as a guardian."
+    }
+  },
+  "endings": {
+    "clean-getaway": {
+      "id": "clean-getaway",
+      "title": "Clean Getaway",
+      "description": "You walked out the front door with a Queen Mother in a catering crate, and nobody looked twice. Then Bisi scanned it in the van."
+    },
+    "the-chase": {
+      "id": "the-chase",
+      "title": "The Chase",
+      "description": "You ran. Through the kitchens, over a wall, across three gardens in Belgravia. You made it. Barely. Then Bisi scanned it in the van."
+    },
+    "inside-woman": {
+      "id": "inside-woman",
+      "title": "The Inside Woman",
+      "description": "Clara Voss read the card, looked at the bronze in your arms, and stepped aside. \"I was never here,\" she said. Then Bisi scanned it in the van."
+    }
+  },
+  "unlocks": [
+    {
+      "id": "the_iyoba",
+      "name": "The Iyoba",
+      "icon": "👑",
+      "description": "A bronze Queen Mother head from the court of Benin. Taken in 1897. Going home.",
+      "condition": {
+        "stat": "crew",
+        "min": 0
+      }
+    },
+    {
+      "id": "bisi_ghost",
+      "name": "Bisi \"Ghost\" Akande",
+      "icon": "👻",
+      "description": "Forger, hacker, terrible singer. Best in London at all three.",
+      "condition": {
+        "any": [
+          {
+            "stat": "recruited",
+            "equals": 1
+          },
+          {
+            "stat": "recruited",
+            "equals": 3
+          }
+        ]
+      }
+    },
+    {
+      "id": "marcus_debt",
+      "name": "Marcus's Debt",
+      "icon": "🎲",
+      "description": "Forty thousand pounds, owed to a man who works for the buyer.",
+      "condition": {
+        "stat": "marcusFate",
+        "min": 1
+      }
+    },
+    {
+      "id": "efe_husband",
+      "name": "Auntie Efe's Husband",
+      "icon": "🕯️",
+      "description": "Arrested in 1994 trying to stop a sale. The same bronze.",
+      "condition": {
+        "stat": "efeSecret",
+        "equals": 1
+      }
+    },
+    {
+      "id": "the_replica",
+      "name": "The Replica",
+      "icon": "🔥",
+      "description": "Cast by your own hands, the way your grandfather taught you.",
+      "condition": {
+        "stat": "lostWax",
+        "equals": 1
+      }
+    }
+  ],
+  "scenes": {
+    "bj_title": {
+      "id": "bj_title",
+      "background": "cover",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "CHAPTER 1",
+          "effect": "fade"
+        },
+        {
+          "id": "b2",
+          "type": "narration",
+          "text": "SEVENTY-TWO HOURS"
+        }
+      ],
+      "nextSceneId": "bj_intro"
+    },
+    "bj_intro": {
+      "id": "bj_intro",
+      "background": "auction_basement",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "London. Tuesday. Rain on the pavement grates above your head."
+        },
+        {
+          "id": "b2",
+          "type": "narration",
+          "text": "The basement of Harrowgate & Finch, Mayfair. White walls, cold light, and five centuries of other people's treasures waiting to be cleaned and sold."
+        },
+        {
+          "id": "b3",
+          "type": "narration",
+          "text": "You are Osaro Igbinedion, senior conservator. You have soft brushes, steady hands, and a rule: you don't get attached to anything that comes down here."
+        },
+        {
+          "id": "b4",
+          "type": "narration",
+          "text": "At 10:15 a.m., a crate arrives from the private collection of Sir Julian Ashcombe. \"Private sale, Friday. Catalogue photography by Wednesday.\""
+        },
+        {
+          "id": "b5",
+          "type": "narration",
+          "text": "You lift the lid."
+        },
+        {
+          "id": "b6",
+          "type": "narration",
+          "text": "A bronze head. A woman. A tall beaded crown shaped like a parrot's beak, rows of coral beads up to her chin, two small bars carved above her eyes.",
+          "effect": "pulse",
+          "background": "bronze_closeup"
+        },
+        {
+          "id": "b7",
+          "type": "narration",
+          "text": "An iyoba. A Queen Mother of Benin.",
+          "background": "bronze_closeup"
+        },
+        {
+          "id": "b8",
+          "type": "narration",
+          "text": "Your great-grandmother used to describe one exactly like this. The marks above the eyes. The chip on the left side of the crown, from the day the soldiers came in 1897 and her own grandmother watched them carry it away.",
+          "background": "bronze_closeup"
+        },
+        {
+          "id": "b9",
+          "type": "narration",
+          "text": "There is a chip on the left side of the crown.",
+          "effect": "flash",
+          "background": "bronze_closeup"
+        }
+      ],
+      "choices": [
+        {
+          "id": "photograph",
+          "text": "Photograph the catalogue page and the provenance file with your phone.",
+          "nextSceneId": "bj_lawyer",
+          "effects": {
+            "planQuality": 1,
+            "risk": 1
+          }
+        },
+        {
+          "id": "memorize",
+          "text": "Memorise everything. Leave no trace.",
+          "nextSceneId": "bj_lawyer",
+          "effects": {
+            "cover": 1
+          }
+        }
+      ]
+    },
+    "bj_lawyer": {
+      "id": "bj_lawyer",
+      "background": "london_rain_street",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "Lunch break. Rain. You stand under the awning of a closed bookshop and call a lawyer in Benin City who handles restitution cases."
+        },
+        {
+          "id": "b2",
+          "type": "narration",
+          "text": "\"Seventy-two hours? Osaro, a private sale is not a museum. There is no public pressure. A court injunction in the UK, if we are lucky, is eighteen months.\""
+        },
+        {
+          "id": "b3",
+          "type": "narration",
+          "text": "\"By then it'll be in a vault in Geneva. Or Dubai. Or a living room in Connecticut.\""
+        },
+        {
+          "id": "b4",
+          "type": "narration",
+          "text": "You hang up. You stand there long enough for the rain to soak through your coat."
+        },
+        {
+          "id": "b5",
+          "type": "narration",
+          "text": "There is a number in your phone you promised yourself you would never call again."
+        },
+        {
+          "id": "b6",
+          "type": "dialogue",
+          "speakerId": "osaro",
+          "expression": "normal",
+          "text": "Eighteen months. Fine."
+        },
+        {
+          "id": "b7",
+          "type": "dialogue",
+          "speakerId": "osaro",
+          "expression": "angry",
+          "text": "Not fine."
+        }
+      ],
+      "choices": [
+        {
+          "id": "call_bisi",
+          "text": "Call Bisi. If anyone can copy a bronze in three days, it's Ghost.",
+          "nextSceneId": "bj_efe",
+          "set": {
+            "recruited": 1
+          },
+          "effects": {
+            "crew": 1
+          }
+        },
+        {
+          "id": "call_marcus",
+          "text": "Call Marcus. He designed half the security in Mayfair.",
+          "nextSceneId": "bj_efe",
+          "set": {
+            "recruited": 2
+          },
+          "effects": {
+            "planQuality": 1
+          }
+        },
+        {
+          "id": "call_all",
+          "text": "Call them both. Then call Auntie Efe. Go big or go home.",
+          "nextSceneId": "bj_efe",
+          "premium": true,
+          "gemCost": 15,
+          "set": {
+            "recruited": 3
+          },
+          "effects": {
+            "crew": 2,
+            "planQuality": 2
+          }
+        }
+      ]
+    },
+    "bj_efe": {
+      "id": "bj_efe",
+      "background": "efe_kitchen",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "Auntie Efe's restaurant in Peckham, after closing. The kitchen smells of pepper soup and bleach."
+        },
+        {
+          "id": "b2",
+          "type": "narration",
+          "text": "She listens to the whole thing without interrupting, stirring a pot that doesn't need stirring."
+        },
+        {
+          "id": "b3",
+          "type": "dialogue",
+          "speakerId": "efe",
+          "expression": "normal",
+          "text": "Sir Julian Ashcombe. I know that name. Everybody in this community over fifty knows that name."
+        },
+        {
+          "id": "b4",
+          "type": "dialogue",
+          "speakerId": "efe",
+          "expression": "sad",
+          "text": "His grandfather was on the expedition. Captain Ashcombe. He sent home two crates. Ivory and bronze."
+        },
+        {
+          "id": "b5",
+          "type": "dialogue",
+          "speakerId": "efe",
+          "expression": "normal",
+          "text": "Listen to me, Osaro. If you take it, you cannot sell it. You cannot keep it. You cannot even put it on your mantelpiece to look at for one night."
+        },
+        {
+          "id": "b6",
+          "type": "dialogue",
+          "speakerId": "efe",
+          "expression": "normal",
+          "text": "It goes home. To Benin. To the palace. Or you leave it where it is. Promise me."
+        }
+      ],
+      "choices": [
+        {
+          "id": "promise",
+          "text": "\"I promise, Auntie. It goes home.\"",
+          "nextSceneId": "bj_crew",
+          "effects": {
+            "crew": 1
+          }
+        },
+        {
+          "id": "ask_secret",
+          "text": "\"You're not telling me something, Auntie.\"",
+          "nextSceneId": "bj_efe_secret",
+          "effects": {
+            "planQuality": 1
+          },
+          "set": {
+            "efeSecret": 1
+          }
+        }
+      ]
+    },
+    "bj_efe_secret": {
+      "id": "bj_efe_secret",
+      "background": "efe_kitchen",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "She stops stirring."
+        },
+        {
+          "id": "b2",
+          "type": "dialogue",
+          "speakerId": "efe",
+          "expression": "sad",
+          "text": "In 1994, that same head was offered at an auction in Bond Street. My husband, God rest him, stood up in the room and said it was stolen."
+        },
+        {
+          "id": "b3",
+          "type": "dialogue",
+          "speakerId": "efe",
+          "expression": "sad",
+          "text": "They took him out by the arms. Then the police came to our flat. \"Harassment.\" \"Public order.\" He was never the same after."
+        },
+        {
+          "id": "b4",
+          "type": "dialogue",
+          "speakerId": "efe",
+          "expression": "normal",
+          "text": "The sale was cancelled. Ashcombe kept it. Thirty years."
+        },
+        {
+          "id": "b5",
+          "type": "dialogue",
+          "speakerId": "efe",
+          "expression": "angry",
+          "text": "So, yes. I will help you. And I will cook for your crew. And if you are caught, I have never seen you in my life."
+        }
+      ],
+      "nextSceneId": "bj_crew"
+    },
+    "bj_crew": {
+      "id": "bj_crew",
+      "background": "crew_warehouse",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "Wednesday morning. A rented unit in a Bermondsey railway arch, a train thundering overhead every four minutes."
+        },
+        {
+          "id": "b2",
+          "type": "dialogue",
+          "speakerId": "bisi",
+          "expression": "happy",
+          "text": "Osaro! You only call me when you need a crime. I'm flattered. Is it a crime?",
+          "variants": [
+            {
+              "condition": {
+                "stat": "recruited",
+                "equals": 2
+              },
+              "text": "Osaro. Marcus told me you didn't call me first. I'm deeply hurt. Is it a crime?"
+            }
+          ]
+        },
+        {
+          "id": "b3",
+          "type": "dialogue",
+          "speakerId": "marcus",
+          "expression": "normal",
+          "text": "It's a crime, Bisi. Good morning, Osaro. You look like you haven't slept.",
+          "variants": [
+            {
+              "condition": {
+                "stat": "recruited",
+                "equals": 1
+              },
+              "text": "Bisi said you didn't call me. And yet here I am, because I can't resist a bad idea. Morning, Osaro."
+            }
+          ]
+        },
+        {
+          "id": "b4",
+          "type": "narration",
+          "text": "On the table: Marcus's hand-drawn floor plans of Ashcombe's Belgravia house. Bisi's laptop. Auntie Efe's jollof in four foil trays."
+        },
+        {
+          "id": "b5",
+          "type": "dialogue",
+          "speakerId": "marcus",
+          "expression": "normal",
+          "text": "Three ways in. Thursday night, Ashcombe throws a preview party for the buyer. Friday morning, an armoured van takes the head to the buyer's plane. Or there's a Victorian storm sewer under his garden that nobody's mapped since 1950."
+        },
+        {
+          "id": "b6",
+          "type": "dialogue",
+          "speakerId": "bisi",
+          "expression": "happy",
+          "text": "I vote sewer. Purely because I want to see Marcus in waders."
+        }
+      ],
+      "choices": [
+        {
+          "id": "plan_gala",
+          "text": "The gala. Walk in through the front door, in disguise, and swap it under their noses.",
+          "nextSceneId": "bj_replica",
+          "set": {
+            "plan": 1
+          },
+          "effects": {
+            "planQuality": 1
+          }
+        },
+        {
+          "id": "plan_van",
+          "text": "The van. Intercept the armoured transport on the M25.",
+          "nextSceneId": "bj_replica",
+          "set": {
+            "plan": 2
+          },
+          "effects": {
+            "risk": 2
+          }
+        },
+        {
+          "id": "plan_sewer",
+          "text": "The sewer. Come up under the vault while the house is asleep.",
+          "nextSceneId": "bj_replica",
+          "set": {
+            "plan": 3
+          },
+          "effects": {
+            "planQuality": 1,
+            "risk": 1
+          }
+        }
+      ]
+    },
+    "bj_replica": {
+      "id": "bj_replica",
+      "background": "replica_workshop",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "Every plan needs the same thing: a perfect copy, so nobody notices the real one is gone until it's already over the sea."
+        },
+        {
+          "id": "b2",
+          "type": "narration",
+          "text": "Bisi builds a 3D model from your memory and your photos.",
+          "variants": [
+            {
+              "condition": {
+                "stat": "cover",
+                "min": 1
+              },
+              "text": "Bisi builds a 3D model from your sketches. \"You memorised the beads? All of them? You're a freak, Osaro. I love it.\""
+            }
+          ]
+        },
+        {
+          "id": "b3",
+          "type": "narration",
+          "text": "The printed resin core looks right. It doesn't feel right. A bronze is heavy and alive. Resin is heavy and dead."
+        },
+        {
+          "id": "b4",
+          "type": "dialogue",
+          "speakerId": "bisi",
+          "expression": "normal",
+          "text": "It's ninety per cent there. Nobody's going to pick it up and weigh it, babe."
+        },
+        {
+          "id": "b5",
+          "type": "dialogue",
+          "speakerId": "osaro",
+          "expression": "normal",
+          "text": "Voss will. That woman weighs her shopping."
+        }
+      ],
+      "choices": [
+        {
+          "id": "all_night",
+          "text": "Work all night on the patina. Every bead. Every pit.",
+          "nextSceneId": "bj_ashcombe",
+          "effects": {
+            "planQuality": 2
+          }
+        },
+        {
+          "id": "good_enough",
+          "text": "Good enough. Sleep matters too, and time is short.",
+          "nextSceneId": "bj_ashcombe",
+          "effects": {
+            "risk": 1
+          }
+        },
+        {
+          "id": "lost_wax",
+          "text": "Cast it in real bronze, the lost-wax way your grandfather taught you in Igun Street.",
+          "nextSceneId": "bj_lost_wax",
+          "premium": true,
+          "gemCost": 12,
+          "effects": {
+            "planQuality": 3
+          },
+          "set": {
+            "lostWax": 1
+          }
+        }
+      ]
+    },
+    "bj_lost_wax": {
+      "id": "bj_lost_wax",
+      "background": "replica_workshop",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "Marcus finds you a small foundry in Deptford that asks no questions for cash."
+        },
+        {
+          "id": "b2",
+          "type": "narration",
+          "text": "You shape the wax with your own hands, the way your grandfather showed you on Igun Street when you were eight, swatting your fingers when you rushed."
+        },
+        {
+          "id": "b3",
+          "type": "narration",
+          "text": "You pack it in clay. You pour the bronze. The wax melts and runs out, and leaves the shape behind.",
+          "effect": "flash"
+        },
+        {
+          "id": "b4",
+          "type": "narration",
+          "text": "When you break the mould at 4 a.m., Bisi actually goes quiet."
+        },
+        {
+          "id": "b5",
+          "type": "dialogue",
+          "speakerId": "bisi",
+          "expression": "shocked",
+          "text": "Osaro. I can't tell which one is which in the photos. I made the photos."
+        }
+      ],
+      "nextSceneId": "bj_ashcombe"
+    },
+    "bj_ashcombe": {
+      "id": "bj_ashcombe",
+      "background": "auction_basement",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "Wednesday afternoon. You are photographing the iyoba for the catalogue when the basement door opens and the air changes."
+        },
+        {
+          "id": "b2",
+          "type": "narration",
+          "text": "Sir Julian Ashcombe. Silver hair, a cashmere scarf, and the confidence of a man whose family has never once been asked to give anything back."
+        },
+        {
+          "id": "b3",
+          "type": "dialogue",
+          "speakerId": "ashcombe",
+          "expression": "happy",
+          "text": "Ah, the conservator. Do be careful with her. She has been in my family for a hundred and twenty-seven years."
+        },
+        {
+          "id": "b4",
+          "type": "dialogue",
+          "speakerId": "ashcombe",
+          "expression": "happy",
+          "text": "People say these things should \"go home\". Nonsense. My grandfather saved her from a burning city. She would be dust if not for us. We are her guardians."
+        },
+        {
+          "id": "b5",
+          "type": "narration",
+          "text": "He rests one hand on the crate, like a man patting a horse."
+        },
+        {
+          "id": "b6",
+          "type": "dialogue",
+          "speakerId": "ashcombe",
+          "expression": "normal",
+          "text": "You're from Nigeria, I believe? You must find this terribly exciting. A little piece of your heritage."
+        }
+      ],
+      "choices": [
+        {
+          "id": "bite_tongue",
+          "text": "Smile. \"She's extraordinary, Sir Julian.\" Say nothing else.",
+          "nextSceneId": "bj_voss",
+          "effects": {
+            "cover": 1
+          }
+        },
+        {
+          "id": "correct_him",
+          "text": "\"The city burned because the soldiers set it on fire, sir. She didn't need saving from them.\"",
+          "nextSceneId": "bj_voss",
+          "effects": {
+            "cover": -1,
+            "crew": 1
+          }
+        },
+        {
+          "id": "ask_buyer_ashcombe",
+          "text": "Ask, lightly: \"Is the new guardian someone who will let people see her?\"",
+          "nextSceneId": "bj_voss",
+          "effects": {
+            "planQuality": 1
+          }
+        }
+      ]
+    },
+    "bj_voss": {
+      "id": "bj_voss",
+      "background": "auction_basement",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "Thursday, 9 a.m. You are back in the basement, because missing work today would be the most suspicious thing you could do."
+        },
+        {
+          "id": "b2",
+          "type": "narration",
+          "text": "Clara Voss comes down the stairs without a sound. Grey coat. Grey eyes. She walks straight to the crate."
+        },
+        {
+          "id": "b3",
+          "type": "dialogue",
+          "speakerId": "voss",
+          "expression": "normal",
+          "text": "Ms. Igbinedion. Sir Julian asked me to confirm the condition report before tonight."
+        },
+        {
+          "id": "b4",
+          "type": "dialogue",
+          "speakerId": "voss",
+          "expression": "normal",
+          "text": "You have bronze residue under your fingernails. That's interesting. This piece hasn't needed cleaning."
+        },
+        {
+          "id": "b5",
+          "type": "narration",
+          "text": "Your hands are in your lap. You don't move them. You can feel her looking at them anyway."
+        }
+      ],
+      "choices": [
+        {
+          "id": "client_piece",
+          "text": "\"I've been restoring a client's Victorian doorknocker. Very dull.\"",
+          "nextSceneId": "bj_marcus",
+          "effects": {
+            "cover": 1
+          }
+        },
+        {
+          "id": "charm_voss",
+          "text": "Smile. \"You notice everything. Do you ever get a day off?\"",
+          "nextSceneId": "bj_marcus",
+          "effects": {
+            "cover": 1,
+            "risk": 1
+          }
+        },
+        {
+          "id": "ask_buyer",
+          "text": "\"Who is the buyer, Ms. Voss? He's paying a lot for a piece with this history.\"",
+          "nextSceneId": "bj_marcus",
+          "effects": {
+            "planQuality": 1,
+            "cover": -1
+          },
+          "set": {
+            "knowsBuyer": 1
+          },
+          "statRequirement": {
+            "stat": "planQuality",
+            "minValue": 3
+          }
+        }
+      ]
+    },
+    "bj_marcus": {
+      "id": "bj_marcus",
+      "background": "crew_warehouse",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "Thursday afternoon. Back at the railway arch. Marcus is quiet in a way that makes Bisi stop singing.",
+          "variants": [
+            {
+              "condition": {
+                "stat": "knowsBuyer",
+                "equals": 1
+              },
+              "text": "Thursday afternoon. Voss told you more than she meant to: the buyer is a Swiss holding company owned by a man called Rennick. When you say the name at the railway arch, Marcus goes white."
+            }
+          ]
+        },
+        {
+          "id": "b2",
+          "type": "dialogue",
+          "speakerId": "marcus",
+          "expression": "sad",
+          "text": "I need to tell you something before tonight."
+        },
+        {
+          "id": "b3",
+          "type": "dialogue",
+          "speakerId": "marcus",
+          "expression": "sad",
+          "text": "I owe forty thousand pounds. Cards. A man called Rennick bought my debt last year. Rennick works for the buyer."
+        },
+        {
+          "id": "b4",
+          "type": "dialogue",
+          "speakerId": "marcus",
+          "expression": "normal",
+          "text": "I didn't know until yesterday. I swear. But if he finds out I'm on this job, he'll use me. And if this goes wrong, he'll say I set it up."
+        },
+        {
+          "id": "b5",
+          "type": "dialogue",
+          "speakerId": "bisi",
+          "expression": "angry",
+          "text": "Marcus. Mate. You absolute tragedy."
+        }
+      ],
+      "choices": [
+        {
+          "id": "keep_marcus",
+          "text": "\"You're on the crew. We go in together.\"",
+          "nextSceneId": "bj_go",
+          "effects": {
+            "crew": 2
+          },
+          "set": {
+            "marcusFate": 1
+          }
+        },
+        {
+          "id": "cut_marcus",
+          "text": "\"I'm sorry. You're out. We can't risk it.\"",
+          "nextSceneId": "bj_go",
+          "effects": {
+            "crew": -1,
+            "risk": -1
+          },
+          "set": {
+            "marcusFate": 2
+          }
+        },
+        {
+          "id": "pay_debt",
+          "text": "Empty your savings. Pay his debt tonight, before the job.",
+          "nextSceneId": "bj_go",
+          "premium": true,
+          "gemCost": 15,
+          "effects": {
+            "crew": 3,
+            "risk": -1
+          },
+          "set": {
+            "marcusFate": 3
+          }
+        }
+      ]
+    },
+    "bj_go": {
+      "id": "bj_go",
+      "background": "crew_warehouse",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "Thursday, 7 p.m. Auntie Efe brings pepper soup and says a prayer over all of you, including Bisi, who pretends not to cry."
+        },
+        {
+          "id": "b2",
+          "type": "narration",
+          "text": "Marcus is gone. His drawings are still on the table.",
+          "condition": {
+            "stat": "marcusFate",
+            "equals": 2
+          }
+        },
+        {
+          "id": "b3",
+          "type": "dialogue",
+          "speakerId": "efe",
+          "expression": "normal",
+          "text": "Bring her home. And bring yourselves home. In that order is fine."
+        },
+        {
+          "id": "b4",
+          "type": "narration",
+          "text": "Bisi zips her jacket. \"Right. Let's go and commit some restitution.\""
+        }
+      ],
+      "branches": [
+        {
+          "condition": {
+            "stat": "plan",
+            "equals": 2
+          },
+          "nextSceneId": "bj_van"
+        },
+        {
+          "condition": {
+            "stat": "plan",
+            "equals": 3
+          },
+          "nextSceneId": "bj_sewer"
+        }
+      ],
+      "nextSceneId": "bj_gala"
+    },
+    "bj_gala": {
+      "id": "bj_gala",
+      "background": "gala_ballroom",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "Ashcombe's house, Belgravia. Chandeliers, string quartet, a hundred people who have never once wondered where their antiques came from."
+        },
+        {
+          "id": "b2",
+          "type": "narration",
+          "text": "You are in a white caterer's jacket from Auntie Efe's cousin's company, carrying a tray of canapés with a Queen Mother hidden in the trolley underneath."
+        },
+        {
+          "id": "b3",
+          "type": "dialogue",
+          "speakerId": "ashcombe",
+          "expression": "happy",
+          "text": "My grandfather saved this extraordinary object from a city in flames. Tonight, it passes to a new guardian."
+        },
+        {
+          "id": "b4",
+          "type": "narration",
+          "text": "Polite applause. Your hand tightens on the tray until the glasses rattle."
+        }
+      ],
+      "choices": [
+        {
+          "id": "fire_alarm",
+          "text": "Signal Bisi to trip the fire alarm.",
+          "nextSceneId": "bj_swap",
+          "effects": {
+            "risk": 1
+          }
+        },
+        {
+          "id": "wait_speech",
+          "text": "Wait. When the speech ends, everyone goes to the terrace for the fireworks.",
+          "nextSceneId": "bj_swap",
+          "effects": {
+            "planQuality": 1
+          }
+        },
+        {
+          "id": "ashcombe_tour",
+          "text": "Ask Sir Julian, in your best posh accent, to show you the piece himself.",
+          "nextSceneId": "bj_swap",
+          "premium": true,
+          "gemCost": 10,
+          "effects": {
+            "planQuality": 2,
+            "cover": 1
+          }
+        }
+      ]
+    },
+    "bj_van": {
+      "id": "bj_van",
+      "background": "m25_night_van",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "Friday, 5:40 a.m. The M25, junction 14, the airport exit. Rain, sodium lights, and an armoured van with two guards who are on their third coffee."
+        },
+        {
+          "id": "b2",
+          "type": "narration",
+          "text": "Bisi has hacked the overhead signs. LANE CLOSED. DIVERSION. The van follows them off the motorway onto a service road you rented for the night."
+        },
+        {
+          "id": "b3",
+          "type": "narration",
+          "text": "Marcus, in a high-vis jacket, waves it to a stop.",
+          "condition": {
+            "any": [
+              {
+                "stat": "marcusFate",
+                "equals": 1
+              },
+              {
+                "stat": "marcusFate",
+                "equals": 3
+              }
+            ]
+          }
+        }
+      ],
+      "choices": [
+        {
+          "id": "roadworks",
+          "text": "Keep up the roadworks act. Swap it during the \"safety inspection.\"",
+          "nextSceneId": "bj_swap",
+          "effects": {
+            "risk": 1
+          }
+        },
+        {
+          "id": "fuel_stop",
+          "text": "Let them go. Bisi's drone has already disabled the van's fuel gauge. They'll stop at Heston services.",
+          "nextSceneId": "bj_swap",
+          "effects": {
+            "planQuality": 1
+          }
+        }
+      ]
+    },
+    "bj_sewer": {
+      "id": "bj_sewer",
+      "background": "victorian_sewer",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "Thursday, 11:50 p.m. A Victorian storm sewer under Chelsea. Brick tunnels, beautiful and horrible, water to your knees and rising."
+        },
+        {
+          "id": "b2",
+          "type": "dialogue",
+          "speakerId": "bisi",
+          "expression": "normal",
+          "text": "(over the radio) Rain upstream. You have about twenty minutes before that tunnel is full. No pressure, babe."
+        },
+        {
+          "id": "b3",
+          "type": "narration",
+          "text": "Above you, through the iron grate: the floor of Ashcombe's vault."
+        }
+      ],
+      "choices": [
+        {
+          "id": "push_on",
+          "text": "Push on. Cut the grate now.",
+          "nextSceneId": "bj_swap",
+          "effects": {
+            "risk": 1
+          }
+        },
+        {
+          "id": "wait_signal",
+          "text": "Wait for the signal that the vault camera loop is running.",
+          "nextSceneId": "bj_swap",
+          "effects": {
+            "planQuality": 1
+          }
+        }
+      ]
+    },
+    "bj_swap": {
+      "id": "bj_swap",
+      "background": "ashcombe_vault",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "The vault. Glass case, a single spotlight, and her.",
+          "variants": [
+            {
+              "condition": {
+                "stat": "plan",
+                "equals": 2
+              },
+              "text": "The back of the armoured van. Foam padding, a single torch, and her."
+            }
+          ]
+        },
+        {
+          "id": "b2",
+          "type": "narration",
+          "text": "You lift the real iyoba out of her case. She is heavier than you expected. She is warm from the light."
+        },
+        {
+          "id": "b3",
+          "type": "narration",
+          "text": "You put your replica in her place. Your hands don't shake. They should be shaking.",
+          "variants": [
+            {
+              "condition": {
+                "stat": "lostWax",
+                "equals": 1
+              },
+              "text": "You put your replica in her place. Your grandfather's method, your hands. For one second you aren't sure which one you're holding."
+            }
+          ]
+        },
+        {
+          "id": "b4",
+          "type": "narration",
+          "text": "The door opens behind you.",
+          "effect": "shake"
+        },
+        {
+          "id": "b5",
+          "type": "dialogue",
+          "speakerId": "voss",
+          "expression": "normal",
+          "text": "Ms. Igbinedion. I did wonder."
+        },
+        {
+          "id": "b6",
+          "type": "narration",
+          "text": "Clara Voss. No gun. No radio raised. Just watching."
+        }
+      ],
+      "choices": [
+        {
+          "id": "walk_out",
+          "text": "Walk past her, calm. \"Good evening, Ms. Voss.\" Like you belong here.",
+          "nextSceneId": "bj_end_clean",
+          "condition": {
+            "stat": "cover",
+            "min": 2
+          }
+        },
+        {
+          "id": "run",
+          "text": "Run.",
+          "nextSceneId": "bj_end_chase"
+        },
+        {
+          "id": "hand_card",
+          "text": "Hand her a card: \"Your boss is selling stolen goods to a criminal. Want to be on the right side of this?\"",
+          "nextSceneId": "bj_end_turn",
+          "condition": {
+            "any": [
+              {
+                "stat": "knowsBuyer",
+                "equals": 1
+              },
+              {
+                "stat": "crew",
+                "min": 4
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "bj_end_clean": {
+      "id": "bj_end_clean",
+      "background": "getaway_van_night",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "You walk past her. She doesn't stop you. You don't know why. You don't look back to find out."
+        },
+        {
+          "id": "b2",
+          "type": "narration",
+          "text": "In the van, Bisi throws her arms around you, and then around the crate, and then around Marcus, who allows it.",
+          "variants": [
+            {
+              "condition": {
+                "stat": "marcusFate",
+                "equals": 2
+              },
+              "text": "In the van, Bisi throws her arms around you, and then around the crate. \"Marcus is going to be so jealous he missed this,\" she says, and neither of you laughs."
+            }
+          ]
+        },
+        {
+          "id": "b3",
+          "type": "dialogue",
+          "speakerId": "bisi",
+          "expression": "happy",
+          "text": "Okay, okay, okay. Just for the record. Let me scan her. For the insurance we don't have."
+        },
+        {
+          "id": "b4",
+          "type": "narration",
+          "text": "The scanner beeps. Bisi frowns. She scans again.",
+          "effect": "pulse"
+        },
+        {
+          "id": "b5",
+          "type": "dialogue",
+          "speakerId": "bisi",
+          "expression": "shocked",
+          "text": "Osaro. The metal is wrong. This alloy is modern. Post-1950."
+        },
+        {
+          "id": "b6",
+          "type": "dialogue",
+          "speakerId": "osaro",
+          "expression": "shocked",
+          "text": "That's impossible. I've held her. I know her."
+        },
+        {
+          "id": "b7",
+          "type": "dialogue",
+          "speakerId": "bisi",
+          "expression": "sad",
+          "text": "You've held a copy, babe. Someone got here first. Thirty years ago."
+        }
+      ],
+      "isEnding": true,
+      "endingId": "clean-getaway"
+    },
+    "bj_end_chase": {
+      "id": "bj_end_chase",
+      "background": "getaway_van_night",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "You run. Through the service corridor, through a kitchen full of shouting chefs, over a garden wall that takes the skin off both your knees."
+        },
+        {
+          "id": "b2",
+          "type": "narration",
+          "text": "Bisi skids the van around the corner at exactly the right second and you fall into the back holding a Queen Mother like a newborn."
+        },
+        {
+          "id": "b3",
+          "type": "dialogue",
+          "speakerId": "bisi",
+          "expression": "happy",
+          "text": "Go, go, go! I love you! Never do that again!"
+        },
+        {
+          "id": "b4",
+          "type": "narration",
+          "text": "Twenty minutes later, parked under a railway bridge in Vauxhall, she scans the bronze. She frowns. She scans again.",
+          "effect": "pulse"
+        },
+        {
+          "id": "b5",
+          "type": "dialogue",
+          "speakerId": "bisi",
+          "expression": "shocked",
+          "text": "Osaro. This alloy is modern. Post-1950. This is a copy."
+        },
+        {
+          "id": "b6",
+          "type": "dialogue",
+          "speakerId": "osaro",
+          "expression": "shocked",
+          "text": "Then where is she?"
+        },
+        {
+          "id": "b7",
+          "type": "dialogue",
+          "speakerId": "bisi",
+          "expression": "sad",
+          "text": "Someone got here first. Thirty years ago."
+        }
+      ],
+      "isEnding": true,
+      "endingId": "the-chase"
+    },
+    "bj_end_turn": {
+      "id": "bj_end_turn",
+      "background": "getaway_van_night",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "Voss reads the card. She reads it again. Then she looks at the bronze in your arms for a long, long moment."
+        },
+        {
+          "id": "b2",
+          "type": "dialogue",
+          "speakerId": "voss",
+          "expression": "normal",
+          "text": "I was a police officer for nineteen years, Ms. Igbinedion. I know what a stolen thing looks like."
+        },
+        {
+          "id": "b3",
+          "type": "dialogue",
+          "speakerId": "voss",
+          "expression": "sad",
+          "text": "I was never here."
+        },
+        {
+          "id": "b4",
+          "type": "narration",
+          "text": "In the van, Bisi scans the bronze for the record. The scanner beeps wrong. She scans it again.",
+          "effect": "pulse"
+        },
+        {
+          "id": "b5",
+          "type": "dialogue",
+          "speakerId": "bisi",
+          "expression": "shocked",
+          "text": "Osaro. It's modern. Post-1950. It's a copy."
+        },
+        {
+          "id": "b6",
+          "type": "narration",
+          "text": "Your phone buzzes. A text from an unknown number."
+        },
+        {
+          "id": "b7",
+          "type": "narration",
+          "text": "\"Check your replica's twin. Rennick has had the real one since 1994. — C.V.\"",
+          "effect": "glitch"
+        }
+      ],
+      "isEnding": true,
+      "endingId": "inside-woman"
+    }
+  }
+}

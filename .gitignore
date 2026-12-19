@@ -48,3 +48,9 @@ out/
 # Ruby / Bundler
 vendor/bundle/
 .bundle/
+
+# Store credentials for purchase verification (never commit)
+backend/certs/google/
+*.p8
+service-account*.json
+backend/.env

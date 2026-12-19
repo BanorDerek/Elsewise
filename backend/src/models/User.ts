@@ -1,12 +1,13 @@
 // src/models/User.ts
 import { query } from '../config/database';
 import bcrypt from 'bcryptjs';
-import { v4 as uuidv4 } from 'uuid';
+import { randomUUID } from 'crypto';
 
 export interface User {
   id: string;
-  email: string;
-  password_hash: string;
+  email: string | null;
+  password_hash: string | null;
+  device_id?: string | null;
   username: string;
   gems: number;
   total_gems_earned: number;
@@ -27,7 +28,7 @@ export interface CreateUserInput {
 export class UserModel {
   static async create(input: CreateUserInput): Promise<User> {
     const { email, password, username } = input;
-    const id = uuidv4();
+    const id = randomUUID();
     const password_hash = await bcrypt.hash(password, 10);
     const displayName = username || email.split('@')[0];
 
@@ -38,6 +39,20 @@ export class UserModel {
       [id, email, password_hash, displayName, 100, 100]
     );
 
+    return result.rows[0];
+  }
+
+  /** Anonymous account tied to one install of the app. */
+  static async findOrCreateByDevice(deviceId: string): Promise<User> {
+    const existing = await query('SELECT * FROM users WHERE device_id = $1 AND is_active = true', [deviceId]);
+    if (existing.rows[0]) return existing.rows[0];
+    const result = await query(
+      `INSERT INTO users (id, device_id, gems, total_gems_earned)
+       VALUES ($1, $2, 100, 100)
+       ON CONFLICT (device_id) DO UPDATE SET last_active_at = NOW()
+       RETURNING *`,
+      [randomUUID(), deviceId],
+    );
     return result.rows[0];
   }
 
@@ -87,6 +102,7 @@ export class UserModel {
   }
 
   static async comparePassword(user: User, password: string): Promise<boolean> {
+    if (!user.password_hash) return false; // device-only account
     return bcrypt.compare(password, user.password_hash);
   }
 

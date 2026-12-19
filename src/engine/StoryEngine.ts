@@ -1,145 +1,162 @@
 // src/engine/StoryEngine.ts
+//
+// Plays any Story. It knows nothing about a particular story, gems or the
+// network: the screen decides whether a premium choice has been paid for and
+// tells the engine with `choose(id, { paid: true })`. Saving goes through an
+// injected storage adapter so the engine can be unit-tested without a device.
 
-import AsyncStorage from '@react-native-async-storage/async-storage';
-import { 
-  Story, 
-  Scene, 
-  Beat, 
-  Choice, 
-  SaveState, 
-  Stats, 
-  Condition, 
-  CharacterDef, 
-  ChoicePoint, 
-  EndingSummary, 
-  CharacterUnlock,
+import {
+  Beat,
+  CharacterDef,
+  Choice,
+  ChoicePoint,
+  ChoiceRecord,
+  EndingSummary,
   GemChoiceTransaction,
+  SaveState,
+  Scene,
+  Stats,
+  Story,
+  UnlockDef,
 } from './types';
-import UserDataService from '../services/UserDataService';
+import { conditionPasses, resolveText } from './conditions';
 
-const SAVE_KEY_PREFIX = 'story-save:';
+export interface SaveStorage {
+  getItem(key: string): Promise<string | null>;
+  setItem(key: string, value: string): Promise<void>;
+  removeItem(key: string): Promise<void>;
+}
 
-// UPDATED: Supports equals, min, and max
-function conditionPasses(condition: Condition | undefined, stats: Stats): boolean {
-  if (!condition) return true;
-  
-  const value = stats[condition.stat] ?? 0;
-  
-  // Check equals first (new)
-  if (condition.equals !== undefined) {
-    return value === condition.equals;
+export const SAVE_KEY_PREFIX = 'story-save:';
+
+export class PremiumChoiceNotPaidError extends Error {
+  constructor(public readonly choice: Choice) {
+    super(`Choice "${choice.id}" costs ${choice.gemCost} gems and was not paid for`);
+    this.name = 'PremiumChoiceNotPaidError';
   }
-  
-  // Then check min/max
-  if (condition.min !== undefined && value < condition.min) return false;
-  if (condition.max !== undefined && value > condition.max) return false;
-  
-  return true;
+}
+
+export function initialStatsFor(story: Story): Stats {
+  const stats: Stats = {};
+  for (const def of story.stats) stats[def.id] = def.initial ?? 0;
+  return stats;
+}
+
+export function isGemChoice(choice: Choice): boolean {
+  return choice.premium === true && (choice.gemCost ?? 0) > 0;
+}
+
+export function freshState(story: Story): SaveState {
+  return {
+    version: 3,
+    storyId: story.id,
+    currentSceneId: story.startSceneId,
+    beatIndex: 0,
+    stats: initialStatsFor(story),
+    history: [story.startSceneId],
+    completed: false,
+    choicePoints: [],
+    choicesMade: [],
+    gemChoices: [],
+  };
+}
+
+function isUsableSave(story: Story, saved: Partial<SaveState> | null | undefined): saved is SaveState {
+  return (
+    !!saved &&
+    saved.storyId === story.id &&
+    typeof saved.currentSceneId === 'string' &&
+    !!story.scenes[saved.currentSceneId] &&
+    Array.isArray(saved.history)
+  );
 }
 
 export class StoryEngine {
-  private story: Story;
+  private readonly story: Story;
   private state: SaveState;
+  private readonly storage?: SaveStorage;
   private listeners: Array<() => void> = [];
 
-  constructor(story: Story, savedState?: SaveState) {
+  constructor(story: Story, savedState?: SaveState | null, storage?: SaveStorage) {
     this.story = story;
-    this.state = savedState ?? {
-      storyId: story.id,
-      currentSceneId: story.startSceneId,
-      beatIndex: 0,
-      stats: { ...story.initialStats },
-      history: [story.startSceneId],
-      completed: false,
-      choicePoints: [],
-      choicesMade: [],
-      gemChoices: [],
-    };
-    
-    this.ensureValidBeat();
+    this.storage = storage;
+    if (isUsableSave(story, savedState)) {
+      // Fill in anything older saves lack, and any stats added since.
+      this.state = {
+        ...freshState(story),
+        ...savedState,
+        version: 3,
+        stats: { ...initialStatsFor(story), ...savedState.stats },
+        choicePoints: savedState.choicePoints ?? [],
+        choicesMade: savedState.choicesMade ?? [],
+        gemChoices: savedState.gemChoices ?? [],
+      };
+    } else {
+      this.state = freshState(story);
+    }
+    this.snapToValidBeat();
   }
 
-  subscribe(fn: () => void) {
+  static async load(story: Story, storage?: SaveStorage): Promise<StoryEngine> {
+    if (storage) {
+      try {
+        const raw = await storage.getItem(SAVE_KEY_PREFIX + story.id);
+        if (raw) return new StoryEngine(story, JSON.parse(raw), storage);
+      } catch (e) {
+        console.warn('[StoryEngine] could not load save, starting fresh', e);
+      }
+    }
+    return new StoryEngine(story, null, storage);
+  }
+
+  // ── subscriptions ─────────────────────────────────────────────────────────
+
+  subscribe(fn: () => void): () => void {
     this.listeners.push(fn);
     return () => {
       this.listeners = this.listeners.filter((l) => l !== fn);
     };
   }
-  
-  private notify() {
+
+  private changed() {
+    this.state.updatedAt = new Date().toISOString();
     this.listeners.forEach((fn) => fn());
+    void this.persist();
+  }
+
+  private async persist() {
+    if (!this.storage) return;
+    try {
+      await this.storage.setItem(SAVE_KEY_PREFIX + this.story.id, JSON.stringify(this.state));
+    } catch (e) {
+      console.warn('[StoryEngine] could not save progress', e);
+    }
+  }
+
+  // ── read state ────────────────────────────────────────────────────────────
+
+  getStory(): Story {
+    return this.story;
+  }
+
+  getStoryId(): string {
+    return this.story.id;
+  }
+
+  getState(): Readonly<SaveState> {
+    return this.state;
+  }
+
+  getStats(): Stats {
+    return { ...this.state.stats };
   }
 
   getCurrentScene(): Scene {
     const scene = this.story.scenes[this.state.currentSceneId];
-    if (!scene) throw new Error(`Scene "${this.state.currentSceneId}" not found`);
+    if (!scene) throw new Error(`Scene "${this.state.currentSceneId}" not found in ${this.story.id}`);
     return scene;
   }
 
-  private findNextValidBeatIndex(startIndex: number): number {
-    const scene = this.getCurrentScene();
-    for (let i = startIndex; i < scene.beats.length; i++) {
-      if (conditionPasses(scene.beats[i].condition, this.state.stats)) {
-        return i;
-      }
-    }
-    return -1;
-  }
-
-  private findPreviousValidBeatIndex(startIndex: number): number {
-    const scene = this.getCurrentScene();
-    for (let i = startIndex; i >= 0; i--) {
-      if (conditionPasses(scene.beats[i].condition, this.state.stats)) {
-        return i;
-      }
-    }
-    return -1;
-  }
-
-  private ensureValidBeat() {
-    const scene = this.getCurrentScene();
-    let currentIndex = this.state.beatIndex;
-    
-    if (currentIndex >= scene.beats.length) {
-      currentIndex = scene.beats.length - 1;
-    }
-    if (currentIndex < 0) {
-      currentIndex = 0;
-    }
-    
-    if (currentIndex < scene.beats.length) {
-      const currentBeat = scene.beats[currentIndex];
-      if (!conditionPasses(currentBeat.condition, this.state.stats)) {
-        const nextValid = this.findNextValidBeatIndex(currentIndex + 1);
-        if (nextValid !== -1) {
-          this.state.beatIndex = nextValid;
-        } else {
-          const prevValid = this.findPreviousValidBeatIndex(currentIndex - 1);
-          if (prevValid !== -1) {
-            this.state.beatIndex = prevValid;
-          }
-        }
-      }
-    }
-  }
-
-  getCurrentBeat(): Beat {
-    this.ensureValidBeat();
-    const scene = this.getCurrentScene();
-    const beat = scene.beats[this.state.beatIndex];
-    if (!beat) {
-      const validIndex = this.findNextValidBeatIndex(0);
-      if (validIndex !== -1) {
-        this.state.beatIndex = validIndex;
-        return scene.beats[validIndex];
-      }
-      throw new Error(`No valid beat found in scene "${scene.id}"`);
-    }
-    return beat;
-  }
-
-  // ============ PUBLIC GETTERS ============
-  
   getCurrentSceneId(): string {
     return this.state.currentSceneId;
   }
@@ -148,499 +165,235 @@ export class StoryEngine {
     return this.state.beatIndex;
   }
 
-  getChoicesMade(): { sceneId: string; choiceId: string; choiceText: string }[] {
-    return this.state.choicesMade || [];
+  getCurrentBeat(): Beat {
+    const scene = this.getCurrentScene();
+    const beat = scene.beats[this.state.beatIndex];
+    if (!beat) throw new Error(`No playable beat in scene "${scene.id}"`);
+    return beat;
   }
 
-  getHistory(): string[] {
-    return this.state.history;
+  /** The current beat's text with any variant for the current stats applied. */
+  getCurrentText(): string {
+    const beat = this.getCurrentBeat();
+    return resolveText(beat.text, beat.variants, this.state.stats);
   }
-
-  getGemChoices(): GemChoiceTransaction[] {
-    return this.state.gemChoices || [];
-  }
-
-  getTotalGemsSpent(): number {
-    return (this.state.gemChoices || []).reduce((total, gc) => total + gc.cost, 0);
-  }
-
-  getStoryId(): string {
-    return this.story.id;
-  }
-
-  getCompleted(): boolean {
-    return this.state.completed;
-  }
-
-  getChoicePoints(): ChoicePoint[] {
-    return this.state.choicePoints;
-  }
-
-  // ============ GEM HANDLING METHODS ============
-
-  /**
-   * Check if a choice requires gems and if the user can afford it
-   */
-  canAffordChoice(choice: Choice): boolean {
-    if (!choice.premium || !choice.gemCost) return true;
-    const userData = UserDataService.getUserData();
-    return (userData?.gems ?? 0) >= choice.gemCost;
-  }
-
-  /**
-   * Get the gem cost for a choice
-   */
-  getChoiceGemCost(choice: Choice): number {
-    return choice.gemCost || 0;
-  }
-
-  /**
-   * Check if a choice is a gem choice
-   */
-  isGemChoice(choice: Choice): boolean {
-    return choice.premium === true && (choice.gemCost || 0) > 0;
-  }
-
-  /**
-   * Record a gem choice transaction
-   */
-  private recordGemChoice(choiceId: string, choiceText: string, cost: number, sceneId: string) {
-    if (!this.state.gemChoices) {
-      this.state.gemChoices = [];
-    }
-    this.state.gemChoices.push({
-      choiceId,
-      choiceText,
-      cost,
-      sceneId,
-      timestamp: new Date().toISOString(),
-    });
-  }
-
-  // ============ ENDING SUMMARY METHODS ============
-  
-  getEndingSummary(): EndingSummary | null {
-    if (!this.state.completed) return null;
-    
-    const stats = this.state.stats;
-    const pathName = this.getPathName(stats.pathChoice);
-    const pathDescription = this.getPathDescription(stats.pathChoice, stats.answeredCall);
-    
-    // Get unlocked characters
-    const unlockedCharacters = this.getUnlockedCharacters(stats);
-    
-    // Get choices made
-    const choicesMade = (this.state.choicesMade || []).map(cp => ({
-      sceneId: cp.sceneId,
-      choiceId: cp.choiceId,
-      choiceText: cp.choiceText,
-    }));
-    
-    return {
-      stats: stats,
-      unlockedCharacters: unlockedCharacters,
-      pathName: pathName,
-      pathDescription: pathDescription,
-      choicesMade: choicesMade,
-    };
-  }
-
-  private getPathName(pathChoice: number): string {
-    switch (pathChoice) {
-      case 1: return "The Awakening Path";
-      case 2: return "The Denial Path";
-      case 3: return "The Connection Path";
-      case 4: return "The Knowledge Path";
-      default: return "The Unknown Path";
-    }
-  }
-
-  private getPathDescription(pathChoice: number, answeredCall: number): string {
-    const answered = answeredCall === 1 
-      ? "You answered the call and engaged with the truth." 
-      : "You let the call ring and chose isolation.";
-    
-    switch (pathChoice) {
-      case 1:
-        return `${answered} You put on the pendant and embraced the unknown. The supernatural has touched you, and you are now marked.`;
-      case 2:
-        return `${answered} You locked the pendant away, trying to bury the mystery. But some things refuse to stay hidden.`;
-      case 3:
-        return `${answered} You stayed connected to Folake, choosing family over fear. Your aunt is now marked too.`;
-      case 4:
-        return `${answered} You sought knowledge from Professor Eze. But the pursuit of truth has put others in danger.`;
-      default:
-        return "Your journey has just begun.";
-    }
-  }
-
-  private getUnlockedCharacters(stats: Stats): CharacterUnlock[] {
-    const unlocks: CharacterUnlock[] = [];
-    
-    // Path 1: Wear the pendant
-    if (stats.pathChoice === 1) {
-      unlocks.push({
-        id: 'pendant_voice',
-        name: 'The Pendant\'s Voice',
-        description: 'A whisper from the ancient bronze. It speaks in Yoruba, guiding and warning.',
-        icon: '🗣️',
-        condition: (s) => s.pathChoice === 1,
-      });
-    }
-    
-    // Path 2: Lock it away
-    if (stats.pathChoice === 2) {
-      unlocks.push({
-        id: 'pendant_presence',
-        name: 'The Pendant\'s Presence',
-        description: 'Even locked away, you feel it watching. The pendant refuses to be ignored.',
-        icon: '👁️',
-        condition: (s) => s.pathChoice === 2,
-      });
-    }
-    
-    // Path 3: Stay on call with Folake
-    if (stats.pathChoice === 3) {
-      unlocks.push({
-        id: 'folake_informed',
-        name: 'Aunty Folake (Informed)',
-        description: 'Folake now knows the truth. She is your ally, but she is also in danger.',
-        icon: '📞',
-        condition: (s) => s.pathChoice === 3,
-      });
-      unlocks.push({
-        id: 'the_network',
-        name: 'The Network',
-        description: 'A hidden organization connected to your grandmother. They are watching you.',
-        icon: '🌐',
-        condition: (s) => s.pathChoice === 3 || s.hasStrangerCard === 1,
-      });
-    }
-    
-    // Path 4: Call Professor Eze
-    if (stats.pathChoice === 4) {
-      unlocks.push({
-        id: 'professor_ally',
-        name: 'Professor Eze (Reluctant Ally)',
-        description: 'A man who knows more than he says. He is afraid, but he wants to help.',
-        icon: '📚',
-        condition: (s) => s.pathChoice === 4,
-      });
-      unlocks.push({
-        id: 'senator_people',
-        name: 'The Senator\'s People',
-        description: 'They are watching you now. The pursuit of knowledge has made you visible.',
-        icon: '🔍',
-        condition: (s) => s.pathChoice === 4,
-      });
-    }
-    
-    // Has stranger card
-    if (stats.hasStrangerCard === 1) {
-      unlocks.push({
-        id: 'the_stranger',
-        name: 'The Stranger (Contact)',
-        description: 'A guardian from your grandmother\'s past. He gave you a card with a dead man\'s number.',
-        icon: '🃏',
-        condition: (s) => s.hasStrangerCard === 1,
-      });
-    }
-    
-    // Told Tunde about the card
-    if (stats.toldTundeAboutCard === 1) {
-      unlocks.push({
-        id: 'tunde_committed',
-        name: 'Detective Tunde (Fully Committed)',
-        description: 'Tunde now knows about the card and the dead man. He is fully invested in protecting you.',
-        icon: '🕵️',
-        condition: (s) => s.toldTundeAboutCard === 1,
-      });
-      unlocks.push({
-        id: 'the_dead_man',
-        name: 'The Dead Man',
-        description: 'A man who has been dead for ten years — but his number is on the card. Who is he?',
-        icon: '💀',
-        condition: (s) => s.toldTundeAboutCard === 1,
-      });
-    }
-    
-    // High professor trust
-    if (stats.professorTrust >= 3) {
-      unlocks.push({
-        id: 'the_collector',
-        name: 'The Collector',
-        description: 'A mysterious figure who has begun asking the Professor about the pendant.',
-        icon: '🏛️',
-        condition: (s) => s.professorTrust >= 3,
-      });
-    }
-    
-    // Always unlocked characters
-    unlocks.push({
-      id: 'amaka_awakened',
-      name: 'Amaka (Awakened)',
-      description: 'You have taken your first step into a world of secrets, magic, and danger.',
-      icon: '⚡',
-      condition: (s) => s.ancestralBond >= 1,
-    });
-    
-    // Folake is always unlocked (but with different states)
-    if (stats.answeredCall === 1) {
-      unlocks.push({
-        id: 'folake_contact',
-        name: 'Aunty Folake',
-        description: 'Your mother\'s sister. She knows something about the pendant and is trying to protect you.',
-        icon: '👩',
-        condition: (s) => s.answeredCall === 1,
-      });
-    }
-    
-    // Tunde is always unlocked (but with different states)
-    if (stats.trustTunde >= 1) {
-      unlocks.push({
-        id: 'tunde_ally',
-        name: 'Detective Tunde',
-        description: 'A childhood friend turned detective. He\'s investigating your grandmother\'s death and has become your ally.',
-        icon: '👮',
-        condition: (s) => s.trustTunde >= 1,
-      });
-    }
-    
-    return unlocks;
-  }
-
-  private getChoiceText(sceneId: string, choiceId: string): string {
-    // Try to find the choice text from the story
-    const scene = this.story.scenes[sceneId];
-    if (scene && scene.choices) {
-      const choice = scene.choices.find(c => c.id === choiceId);
-      if (choice) {
-        return choice.text;
-      }
-    }
-    // Fallback: format the choice ID
-    return choiceId
-      .replace(/_/g, ' ')
-      .replace(/([A-Z])/g, ' $1')
-      .trim()
-      .toLowerCase()
-      .replace(/^\w/, c => c.toUpperCase());
-  }
-
-  // ============ END OF ENDING SUMMARY METHODS ============
 
   getCurrentBackground(): string {
-    const scene = this.getCurrentScene();
     const beat = this.getCurrentBeat();
-    return beat.background ?? scene.background;
+    return beat.background ?? this.getCurrentScene().background;
   }
 
   getSpeaker(speakerId: string | undefined): CharacterDef | undefined {
     if (!speakerId) return undefined;
-    return this.story.characters?.[speakerId];
+    return this.story.characters[speakerId];
   }
 
-  private hasMoreValidBeats(): boolean {
-    const nextValid = this.findNextValidBeatIndex(this.state.beatIndex + 1);
-    return nextValid !== -1;
+  getHistory(): string[] {
+    return [...this.state.history];
   }
 
-  isOnLastBeat(): boolean {
-    return !this.hasMoreValidBeats();
+  getChoicesMade(): ChoiceRecord[] {
+    return [...this.state.choicesMade];
   }
 
-  isOnFirstBeat(): boolean {
-    const prevValid = this.findPreviousValidBeatIndex(this.state.beatIndex - 1);
-    return prevValid === -1;
+  getChoicePoints(): ChoicePoint[] {
+    return [...this.state.choicePoints];
   }
 
-  isChoicePoint(): boolean {
-    return this.state.choicePoints.some(
-      cp => cp.sceneId === this.state.currentSceneId && cp.beatIndex === this.state.beatIndex
-    );
+  getGemChoices(): GemChoiceTransaction[] {
+    return [...this.state.gemChoices];
   }
 
-  canGoBack(): boolean {
-    if (this.state.completed) return false;
-    if (this.isChoicePoint()) return false;
-    if (this.isOnFirstBeat()) {
-      return this.state.history.length > 1;
-    }
-    return true;
-  }
-
-  goBack() {
-    if (!this.canGoBack()) return;
-
-    if (this.isOnFirstBeat()) {
-      if (this.state.history.length > 1) {
-        this.state.history.pop();
-        const previousSceneId = this.state.history[this.state.history.length - 1];
-        const previousScene = this.story.scenes[previousSceneId];
-        if (previousScene) {
-          this.state.currentSceneId = previousSceneId;
-          const lastValid = this.findPreviousValidBeatIndex(previousScene.beats.length - 1);
-          this.state.beatIndex = lastValid !== -1 ? lastValid : 0;
-        }
-      }
-    } else {
-      const prevValid = this.findPreviousValidBeatIndex(this.state.beatIndex - 1);
-      if (prevValid !== -1) {
-        this.state.beatIndex = prevValid;
-      }
-    }
-
-    this.notify();
-    this.persist();
-  }
-
-  private recordChoicePoint(choiceId: string) {
-    this.state.choicePoints.push({
-      sceneId: this.state.currentSceneId,
-      beatIndex: this.state.beatIndex,
-      choiceId: choiceId,
-    });
-  }
-
-  shouldShowChoices(): boolean {
-    const scene = this.getCurrentScene();
-    if (!scene.choices || scene.choices.length === 0) return false;
-    
-    const isLast = this.isOnLastBeat();
-    const availableChoices = this.getAvailableChoices();
-    
-    return isLast && availableChoices.length > 0;
-  }
-
-  getAvailableChoices(): Choice[] {
-    const scene = this.getCurrentScene();
-    if (!scene.choices) return [];
-    return scene.choices.filter((c) => conditionPasses(c.condition, this.state.stats));
-  }
-
-  getStats(): Stats {
-    return { ...this.state.stats };
+  getTotalGemsSpent(): number {
+    return this.state.gemChoices.reduce((total, gc) => total + gc.cost, 0);
   }
 
   isCompleted(): boolean {
     return this.state.completed;
   }
 
-  advance() {
-    const scene = this.getCurrentScene();
-    
-    const nextValid = this.findNextValidBeatIndex(this.state.beatIndex + 1);
-    
-    if (nextValid !== -1) {
-      this.state.beatIndex = nextValid;
-      this.notify();
-      this.persist();
-      return;
-    }
-    
-    if (scene.choices && scene.choices.length > 0) {
-      const availableChoices = this.getAvailableChoices();
-      if (availableChoices.length > 0) {
-        this.notify();
-        return;
-      }
-    }
-    if (scene.nextSceneId) {
-      this.goToScene(scene.nextSceneId);
-    }
+  // ── beats ─────────────────────────────────────────────────────────────────
+
+  private beatPlays(beat: Beat): boolean {
+    return conditionPasses(beat.condition, this.state.stats);
   }
 
-  /**
-   * Process a choice with gem handling
-   */
-  choose(choiceId: string) {
+  private nextPlayableIndex(from: number, scene = this.getCurrentScene()): number {
+    for (let i = from; i < scene.beats.length; i++) {
+      if (this.beatPlays(scene.beats[i])) return i;
+    }
+    return -1;
+  }
+
+  private previousPlayableIndex(from: number, scene = this.getCurrentScene()): number {
+    for (let i = Math.min(from, scene.beats.length - 1); i >= 0; i--) {
+      if (this.beatPlays(scene.beats[i])) return i;
+    }
+    return -1;
+  }
+
+  private snapToValidBeat() {
     const scene = this.getCurrentScene();
-    const choice = scene.choices?.find((c) => c.id === choiceId);
-    if (!choice) throw new Error(`Choice "${choiceId}" not found on scene "${scene.id}"`);
+    const forward = this.nextPlayableIndex(Math.max(0, this.state.beatIndex), scene);
+    if (forward !== -1) {
+      this.state.beatIndex = forward;
+      return;
+    }
+    const back = this.previousPlayableIndex(this.state.beatIndex, scene);
+    this.state.beatIndex = back !== -1 ? back : 0;
+  }
 
-    // Check if premium choice and if user can afford it
-    if (this.isGemChoice(choice)) {
-      const cost = this.getChoiceGemCost(choice);
-      const userData = UserDataService.getUserData();
-      
-      if (!userData || userData.gems < cost) {
-        throw new Error(`Insufficient gems. Need ${cost}, have ${userData?.gems || 0}`);
-      }
+  isOnLastBeat(): boolean {
+    return this.nextPlayableIndex(this.state.beatIndex + 1) === -1;
+  }
 
-      // Record the gem choice
-      this.recordGemChoice(choiceId, choice.text, cost, scene.id);
+  private isOnFirstBeat(): boolean {
+    return this.previousPlayableIndex(this.state.beatIndex - 1) === -1;
+  }
+
+  // ── choices ───────────────────────────────────────────────────────────────
+
+  getAvailableChoices(): Choice[] {
+    const scene = this.getCurrentScene();
+    return (scene.choices ?? []).filter((c) => conditionPasses(c.condition, this.state.stats));
+  }
+
+  shouldShowChoices(): boolean {
+    return this.isOnLastBeat() && this.getAvailableChoices().length > 0;
+  }
+
+  meetsRequirement(choice: Choice): boolean {
+    if (!choice.statRequirement) return true;
+    return (this.state.stats[choice.statRequirement.stat] ?? 0) >= choice.statRequirement.minValue;
+  }
+
+  // ── navigation ────────────────────────────────────────────────────────────
+
+  /** Move to the next beat, or the next scene for linear scenes. */
+  advance() {
+    const scene = this.getCurrentScene();
+    const next = this.nextPlayableIndex(this.state.beatIndex + 1);
+    if (next !== -1) {
+      this.state.beatIndex = next;
+      this.changed();
+      return;
+    }
+    if (this.getAvailableChoices().length > 0) return; // waiting on a choice
+    const branch = scene.branches?.find((b) => conditionPasses(b.condition, this.state.stats));
+    const target = branch?.nextSceneId ?? scene.nextSceneId;
+    if (target) this.goToScene(target);
+  }
+
+  choose(choiceId: string, opts: { paid?: boolean } = {}) {
+    const scene = this.getCurrentScene();
+    const choice = this.getAvailableChoices().find((c) => c.id === choiceId);
+    if (!choice) throw new Error(`Choice "${choiceId}" is not available on scene "${scene.id}"`);
+    if (!this.meetsRequirement(choice)) throw new Error(`Choice "${choiceId}" is still locked`);
+
+    if (isGemChoice(choice)) {
+      if (!opts.paid) throw new PremiumChoiceNotPaidError(choice);
+      this.state.gemChoices.push({
+        choiceId,
+        choiceText: choice.text,
+        cost: choice.gemCost ?? 0,
+        sceneId: scene.id,
+        timestamp: new Date().toISOString(),
+      });
     }
 
-    this.recordChoicePoint(choiceId);
+    this.state.choicePoints.push({ sceneId: scene.id, beatIndex: this.state.beatIndex, choiceId });
+    this.state.choicesMade.push({ sceneId: scene.id, choiceId, choiceText: choice.text });
 
-    // Track the choice made with text
-    if (!this.state.choicesMade) {
-      this.state.choicesMade = [];
+    for (const [key, delta] of Object.entries(choice.effects ?? {})) {
+      this.state.stats[key] = (this.state.stats[key] ?? 0) + delta;
     }
-    this.state.choicesMade.push({
-      sceneId: scene.id,
-      choiceId: choiceId,
-      choiceText: choice.text,
-    });
+    for (const [key, value] of Object.entries(choice.set ?? {})) {
+      this.state.stats[key] = value;
+    }
 
-    if (choice.effects) {
-      for (const [key, delta] of Object.entries(choice.effects)) {
-        this.state.stats[key] = (this.state.stats[key] ?? 0) + delta;
-      }
-    }
     this.goToScene(choice.nextSceneId);
   }
 
   private goToScene(sceneId: string) {
+    if (!this.story.scenes[sceneId]) throw new Error(`Scene "${sceneId}" not found in ${this.story.id}`);
     this.state.currentSceneId = sceneId;
     this.state.beatIndex = 0;
     this.state.history.push(sceneId);
-    
-    this.ensureValidBeat();
+    this.snapToValidBeat();
+    if (this.story.scenes[sceneId].isEnding) this.state.completed = true;
+    this.changed();
+  }
 
-    const nextScene = this.story.scenes[sceneId];
-    if (nextScene?.isEnding) {
-      this.state.completed = true;
+  /** Back is blocked across a choice: choices are final, like the genre expects. */
+  canGoBack(): boolean {
+    if (this.state.completed) return false;
+    if (!this.isOnFirstBeat()) return true;
+    if (this.state.history.length < 2) return false;
+    const previousSceneId = this.state.history[this.state.history.length - 2];
+    const previous = this.story.scenes[previousSceneId];
+    // Only linear scenes can be re-entered from the next one.
+    return !!previous && !previous.choices?.length;
+  }
+
+  goBack() {
+    if (!this.canGoBack()) return;
+    if (!this.isOnFirstBeat()) {
+      this.state.beatIndex = this.previousPlayableIndex(this.state.beatIndex - 1);
+    } else {
+      this.state.history.pop();
+      const previousSceneId = this.state.history[this.state.history.length - 1];
+      this.state.currentSceneId = previousSceneId;
+      const scene = this.getCurrentScene();
+      const last = this.previousPlayableIndex(scene.beats.length - 1, scene);
+      this.state.beatIndex = last !== -1 ? last : 0;
     }
-    this.notify();
-    this.persist();
+    this.changed();
   }
 
   restart() {
-    this.state = {
-      storyId: this.story.id,
-      currentSceneId: this.story.startSceneId,
-      beatIndex: 0,
-      stats: { ...this.story.initialStats },
-      history: [this.story.startSceneId],
-      completed: false,
-      choicePoints: [],
-      choicesMade: [],
-      gemChoices: [],
+    this.state = freshState(this.story);
+    this.snapToValidBeat();
+    this.changed();
+  }
+
+  async clearSave() {
+    await this.storage?.removeItem(SAVE_KEY_PREFIX + this.story.id);
+  }
+
+  // ── progress & endings ────────────────────────────────────────────────────
+
+  /** Rough percentage through the chapter, based on scenes visited. */
+  getProgressPercent(): number {
+    if (this.state.completed) return 100;
+    const total = Object.keys(this.story.scenes).length;
+    const visited = new Set(this.state.history).size;
+    // A single path visits roughly half the scenes in a branching chapter.
+    return Math.min(95, Math.round((visited / Math.max(1, total * 0.5)) * 100));
+  }
+
+  getUnlocked(): UnlockDef[] {
+    return (this.story.unlocks ?? []).filter((u) => conditionPasses(u.condition, this.state.stats));
+  }
+
+  getEndingSummary(): EndingSummary | null {
+    if (!this.state.completed) return null;
+    const scene = this.getCurrentScene();
+    const endingId = scene.endingId ?? scene.id;
+    const ending = this.story.endings[endingId];
+    const stats = this.story.stats
+      .filter((def) => !def.hidden)
+      .map((def) => ({ def, value: this.state.stats[def.id] ?? 0 }));
+
+    return {
+      endingId,
+      title: ending?.title ?? 'To be continued…',
+      description: ending
+        ? resolveText(ending.description, ending.variants, this.state.stats)
+        : 'Your story continues in the next chapter.',
+      stats,
+      unlocked: this.getUnlocked(),
+      choicesMade: this.getChoicesMade(),
+      gemsSpent: this.getTotalGemsSpent(),
     };
-    this.ensureValidBeat();
-    this.notify();
-    this.persist();
-  }
-
-  private async persist() {
-    try {
-      await AsyncStorage.setItem(SAVE_KEY_PREFIX + this.story.id, JSON.stringify(this.state));
-    } catch (e) {
-      console.warn('Failed to save story progress', e);
-    }
-  }
-
-  static async load(story: Story): Promise<StoryEngine> {
-    try {
-      const raw = await AsyncStorage.getItem(SAVE_KEY_PREFIX + story.id);
-      if (raw) {
-        const savedState: SaveState = JSON.parse(raw);
-        return new StoryEngine(story, savedState);
-      }
-    } catch (e) {
-      console.warn('Failed to load saved progress, starting fresh', e);
-    }
-    return new StoryEngine(story);
   }
 }
