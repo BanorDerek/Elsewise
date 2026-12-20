@@ -74,7 +74,6 @@ After saving images, run `npm run assets`.
   Used in:
   - Ch 1 · ow_venue: “The Lagoon Pavilion, Victoria Island. Glass walls, white floors, the water glittering like it has somewhere…”
   - Ch 1 · ow_kelechi: “Voices at the entrance. The groom, Femi, tall and nervous, shaking every hand twice.”
-  - Ch 1 · ow_after: “Later, in the car park, Chioma fans you with a seating chart.”
 
 - [ ] `assets/stories/owambe-season/backgrounds/party_canopy_chaos.png`
 
@@ -90,6 +89,13 @@ After saving images, run `npm run assets`.
   Used in:
   - Ch 4 · ow4_party: “Eko Hotel ballroom. Three hundred guests in gold. A cake shaped like Aunty Bisola's face. Fireworks indoors…”
   - Ch 4 · ow4_caught: “Grace's eyes meet yours across the room. She knows you. Of course she knows you; you've been in Ada's offic…”
+
+- [ ] `assets/stories/owambe-season/backgrounds/pavilion_car_park_day.png`
+
+  The sunny car park outside a luxury glass event pavilion on Victoria Island, Lagos: rows of shiny SUVs, a yellow Lagos taxi, tall palm trees, a security guard under a big umbrella, the glass pavilion and the glittering lagoon behind, midday heat haze. vertical 9:16 phone-screen composition, no text, no logos, no watermark, keep the bottom third darker and less busy so dialogue text stays readable. warm romantic-comedy visual novel illustration, semi-realistic digital painting, golden-hour and festive lighting, rich Lagos colours (coral, gold, emerald), soft depth of field, cinematic
+
+  Used in:
+  - Ch 1 · ow_after: “Later, in the car park, Chioma fans you with a seating chart.”
 
 - [ ] `assets/stories/owambe-season/backgrounds/reception_night.png`
 

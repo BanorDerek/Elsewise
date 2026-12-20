@@ -8,7 +8,7 @@
 
 import React, { useEffect, useRef } from 'react';
 import { Animated, Easing, Pressable, StyleSheet, View } from 'react-native';
-import LinearGradient from 'react-native-linear-gradient';
+import GradientView from './ui/GradientView';
 import { Gem, Lock } from 'lucide-react-native';
 import { Text } from './ui/Text';
 import { Choice, StatDef } from '../engine/types';
@@ -114,9 +114,9 @@ function ChoiceItem({
         <View style={[styles.edge, { backgroundColor: isPremium ? PREMIUM_CHOICE.edge : edge }]} />
         <Animated.View style={{ transform: [{ translateY: sink }] }}>
           {isPremium ? (
-            <LinearGradient colors={[PREMIUM_CHOICE.from, PREMIUM_CHOICE.to]} start={{ x: 0, y: 0 }} end={{ x: 0, y: 1 }} style={styles.face}>
+            <GradientView colors={[PREMIUM_CHOICE.from, PREMIUM_CHOICE.to]} start={{ x: 0, y: 0 }} end={{ x: 0, y: 1 }} style={styles.face}>
               {face}
-            </LinearGradient>
+            </GradientView>
           ) : (
             <View style={[styles.face, { backgroundColor: fill }]}>
               <View style={styles.highlight} />

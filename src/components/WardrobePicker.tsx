@@ -8,6 +8,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Animated, Easing, Image, ImageSourcePropType, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import LinearGradient from 'react-native-linear-gradient';
+import GradientView from './ui/GradientView';
 import { Check, Gem, Shirt, Sparkles } from 'lucide-react-native';
 import { Text } from './ui/Text';
 import Button from './ui/Button';
@@ -85,14 +86,14 @@ export default function WardrobePicker({ prompt, cards, gemBalance, palette, bus
               {c.preview ? (
                 <Image source={c.preview} style={styles.preview} resizeMode="cover" />
               ) : (
-                <LinearGradient
+                <GradientView
                   colors={premium ? [PREMIUM_CHOICE.from, PREMIUM_CHOICE.edge] : [palette.glow, palette.edge]}
                   start={{ x: 0, y: 0 }}
                   end={{ x: 1, y: 1 }}
                   style={[styles.preview, styles.swatch]}
                 >
                   <Shirt size={44} color="rgba(255,255,255,0.9)" strokeWidth={1.6} />
-                </LinearGradient>
+                </GradientView>
               )}
               <LinearGradient colors={['rgba(0,0,0,0)', 'rgba(0,0,0,0.85)']} style={styles.cardShade} pointerEvents="none" />
 
