@@ -59,7 +59,7 @@ export const art: ArtManifest = {
   characters: {
     nneka: {
       look:
-        'Nneka Okonkwo, a 32-year-old Nigerian Igbo woman with dark brown skin, natural hair in a low bun, small stud earrings, tired kind eyes, wearing a simple black dress',
+        'Nneka Okonkwo, a 32-year-old Nigerian Igbo woman with dark brown skin, natural hair in a low bun, small stud earrings, kind eyes, wearing a simple charcoal-grey dress',
     },
     ike: {
       look:
@@ -79,7 +79,7 @@ export const art: ArtManifest = {
     },
     adaku: {
       look:
-        'Adaku, a 24-year-old Nigerian Igbo woman with dark brown skin, cornrows pulled back, striking deep-set eyes, wearing a plain black dress, grieving but proud',
+        'Adaku, a 24-year-old Nigerian Igbo woman with dark brown skin, cornrows pulled back, striking deep-set eyes, wearing a plain dark grey dress, a proud bearing',
     },
   },
 };

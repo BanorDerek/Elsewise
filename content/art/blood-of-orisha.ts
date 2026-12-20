@@ -107,7 +107,7 @@ export const art: ArtManifest = {
     },
     stranger: {
       look:
-        'A mysterious Nigerian man of uncertain age with very dark skin, a lean face partly in shadow, a dark indigo agbada and a dark fila cap, a single bronze bead on a cord at his throat',
+        'A mysterious Nigerian man of uncertain age with very dark skin, a lean, watchful face, a dark indigo agbada and a dark fila cap, a single bronze bead on a cord at his throat',
       extraExpressions: {
         haunting: 'eerie unblinking stare, half of the face in deep shadow, faint golden light in the eyes',
       },
@@ -118,7 +118,7 @@ export const art: ArtManifest = {
     },
     kunle: {
       look:
-        'Kunle Ogunleye, a 29-year-old Nigerian Yoruba man with brown skin, a short neat beard, low-cut hair, a friendly face, wearing a faded denim shirt over a graphic T-shirt with a camera strap across his chest',
+        'Kunle Ogunleye, a 29-year-old Nigerian Yoruba man with brown skin, a short neat beard, low-cut hair, a friendly face, wearing a faded denim shirt over a graphic T-shirt',
     },
     senator: {
       look:
