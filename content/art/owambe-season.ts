@@ -15,6 +15,8 @@ export const art: ArtManifest = {
       'A tiny one-room event-planning office above a phone-repair shop in Yaba, Lagos at early morning: cluttered desk with a laptop, mood boards of wedding decor pinned to the wall, fabric swatches, a mug of tea, a landlord notice on the desk, two outfits on hangers on the back of the door (a blue and orange ankara two-piece and a cream trouser suit), dusty window with morning light and generator smoke outside',
     ikoyi_mansion_parlour:
       'A grand parlour in an Ikoyi mansion: polished marble floor, cream leather sofas, gold-framed family portraits, a crystal chandelier, tall windows onto a manicured garden, intimidating and very wealthy',
+    pavilion_car_park_day:
+      'The sunny car park outside a luxury glass event pavilion on Victoria Island, Lagos: rows of shiny SUVs, a yellow Lagos taxi, tall palm trees, a security guard under a big umbrella, the glass pavilion and the glittering lagoon behind, midday heat haze',
     lagoon_pavilion_day:
       'An empty luxury glass event pavilion on Victoria Island beside the lagoon during the day, white floors, high ceilings, sunlight on the water, staging and floor-plan markings for a wedding setup in progress',
     tasting_room:

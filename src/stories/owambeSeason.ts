@@ -276,7 +276,7 @@ export const owambeSeason = defineStory(
       choice('confront', '"Four years, Kelechi. A text message." Say it right there.', 'ow_after', { effects: { composure: -1, romanceKelechi: -1 }, set: { confronted: 1 } }),
     ]),
 
-    scene('ow_after', 'lagoon_pavilion_day', [
+    scene('ow_after', 'pavilion_car_park_day', [
       n('Later, in the car park, Chioma fans you with a seating chart.', {
         variants: [
           { condition: is('confronted', 1), text: 'Later, in the car park, Chioma fans you with a seating chart. Inside, Femi is still apologising to the venue manager for the silence that followed you out.' },

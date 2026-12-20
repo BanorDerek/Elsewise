@@ -6,7 +6,7 @@
 
 import React, { useState } from 'react';
 import { ImageBackground, StyleProp, StyleSheet, View, ViewStyle } from 'react-native';
-import LinearGradient from 'react-native-linear-gradient';
+import GradientView from './GradientView';
 import { Text } from './Text';
 import { getCover, useArtVersion } from '../../assets';
 import { StoryMetadata } from '../../engine/types';
@@ -68,7 +68,7 @@ export default function StoryCover({ story, style, radius = 16, showTitle = true
   }
   const [from, to] = paletteFor(story.id, story.genre);
   return (
-    <LinearGradient
+    <GradientView
       colors={[from, to]}
       start={{ x: 0.2, y: 0 }}
       end={{ x: 0.8, y: 1 }}
@@ -85,7 +85,7 @@ export default function StoryCover({ story, style, radius = 16, showTitle = true
         </View>
       )}
       {children}
-    </LinearGradient>
+    </GradientView>
   );
 }
 
