@@ -1,20 +1,20 @@
 // src/components/DialogueBox.tsx
 //
-// The reading panel at the bottom of the story screen.
-// - narration: text only
-// - dialogue: the speaker's portrait sits on the panel's top edge, with
-//   their name in a pill; "(you)" marks the character the reader plays
+// The words on screen.
+// - dialogue: a bright speech bubble with the speaker's name on a coloured
+//   ribbon and a little tail pointing at them (left for others, right for you)
+// - narration: a dark glass panel, so the reader can tell it apart at a glance
 //
-// Tapping anywhere on the panel calls onNext(). Beat effects (shake, pulse,
-// glitch, flash, fade) animate the panel.
+// Tapping anywhere on it calls onNext(). Beat effects (shake, pulse, glitch,
+// flash, fade) animate it.
 
 import React, { useEffect, useRef } from 'react';
-import { Animated, Easing, Image, Pressable, StyleSheet, View } from 'react-native';
+import { Animated, Easing, Pressable, StyleSheet, View } from 'react-native';
 import { ChevronRight } from 'lucide-react-native';
 import { Text } from './ui/Text';
 import { Beat } from '../engine/types';
 import { useTheme } from '../context/ThemeContext';
-import { MAX_FONT_SCALE, radius } from '../theme/tokens';
+import { MAX_FONT_SCALE } from '../theme/tokens';
 
 type Props = {
   beat: Beat;
@@ -23,8 +23,9 @@ type Props = {
   speakerName?: string;
   /** True when the speaker is the character the reader is playing. */
   isYou?: boolean;
-  faceImage?: any;
-  /** Dev builds: the face file the app looked for and did not find. */
+  /** The speaker's ribbon colour. */
+  color?: string;
+  /** Dev builds: the art file the app looked for and did not find. */
   missingArtPath?: string;
   /** Hide the "Tap to continue" hint (e.g. when choices are showing). */
   hideHint?: boolean;
@@ -33,18 +34,15 @@ type Props = {
   onNext: () => void;
 };
 
-const PORTRAIT = 84;
+const BUBBLE = '#FFFBF3';
+const INK = '#1C1A17';
+const INK_SOFT = '#6B645A';
 
-function initialsOf(name?: string) {
-  if (!name) return '?';
-  const parts = name.replace(/[^\p{L}\s]/gu, '').trim().split(/\s+/);
-  return (parts[0]?.[0] ?? '?').toUpperCase() + (parts[1]?.[0] ?? '').toUpperCase();
-}
-
-export default function DialogueBox({ beat, text, speakerName, isYou, faceImage, missingArtPath, hideHint, hint, onNext }: Props) {
-  const { theme, isDarkMode } = useTheme();
+export default function DialogueBox({ beat, text, speakerName, isYou, color = '#0F766E', missingArtPath, hideHint, hint, onNext }: Props) {
+  const { theme } = useTheme();
   const isDialogue = beat.type === 'dialogue';
   const effect = beat.effect || 'none';
+  const side = isYou ? 'right' : 'left';
 
   const entry = useRef(new Animated.Value(0)).current;
   const shake = useRef(new Animated.Value(0)).current;
@@ -54,7 +52,7 @@ export default function DialogueBox({ beat, text, speakerName, isYou, faceImage,
 
   useEffect(() => {
     entry.setValue(0);
-    Animated.timing(entry, { toValue: 1, duration: 260, easing: Easing.out(Easing.cubic), useNativeDriver: true }).start();
+    Animated.timing(entry, { toValue: 1, duration: 220, easing: Easing.out(Easing.cubic), useNativeDriver: true }).start();
   }, [beat.id, entry]);
 
   useEffect(() => {
@@ -81,7 +79,7 @@ export default function DialogueBox({ beat, text, speakerName, isYou, faceImage,
       case 'pulse':
         anim = Animated.loop(
           Animated.sequence([
-            Animated.timing(pulse, { toValue: 1.02, duration: 240, useNativeDriver: true }),
+            Animated.timing(pulse, { toValue: 1.025, duration: 240, useNativeDriver: true }),
             Animated.timing(pulse, { toValue: 1, duration: 240, useNativeDriver: true }),
           ]),
           { iterations: 3 },
@@ -102,9 +100,8 @@ export default function DialogueBox({ beat, text, speakerName, isYou, faceImage,
     return () => anim?.stop();
   }, [effect, shake, pulse, fade, flash]);
 
-  const translateY = entry.interpolate({ inputRange: [0, 1], outputRange: [14, 0] });
-  const panelBg = isDarkMode ? 'rgba(20, 26, 33, 0.94)' : 'rgba(255, 255, 255, 0.96)';
-  const glow = effect === 'glitch' || effect === 'flash';
+  const translateY = entry.interpolate({ inputRange: [0, 1], outputRange: [10, 0] });
+  const scaleIn = entry.interpolate({ inputRange: [0, 1], outputRange: [0.97, 1] });
 
   return (
     <Pressable
@@ -117,102 +114,112 @@ export default function DialogueBox({ beat, text, speakerName, isYou, faceImage,
       <Animated.View
         style={{
           opacity: Animated.multiply(entry, fade),
-          transform: [{ translateY }, { translateX: shake }, { scale: pulse }],
+          transform: [{ translateY }, { translateX: shake }, { scale: Animated.multiply(pulse, scaleIn) }],
         }}
       >
-        {isDialogue && (
-          <View style={styles.portraitRow}>
-            <View style={[styles.portrait, { borderColor: isYou ? theme.accent : theme.borderStrong, backgroundColor: theme.surfaceElevated }]}>
-              {faceImage ? (
-                <Image source={faceImage} style={styles.portraitImage} resizeMode="cover" />
-              ) : (
-                <Text style={[styles.initials, { color: theme.textSecondary }]}>{initialsOf(speakerName)}</Text>
-              )}
+        {isDialogue ? (
+          <View>
+            {speakerName ? (
+              <View style={[styles.ribbonRow, side === 'right' && styles.ribbonRowRight]}>
+                <View style={[styles.ribbon, { backgroundColor: color }]}>
+                  <Text style={styles.ribbonText} numberOfLines={1}>
+                    {speakerName.toUpperCase()}
+                  </Text>
+                  {isYou && (
+                    <View style={styles.youTag}>
+                      <Text style={[styles.youText, { color }]}>YOU</Text>
+                    </View>
+                  )}
+                </View>
+              </View>
+            ) : null}
+            <View style={[styles.bubble, { borderColor: color }]}>
+              <Animated.Text maxFontSizeMultiplier={MAX_FONT_SCALE} style={styles.speech}>
+                {text ?? beat.text}
+              </Animated.Text>
+              {__DEV__ && missingArtPath ? <Text style={styles.missingArt}>art missing: {missingArtPath}</Text> : null}
+              {!hideHint && <Hint label={hint} color={hint ? color : INK_SOFT} />}
+              <Animated.View pointerEvents="none" style={[styles.flash, { opacity: flash }]} />
             </View>
           </View>
+        ) : (
+          <View style={[styles.narration, { borderColor: effect === 'glitch' || effect === 'flash' ? theme.accent : 'rgba(255,255,255,0.14)' }]}>
+            <Animated.Text maxFontSizeMultiplier={MAX_FONT_SCALE} style={styles.narrationText}>
+              {text ?? beat.text}
+            </Animated.Text>
+            {__DEV__ && missingArtPath ? <Text style={styles.missingArt}>art missing: {missingArtPath}</Text> : null}
+            {!hideHint && <Hint label={hint} color={hint ? theme.accent : 'rgba(255,255,255,0.6)'} />}
+            <Animated.View pointerEvents="none" style={[styles.flash, { opacity: flash }]} />
+          </View>
         )}
-
-        <View
-          style={[
-            styles.panel,
-            isDialogue && styles.panelWithPortrait,
-            { backgroundColor: panelBg, borderColor: glow ? theme.accent : theme.border },
-          ]}
-        >
-          {isDialogue && speakerName ? (
-            <View style={styles.nameRow}>
-              <Text style={[styles.name, { color: theme.textPrimary }]} numberOfLines={1}>
-                {speakerName}
-              </Text>
-              {isYou && (
-                <View style={[styles.youPill, { backgroundColor: theme.accent }]}>
-                  <Text style={[styles.youText, { color: theme.onAccent }]}>YOU</Text>
-                </View>
-              )}
-            </View>
-          ) : null}
-
-          <Animated.Text
-            maxFontSizeMultiplier={MAX_FONT_SCALE}
-            style={[styles.body, { color: theme.textPrimary }, !isDialogue && styles.narration]}
-          >
-            {text ?? beat.text}
-          </Animated.Text>
-
-          {__DEV__ && missingArtPath ? <Text style={[styles.missingArt, { color: theme.danger }]}>art missing: {missingArtPath}</Text> : null}
-
-          {!hideHint && (
-            <View style={styles.hintRow}>
-              <Text style={[styles.hint, { color: hint ? theme.accent : theme.textMuted }]} numberOfLines={1}>
-                {hint ?? 'Tap to continue'}
-              </Text>
-              <ChevronRight size={14} color={hint ? theme.accent : theme.textMuted} strokeWidth={2.4} />
-            </View>
-          )}
-
-          <Animated.View pointerEvents="none" style={[styles.flash, { opacity: flash }]} />
-        </View>
       </Animated.View>
     </Pressable>
   );
 }
 
+function Hint({ label, color }: { label?: string; color: string }) {
+  return (
+    <View style={styles.hintRow}>
+      <Text style={[styles.hint, { color }]} numberOfLines={1}>
+        {label ?? 'Tap to continue'}
+      </Text>
+      <ChevronRight size={14} color={color} strokeWidth={2.6} />
+    </View>
+  );
+}
+
 const styles = StyleSheet.create({
   container: { paddingHorizontal: 14, paddingBottom: 10 },
-  portraitRow: { paddingLeft: 18, zIndex: 2, marginBottom: -PORTRAIT / 2 },
-  portrait: {
-    width: PORTRAIT,
-    height: PORTRAIT,
-    borderRadius: PORTRAIT / 2,
-    borderWidth: 2.5,
-    overflow: 'hidden',
+
+  ribbonRow: { flexDirection: 'row', paddingHorizontal: 18, marginBottom: -16, zIndex: 3, elevation: 13 },
+  ribbonRowRight: { justifyContent: 'flex-end' },
+  ribbon: {
+    flexDirection: 'row',
     alignItems: 'center',
-    justifyContent: 'center',
+    gap: 8,
+    maxWidth: '80%',
+    paddingHorizontal: 16,
+    paddingVertical: 7,
+    borderRadius: 12,
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.3,
+    shadowRadius: 6,
+    elevation: 6,
   },
-  portraitImage: { width: '100%', height: '100%' },
-  initials: { fontSize: 28, fontWeight: '800', letterSpacing: 1 },
-  panel: {
-    borderRadius: radius.xl,
-    borderWidth: 1,
+  ribbonText: { color: '#FFFFFF', fontSize: 14, fontWeight: '900', letterSpacing: 1.4, flexShrink: 1 },
+  youTag: { backgroundColor: '#FFFFFF', borderRadius: 6, paddingHorizontal: 6, paddingVertical: 1 },
+  youText: { fontSize: 10, fontWeight: '900', letterSpacing: 0.8 },
+
+  bubble: {
+    backgroundColor: BUBBLE,
+    borderRadius: 24,
+    borderWidth: 3,
     paddingHorizontal: 22,
-    paddingTop: 20,
-    paddingBottom: 14,
+    paddingTop: 24,
+    paddingBottom: 12,
     overflow: 'hidden',
     shadowColor: '#000',
     shadowOffset: { width: 0, height: 10 },
-    shadowOpacity: 0.35,
-    shadowRadius: 20,
-    elevation: 10,
+    shadowOpacity: 0.4,
+    shadowRadius: 18,
+    elevation: 12,
   },
-  panelWithPortrait: { paddingTop: PORTRAIT / 2 + 10 },
-  nameRow: { flexDirection: 'row', alignItems: 'center', gap: 8, marginBottom: 6 },
-  name: { fontSize: 15, fontWeight: '800', letterSpacing: 0.2, flexShrink: 1 },
-  youPill: { paddingHorizontal: 7, paddingVertical: 2, borderRadius: 6 },
-  youText: { fontSize: 10, fontWeight: '900', letterSpacing: 0.8 },
-  body: { fontSize: 18, lineHeight: 28, fontWeight: '400', letterSpacing: 0.1 },
-  narration: { fontStyle: 'normal' },
-  missingArt: { marginTop: 6, fontSize: 11 },
-  hintRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'flex-end', gap: 2, marginTop: 10 },
-  hint: { fontSize: 12, fontWeight: '600', letterSpacing: 0.3 },
+  speech: { color: INK, fontSize: 18, lineHeight: 27, fontWeight: '600' },
+
+  narration: {
+    backgroundColor: 'rgba(11, 15, 20, 0.86)',
+    borderRadius: 24,
+    borderWidth: 1,
+    paddingHorizontal: 22,
+    paddingTop: 18,
+    paddingBottom: 12,
+    overflow: 'hidden',
+  },
+  narrationText: { color: '#F3F5F7', fontSize: 17, lineHeight: 27, fontWeight: '400' },
+
+  missingArt: { marginTop: 6, fontSize: 11, color: '#D13F3F' },
+  hintRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'flex-end', gap: 2, marginTop: 8 },
+  hint: { fontSize: 12, fontWeight: '700', letterSpacing: 0.3 },
   flash: { position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, backgroundColor: '#FFFFFF' },
 });

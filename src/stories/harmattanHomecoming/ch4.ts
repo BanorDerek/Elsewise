@@ -15,7 +15,7 @@ export const chapter4: Scene[] = [
     choice('confront_lawyer', 'Walk up to them. "Is there a problem with my test?"', 'hh4_job', { effects: { resolve: 2 }, set: { sawLawyer: 1 } }),
   ]),
 
-  scene('hh4_job', 'atlanta_icu', [
+  scene('hh4_job', 'father_study_lamp', [
     n('That night, an email from Atlanta. Subject: "Your position."', {
       variants: [{ condition: is('stayHome', 1), text: 'That night, an email from Atlanta. Subject: "Exit paperwork." You resigned three weeks ago. It still makes your stomach drop to read it.' }],
     }),
@@ -38,8 +38,8 @@ export const chapter4: Scene[] = [
     gemChoice('film', 'Film the truck, the logo, the plate, the barns, everything, and send it to Chidi.', 'hh4_results', 15, { effects: { resolve: 2 }, set: { fireEvidence: 1 } }),
   ]),
 
-  scene('hh4_results', 'hospital_enugu', [
-    n('Two weeks later. The Igwe\'s palace. The envelope is opened in front of everyone.', { background: 'ube_tree_meeting' }),
+  scene('hh4_results', 'igwe_palace', [
+    n('Two weeks later. The Igwe\'s palace. The envelope is opened in front of everyone.'),
     n('Chidi stops the reading before it starts. He has a second envelope: the same lab, the same samples, re-tested at a private lab in Lagos at his own expense.', { condition: is('sawLawyer', 1) }),
     say('chidi', 'angry', 'Your Highness. The palace copy says "no relation." The independent test says 99.9 per cent half-siblings. One of these was paid for by Greenrock Minerals.', { condition: is('sawLawyer', 1) }),
     n('The palace copy says Adaku is Emeka Okonkwo\'s daughter. 99.9 per cent. Somebody\'s bribe didn\'t work, or somebody didn\'t take it.', { condition: is('sawLawyer', 0) }),

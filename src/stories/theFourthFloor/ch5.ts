@@ -5,7 +5,7 @@ import { choice, gemChoice, is, atLeast, n, say, scene, titleCard } from '../dsl
 export const chapter5: Scene[] = [
   titleCard('ff5_title', 'fourth_floor_server_room', 'CHAPTER 5', 'THE FINAL POUR', 'ff5_in', { pov: 'zainab' }),
 
-  scene('ff5_in', 'office_night_empty', [
+  scene('ff5_in', 'payvault_side_gate_night', [
     n('2:47 a.m. The loading bay door opens before you knock. Baba Sule, torch under his arm, nods once. "Go, my daughter. God is awake."'),
     n('The service stairs. Twelve floors to the fourth. Tobi climbs beside you with a laptop bag and a face that is still purple around one eye.'),
     say('tobi', 'normal', 'For the record, this is the worst date I\'ve ever been on.'),
@@ -23,7 +23,7 @@ export const chapter5: Scene[] = [
     choice('keep_copying', 'Leave the drive in. Hide, and pray the copy finishes.', 'ff5_funmi', { effects: { evidence: 2, nerve: 1 }, set: { copying: 1 } }),
   ]),
 
-  scene('ff5_funmi', 'bridge_car_night', [
+  scene('ff5_funmi', 'stakeout_car_night', [
     n('Outside, in Halima\'s car. A convoy turns off Ozumba Mbadiwe and stops at the front entrance. Three black SUVs.'),
     n('Kayode Martins gets out of the middle one. Shorter than his billboard. Laughing at something on his phone.'),
     n('Behind the convoy, a white Hilux with no plates.', { condition: is('sawLanyard', 1) }),

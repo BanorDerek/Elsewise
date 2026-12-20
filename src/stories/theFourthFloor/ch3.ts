@@ -53,7 +53,7 @@ export const chapter3: Scene[] = [
     n('He wasn\'t following you. He was following Halima.'),
   ], 'ff3_tobi', { pov: 'funmi' }),
 
-  scene('ff3_tobi', 'tower_lobby', [
+  scene('ff3_tobi', 'payvault_side_gate_night', [
     n('Back in Lagos. Baba Sule meets you at the side gate of PayVault Tower with his torch and a flask of tea, like it\'s an ordinary night.'),
     say('sule', 'normal', 'My daughter. I know where they took the IT boy.'),
     say('sule', 'sad', 'Two nights ago, company bus, the one for the beach house. Ilashe. Mr. Obiano\'s place across the lagoon. Driver is my in-law. He was shaking when he told me.'),
@@ -64,7 +64,7 @@ export const chapter3: Scene[] = [
     gemChoice('both', 'Both. Halima for the law, Baba Sule\'s in-law for the boat nobody will see coming.', 'ff3_end', 15, { effects: { nerve: 1, evidence: 1 }, set: { suleBoat: 1 } }),
   ], { pov: 'zainab' }),
 
-  scene('ff3_end', 'fcu_office', [
+  scene('ff3_end', 'yaba_flat_night', [
     n('11 p.m. Halima calls. She has never sounded like this before. Not angry. Shaken.'),
     say('halima', 'sad', 'Zainab. They hit Epe two hours after you left. Six men. The catfish lady was gone already, thank God.'),
     say('halima', 'angry', 'I told one person where we were meeting. One. My boss, the Deputy Director, because procedure says I have to.'),

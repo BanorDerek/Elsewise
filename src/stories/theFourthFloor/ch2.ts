@@ -41,7 +41,7 @@ export const chapter2: Scene[] = [
     choice('no_wire', '"I\'ll go back. No wire. If they find it, I\'m dead."', 'ff2_site', { effects: { suspicion: -1 } }),
   ], { pov: 'zainab' }),
 
-  scene('ff2_path_inside', 'payvault_open_office', [
+  scene('ff2_path_inside', 'obiano_office', [
     n('Friday lunch with Chukwuma Obiano. The private room at the top of the tower, the lagoon glittering below.'),
     say('obiano', 'happy', 'Zainab. I\'ll be direct. Funmi left a hole in Risk. I want you to fill it. Head of Risk, at twenty-six. You\'d be the youngest in the industry.'),
     say('obiano', 'normal', 'All I ask is discretion. Some of our clients are very private people. Very important people.'),

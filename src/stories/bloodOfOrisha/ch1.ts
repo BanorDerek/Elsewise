@@ -113,7 +113,7 @@ export const chapter1: Scene[] = [
     choice('call_tunde', 'Call Tunde first.', 'bo1_flat', { effects: { tunde: 1, evidence: 1 } }),
   ]),
 
-  scene('bo1_flat', 'ikoyi_bedroom_night', [
+  scene('bo1_flat', 'amaka_flat_doorway_night', [
     n('Your front door is open. Not broken. Opened.', { effect: 'shake' }),
     n('Tunde is already there, torch in hand, because you called him and he drove like a madman.', { condition: atLeast('tunde', 2) }),
     n('Drawers pulled out. Mattress slit. Your laptop gone. Grandma\'s photo album gone. The wooden box on the floor, open, empty.'),

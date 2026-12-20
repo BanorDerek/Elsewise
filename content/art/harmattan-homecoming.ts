@@ -6,7 +6,7 @@ export const art: ArtManifest = {
   backgroundStyle:
     'family drama visual novel illustration, semi-realistic digital painting, hazy harmattan dry-season light, dusty warm palette of ochre, rust and pale gold, soft diffused sun, nostalgic and tender',
   characterStyle:
-    'semi-realistic digital painting, visual novel character portrait, soft warm natural light, gentle haze, crisp detail on face and fabric, consistent character design',
+    'semi-realistic digital painting, visual novel character art, waist-up, soft warm even light with a gentle golden rim light, crisp detail on face and fabric, consistent character design',
   negative: 'text, watermark, logo, extra fingers, distorted face, cartoon, blurry, lowres',
   backgrounds: {
     cover:
@@ -51,6 +51,10 @@ export const art: ArtManifest = {
       'A gentle hill in Enugu state at golden hour: cassava and yam farms climbing its slopes, a footpath to the top, a few small farmers working, the brown harmattan haze over the valley below',
     ugwu_oma_night_fire:
       'A yam barn and farmland burning on a hillside in an Igbo village at 2 a.m.: orange flames against the night sky, villagers running with buckets, the silhouette of a truck driving away with its lights off',
+    igwe_palace:
+      'The courtyard of a traditional ruler\'s palace in an Igbo town: a raised dais with a carved chair under a red canopy, chiefs in red caps and wrappers seated in rows, villagers crowding the walls, dusty harmattan light',
+    compound_back_step_night:
+      'The back step of a family compound house in a southeast Nigerian village at night: a concrete step, a plastic bucket, an orange tree, a sky thick with stars above the harmattan haze, a single lit window behind',
   },
   characters: {
     nneka: {

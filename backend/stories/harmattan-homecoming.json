@@ -2233,7 +2233,7 @@
     },
     "hh3_adaku_night": {
       "id": "hh3_adaku_night",
-      "background": "mama_bedroom_night",
+      "background": "compound_back_step_night",
       "beats": [
         {
           "id": "b1",
@@ -2446,7 +2446,7 @@
     },
     "hh4_job": {
       "id": "hh4_job",
-      "background": "atlanta_icu",
+      "background": "father_study_lamp",
       "beats": [
         {
           "id": "b1",
@@ -2582,13 +2582,12 @@
     },
     "hh4_results": {
       "id": "hh4_results",
-      "background": "hospital_enugu",
+      "background": "igwe_palace",
       "beats": [
         {
           "id": "b1",
           "type": "narration",
-          "text": "Two weeks later. The Igwe's palace. The envelope is opened in front of everyone.",
-          "background": "ube_tree_meeting"
+          "text": "Two weeks later. The Igwe's palace. The envelope is opened in front of everyone."
         },
         {
           "id": "b2",

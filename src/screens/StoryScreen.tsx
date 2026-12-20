@@ -19,6 +19,8 @@ import StatPopup, { StatPopupData } from '../components/StatPopup';
 import StatIcon from '../components/StatIcon';
 import PovCard from '../components/PovCard';
 import ChapterSelectSheet from '../components/ChapterSelectSheet';
+import CharacterStage from '../components/CharacterStage';
+import { characterColor, choicePalette } from '../theme/storyColors';
 import { onArt } from '../theme/colors';
 import { radius } from '../theme/tokens';
 import { FlashEffect, GlitchEffect, ShakeEffect, PulseEffect, FadeEffect } from '../components/ScreenEffects';
@@ -137,6 +139,8 @@ export default function StoryScreen({ storyId, onExit, onGemPurchase }: Props) {
     const timer = setTimeout(() => setEffect((e) => ({ ...e, type: 'none' })), 600);
     return () => clearTimeout(timer);
   }, [engine, beatKey]);
+
+  const palette = useMemo(() => choicePalette(story?.transition?.colors?.primary), [story]);
 
   const hudStats: StatDef[] = useMemo(
     () => (story ? story.stats.filter((s) => s.hud && !s.hidden).slice(0, 4) : []),
@@ -314,6 +318,7 @@ export default function StoryScreen({ storyId, onExit, onGemPurchase }: Props) {
   const showPovCard = !showTransition && engine.needsPovIntro() && !!pov;
   const chapter = engine.getChapter();
   const isYou = !!speaker && speaker.id === pov?.id;
+  const speakerColor = speaker ? (isYou ? palette.fill : characterColor(speaker.id, palette.fill)) : palette.fill;
   const endHint = engine.isOnLastBeat()
     ? scene.chapterEnd
       ? `Tap to finish Chapter ${chapter.number}`
@@ -415,13 +420,24 @@ export default function StoryScreen({ storyId, onExit, onGemPurchase }: Props) {
 
         <LinearGradient colors={['rgba(11,15,20,0)', 'rgba(11,15,20,0.6)']} style={styles.bottomShade} pointerEvents="none" />
         <View>
+          {speaker && (
+            <CharacterStage
+              key={`${speaker.id}:${scene.id}`}
+              name={speaker.name}
+              image={face?.source}
+              cutout={face?.cutout}
+              color={speakerColor}
+              side={isYou ? 'right' : 'left'}
+              compact={showChoices}
+            />
+          )}
           <DialogueBox
             key={beatKey}
             beat={beat}
             text={engine.getCurrentText()}
             speakerName={speaker?.name}
             isYou={isYou}
-            faceImage={face?.source}
+            color={speakerColor}
             missingArtPath={missingArt}
             hideHint={showChoices}
             hint={endHint}
@@ -436,6 +452,8 @@ export default function StoryScreen({ storyId, onExit, onGemPurchase }: Props) {
               statDefs={story.stats}
               onGemPurchasePress={onGemPurchase}
               disabled={busy}
+              palette={palette}
+              key={`${scene.id}`}
             />
           )}
         </View>

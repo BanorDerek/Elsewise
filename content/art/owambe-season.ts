@@ -6,7 +6,7 @@ export const art: ArtManifest = {
   backgroundStyle:
     'warm romantic-comedy visual novel illustration, semi-realistic digital painting, golden-hour and festive lighting, rich Lagos colours (coral, gold, emerald), soft depth of field, cinematic',
   characterStyle:
-    'semi-realistic digital painting, visual novel character portrait, warm rim light, crisp detail on face and fabric, consistent character design',
+    'semi-realistic digital painting, visual novel character art, waist-up, bright soft even light with a warm rim light, crisp detail on face, fabric and jewellery, consistent character design',
   negative: 'text, watermark, logo, extra fingers, distorted face, cartoon, blurry, lowres',
   backgrounds: {
     cover:

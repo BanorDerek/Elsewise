@@ -73,5 +73,6 @@ export const ASSETS: AssetRegistry = {
         "shocked": require('../../assets/stories/blood-of-orisha/characters/tunde/shocked.png'),
       },
     },
+    cutouts: [],
   },
 };

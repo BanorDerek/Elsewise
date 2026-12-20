@@ -398,7 +398,7 @@ function artGuide(story: Story, art: ArtManifest): (Paragraph | Table)[] {
   const used = artUsedBy(story);
   const out: (Paragraph | Table)[] = [
     h1('Art guide and image prompts'),
-    p('Every image this chapter needs, with a ready-to-paste prompt and the exact file name to save it as. Missing images never crash the app: it shows a placeholder (and, in development builds, the file name it was looking for).'),
+    p('Every image this story needs, with a ready-to-paste prompt and the exact file name to save it as. Missing images never crash the app: it shows a placeholder (and, in development builds, the file name it was looking for).'),
     h2('Specs'),
     table(
       ['', 'Backgrounds', 'Face cards'],
@@ -427,6 +427,7 @@ function artGuide(story: Story, art: ArtManifest): (Paragraph | Table)[] {
       h3(`${done ? '✓ ' : ''}${key}`),
       runs([{ text: `Save as: assets/stories/${story.id}/backgrounds/${key}.png${done ? '   (already added)' : ''}`, color: MUTED, size: 18 }], 60),
       p(backgroundPrompt(art, key)),
+      ...whereUsed(story, key).map((u) => runs([{ text: 'Used in  ', bold: true, color: MUTED, size: 17 }, { text: u, color: MUTED, size: 17 }], 30)),
     );
   }
   out.push(h2('Characters'));
@@ -445,6 +446,19 @@ function artGuide(story: Story, art: ArtManifest): (Paragraph | Table)[] {
   return out;
 }
 
+/** Where a background appears, so the art can be matched to the moment. */
+function whereUsed(story: Story, key: string, max = 4): string[] {
+  const out: string[] = [];
+  for (const scene of Object.values(story.scenes)) {
+    const beats = scene.beats.filter((b) => (b.background ?? scene.background) === key);
+    if (!beats.length) continue;
+    const line = (beats.find((b) => b.type === 'narration') ?? beats[0]).text.replace(/\s+/g, ' ');
+    const excerpt = line.length > 110 ? line.slice(0, 107).trimEnd() + '…' : line;
+    out.push(`Ch ${scene.chapter ?? 1} · ${scene.id}: “${excerpt}”`);
+  }
+  return out.length > max ? [...out.slice(0, max), `…and ${out.length - max} more scenes`] : out;
+}
+
 function promptSheet(story: Story, art: ArtManifest): string {
   const used = artUsedBy(story);
   const lines: string[] = [
@@ -461,6 +475,8 @@ function promptSheet(story: Story, art: ArtManifest): string {
   for (const key of used.backgrounds) {
     const done = imageExists(story.id, `backgrounds/${key}`);
     lines.push(`- [${done ? 'x' : ' '}] \`assets/stories/${story.id}/backgrounds/${key}.png\``, '', `  ${backgroundPrompt(art, key)}`, '');
+    const uses = whereUsed(story, key);
+    if (uses.length) lines.push('  Used in:', ...uses.map((u) => `  - ${u}`), '');
   }
   lines.push('## Characters', '');
   for (const { charId, expressions } of faceList(story, art)) {

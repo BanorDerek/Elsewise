@@ -40,14 +40,14 @@ export const chapter6: Scene[] = [
     n('The Oba lays a hand on the chip on her crown, and says the queen is home.'),
   ], { ending: 'homecoming' }),
 
-  scene('bj6_end_ghost', 'geneva_lake', [
+  scene('bj6_end_ghost', 'benin_museum', [
     n('Two weeks later, Edward Rennick sells your grandfather\'s copy for twenty-eight million francs, with impeccable paperwork, to a collector in Monaco.'),
     n('Nobody ever knows. Nobody ever will.'),
     n('A month after that, a crate arrives at the National Museum in Benin City. No sender. No note. Just a queen, and a small leopard with three dots scratched on the inside of the crate lid.'),
     say('bisi', 'happy', 'The perfect crime. No victim. Well. One victim. And he deserved it.'),
   ], { ending: 'the-ghost' }),
 
-  scene('bj6_end_long', 'police_interview', [
+  scene('bj6_end_long', 'bronze_handover_london', [
     n('Eighteen months. Exactly what the lawyer said.'),
     n('Court in Geneva. Court in London. Rennick arrested at the Freeport, released, re-arrested when Interpol finally opens his vaults. Fourteen more stolen pieces, from Benin, Ife, Asante, Kush.'),
     n('You give evidence at every hearing. You never once lie. It turns out the truth is a very good weapon, if you\'re patient enough to carry it.'),
