@@ -16,6 +16,8 @@
 import {
   Beat,
   ChapterDef,
+  ChapterProgress,
+  ChapterStart,
   ChapterSummary,
   CharacterDef,
   Choice,
@@ -56,9 +58,16 @@ export function isGemChoice(choice: Choice): boolean {
   return choice.premium === true && (choice.gemCost ?? 0) > 0;
 }
 
+/** A deep copy of the state, minus the chapter snapshots themselves. */
+function snapshotOf(state: SaveState): ChapterStart {
+  const { chapterStarts: _starts, updatedAt: _at, ...rest } = state;
+  // Replaying a chapter should always open with "You are playing as …".
+  return JSON.parse(JSON.stringify({ ...rest, povAnnounced: null, chapterBreak: null, completed: false }));
+}
+
 export function freshState(story: Story): SaveState {
   const start = story.chapters[0]?.startSceneId;
-  return {
+  const state: SaveState = {
     version: 4,
     storyId: story.id,
     currentSceneId: start,
@@ -73,6 +82,9 @@ export function freshState(story: Story): SaveState {
     povAnnounced: null,
     chapterBreak: null,
   };
+  const first = story.chapters[0]?.number ?? 1;
+  state.chapterStarts = { [first]: snapshotOf(state) };
+  return state;
 }
 
 function isUsableSave(story: Story, saved: Partial<SaveState> | null | undefined): saved is SaveState {
@@ -108,6 +120,8 @@ export class StoryEngine {
         pov: savedState.pov ?? scene.pov ?? story.protagonist,
         povAnnounced: savedState.povAnnounced ?? null,
         chapterBreak: savedState.chapterBreak ?? null,
+        // Saves from before chapter select only know where chapter 1 starts.
+        chapterStarts: savedState.chapterStarts ?? freshState(story).chapterStarts,
       };
     } else {
       this.state = freshState(story);
@@ -261,6 +275,49 @@ export class StoryEngine {
     if (!brk) return;
     this.state.chapterBreak = null;
     this.goToScene(brk.nextSceneId);
+    const n = this.getChapter().number;
+    this.state.chapterStarts = { ...(this.state.chapterStarts ?? {}), [n]: snapshotOf(this.state) };
+    this.changed();
+  }
+
+  // ── chapter select ────────────────────────────────────────────────────────
+
+  /**
+   * Every chapter and where the reader stands with it. A chapter is 'done'
+   * once the reader has moved past it, 'current' while they're in it, and
+   * 'locked' until they reach it. Any chapter they've reached can be replayed.
+   */
+  getChapterProgress(): ChapterProgress[] {
+    const starts = this.state.chapterStarts ?? {};
+    const finishedStory = this.state.completed;
+    const brk = this.state.chapterBreak;
+    const current = brk ? brk.chapter : this.getChapter().number;
+    return this.story.chapters.map((chapter) => {
+      const reached = !!starts[chapter.number] || chapter.number <= current;
+      let status: ChapterProgress['status'] = 'locked';
+      if (finishedStory || chapter.number < current || (brk && chapter.number === brk.chapter)) status = 'done';
+      else if (chapter.number === current) status = 'current';
+      else if (brk && chapter.number === brk.chapter + 1) return { chapter, status: 'next', canReplay: false };
+      return { chapter, status: reached ? status : 'locked', canReplay: !!starts[chapter.number] };
+    });
+  }
+
+  canReplayChapter(n: number): boolean {
+    return !!this.state.chapterStarts?.[n];
+  }
+
+  /**
+   * Go back to the start of chapter n. Everything the reader did from that
+   * point on is undone, and later chapters lock until they're reached again.
+   */
+  replayChapter(n: number) {
+    const start: ChapterStart | undefined = this.state.chapterStarts?.[n];
+    if (!start) throw new Error(`Chapter ${n} hasn't been reached yet`);
+    const kept: Record<string, ChapterStart> = {};
+    for (const [k, v] of Object.entries(this.state.chapterStarts ?? {})) if (Number(k) <= n) kept[k] = v;
+    this.state = { ...JSON.parse(JSON.stringify(start)), chapterStarts: kept };
+    this.snapToValidBeat();
+    this.changed();
   }
 
   // ── viewpoint ─────────────────────────────────────────────────────────────

@@ -9,6 +9,9 @@ export interface ContinueEntry {
   metadata: StoryMetadata;
   progressPercent: number;
   lastPlayed: string;
+  /** The chapter the reader is in, e.g. 3 / "The Keeper's Road". */
+  chapterNumber?: number;
+  chapterTitle?: string;
 }
 
 class ContinuePlayingService {
@@ -38,11 +41,15 @@ class ContinuePlayingService {
         const metadata = StoryStorageService.getMetadata(save.storyId);
         const story = StoryStorageService.getBundleStory(save.storyId);
         if (!metadata) continue;
-        const progressPercent = story ? new StoryEngine(story, save).getProgressPercent() : 10;
+        const engine = story ? new StoryEngine(story, save) : null;
+        const progressPercent = engine ? engine.getProgressPercent() : 10;
+        const chapter = engine?.getChapter();
         entries.push({
           storyId: save.storyId,
           metadata,
           progressPercent,
+          chapterNumber: chapter?.number,
+          chapterTitle: chapter?.title,
           lastPlayed: save.updatedAt ?? new Date(0).toISOString(),
         });
       }

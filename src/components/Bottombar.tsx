@@ -1,7 +1,8 @@
 // src/components/Bottombar.tsx
 import React from 'react';
-import { View, Text, TouchableOpacity, StyleSheet, Platform } from 'react-native';
-import { Home, Compass, User } from 'lucide-react-native';
+import { Platform, Pressable, StyleSheet, View } from 'react-native';
+import { Home, LibraryBig, User } from 'lucide-react-native';
+import { Text } from './ui/Text';
 import { useTheme } from '../context/ThemeContext';
 
 export type TabKey = 'home' | 'shelf' | 'profile';
@@ -13,7 +14,7 @@ interface Props {
 
 const TABS: { key: TabKey; label: string; Icon: typeof Home }[] = [
   { key: 'home', label: 'Home', Icon: Home },
-  { key: 'shelf', label: 'Shelf', Icon: Compass },
+  { key: 'shelf', label: 'Shelf', Icon: LibraryBig },
   { key: 'profile', label: 'Profile', Icon: User },
 ];
 
@@ -24,28 +25,23 @@ export default function BottomTabBar({ activeTab, onTabPress }: Props) {
     <View style={[styles.container, { backgroundColor: theme.surface, borderTopColor: theme.border }]}>
       {TABS.map((tab) => {
         const isActive = tab.key === activeTab;
+        const color = isActive ? theme.accent : theme.textMuted;
         return (
-          <TouchableOpacity
+          <Pressable
             key={tab.key}
+            accessibilityRole="tab"
+            accessibilityState={{ selected: isActive }}
+            accessibilityLabel={tab.label}
             style={styles.tab}
             onPress={() => onTabPress(tab.key)}
-            activeOpacity={0.7}
           >
-            <View style={[styles.iconWrap, isActive && [styles.iconWrapActive, { backgroundColor: theme.accentSoft }]]}>
-              <tab.Icon
-                size={20}
-                color={isActive ? theme.accent : theme.textMuted}
-                strokeWidth={isActive ? 2.4 : 2}
-              />
+            <View style={[styles.iconWrap, isActive && { backgroundColor: theme.accentSoft }]}>
+              <tab.Icon size={22} color={color} strokeWidth={isActive ? 2.4 : 2} />
             </View>
-            <Text style={[
-              styles.label, 
-              { color: theme.textMuted },
-              isActive && [styles.labelActive, { color: theme.accent }]
-            ]}>
+            <Text style={[styles.label, { color }, isActive && styles.labelActive]} numberOfLines={1}>
               {tab.label}
             </Text>
-          </TouchableOpacity>
+          </Pressable>
         );
       })}
     </View>
@@ -55,28 +51,12 @@ export default function BottomTabBar({ activeTab, onTabPress }: Props) {
 const styles = StyleSheet.create({
   container: {
     flexDirection: 'row',
-    borderTopWidth: 1,
+    borderTopWidth: StyleSheet.hairlineWidth,
     paddingTop: 8,
-    paddingBottom: Platform.OS === 'ios' ? 24 : 12,
+    paddingBottom: Platform.OS === 'ios' ? 28 : 12,
   },
-  tab: {
-    flex: 1,
-    alignItems: 'center',
-    gap: 3,
-  },
-  iconWrap: {
-    width: 40,
-    height: 28,
-    borderRadius: 14,
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
-  iconWrapActive: {},
-  label: {
-    fontSize: 10,
-    fontWeight: '500',
-  },
-  labelActive: {
-    fontWeight: '700',
-  },
+  tab: { flex: 1, alignItems: 'center', gap: 4, minHeight: 48 },
+  iconWrap: { width: 56, height: 32, borderRadius: 16, justifyContent: 'center', alignItems: 'center' },
+  label: { fontSize: 12, fontWeight: '600' },
+  labelActive: { fontWeight: '800' },
 });

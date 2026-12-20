@@ -3,7 +3,8 @@
 // Floating stat change notification that appears and fades out.
 
 import React, { useEffect, useRef } from 'react';
-import { View, Text, Animated, StyleSheet, Easing } from 'react-native';
+import { View, Animated, StyleSheet, Easing } from 'react-native';
+import { Text } from './ui/Text';
 import { useTheme } from '../context/ThemeContext';
 import { StatDef } from '../engine/types';
 import StatIcon from './StatIcon';

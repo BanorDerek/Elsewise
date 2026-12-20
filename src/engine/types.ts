@@ -252,7 +252,26 @@ export interface SaveState {
   povAnnounced: string | null;
   /** Set when a chapter has just finished and the summary is showing. */
   chapterBreak: { chapter: number; nextSceneId: string } | null;
+  /**
+   * The state as it was when each chapter started, keyed by chapter number.
+   * Replaying a chapter restores its snapshot and drops every later one, so
+   * later chapters lock again until the reader plays through to them.
+   */
+  chapterStarts?: Record<string, ChapterStart>;
   updatedAt?: string;
+}
+
+/** A saved copy of the story state at the first scene of a chapter. */
+export type ChapterStart = Omit<SaveState, 'chapterStarts' | 'updatedAt'>;
+
+/** 'next': the chapter just finished and this one is about to start. */
+export type ChapterStatus = 'done' | 'current' | 'next' | 'locked';
+
+export interface ChapterProgress {
+  chapter: ChapterDef;
+  status: ChapterStatus;
+  /** True when the reader can jump back to the start of this chapter. */
+  canReplay: boolean;
 }
 
 export interface ChapterSummary {

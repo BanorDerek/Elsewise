@@ -4,7 +4,8 @@
 // Perfect for drama, romance, or any story that needs a clean opening
 
 import React, { useEffect, useRef } from 'react';
-import { View, Animated, StyleSheet, Dimensions, Easing, Text } from 'react-native';
+import { View, Animated, StyleSheet, Dimensions, Easing } from 'react-native';
+import { Text } from '../ui/Text';
 
 const { width: SCREEN_WIDTH, height: SCREEN_HEIGHT } = Dimensions.get('window');
 

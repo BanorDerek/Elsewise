@@ -54,7 +54,7 @@ export const ThemeProvider: React.FC<ThemeProviderProps> = ({ children }) => {
 
   const updateStatusBar = (isDark: boolean) => {
     StatusBar.setBarStyle(isDark ? 'light-content' : 'dark-content');
-    StatusBar.setBackgroundColor(isDark ? '#15111C' : '#F8F4F0');
+    StatusBar.setBackgroundColor(isDark ? darkTheme.background : lightTheme.background);
   };
 
   const toggleTheme = () => {
