@@ -6,7 +6,7 @@ export const art: ArtManifest = {
   backgroundStyle:
     'corporate thriller visual novel illustration, semi-realistic digital painting, cool blue and teal palette with sharp highlights, glass and steel, tense cinematic lighting, slight film grain',
   characterStyle:
-    'semi-realistic digital painting, visual novel character portrait, cool office lighting with a teal rim light, crisp detail, consistent character design',
+    'semi-realistic digital painting, visual novel character art, waist-up, clean soft office light with a thin teal rim light, crisp detail, consistent character design',
   negative: 'text, watermark, logo, extra fingers, distorted face, cartoon, blurry, lowres',
   backgrounds: {
     cover:

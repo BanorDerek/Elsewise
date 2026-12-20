@@ -6,7 +6,7 @@ export const art: ArtManifest = {
   backgroundStyle:
     'family drama visual novel illustration, semi-realistic digital painting, hazy harmattan dry-season light, dusty warm palette of ochre, rust and pale gold, soft diffused sun, nostalgic and tender',
   characterStyle:
-    'semi-realistic digital painting, visual novel character portrait, soft warm natural light, gentle haze, crisp detail on face and fabric, consistent character design',
+    'semi-realistic digital painting, visual novel character art, waist-up, soft warm even light with a gentle golden rim light, crisp detail on face and fabric, consistent character design',
   negative: 'text, watermark, logo, extra fingers, distorted face, cartoon, blurry, lowres',
   backgrounds: {
     cover:

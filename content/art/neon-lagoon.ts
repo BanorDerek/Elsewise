@@ -6,7 +6,7 @@ export const art: ArtManifest = {
   backgroundStyle:
     'Afrofuturist cyberpunk visual novel illustration, semi-realistic digital painting, neon cyan magenta and lime on deep navy, rain, reflections on water, flooded future Lagos 2089, cinematic',
   characterStyle:
-    'semi-realistic digital painting, Afrofuturist visual novel character portrait, neon rim lighting in cyan and magenta, rain droplets, crisp detail, consistent character design',
+    'semi-realistic digital painting, Afrofuturist visual novel character art, waist-up, soft even front light with a thin cyan rim light, crisp detail, consistent character design',
   negative: 'text, watermark, logo, extra fingers, distorted face, cartoon, blurry, lowres',
   backgrounds: {
     cover:
@@ -54,6 +54,8 @@ export const art: ArtManifest = {
         'Kemi "Kite" Adeyemi, a 22-year-old Nigerian Yoruba woman with dark brown skin, a shaved undercut with short magenta-tipped locs on top, a glowing earpiece, a scratched waterproof courier jacket with reflective stripes',
     },
     oro: {
+      framing:
+        'vertical 3:4 image, the subject centred with space around it, isolated on a plain flat light-grey studio backdrop with no props and no shadows on it, so the background is easy to remove (save as a transparent PNG)',
       look:
         'ỌRỌ, an artificial intelligence shown as a floating sphere of dark glass with a slowly turning galaxy of cyan light inside it, subtle Yoruba adire patterns etched on its surface, no human face',
       expressionOverrides: {

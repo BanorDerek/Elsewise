@@ -6,7 +6,7 @@ export const art: ArtManifest = {
   backgroundStyle:
     'heist thriller visual novel illustration, semi-realistic digital painting, moody London palette of slate blue and wet grey with warm bronze-gold accents, rain, dramatic chiaroscuro lighting, cinematic',
   characterStyle:
-    'semi-realistic digital painting, visual novel character portrait, moody low-key lighting with a warm bronze rim light, crisp detail, consistent character design',
+    'semi-realistic digital painting, visual novel character art, waist-up, soft even front light with a warm bronze rim light, crisp detail, consistent character design',
   negative: 'text, watermark, logo, extra fingers, distorted face, cartoon, blurry, lowres, real museum logos',
   backgrounds: {
     cover:

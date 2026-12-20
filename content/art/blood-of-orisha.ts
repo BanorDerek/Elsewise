@@ -8,7 +8,7 @@ export const art: ArtManifest = {
   backgroundStyle:
     'photorealistic cinematic still, dark moody supernatural thriller, Lagos at night in heavy rain, warm tungsten practical lights against deep shadows, shallow depth of field, film grain',
   characterStyle:
-    'photorealistic cinematic portrait, dark moody low-key lighting, warm practical light from one side, shallow depth of field, film grain, consistent character design',
+    'photorealistic cinematic character render, waist-up, soft even front light with a warm amber rim light on one edge, sharp focus on the whole figure, consistent character design',
   negative: 'text, watermark, logo, extra fingers, distorted face, cartoon, illustration, blurry, lowres',
   backgrounds: {
     bookcover:
@@ -125,6 +125,8 @@ export const art: ArtManifest = {
         'Senator Olusegun Akinlade, a 58-year-old Nigerian Yoruba politician with dark brown skin, a broad confident face, a neatly trimmed grey moustache, wearing a rich wine-coloured agbada with gold embroidery and a matching fila cap, gold rings',
     },
     iya: {
+      framing:
+        'vertical 3:4 image, the figure shown from the waist up and fading into mist at the bottom, head in the upper third, isolated on a plain flat dark-grey backdrop with no props, so the background is easy to remove (save as a transparent PNG)',
       look:
         'Iya Osupa, Mother of the Moon, an ageless Yoruba woman spirit seen in a vision: very dark skin with white chalk dots along her cheekbones, silver-white braided hair crowned with a crescent of bronze, white flowing cloth, a soft silver glow around her, translucent edges',
       expressionOverrides: {
@@ -137,6 +139,8 @@ export const art: ArtManifest = {
       },
     },
     hungry: {
+      framing:
+        'vertical 3:4 image, the figure shown from the waist up and fading into mist at the bottom, head in the upper third, isolated on a plain flat dark-grey backdrop with no props, so the background is easy to remove (save as a transparent PNG)',
       look:
         'Eni-Ebi, the Hungry One: a tall shadowy spirit made of dark smoke and red-black water, a long face with no clear features except two dim ember eyes and a too-wide mouth, the faint suggestion of beads and old cloth inside the smoke',
       expressionOverrides: {

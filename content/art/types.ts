@@ -7,13 +7,15 @@
 export const STANDARD_EXPRESSIONS = ['normal', 'happy', 'sad', 'angry', 'confused', 'shocked'] as const;
 export type StandardExpression = (typeof STANDARD_EXPRESSIONS)[number];
 
+// Each expression comes with a small gesture so the half-body pose tells the
+// emotion too. Outfit, hair and framing stay the same as the "normal" image.
 export const EXPRESSION_PROMPTS: Record<StandardExpression, string> = {
-  normal: 'neutral, composed expression, relaxed mouth, looking at the viewer',
-  happy: 'warm genuine smile, eyes slightly crinkled, looking at the viewer',
-  sad: 'sad expression, downcast eyes, slight frown, eyes glistening',
-  angry: 'angry expression, furrowed brows, tight jaw, intense stare',
-  confused: 'confused expression, one eyebrow raised, head slightly tilted',
-  shocked: 'shocked expression, wide eyes, eyebrows raised, lips parted',
+  normal: 'neutral, composed expression, relaxed posture, arms loose at the sides, looking at the viewer',
+  happy: 'warm genuine smile, eyes slightly crinkled, open relaxed posture, looking at the viewer',
+  sad: 'sad expression, downcast eyes, slight frown, shoulders dropped, one hand holding the other arm',
+  angry: 'angry expression, furrowed brows, tight jaw, arms crossed, intense stare at the viewer',
+  confused: 'confused expression, one eyebrow raised, head slightly tilted, one hand raised a little, palm up',
+  shocked: 'shocked expression, wide eyes, eyebrows raised, lips parted, one hand raised towards the chest',
 };
 
 export interface CharacterArt {
@@ -23,6 +25,8 @@ export interface CharacterArt {
   extraExpressions?: Record<string, string>;
   /** Replace the standard expression wording (e.g. for a non-human character). */
   expressionOverrides?: Record<string, string>;
+  /** Replace the standard waist-up framing (e.g. for a character who isn't a person). */
+  framing?: string;
 }
 
 export interface ArtManifest {
@@ -45,9 +49,10 @@ export const IMAGE_SPECS = {
 };
 
 export const FACE_FRAMING =
-  'vertical 3:4 waist-up character portrait, facing slightly towards the viewer, head in the upper third ' +
-  'with space above it, isolated on a plain flat backdrop so the background is easy to remove ' +
-  '(export as a transparent PNG to make the character stand in the scene)';
+  'vertical 3:4 image, one person shown from the waist up, facing slightly towards the viewer, head in the upper third ' +
+  'with space above the hair, both hands inside the frame, same outfit and hairstyle in every image, ' +
+  'isolated on a plain flat light-grey studio backdrop with no props and no shadows on it, so the background is easy to remove ' +
+  '(save as a transparent PNG so the character stands in the scene)';
 
 export const BACKGROUND_FRAMING =
   'vertical 9:16 phone-screen composition, no text, no logos, no watermark, ' +
@@ -64,5 +69,5 @@ export function facePrompt(art: ArtManifest, characterId: string, expression: st
     c.extraExpressions?.[expression] ??
     (EXPRESSION_PROMPTS as Record<string, string>)[expression] ??
     `${expression} expression`;
-  return `${c.look}, ${expr}. ${FACE_FRAMING}. ${art.characterStyle}`;
+  return `${c.look}, ${expr}. ${c.framing ?? FACE_FRAMING}. ${art.characterStyle}`;
 }
