@@ -8,7 +8,7 @@ import { View, Pressable, StyleSheet, SafeAreaView, ImageBackground, Alert } fro
 import { Text } from '../components/ui/Text';
 import { Gem, ArrowLeft, X, ListOrdered } from 'lucide-react-native';
 import LinearGradient from 'react-native-linear-gradient';
-import { PremiumChoiceNotPaidError, StoryEngine, isGemChoice } from '../engine/StoryEngine';
+import { OutfitNotPaidError, PremiumChoiceNotPaidError, StoryEngine, isGemChoice } from '../engine/StoryEngine';
 import { asyncSaveStorage } from '../engine/storage';
 import { Story, StatDef, StoryTransition as TransitionConfig } from '../engine/types';
 import { getBackground, getFace } from '../assets';
@@ -20,6 +20,7 @@ import StatIcon from '../components/StatIcon';
 import PovCard from '../components/PovCard';
 import ChapterSelectSheet from '../components/ChapterSelectSheet';
 import CharacterStage from '../components/CharacterStage';
+import WardrobePicker, { WardrobeCard } from '../components/WardrobePicker';
 import { characterColor, choicePalette } from '../theme/storyColors';
 import { onArt } from '../theme/colors';
 import { radius } from '../theme/tokens';
@@ -215,6 +216,45 @@ export default function StoryScreen({ storyId, onExit, onGemPurchase }: Props) {
     [engine, story, busy, storyId, onGemPurchase],
   );
 
+  const handleWear = useCallback(
+    async (outfitId: string) => {
+      if (!engine || !story || busy) return;
+      const scene = engine.getCurrentScene();
+      const wardrobe = scene.wardrobe;
+      const option = wardrobe?.options.find((o) => o.outfitId === outfitId);
+      if (!wardrobe || !option) return;
+      const before = engine.getStats();
+      const cost = option.gemCost ?? 0;
+      setBusy(true);
+      try {
+        if (cost > 0 && UserDataService.ownsOutfit(story.id, wardrobe.character, outfitId)) {
+          engine.chooseOutfit(outfitId, { paid: true });
+        } else if (cost > 0) {
+          if (UserDataService.getUserData().gems < cost) {
+            onGemPurchase?.();
+            return;
+          }
+          const bought = await UserDataService.buyOutfit({ storyId: story.id, sceneId: scene.id, characterId: wardrobe.character, outfitId, cost });
+          if (!bought) {
+            Alert.alert('Something went wrong', 'Your gems were not spent. Please try again.');
+            return;
+          }
+          engine.chooseOutfit(outfitId, { paid: true, boughtNow: true });
+        } else {
+          engine.chooseOutfit(outfitId);
+        }
+        setStatPopup(popupFor(story, before, engine.getStats()));
+        void ContinuePlayingService.refresh();
+      } catch (e) {
+        if (e instanceof OutfitNotPaidError) return;
+        Alert.alert('Error', e instanceof Error ? e.message : 'Could not change outfit');
+      } finally {
+        setBusy(false);
+      }
+    },
+    [engine, story, busy, onGemPurchase],
+  );
+
   const handleReplayChapter = useCallback(
     async (n: number) => {
       if (!engine) return;
@@ -309,12 +349,30 @@ export default function StoryScreen({ storyId, onExit, onGemPurchase }: Props) {
   const beat = engine.getCurrentBeat();
   const stats = engine.getStats();
   const speaker = beat.type === 'dialogue' ? engine.getSpeaker(beat.speakerId) : undefined;
-  const face = speaker ? getFace(story.id, speaker.artId ?? speaker.id, beat.expression) : null;
+  const face = speaker ? getFace(story.id, speaker.artId ?? speaker.id, beat.expression, engine.getOutfit(speaker.id)) : null;
   const missingArt = speaker && (!face || face.missing) ? face?.expectedPath ?? `assets/stories/${story.id}/characters/${speaker.artId ?? speaker.id}/${beat.expression ?? 'normal'}.png` : background.missing ? background.expectedPath : undefined;
-  const showChoices = engine.shouldShowChoices();
+  const showWardrobe = engine.isWardrobeOpen();
+  const showChoices = engine.shouldShowChoices() || showWardrobe;
+  const wardrobe = engine.getWardrobe();
+  const wardrobeCards: WardrobeCard[] =
+    showWardrobe && wardrobe
+      ? wardrobe.options.map((o) => {
+          const who = story.characters[wardrobe.character];
+          const def = who?.outfits?.[o.outfitId];
+          const art = o.outfitId === 'default' ? getFace(story.id, who?.artId ?? wardrobe.character, 'normal') : getFace(story.id, who?.artId ?? wardrobe.character, 'normal', o.outfitId);
+          return {
+            outfitId: o.outfitId,
+            name: def?.name ?? 'Usual look',
+            description: def?.description,
+            gemCost: o.gemCost ?? 0,
+            owned: (o.gemCost ?? 0) > 0 && UserDataService.ownsOutfit(story.id, wardrobe.character, o.outfitId),
+            preview: art && !(o.outfitId !== 'default' && art.missing) ? art.source : null,
+          };
+        })
+      : [];
   const canGoBack = engine.canGoBack();
   const pov = engine.getPov();
-  const povFace = pov ? getFace(story.id, pov.artId ?? pov.id, 'normal') : null;
+  const povFace = pov ? getFace(story.id, pov.artId ?? pov.id, 'normal', engine.getOutfit(pov.id)) : null;
   const showPovCard = !showTransition && engine.needsPovIntro() && !!pov;
   const chapter = engine.getChapter();
   const isYou = !!speaker && speaker.id === pov?.id;
@@ -443,7 +501,18 @@ export default function StoryScreen({ storyId, onExit, onGemPurchase }: Props) {
             hint={endHint}
             onNext={showChoices ? () => {} : handleNext}
           />
-          {showChoices && (
+          {showWardrobe && wardrobe ? (
+            <WardrobePicker
+              key={scene.id}
+              prompt={wardrobe.prompt}
+              cards={wardrobeCards}
+              gemBalance={gemBalance}
+              palette={palette}
+              busy={busy}
+              onWear={handleWear}
+              onGetGems={() => onGemPurchase?.()}
+            />
+          ) : showChoices && (
             <ChoiceList
               choices={engine.getAvailableChoices()}
               onChoose={handleChoice}

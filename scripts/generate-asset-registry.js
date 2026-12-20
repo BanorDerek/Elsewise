@@ -98,17 +98,28 @@ function build() {
     const chars = fs.existsSync(charDir)
       ? fs.readdirSync(charDir).filter((d) => fs.statSync(path.join(charDir, d)).isDirectory()).sort()
       : [];
+    // characters/<id>/<expression>.png          → their usual clothes
+    // characters/<id>/<outfit>/<expression>.png → an outfit, registered as "<id>/<outfit>"
+    const sets = [];
     for (const charId of chars) {
-      const files = listImages(path.join(charDir, charId));
+      sets.push([charId, path.join(charDir, charId)]);
+      const sub = fs
+        .readdirSync(path.join(charDir, charId))
+        .filter((d) => fs.statSync(path.join(charDir, charId, d)).isDirectory())
+        .sort();
+      for (const outfit of sub) sets.push([`${charId}/${outfit}`, path.join(charDir, charId, outfit)]);
+    }
+    for (const [setId, dir] of sets) {
+      const files = listImages(dir);
       if (!files.length) continue;
-      lines.push(`      ${JSON.stringify(charId)}: {`);
+      lines.push(`      ${JSON.stringify(setId)}: {`);
       const seenExpr = new Set();
       for (const file of files) {
         const expr = keyOf(file);
         if (seenExpr.has(expr)) continue;
         seenExpr.add(expr);
-        lines.push(`        ${JSON.stringify(expr)}: ${req(path.join(charDir, charId, file))},`);
-        if (hasTransparency(path.join(charDir, charId, file))) cutouts.push(`${charId}/${expr}`);
+        lines.push(`        ${JSON.stringify(expr)}: ${req(path.join(dir, file))},`);
+        if (hasTransparency(path.join(dir, file))) cutouts.push(`${setId}/${expr}`);
         faceCount++;
       }
       lines.push('      },');

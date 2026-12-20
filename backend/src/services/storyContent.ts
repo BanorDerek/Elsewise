@@ -16,6 +16,7 @@ interface StoryChoice {
 interface StoryScene {
   id: string;
   choices?: StoryChoice[];
+  wardrobe?: { character: string; options: { outfitId: string; gemCost?: number }[] };
   isEnding?: boolean;
   endingId?: string;
   chapter?: number;
@@ -44,8 +45,16 @@ export function loadStory(storyId: string): StoryContent | null {
   return story;
 }
 
-/** The gem cost of a premium choice, or null if no such premium choice exists. */
+/**
+ * The gem cost of a premium choice, or null if no such premium choice exists.
+ * Outfits bought in a wardrobe moment come through as choiceId "outfit:<id>".
+ */
 export function premiumChoiceCost(storyId: string, sceneId: string, choiceId: string): number | null {
+  if (choiceId.startsWith('outfit:')) {
+    const outfitId = choiceId.slice('outfit:'.length);
+    const option = loadStory(storyId)?.scenes[sceneId]?.wardrobe?.options.find((o) => o.outfitId === outfitId);
+    return option?.gemCost && option.gemCost > 0 ? option.gemCost : null;
+  }
   const choice = loadStory(storyId)?.scenes[sceneId]?.choices?.find((c) => c.id === choiceId);
   if (!choice || !choice.premium || !choice.gemCost) return null;
   return choice.gemCost;

@@ -32,11 +32,26 @@ export function getBackground(storyId: string, key: string): ResolvedImage {
  * A character's face card. Falls back to their "normal" face if the exact
  * expression is missing, and to null (initials badge) if they have no art.
  */
-export function getFace(storyId: string, artId: string, expression = 'normal'): ResolvedImage | null {
-  const set = ASSETS[storyId]?.faces[artId];
+/**
+ * A character's face card. With an outfit, looks in characters/<artId>/<outfit>/
+ * first and falls back to their usual clothes, so a missing outfit never
+ * breaks a scene.
+ */
+export function getFace(storyId: string, artId: string, expression = 'normal', outfit?: string): ResolvedImage | null {
+  const faces = ASSETS[storyId]?.faces;
+  const cutouts = ASSETS[storyId]?.cutouts ?? [];
+  if (outfit) {
+    const setId = `${artId}/${outfit}`;
+    const set = faces?.[setId];
+    const expectedPath = `assets/stories/${storyId}/characters/${artId}/${outfit}/${expression}.png`;
+    if (set?.[expression]) return { source: set[expression], missing: false, expectedPath, cutout: cutouts.includes(`${setId}/${expression}`) };
+    if (set?.normal) return { source: set.normal, missing: true, expectedPath, cutout: cutouts.includes(`${setId}/normal`) };
+    const usual = getFace(storyId, artId, expression);
+    return usual ? { ...usual, missing: true, expectedPath } : null;
+  }
+  const set = faces?.[artId];
   const expectedPath = `assets/stories/${storyId}/characters/${artId}/${expression}.png`;
   if (!set) return null;
-  const cutouts = ASSETS[storyId]?.cutouts ?? [];
   const exact = set[expression];
   if (exact) return { source: exact, missing: false, expectedPath, cutout: cutouts.includes(`${artId}/${expression}`) };
   if (set.normal) return { source: set.normal, missing: true, expectedPath, cutout: cutouts.includes(`${artId}/normal`) };

@@ -98,6 +98,18 @@ export interface Scene {
   pov?: string;
   /** Last scene of a chapter: after its last beat the chapter summary shows, then nextSceneId starts the next chapter. */
   chapterEnd?: boolean;
+  /**
+   * Outfits the story puts characters in for this scene only, e.g.
+   * { chioma: 'waitress' }. Use 'default' for their usual clothes.
+   */
+  wear?: Record<string, string>;
+  /**
+   * Outfits that go on in this scene and stay on until the chapter ends or
+   * another scene changes them, e.g. { osaro: 'caterer' } at the gala.
+   */
+  change?: Record<string, string>;
+  /** A wardrobe moment: after the last beat the reader picks an outfit instead of a choice. */
+  wardrobe?: WardrobeDef;
   choices?: Choice[];
   /** Checked before nextSceneId when the scene has no choices. */
   branches?: SceneBranch[];
@@ -136,9 +148,37 @@ export interface StatDef {
   initial?: number;
 }
 
+/** A look a character can wear. Its art lives in characters/<artId>/<outfit id>/. */
+export interface OutfitDef {
+  id: string;
+  name: string;
+  /** One line for the wardrobe picker. */
+  description?: string;
+}
+
+export interface WardrobeOption {
+  outfitId: string;
+  /** Gems to unlock it. Bought once, it's free for that story from then on. */
+  gemCost?: number;
+  /** Stat changes, like a choice (e.g. heads turn when you wear the gold). */
+  effects?: Record<string, number>;
+  set?: Record<string, number>;
+}
+
+export interface WardrobeDef {
+  /** Who is dressing. */
+  character: string;
+  /** The question at the top of the picker, e.g. "What will Ada wear to the wedding?" */
+  prompt: string;
+  /** At least one option must be free. */
+  options: WardrobeOption[];
+}
+
 export interface CharacterDef {
   id: string;
   name: string;
+  /** Extra looks besides their usual clothes. */
+  outfits?: Record<string, OutfitDef>;
   /** The reader can play as this character. */
   playable?: boolean;
   /** Shown on the "You are playing as …" screen, in second person. */
@@ -252,6 +292,8 @@ export interface SaveState {
   povAnnounced: string | null;
   /** Set when a chapter has just finished and the summary is showing. */
   chapterBreak: { chapter: number; nextSceneId: string } | null;
+  /** Outfits picked in a wardrobe moment. They last until the chapter ends. */
+  outfits?: Record<string, string>;
   /**
    * The state as it was when each chapter started, keyed by chapter number.
    * Replaying a chapter restores its snapshot and drops every later one, so
@@ -327,6 +369,8 @@ export interface UserData {
   createdAt: string;
   lastActiveAt: string;
   purchasedStories: string[];
+  /** "storyId/characterId/outfitId" for outfits bought with gems. */
+  ownedOutfits?: string[];
   ownedStories: string[];
 }
 

@@ -37,7 +37,7 @@ export const chapter4: Scene[] = [
     choice('photo_phone', 'Walk past with the tray and snap her screen with your phone under the napkins.', 'ow4_caught', { effects: { composure: 1 }, set: { evidence: 1 } }),
     choice('follow_grace', 'Follow her. Wherever she goes with that phone, that\'s the secret.', 'ow4_caught', { set: { evidence: 1 } }),
     gemChoice('spill', 'Spill a whole glass of champagne on her. Accidentally. Grab the phone in the chaos.', 'ow4_caught', 15, { set: { evidence: 2 }, effects: { reputation: 1 } }),
-  ], { pov: 'chioma' }),
+  ], { pov: 'chioma', change: { chioma: 'waitress' } }),
 
   scene('ow4_caught', 'party_hall', [
     n('Grace\'s eyes meet yours across the room. She knows you. Of course she knows you; you\'ve been in Ada\'s office every single day.', {
@@ -70,5 +70,5 @@ export const chapter4: Scene[] = [
     n('Your laptop is inside. Every contract. Every seating chart. Every vendor\'s phone number.'),
     say('chioma', 'shocked', 'Renovation? This building has not been renovated since Shagari!'),
     n('Your phone pings. Unknown number. "Six days, Ada. Be smart. Walk away from this wedding. — a friend."', { effect: 'glitch' }),
-  ], { chapterEnd: 'ow5_title' }),
+  ], { chapterEnd: 'ow5_title' }, { change: { chioma: 'default' } }),
 ];

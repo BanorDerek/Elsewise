@@ -30,6 +30,7 @@ import {
   Stats,
   Story,
   UnlockDef,
+  WardrobeDef,
 } from './types';
 import { conditionPasses, resolveText } from './conditions';
 
@@ -40,6 +41,16 @@ export interface SaveStorage {
 }
 
 export const SAVE_KEY_PREFIX = 'story-save:';
+
+export class OutfitNotPaidError extends Error {
+  constructor(
+    public outfitId: string,
+    public cost: number,
+  ) {
+    super(`Outfit "${outfitId}" costs ${cost} gems`);
+    this.name = 'OutfitNotPaidError';
+  }
+}
 
 export class PremiumChoiceNotPaidError extends Error {
   constructor(public readonly choice: Choice) {
@@ -274,6 +285,7 @@ export class StoryEngine {
     const brk = this.state.chapterBreak;
     if (!brk) return;
     this.state.chapterBreak = null;
+    this.state.outfits = {}; // picked outfits last one chapter
     this.goToScene(brk.nextSceneId);
     const n = this.getChapter().number;
     this.state.chapterStarts = { ...(this.state.chapterStarts ?? {}), [n]: snapshotOf(this.state) };
@@ -411,6 +423,7 @@ export class StoryEngine {
       return;
     }
     if (this.getAvailableChoices().length > 0) return; // waiting on a choice
+    if (scene.wardrobe) return; // waiting on an outfit
     const branch = scene.branches?.find((b) => conditionPasses(b.condition, this.state.stats));
     const target = branch?.nextSceneId ?? scene.nextSceneId;
     if (!target) return;
@@ -452,6 +465,62 @@ export class StoryEngine {
     this.goToScene(choice.nextSceneId);
   }
 
+  // ── outfits ──────────────────────────────────────────────────────────────
+
+  /**
+   * What a character is wearing right now: the scene's scripted outfit,
+   * else what the reader picked this chapter, else undefined (usual clothes).
+   */
+  getOutfit(characterId: string): string | undefined {
+    const scene = this.getCurrentScene();
+    const outfit = scene.wear?.[characterId] ?? this.state.outfits?.[characterId];
+    return outfit && outfit !== 'default' ? outfit : undefined;
+  }
+
+  /** True when the last beat of a wardrobe scene is showing and an outfit must be picked. */
+  isWardrobeOpen(): boolean {
+    const scene = this.getCurrentScene();
+    return !!scene.wardrobe && this.isOnLastBeat() && !this.state.chapterBreak && !this.state.completed;
+  }
+
+  getWardrobe(): WardrobeDef | undefined {
+    return this.getCurrentScene().wardrobe;
+  }
+
+  /** Pick an outfit. Gem outfits need paid: true (bought now, or owned already). */
+  chooseOutfit(outfitId: string, opts: { paid?: boolean; boughtNow?: boolean } = {}) {
+    const scene = this.getCurrentScene();
+    const wardrobe = scene.wardrobe;
+    if (!wardrobe) throw new Error(`Scene "${scene.id}" has no wardrobe`);
+    const option = wardrobe.options.find((o) => o.outfitId === outfitId);
+    if (!option) throw new Error(`Outfit "${outfitId}" isn't offered on scene "${scene.id}"`);
+    const cost = option.gemCost ?? 0;
+    if (cost > 0 && !opts.paid) throw new OutfitNotPaidError(outfitId, cost);
+
+    const character = this.story.characters[wardrobe.character];
+    const outfitName = character?.outfits?.[outfitId]?.name ?? (outfitId === 'default' ? 'their usual clothes' : outfitId);
+    if (cost > 0 && opts.boughtNow) {
+      this.state.gemChoices.push({
+        choiceId: `outfit:${outfitId}`,
+        choiceText: `Outfit: ${outfitName}`,
+        cost,
+        sceneId: scene.id,
+        timestamp: new Date().toISOString(),
+      });
+    }
+    this.state.outfits = { ...(this.state.outfits ?? {}), [wardrobe.character]: outfitId };
+    this.state.choicesMade.push({
+      sceneId: scene.id,
+      choiceId: `outfit:${outfitId}`,
+      choiceText: `${character?.name ?? wardrobe.character} wore ${outfitName}`,
+      chapter: scene.chapter,
+    });
+    for (const [key, delta] of Object.entries(option.effects ?? {})) this.state.stats[key] = (this.state.stats[key] ?? 0) + delta;
+    for (const [key, value] of Object.entries(option.set ?? {})) this.state.stats[key] = value;
+    if (!scene.nextSceneId) throw new Error(`Wardrobe scene "${scene.id}" needs a next scene`);
+    this.goToScene(scene.nextSceneId);
+  }
+
   private goToScene(sceneId: string) {
     const scene = this.story.scenes[sceneId];
     if (!scene) throw new Error(`Scene "${sceneId}" not found in ${this.story.id}`);
@@ -459,6 +528,7 @@ export class StoryEngine {
     this.state.beatIndex = 0;
     this.state.history.push(sceneId);
     if (scene.pov) this.state.pov = scene.pov;
+    if (scene.change) this.state.outfits = { ...(this.state.outfits ?? {}), ...scene.change };
     this.snapToValidBeat();
     if (scene.isEnding) this.state.completed = true;
     this.changed();

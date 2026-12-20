@@ -108,6 +108,14 @@
       "hidden": true
     },
     {
+      "id": "look",
+      "label": "What Amaka wore to dinner",
+      "color": "#888",
+      "icon": "mask",
+      "hidden": true,
+      "description": "1 black dress, 2 Grandma's iro and buba, 3 red gown"
+    },
+    {
       "id": "folakeTrust",
       "label": "Folake trusts Amaka",
       "color": "#888",
@@ -173,6 +181,23 @@
       "id": "amaka",
       "name": "Amaka",
       "playable": true,
+      "outfits": {
+        "black_dress": {
+          "id": "black_dress",
+          "name": "Little black dress",
+          "description": "Simple, elegant, impossible to read. Exactly what he expects."
+        },
+        "iro_buba": {
+          "id": "iro_buba",
+          "name": "Grandma's iro and buba",
+          "description": "Hand-woven emerald aṣọ-òkè from 1983, and her gele. He will know whose it was."
+        },
+        "red_gown": {
+          "id": "red_gown",
+          "name": "Blood-red gown",
+          "description": "Every eye in the room on you, which means no eyes on Tunde upstairs."
+        }
+      },
       "role": "Amaka Okeke, 28. Sound engineer in Lagos. Raised by her grandmother.",
       "intro": "You are Amaka Okeke, 28, a sound engineer who can hear a wrong note across a stadium. Your grandmother raised you. Three days ago she died, and left you something that hums."
     },
@@ -2254,7 +2279,7 @@
         {
           "id": "wear_open",
           "text": "Wear it openly. Let him see you're not afraid.",
-          "nextSceneId": "bo4_arrival",
+          "nextSceneId": "bo4_dress",
           "set": {
             "wearing": 1
           },
@@ -2266,7 +2291,7 @@
         {
           "id": "with_kunle",
           "text": "Leave it with Kunle in the car. He can't take what isn't there.",
-          "nextSceneId": "bo4_arrival",
+          "nextSceneId": "bo4_dress",
           "set": {
             "wearing": 0
           },
@@ -2277,12 +2302,66 @@
         {
           "id": "hidden",
           "text": "Wear it under your dress, out of sight.",
-          "nextSceneId": "bo4_arrival",
+          "nextSceneId": "bo4_dress",
           "set": {
             "wearing": 1
           }
         }
       ],
+      "chapter": 4
+    },
+    "bo4_dress": {
+      "id": "bo4_dress",
+      "background": "folake_spare_room",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "Aunty Folake's spare room. She lays three outfits across the bed like cards in a hand of poker."
+        },
+        {
+          "id": "b2",
+          "type": "dialogue",
+          "speakerId": "folake",
+          "expression": "normal",
+          "text": "He will be charming. So you will be something he did not expect."
+        },
+        {
+          "id": "b3",
+          "type": "narration",
+          "text": "The last one is wrapped in tissue paper that smells of camphor. Emerald. Hand-woven. Your grandmother's."
+        }
+      ],
+      "nextSceneId": "bo4_arrival",
+      "wardrobe": {
+        "character": "amaka",
+        "prompt": "What will Amaka wear to the Senator's table?",
+        "options": [
+          {
+            "outfitId": "black_dress"
+          },
+          {
+            "outfitId": "iro_buba",
+            "gemCost": 15,
+            "effects": {
+              "bond": 1
+            },
+            "set": {
+              "look": 2
+            }
+          },
+          {
+            "outfitId": "red_gown",
+            "gemCost": 25,
+            "effects": {
+              "evidence": 1
+            },
+            "set": {
+              "look": 3
+            }
+          }
+        ]
+      },
       "chapter": 4
     },
     "bo4_arrival": {
@@ -2348,37 +2427,55 @@
         {
           "id": "b2",
           "type": "narration",
-          "text": "Senator Olúṣẹ̀gun Akinlàdé is smaller than his billboards. Soft-spoken. Beautiful agbada. He pours your wine himself."
+          "text": "When you walk in wearing your grandmother's emerald iro and buba, the Senator stops halfway out of his chair. For one second the politician is gone, and there is only an old man who has seen a ghost.",
+          "condition": {
+            "stat": "look",
+            "equals": 2
+          }
         },
         {
           "id": "b3",
+          "type": "narration",
+          "text": "The red gown does what Aunty Folake said it would. Every guard, every servant, the Senator himself: all eyes on you. Upstairs, Tunde has the hallway to himself.",
+          "condition": {
+            "stat": "look",
+            "equals": 3
+          }
+        },
+        {
+          "id": "b4",
+          "type": "narration",
+          "text": "Senator Olúṣẹ̀gun Akinlàdé is smaller than his billboards. Soft-spoken. Beautiful agbada. He pours your wine himself."
+        },
+        {
+          "id": "b5",
           "type": "dialogue",
           "speakerId": "senator",
           "expression": "happy",
           "text": "Amaka. A sound engineer. I listened to the live album you mixed for Asa's Lagos show. Extraordinary. Your grandmother would be proud."
         },
         {
-          "id": "b4",
+          "id": "b6",
           "type": "dialogue",
           "speakerId": "senator",
           "expression": "sad",
           "text": "She and I disagreed about history. That's all. Two people who loved this country in different ways."
         },
         {
-          "id": "b5",
+          "id": "b7",
           "type": "dialogue",
           "speakerId": "senator",
           "expression": "normal",
           "text": "I could build you a studio. The best in West Africa. Your name on the door. And all I would ask, one day, is a small favour."
         },
         {
-          "id": "b6",
+          "id": "b8",
           "type": "narration",
           "text": "He nods to a servant, who draws back a curtain behind him. In a glass case on a marble plinth: a bronze disc. A full moon, crowned. The twin of yours.",
           "effect": "pulse"
         },
         {
-          "id": "b7",
+          "id": "b9",
           "type": "narration",
           "text": "The crescent answers it so loudly you nearly drop your fork.",
           "variants": [

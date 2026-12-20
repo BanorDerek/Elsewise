@@ -383,3 +383,63 @@ After saving images, run `npm run assets`.
 - [ ] `assets/stories/the-bronze-job/characters/rennick/shocked.png`
 
   Edward Rennick, a 62-year-old white British art dealer, slim, with neat silver hair, a soft pleasant face, pale grey eyes, wearing a perfectly cut charcoal suit with a pale blue shirt and no tie, soft manicured hands, shocked expression, wide eyes, eyebrows raised, lips parted, one hand raised towards the chest. vertical 3:4 image, one person shown from the waist up, facing slightly towards the viewer, head in the upper third with space above the hair, both hands inside the frame, same outfit and hairstyle in every image, isolated on a plain flat light-grey studio backdrop with no props and no shadows on it, so the background is easy to remove (save as a transparent PNG so the character stands in the scene). semi-realistic digital painting, visual novel character art, waist-up, soft even front light with a warm bronze rim light, crisp detail, consistent character design
+
+## Outfits
+
+Make each outfit from the character's usual `normal` image as the reference, so the face and hair stay the same. Until an outfit exists, the app shows their usual clothes.
+
+### Osaro: Caterer's jacket
+
+_A white caterer's jacket from Auntie Efe's cousin's company. Nobody looks twice at the help._
+
+- [ ] `assets/stories/the-bronze-job/characters/osaro/caterer/normal.png`
+
+  Osaro Igbinedion, a 30-year-old Nigerian Edo woman with dark brown skin, a short tapered natural afro, high cheekbones, small coral bead earrings, wearing a white double-breasted caterer's jacket, neutral, composed expression, relaxed posture, arms loose at the sides, looking at the viewer. vertical 3:4 image, one person shown from the waist up, facing slightly towards the viewer, head in the upper third with space above the hair, both hands inside the frame, same outfit and hairstyle in every image, isolated on a plain flat light-grey studio backdrop with no props and no shadows on it, so the background is easy to remove (save as a transparent PNG so the character stands in the scene). semi-realistic digital painting, visual novel character art, waist-up, soft even front light with a warm bronze rim light, crisp detail, consistent character design
+
+- [ ] `assets/stories/the-bronze-job/characters/osaro/caterer/happy.png`
+
+  Osaro Igbinedion, a 30-year-old Nigerian Edo woman with dark brown skin, a short tapered natural afro, high cheekbones, small coral bead earrings, wearing a white double-breasted caterer's jacket, warm genuine smile, eyes slightly crinkled, open relaxed posture, looking at the viewer. vertical 3:4 image, one person shown from the waist up, facing slightly towards the viewer, head in the upper third with space above the hair, both hands inside the frame, same outfit and hairstyle in every image, isolated on a plain flat light-grey studio backdrop with no props and no shadows on it, so the background is easy to remove (save as a transparent PNG so the character stands in the scene). semi-realistic digital painting, visual novel character art, waist-up, soft even front light with a warm bronze rim light, crisp detail, consistent character design
+
+- [ ] `assets/stories/the-bronze-job/characters/osaro/caterer/sad.png`
+
+  Osaro Igbinedion, a 30-year-old Nigerian Edo woman with dark brown skin, a short tapered natural afro, high cheekbones, small coral bead earrings, wearing a white double-breasted caterer's jacket, sad expression, downcast eyes, slight frown, shoulders dropped, one hand holding the other arm. vertical 3:4 image, one person shown from the waist up, facing slightly towards the viewer, head in the upper third with space above the hair, both hands inside the frame, same outfit and hairstyle in every image, isolated on a plain flat light-grey studio backdrop with no props and no shadows on it, so the background is easy to remove (save as a transparent PNG so the character stands in the scene). semi-realistic digital painting, visual novel character art, waist-up, soft even front light with a warm bronze rim light, crisp detail, consistent character design
+
+- [ ] `assets/stories/the-bronze-job/characters/osaro/caterer/angry.png`
+
+  Osaro Igbinedion, a 30-year-old Nigerian Edo woman with dark brown skin, a short tapered natural afro, high cheekbones, small coral bead earrings, wearing a white double-breasted caterer's jacket, angry expression, furrowed brows, tight jaw, arms crossed, intense stare at the viewer. vertical 3:4 image, one person shown from the waist up, facing slightly towards the viewer, head in the upper third with space above the hair, both hands inside the frame, same outfit and hairstyle in every image, isolated on a plain flat light-grey studio backdrop with no props and no shadows on it, so the background is easy to remove (save as a transparent PNG so the character stands in the scene). semi-realistic digital painting, visual novel character art, waist-up, soft even front light with a warm bronze rim light, crisp detail, consistent character design
+
+- [ ] `assets/stories/the-bronze-job/characters/osaro/caterer/confused.png`
+
+  Osaro Igbinedion, a 30-year-old Nigerian Edo woman with dark brown skin, a short tapered natural afro, high cheekbones, small coral bead earrings, wearing a white double-breasted caterer's jacket, confused expression, one eyebrow raised, head slightly tilted, one hand raised a little, palm up. vertical 3:4 image, one person shown from the waist up, facing slightly towards the viewer, head in the upper third with space above the hair, both hands inside the frame, same outfit and hairstyle in every image, isolated on a plain flat light-grey studio backdrop with no props and no shadows on it, so the background is easy to remove (save as a transparent PNG so the character stands in the scene). semi-realistic digital painting, visual novel character art, waist-up, soft even front light with a warm bronze rim light, crisp detail, consistent character design
+
+- [ ] `assets/stories/the-bronze-job/characters/osaro/caterer/shocked.png`
+
+  Osaro Igbinedion, a 30-year-old Nigerian Edo woman with dark brown skin, a short tapered natural afro, high cheekbones, small coral bead earrings, wearing a white double-breasted caterer's jacket, shocked expression, wide eyes, eyebrows raised, lips parted, one hand raised towards the chest. vertical 3:4 image, one person shown from the waist up, facing slightly towards the viewer, head in the upper third with space above the hair, both hands inside the frame, same outfit and hairstyle in every image, isolated on a plain flat light-grey studio backdrop with no props and no shadows on it, so the background is easy to remove (save as a transparent PNG so the character stands in the scene). semi-realistic digital painting, visual novel character art, waist-up, soft even front light with a warm bronze rim light, crisp detail, consistent character design
+
+### Auntie Efe: Caterer's jacket
+
+_A white catering jacket and a trolley of tiny Swiss cakes._
+
+- [ ] `assets/stories/the-bronze-job/characters/efe/caterer/normal.png`
+
+  Auntie Efe Osagie, a 64-year-old Nigerian Edo woman with deep brown skin, a red coral bead necklace, a patterned head tie, sharp warm eyes, wearing a white catering jacket over her patterned wrapper, neutral, composed expression, relaxed posture, arms loose at the sides, looking at the viewer. vertical 3:4 image, one person shown from the waist up, facing slightly towards the viewer, head in the upper third with space above the hair, both hands inside the frame, same outfit and hairstyle in every image, isolated on a plain flat light-grey studio backdrop with no props and no shadows on it, so the background is easy to remove (save as a transparent PNG so the character stands in the scene). semi-realistic digital painting, visual novel character art, waist-up, soft even front light with a warm bronze rim light, crisp detail, consistent character design
+
+- [ ] `assets/stories/the-bronze-job/characters/efe/caterer/happy.png`
+
+  Auntie Efe Osagie, a 64-year-old Nigerian Edo woman with deep brown skin, a red coral bead necklace, a patterned head tie, sharp warm eyes, wearing a white catering jacket over her patterned wrapper, warm genuine smile, eyes slightly crinkled, open relaxed posture, looking at the viewer. vertical 3:4 image, one person shown from the waist up, facing slightly towards the viewer, head in the upper third with space above the hair, both hands inside the frame, same outfit and hairstyle in every image, isolated on a plain flat light-grey studio backdrop with no props and no shadows on it, so the background is easy to remove (save as a transparent PNG so the character stands in the scene). semi-realistic digital painting, visual novel character art, waist-up, soft even front light with a warm bronze rim light, crisp detail, consistent character design
+
+- [ ] `assets/stories/the-bronze-job/characters/efe/caterer/sad.png`
+
+  Auntie Efe Osagie, a 64-year-old Nigerian Edo woman with deep brown skin, a red coral bead necklace, a patterned head tie, sharp warm eyes, wearing a white catering jacket over her patterned wrapper, sad expression, downcast eyes, slight frown, shoulders dropped, one hand holding the other arm. vertical 3:4 image, one person shown from the waist up, facing slightly towards the viewer, head in the upper third with space above the hair, both hands inside the frame, same outfit and hairstyle in every image, isolated on a plain flat light-grey studio backdrop with no props and no shadows on it, so the background is easy to remove (save as a transparent PNG so the character stands in the scene). semi-realistic digital painting, visual novel character art, waist-up, soft even front light with a warm bronze rim light, crisp detail, consistent character design
+
+- [ ] `assets/stories/the-bronze-job/characters/efe/caterer/angry.png`
+
+  Auntie Efe Osagie, a 64-year-old Nigerian Edo woman with deep brown skin, a red coral bead necklace, a patterned head tie, sharp warm eyes, wearing a white catering jacket over her patterned wrapper, angry expression, furrowed brows, tight jaw, arms crossed, intense stare at the viewer. vertical 3:4 image, one person shown from the waist up, facing slightly towards the viewer, head in the upper third with space above the hair, both hands inside the frame, same outfit and hairstyle in every image, isolated on a plain flat light-grey studio backdrop with no props and no shadows on it, so the background is easy to remove (save as a transparent PNG so the character stands in the scene). semi-realistic digital painting, visual novel character art, waist-up, soft even front light with a warm bronze rim light, crisp detail, consistent character design
+
+- [ ] `assets/stories/the-bronze-job/characters/efe/caterer/confused.png`
+
+  Auntie Efe Osagie, a 64-year-old Nigerian Edo woman with deep brown skin, a red coral bead necklace, a patterned head tie, sharp warm eyes, wearing a white catering jacket over her patterned wrapper, confused expression, one eyebrow raised, head slightly tilted, one hand raised a little, palm up. vertical 3:4 image, one person shown from the waist up, facing slightly towards the viewer, head in the upper third with space above the hair, both hands inside the frame, same outfit and hairstyle in every image, isolated on a plain flat light-grey studio backdrop with no props and no shadows on it, so the background is easy to remove (save as a transparent PNG so the character stands in the scene). semi-realistic digital painting, visual novel character art, waist-up, soft even front light with a warm bronze rim light, crisp detail, consistent character design
+
+- [ ] `assets/stories/the-bronze-job/characters/efe/caterer/shocked.png`
+
+  Auntie Efe Osagie, a 64-year-old Nigerian Edo woman with deep brown skin, a red coral bead necklace, a patterned head tie, sharp warm eyes, wearing a white catering jacket over her patterned wrapper, shocked expression, wide eyes, eyebrows raised, lips parted, one hand raised towards the chest. vertical 3:4 image, one person shown from the waist up, facing slightly towards the viewer, head in the upper third with space above the hair, both hands inside the frame, same outfit and hairstyle in every image, isolated on a plain flat light-grey studio backdrop with no props and no shadows on it, so the background is easy to remove (save as a transparent PNG so the character stands in the scene). semi-realistic digital painting, visual novel character art, waist-up, soft even front light with a warm bronze rim light, crisp detail, consistent character design

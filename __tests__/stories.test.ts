@@ -34,6 +34,13 @@ export function playRandom(story: Story, seed: number, preferPremium = false): R
       e.continueToNextChapter();
       continue;
     }
+    if (e.isWardrobeOpen()) {
+      const opts = e.getWardrobe()!.options;
+      const premium = opts.filter((o) => (o.gemCost ?? 0) > 0);
+      const pick = preferPremium && premium.length && rand() < 0.7 ? premium[Math.floor(rand() * premium.length)] : opts[Math.floor(rand() * opts.length)];
+      e.chooseOutfit(pick.outfitId, { paid: true, boughtNow: (pick.gemCost ?? 0) > 0 });
+      continue;
+    }
     if (e.shouldShowChoices()) {
       const open = e.getAvailableChoices().filter((c) => e.meetsRequirement(c));
       const premium = open.filter(isGemChoice);
@@ -77,7 +84,11 @@ describe.each(BUNDLED_STORIES.map(({ story }) => [story.id, story] as const))('%
     for (let guard = 0; guard < 20000 && !e.isCompleted(); guard++) {
       if (e.needsPovIntro()) e.acknowledgePov();
       else if (e.isChapterBreak()) e.continueToNextChapter();
-      else if (e.shouldShowChoices()) {
+      else if (e.isWardrobeOpen()) {
+        const free = e.getWardrobe()!.options.find((o) => !o.gemCost);
+        expect(free).toBeDefined();
+        e.chooseOutfit(free!.outfitId);
+      } else if (e.shouldShowChoices()) {
         const free = e.getAvailableChoices().find((c) => !c.premium && e.meetsRequirement(c));
         expect(free).toBeDefined();
         e.choose(free!.id);

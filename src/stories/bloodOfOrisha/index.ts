@@ -71,6 +71,7 @@ export const bloodOfOrisha = defineStory(
       { id: 'heat', label: 'Heat', color: '#E05555', icon: 'eye', hidden: true,
         description: 'How closely the Senator\'s people are watching.' },
       { id: 'wearing', label: 'Wears the pendant', color: '#888', icon: 'mask', hidden: true },
+      { id: 'look', label: 'What Amaka wore to dinner', color: '#888', icon: 'mask', hidden: true, description: '1 black dress, 2 Grandma\'s iro and buba, 3 red gown' },
       { id: 'folakeTrust', label: 'Folake trusts Amaka', color: '#888', icon: 'mask', hidden: true,
         description: 'Rises when Amaka is gentle with Folake, falls when she pushes.' },
       { id: 'journal', label: 'Pages of the journal found', color: '#888', icon: 'mask', hidden: true,
@@ -88,6 +89,11 @@ export const bloodOfOrisha = defineStory(
     characters: {
       amaka: {
         id: 'amaka', name: 'Amaka', playable: true,
+        outfits: {
+          black_dress: { id: 'black_dress', name: 'Little black dress', description: 'Simple, elegant, impossible to read. Exactly what he expects.' },
+          iro_buba: { id: 'iro_buba', name: "Grandma's iro and buba", description: 'Hand-woven emerald aṣọ-òkè from 1983, and her gele. He will know whose it was.' },
+          red_gown: { id: 'red_gown', name: 'Blood-red gown', description: 'Every eye in the room on you, which means no eyes on Tunde upstairs.' },
+        },
         role: 'Amaka Okeke, 28. Sound engineer in Lagos. Raised by her grandmother.',
         intro: 'You are Amaka Okeke, 28, a sound engineer who can hear a wrong note across a stadium. Your grandmother raised you. Three days ago she died, and left you something that hums.',
       },

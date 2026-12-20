@@ -1,6 +1,7 @@
-import { StoryEngine, PremiumChoiceNotPaidError, SaveStorage, SAVE_KEY_PREFIX } from '../src/engine/StoryEngine';
+import { StoryEngine, PremiumChoiceNotPaidError, OutfitNotPaidError, SaveStorage, SAVE_KEY_PREFIX } from '../src/engine/StoryEngine';
+import { validateStory } from '../src/engine/validateStory';
 import { conditionPasses } from '../src/engine/conditions';
-import { branch, choice, defineStory, gemChoice, is, atLeast, n, say, scene } from '../src/stories/dsl';
+import { branch, choice, defineStory, gemChoice, is, atLeast, n, outfit, say, scene, wardrobe } from '../src/stories/dsl';
 
 function memoryStorage(): SaveStorage & { data: Record<string, string> } {
   const data: Record<string, string> = {};
@@ -265,3 +266,89 @@ describe('chapters and viewpoints', () => {
     expect(e.isCompleted()).toBe(false);
   });
 });
+
+const dressUp = defineStory(
+  {
+    id: 'dress-up',
+    title: 'Dress',
+    tagline: 't',
+    synopsis: 's',
+    genre: [],
+    coverImage: 'bg',
+    estimatedPlayTime: 1,
+    protagonist: 'hero',
+    chapters: [
+      { number: 1, title: 'One', startSceneId: 'a' },
+      { number: 2, title: 'Two', startSceneId: 'c' },
+    ],
+    stats: [{ id: 'charm', label: 'Charm', color: '#fff', icon: 'star', hud: true }],
+    characters: {
+      hero: {
+        id: 'hero',
+        name: 'Hero',
+        playable: true,
+        intro: 'You.',
+        outfits: { plain: { id: 'plain', name: 'Plain' }, gold: { id: 'gold', name: 'Gold' }, disguise: { id: 'disguise', name: 'Disguise' } },
+      },
+      pal: { id: 'pal', name: 'Pal', outfits: { uniform: { id: 'uniform', name: 'Uniform' } } },
+    },
+    endings: { done: { id: 'done', title: 'Done', description: 'd' } },
+    unlocks: [],
+  },
+  {
+    1: [
+      wardrobe('a', 'bg', [n('pick')], { character: 'hero', prompt: 'Wear?', options: [outfit('plain'), outfit('gold', 20, { effects: { charm: 2 } })] }, 'b'),
+      scene('b', 'bg', [n('party')], 'b2', { wear: { pal: 'uniform' } }),
+      scene('b2', 'bg', [n('after')], { chapterEnd: 'c' }),
+    ],
+    2: [
+      scene('c', 'bg', [n('next day')], 'd', { change: { hero: 'disguise' } }),
+      scene('d', 'bg', [n('still disguised')], { ending: 'done' }),
+    ],
+  },
+);
+
+describe('outfits', () => {
+  it('waits for an outfit at a wardrobe, and gem outfits need paying', () => {
+    const e = new StoryEngine(dressUp);
+    expect(e.isWardrobeOpen()).toBe(true);
+    e.advance();
+    expect(e.getCurrentSceneId()).toBe('a');
+    expect(() => e.chooseOutfit('gold')).toThrow(OutfitNotPaidError);
+    e.chooseOutfit('gold', { paid: true, boughtNow: true });
+    expect(e.getCurrentSceneId()).toBe('b');
+    expect(e.getStats().charm).toBe(2);
+    expect(e.getOutfit('hero')).toBe('gold');
+  });
+
+  it('scene outfits last one scene; picked outfits last the chapter; changes last until the chapter ends', () => {
+    const e = new StoryEngine(dressUp);
+    e.chooseOutfit('plain');
+    expect(e.getOutfit('pal')).toBe('uniform');
+    e.advance();
+    expect(e.getCurrentSceneId()).toBe('b2');
+    expect(e.getOutfit('pal')).toBeUndefined();
+    expect(e.getOutfit('hero')).toBe('plain');
+    e.advance();
+    e.continueToNextChapter();
+    expect(e.getOutfit('hero')).toBe('disguise');
+    e.advance();
+    expect(e.getOutfit('hero')).toBe('disguise');
+  });
+
+  it('counts gems spent on outfits in the summary', () => {
+    const e = new StoryEngine(dressUp);
+    e.chooseOutfit('gold', { paid: true, boughtNow: true });
+    e.advance();
+    e.advance();
+    e.continueToNextChapter();
+    e.advance();
+    expect(e.getEndingSummary()?.gemsSpent).toBe(20);
+  });
+
+  it('rejects wardrobes without a free option', () => {
+    const bad = { ...dressUp, scenes: { ...dressUp.scenes, a: { ...dressUp.scenes.a, wardrobe: { character: 'hero', prompt: 'x', options: [outfit('gold', 20)] } } } };
+    expect(validateStory(bad).errors.join(' ')).toMatch(/at least one free outfit/);
+  });
+});
+

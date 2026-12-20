@@ -21,6 +21,8 @@ type Props = {
   size?: 'md' | 'lg';
   style?: StyleProp<ViewStyle>;
   accessibilityLabel?: string;
+  /** Custom colours, e.g. a story's own colour or premium gold. */
+  tint?: { bg: string; fg: string };
 };
 
 export default function Button({
@@ -34,6 +36,7 @@ export default function Button({
   size = 'md',
   style,
   accessibilityLabel,
+  tint,
 }: Props) {
   const { theme } = useTheme();
   const palette = {
@@ -42,6 +45,7 @@ export default function Button({
     ghost: { bg: 'transparent', fg: theme.accent, border: 'transparent' },
     danger: { bg: theme.danger, fg: '#FFFFFF', border: theme.danger },
   }[variant];
+  if (tint) Object.assign(palette, { bg: tint.bg, fg: tint.fg, border: tint.bg });
   const iconEl = Icon ? <Icon size={size === 'lg' ? 18 : 16} color={palette.fg} strokeWidth={2.4} /> : null;
 
   return (

@@ -331,6 +331,11 @@ function script(story: Story, order: Scene[]): Paragraph[] {
       pov = scene.pov;
       out.push(runs([{ text: `▶ ${label} ${charName(story, scene.pov).toUpperCase()}`, bold: true, color: ACCENT }], 80));
     }
+    for (const [who, o] of Object.entries({ ...(scene.change ?? {}), ...(scene.wear ?? {}) })) {
+      const c = story.characters[who];
+      const label = o === 'default' ? 'back in their usual clothes' : `now wearing: ${c?.outfits?.[o]?.name ?? o}`;
+      out.push(runs([{ text: `👗 ${c?.name ?? who} ${label}${scene.wear?.[who] ? ' (this scene only)' : ''}`, bold: true, color: MUTED }], 60));
+    }
     out.push(runs([{ text: `Background: ${scene.background}`, color: MUTED, size: 18 }], 120));
     for (const beat of scene.beats) {
       const prefix: { text: string; bold?: boolean; italic?: boolean; color?: string }[] = [];
@@ -346,6 +351,22 @@ function script(story: Story, order: Scene[]): Paragraph[] {
       for (const v of beat.variants ?? []) {
         out.push(runs([{ text: `    ↳ instead, if ${describeCondition(story, v.condition)}: `, italic: true, color: MUTED }, { text: v.text, italic: true }]));
       }
+    }
+    if (scene.wardrobe) {
+      const w = scene.wardrobe;
+      const c = story.characters[w.character];
+      out.push(runs([{ text: `WARDROBE: ${w.prompt}`, bold: true, color: ACCENT }], 60));
+      for (const o of w.options) {
+        const def = c?.outfits?.[o.outfitId];
+        out.push(
+          runs([
+            { text: `• ${def?.name ?? o.outfitId}`, bold: true },
+            { text: o.gemCost ? `  💎 ${o.gemCost} (bought once, kept for replays)` : '  free', color: o.gemCost ? ACCENT : MUTED },
+            { text: def?.description ? `  ${def.description}` : '', color: MUTED },
+          ]),
+        );
+      }
+      out.push(runs([{ text: `→ ${scene.nextSceneId}`, color: MUTED }], 120));
     }
     if (scene.choices?.length) {
       out.push(runs([{ text: 'CHOICE', bold: true, color: ACCENT }], 60));
@@ -443,6 +464,28 @@ function artGuide(story: Story, art: ArtManifest): (Paragraph | Table)[] {
       );
     }
   }
+  const outfitSets = Object.entries(used.outfits);
+  if (outfitSets.length) {
+    out.push(
+      h2('Outfits'),
+      p('Extra looks for scenes where a character changes clothes, and for wardrobe moments where the reader picks an outfit (some cost gems). Make them from the character\'s usual normal image as the reference, so the face and hair stay the same. Until an outfit exists, the app shows their usual clothes.', { color: MUTED }),
+    );
+    for (const [charId, outfits] of outfitSets) {
+      const c = story.characters[charId] ?? Object.values(story.characters).find((x) => x.artId === charId);
+      for (const o of outfits) {
+        const def = c?.outfits?.[o];
+        out.push(h3(`${c?.name ?? charId}: ${def?.name ?? o}`));
+        if (def?.description) out.push(p(def.description, { color: MUTED }));
+        for (const expr of STANDARD_EXPRESSIONS) {
+          const done = imageExists(story.id, `characters/${charId}/${o}/${expr}`);
+          out.push(
+            runs([{ text: `${done ? '✓ ' : ''}${expr}`, bold: true, color: ACCENT }, { text: `   →  assets/stories/${story.id}/characters/${charId}/${o}/${expr}.png${done ? '   (already added)' : ''}`, color: MUTED, size: 18 }], 40),
+            p(facePrompt(art, charId, expr, o), { size: 19 }),
+          );
+        }
+      }
+    }
+  }
   return out;
 }
 
@@ -484,6 +527,22 @@ function promptSheet(story: Story, art: ArtManifest): string {
     for (const expr of expressions) {
       const done = imageExists(story.id, `characters/${charId}/${expr}`);
       lines.push(`- [${done ? 'x' : ' '}] \`assets/stories/${story.id}/characters/${charId}/${expr}.png\``, '', `  ${facePrompt(art, charId, expr)}`, '');
+    }
+  }
+  const outfitSets = Object.entries(used.outfits);
+  if (outfitSets.length) {
+    lines.push('## Outfits', '', 'Make each outfit from the character\'s usual `normal` image as the reference, so the face and hair stay the same. Until an outfit exists, the app shows their usual clothes.', '');
+    for (const [charId, outfits] of outfitSets) {
+      const c = story.characters[charId] ?? Object.values(story.characters).find((x) => x.artId === charId);
+      for (const o of outfits) {
+        const def = c?.outfits?.[o];
+        lines.push(`### ${c?.name ?? charId}: ${def?.name ?? o}`, '');
+        if (def?.description) lines.push(`_${def.description}_`, '');
+        for (const expr of STANDARD_EXPRESSIONS) {
+          const done = imageExists(story.id, `characters/${charId}/${o}/${expr}`);
+          lines.push(`- [${done ? 'x' : ' '}] \`assets/stories/${story.id}/characters/${charId}/${o}/${expr}.png\``, '', `  ${facePrompt(art, charId, expr, o)}`, '');
+        }
+      }
     }
   }
   return lines.join('\n');
