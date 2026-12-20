@@ -4,6 +4,12 @@ import Config from 'react-native-config';
 /** Backend base URL. Set API_URL in .env (see .env.example). */
 export const API_URL: string = Config.API_URL || 'http://localhost:3000/api';
 
+/**
+ * Where story art is served from (Cloudflare R2). Set ASSETS_URL in .env to
+ * change it, or to an empty value to use only the art bundled in the app.
+ */
+export const ASSETS_URL: string = (Config.ASSETS_URL ?? 'https://assets.banorinc.com').replace(/\/+$/, '');
+
 export const STARTING_GEMS = 100;
 
 /**

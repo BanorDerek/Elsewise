@@ -8,7 +8,7 @@ import React, { useState } from 'react';
 import { ImageBackground, StyleProp, StyleSheet, View, ViewStyle } from 'react-native';
 import LinearGradient from 'react-native-linear-gradient';
 import { Text } from './Text';
-import { getCover } from '../../assets';
+import { getCover, useArtVersion } from '../../assets';
 import { StoryMetadata } from '../../engine/types';
 
 const PALETTES: [string, string][] = [
@@ -56,6 +56,7 @@ type Props = {
 };
 
 export default function StoryCover({ story, style, radius = 16, showTitle = true, children }: Props) {
+  useArtVersion();
   const cover = getCover(story.id, story.coverImage);
   const [width, setWidth] = useState(0);
   if (!cover.missing) {

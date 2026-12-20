@@ -71,3 +71,28 @@ jest.mock('react-native-google-mobile-ads', () => {
     TestIds: { REWARDED: 'test-rewarded' },
   };
 });
+
+jest.mock('react-native-file-access', () => {
+  const files = new Map();
+  const FileSystem = {
+    exists: jest.fn(async (p) => files.has(p) || [...files.keys()].some((k) => k.startsWith(`${p}/`))),
+    mkdir: jest.fn(async (p) => p),
+    ls: jest.fn(async (p) => [...files.keys()].filter((k) => k.startsWith(`${p}/`)).map((k) => k.slice(p.length + 1))),
+    fetch: jest.fn(async (_url, init) => {
+      files.set(init.path, 'data');
+      return { ok: true, status: 200, statusText: 'OK', headers: {}, url: _url, redirected: false };
+    }),
+    mv: jest.fn(async (a, b) => {
+      files.set(b, files.get(a));
+      files.delete(a);
+    }),
+    unlink: jest.fn(async (p) => {
+      for (const k of [...files.keys()]) if (k === p || k.startsWith(`${p}/`)) files.delete(k);
+    }),
+    statDir: jest.fn(async (p) =>
+      [...files.keys()].filter((k) => k.startsWith(`${p}/`)).map((k) => ({ filename: k, path: k, size: 4, type: 'file', lastModified: 0 })),
+    ),
+    __files: files,
+  };
+  return { __esModule: true, FileSystem, Dirs: { CacheDir: '/cache', DocumentDir: '/docs' } };
+});
