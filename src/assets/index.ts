@@ -15,6 +15,8 @@ export interface ResolvedImage {
   missing: boolean;
   /** The file the app looked for, for the dev-mode "art missing" label. */
   expectedPath: string;
+  /** Faces only: a cut-out with a transparent background (shown as a standing figure). */
+  cutout?: boolean;
 }
 
 export function getBackground(storyId: string, key: string): ResolvedImage {
@@ -34,9 +36,10 @@ export function getFace(storyId: string, artId: string, expression = 'normal'): 
   const set = ASSETS[storyId]?.faces[artId];
   const expectedPath = `assets/stories/${storyId}/characters/${artId}/${expression}.png`;
   if (!set) return null;
+  const cutouts = ASSETS[storyId]?.cutouts ?? [];
   const exact = set[expression];
-  if (exact) return { source: exact, missing: false, expectedPath };
-  if (set.normal) return { source: set.normal, missing: true, expectedPath };
+  if (exact) return { source: exact, missing: false, expectedPath, cutout: cutouts.includes(`${artId}/${expression}`) };
+  if (set.normal) return { source: set.normal, missing: true, expectedPath, cutout: cutouts.includes(`${artId}/normal`) };
   return null;
 }
 

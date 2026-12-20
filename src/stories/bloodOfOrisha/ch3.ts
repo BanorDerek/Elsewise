@@ -35,17 +35,17 @@ export const chapter3: Scene[] = [
     say('kunle', 'confused', 'I\'ll... stand over here. With the camera. Facing the other way. Respectfully.'),
     n('You kneel. You lower the crescent into the cold water.'),
     n('The world goes white.', { effect: 'flash' }),
-    n('1983. A younger Grandma Àdùnní, in a green wrapper, standing in a parlour full of men. One of them, heavy, rich, polite, holds out an envelope thick with money. "Name your price, Madam. My son will be president one day. Help us."', { background: 'room_dark_glow' }),
-    n('She tears the envelope in half. "My price is that you leave my house."', { background: 'room_dark_glow' }),
+    n('1983. A younger Grandma Àdùnní, in a green wrapper, standing in a parlour full of men. One of them, heavy, rich, polite, holds out an envelope thick with money. "Name your price, Madam. My son will be president one day. Help us."', { background: 'memory_parlour_1983' }),
+    n('She tears the envelope in half. "My price is that you leave my house."', { background: 'memory_parlour_1983' }),
   ], [
     choice('go_deeper', 'Stay under. Follow the memory further.', 'bo3_deeper', { effects: { bond: 2 }, set: { sawMemory: 1 } }),
     choice('pull_out', 'Pull your hands out. It\'s too much.', 'bo3_adio', { effects: { kunle: 1 } }),
   ]),
 
   scene('bo3_deeper', 'sacred_spring', [
-    n('Night. Same house. Grandma kneeling beside a little girl with plaits. Folake. Eight years old, crying.', { background: 'room_dark_glow' }),
-    n('"I don\'t want to be the keeper, Mama. It\'s cold. It talks to me."', { background: 'room_dark_glow' }),
-    n('Grandma wraps something black and round in a cloth. The third key. The dark moon. "Then you don\'t have to be, my darling. But you will hide this for me. Somewhere you sing. Somewhere no one would think to look."', { background: 'room_dark_glow' }),
+    n('Night. Same house. Grandma kneeling beside a little girl with plaits. Folake. Eight years old, crying.', { background: 'memory_parlour_1983' }),
+    n('"I don\'t want to be the keeper, Mama. It\'s cold. It talks to me."', { background: 'memory_parlour_1983' }),
+    n('Grandma wraps something black and round in a cloth. The third key. The dark moon. "Then you don\'t have to be, my darling. But you will hide this for me. Somewhere you sing. Somewhere no one would think to look."', { background: 'memory_parlour_1983' }),
     n('You come up gasping. Kunle is holding your shoulders. Àdìó is smiling for the first time.', { effect: 'shake' }),
     say('adio', 'happy', 'You went where she went. Good. Good.'),
     say('amaka', 'shocked', 'Folake. Folake hid the third key. "Somewhere you sing."'),

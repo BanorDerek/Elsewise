@@ -51,6 +51,12 @@ export const art: ArtManifest = {
       'A police interview room in London: grey walls, a metal table with photographs of a bronze head spread across it, a recording device, a two-way mirror, harsh strip lighting',
     rennick_dinner:
       'A private dining room in a grand old Geneva lakeside hotel at night: candles, silver, white tablecloth set for two, tall windows over the black lake',
+    geneva_jetty_night:
+      'A wooden jetty on Lake Geneva at midnight: black water, the lights of the city and hotels along the shore, a few figures huddled in winter coats at the end of the jetty, cold mist',
+    benin_museum:
+      'Inside the National Museum in Benin City: a quiet gallery with red earth walls, glass cases of bronze plaques, an open wooden crate on the floor with straw packing, warm afternoon light',
+    bronze_handover_london:
+      'A formal handover ceremony in a room at the Nigerian High Commission in London: a bronze head on a plinth draped in white cloth, officials in suits and Nigerian chiefs in coral beads, press cameras, flags',
   },
   characters: {
     osaro: {

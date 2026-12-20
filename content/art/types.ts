@@ -41,12 +41,13 @@ export interface ArtManifest {
 
 export const IMAGE_SPECS = {
   background: { width: 1080, height: 1920, ratio: '9:16', format: 'PNG or JPG' },
-  face: { width: 1024, height: 1024, ratio: '1:1', format: 'PNG' },
+  face: { width: 900, height: 1200, ratio: '3:4', format: 'PNG (transparent background for a standing figure)' },
 };
 
 export const FACE_FRAMING =
-  'head and shoulders portrait, face centred in the middle of the frame with space around the head ' +
-  '(the app crops it to a circle), plain softly lit dark backdrop';
+  'vertical 3:4 waist-up character portrait, facing slightly towards the viewer, head in the upper third ' +
+  'with space above it, isolated on a plain flat backdrop so the background is easy to remove ' +
+  '(export as a transparent PNG to make the character stand in the scene)';
 
 export const BACKGROUND_FRAMING =
   'vertical 9:16 phone-screen composition, no text, no logos, no watermark, ' +

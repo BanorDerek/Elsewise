@@ -460,7 +460,7 @@
           "id": "b5",
           "type": "narration",
           "text": "8:01 a.m. PayVault Tower, Victoria Island. Glass, steel, and a lobby screen that says WE MOVE AFRICA'S MONEY.",
-          "background": "payvault_open_office"
+          "background": "tower_lobby"
         },
         {
           "id": "b6",
@@ -480,7 +480,8 @@
           "type": "dialogue",
           "speakerId": "zainab",
           "expression": "confused",
-          "text": "Where is Funmi's stuff?"
+          "text": "Where is Funmi's stuff?",
+          "background": "funmi_empty_desk"
         },
         {
           "id": "b9",
@@ -1928,7 +1929,7 @@
     },
     "ff2_path_inside": {
       "id": "ff2_path_inside",
-      "background": "payvault_open_office",
+      "background": "obiano_office",
       "beats": [
         {
           "id": "b1",
@@ -2531,7 +2532,7 @@
     },
     "ff3_tobi": {
       "id": "ff3_tobi",
-      "background": "tower_lobby",
+      "background": "payvault_side_gate_night",
       "beats": [
         {
           "id": "b1",
@@ -2600,7 +2601,7 @@
     },
     "ff3_end": {
       "id": "ff3_end",
-      "background": "fcu_office",
+      "background": "yaba_flat_night",
       "beats": [
         {
           "id": "b1",
@@ -3073,7 +3074,7 @@
     },
     "ff5_in": {
       "id": "ff5_in",
-      "background": "office_night_empty",
+      "background": "payvault_side_gate_night",
       "beats": [
         {
           "id": "b1",
@@ -3163,7 +3164,7 @@
     },
     "ff5_funmi": {
       "id": "ff5_funmi",
-      "background": "bridge_car_night",
+      "background": "stakeout_car_night",
       "beats": [
         {
           "id": "b1",
@@ -3394,7 +3395,7 @@
     },
     "ff6_stairs": {
       "id": "ff6_stairs",
-      "background": "office_night_empty",
+      "background": "stairwell_emergency_red",
       "beats": [
         {
           "id": "b1",

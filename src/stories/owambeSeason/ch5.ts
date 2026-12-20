@@ -58,7 +58,7 @@ export const chapter5: Scene[] = [
     say('mummy', 'sad', 'Miss Nwosu. I owe you an apology. And a great deal more than that.'),
   ], 'ow5_offers'),
 
-  scene('ow5_offers', 'hotel_rooftop_night', [
+  scene('ow5_offers', 'yaba_office_morning', [
     n('Wednesday. Three days to the wedding. Your phone has never been busier.'),
     n('Kelechi sends a long message at midnight: a London events company wants a Lagos-side partner. "They saw the introduction ceremony photos. They want you. I swear I didn\'t send them. Okay, I sent them one."', { condition: atLeast('romanceKelechi', 3) }),
     n('Damola sends a menu with a new restaurant name at the top: SMOKE & PEPPER — LEKKI — REOPENING. "I need someone to plan the opening night. And maybe sit at table one with me after."', { condition: atLeast('romanceDamola', 3) }),

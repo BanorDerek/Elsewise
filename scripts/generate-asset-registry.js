@@ -38,6 +38,25 @@ function listImages(dir) {
     .sort();
 }
 
+/**
+ * True for a PNG with see-through pixels (a cut-out character). The app shows
+ * those as a standing figure; anything else is shown inside a portrait card.
+ */
+function hasTransparency(file) {
+  if (!/\.png$/i.test(file)) return false;
+  try {
+    const fd = fs.openSync(file, 'r');
+    const head = Buffer.alloc(64 * 1024);
+    const n = fs.readSync(fd, head, 0, head.length, 0);
+    fs.closeSync(fd);
+    const colorType = head[25]; // IHDR colour type: 4 = grey+alpha, 6 = RGBA
+    if (colorType === 4 || colorType === 6) return true;
+    return head.subarray(0, n).includes(Buffer.from('tRNS'));
+  } catch {
+    return false;
+  }
+}
+
 function keyOf(file) {
   return file.replace(IMAGE, '');
 }
@@ -74,6 +93,7 @@ function build() {
       backgroundCount++;
     }
     lines.push('    },');
+    const cutouts = [];
     lines.push('    faces: {');
     const chars = fs.existsSync(charDir)
       ? fs.readdirSync(charDir).filter((d) => fs.statSync(path.join(charDir, d)).isDirectory()).sort()
@@ -88,11 +108,13 @@ function build() {
         if (seenExpr.has(expr)) continue;
         seenExpr.add(expr);
         lines.push(`        ${JSON.stringify(expr)}: ${req(path.join(charDir, charId, file))},`);
+        if (hasTransparency(path.join(charDir, charId, file))) cutouts.push(`${charId}/${expr}`);
         faceCount++;
       }
       lines.push('      },');
     }
     lines.push('    },');
+    lines.push(`    cutouts: ${JSON.stringify(cutouts)},`);
     lines.push('  },');
   }
 

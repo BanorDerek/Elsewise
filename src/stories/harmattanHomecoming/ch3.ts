@@ -35,7 +35,7 @@ export const chapter3: Scene[] = [
     n('Nobody speaks. Nne Ugo bangs her stick on the ground, twice. Then the woman next to her does. Then the next.'),
   ], 'hh3_adaku_night'),
 
-  scene('hh3_adaku_night', 'mama_bedroom_night', [
+  scene('hh3_adaku_night', 'compound_back_step_night', [
     n('Night. You can\'t sleep in your dead father\'s guest room, so you\'re sitting on the back step in the dark, counting stars like your mother taught you.'),
     n('You\'re twenty-four and you\'ve never had a sister, and the one you have now walked into your life two weeks ago and fought for you in front of eleven old men.'),
     n('The door creaks. Nneka, in a wrapper, with two cups of Lipton.'),

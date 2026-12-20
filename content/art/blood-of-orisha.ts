@@ -83,6 +83,10 @@ export const art: ArtManifest = {
       'A grand formal dining room in a Nigerian senator\'s mansion: a long polished table set for forty but with only three places laid at one end, crystal chandelier, silver, gold curtains, portraits on the walls',
     warehouse_night:
       'A padlocked shipping container warehouse behind Apapa port, Lagos at night: stacked containers, a fresh sign reading CRESCENT HOLDINGS, four security guards playing cards under a floodlight, puddles',
+    memory_parlour_1983:
+      'A dreamlike memory of a 1980s Lagos parlour at night: patterned sofas with lace covers, a wall clock, family photos, a younger Yoruba woman in a green wrapper standing tall before a group of well-dressed men, soft sepia haze and glowing edges like an old photograph',
+    amaka_flat_doorway_night:
+      'The front door of a modest Lagos flat at night standing half open, light from the corridor spilling into a dark hallway, rain on the window, a pair of shoes kicked off by the door, an uneasy quiet',
   },
   characters: {
     amaka: {

@@ -35,7 +35,7 @@ export const chapter4: Scene[] = [
     say('bisi', 'happy', 'Nobody hacks Ghost. Nobody. I\'m putting that on a T-shirt.'),
   ], 'bj4_end'),
 
-  scene('bj4_end', 'geneva_lake', [
+  scene('bj4_end', 'geneva_jetty_night', [
     n('Midnight. The jetty by the lake. All of you. Even Auntie Efe, who flew in on the evening EasyJet because "nobody tells me anything."'),
     say('efe', 'normal', 'Rennick threatened my restaurant? Let him come. I have fed three generations of Peckham. They will stand at the door with ladles.'),
     say('voss', 'normal', 'Thursday. Private viewing, Vault 7-C. Four buyers. Rennick himself. The only time the vault door is open with the head inside it.', { condition: is('vossAlly', 1) }),

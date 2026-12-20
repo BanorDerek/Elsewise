@@ -47,6 +47,12 @@ export const art: ArtManifest = {
       'A powerful Nigerian politician\'s private office: dark wood panelling, a big empty desk, campaign posters, a window looking over the Lagos skyline, low evening light',
     safehouse_ibadan:
       'A modest family flat in Bodija, Ibadan: worn sofa, children\'s toys, a TV, a window looking out over a sea of rust-coloured roofs to the horizon, warm afternoon light',
+    payvault_side_gate_night:
+      'The side gate and loading bay of a glass fintech tower in Victoria Island, Lagos at night: a security post with a single bulb, an old security guard\'s torch and flask on the ledge, roller shutters, puddles reflecting the tower lights',
+    stakeout_car_night:
+      'View from the front seat of a parked car at night across a Lagos road towards the glowing entrance of a glass office tower, a convoy of black SUVs pulling up with their lights on, a laptop open on the passenger seat',
+    stairwell_emergency_red:
+      'A concrete office stairwell in total darkness lit only by red emergency lights, floor number painted on the wall, handrails disappearing up into shadow, tense and claustrophobic',
   },
   characters: {
     zainab: {

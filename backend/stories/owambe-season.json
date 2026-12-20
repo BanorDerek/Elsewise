@@ -3622,7 +3622,7 @@
     },
     "ow5_offers": {
       "id": "ow5_offers",
-      "background": "hotel_rooftop_night",
+      "background": "yaba_office_morning",
       "beats": [
         {
           "id": "b1",

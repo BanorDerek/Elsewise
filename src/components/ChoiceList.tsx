@@ -1,17 +1,19 @@
 // src/components/ChoiceList.tsx
 //
-// The choices for the current scene. Free choices are plain cards; premium
-// choices show their gem price on the right, never on top of the text. A
-// choice you can't take yet says why underneath it.
-// Each choice is its own component so its press animation has its own hook.
+// The choices for the current scene: big, chunky buttons in the story's own
+// colour, with a raised edge that presses down when tapped. They slide in one
+// after another. Premium choices are gold with their gem price on the right;
+// a choice you can't take yet is grey with a lock and says why.
+// Each choice is its own component so its animations have their own hooks.
 
-import React, { useRef } from 'react';
-import { Animated, Pressable, StyleSheet, View } from 'react-native';
+import React, { useEffect, useRef } from 'react';
+import { Animated, Easing, Pressable, StyleSheet, View } from 'react-native';
+import LinearGradient from 'react-native-linear-gradient';
 import { Gem, Lock } from 'lucide-react-native';
 import { Text } from './ui/Text';
 import { Choice, StatDef } from '../engine/types';
 import { useTheme } from '../context/ThemeContext';
-import { radius } from '../theme/tokens';
+import { ChoicePalette, PREMIUM_CHOICE, choicePalette } from '../theme/storyColors';
 
 interface ChoiceListProps {
   choices: Choice[];
@@ -21,7 +23,11 @@ interface ChoiceListProps {
   statDefs?: StatDef[];
   onGemPurchasePress?: () => void;
   disabled?: boolean;
+  /** The story's own colours for its choice buttons. */
+  palette?: ChoicePalette;
 }
+
+const EDGE = 5;
 
 function requirementStatus(choice: Choice, stats: Record<string, number>) {
   if (!choice.statRequirement) return { met: true, current: 0, required: 0 };
@@ -31,68 +37,102 @@ function requirementStatus(choice: Choice, stats: Record<string, number>) {
 
 function ChoiceItem({
   choice,
+  index,
   onChoose,
   gemBalance,
   stats,
   statLabel,
   onGemPurchasePress,
   disabled,
+  palette,
 }: {
   choice: Choice;
+  index: number;
   onChoose: (id: string) => void;
   gemBalance: number;
   stats: Record<string, number>;
   statLabel?: string;
   onGemPurchasePress?: () => void;
   disabled?: boolean;
+  palette: ChoicePalette;
 }) {
-  const { theme, isDarkMode } = useTheme();
-  const scale = useRef(new Animated.Value(1)).current;
+  const { theme } = useTheme();
+  const enter = useRef(new Animated.Value(0)).current;
+  const press = useRef(new Animated.Value(0)).current;
+
+  useEffect(() => {
+    Animated.timing(enter, {
+      toValue: 1,
+      duration: 300,
+      delay: 60 + index * 70,
+      easing: Easing.out(Easing.back(1.4)),
+      useNativeDriver: true,
+    }).start();
+  }, [enter, index]);
 
   const isPremium = choice.premium === true && (choice.gemCost ?? 0) > 0;
   const gemCost = choice.gemCost ?? 0;
   const affordable = !isPremium || gemBalance >= gemCost;
   const req = requirementStatus(choice, stats);
-  const canTake = affordable && req.met && !disabled;
   const locked = !req.met;
+  const canTake = affordable && req.met && !disabled;
 
-  const animate = (toValue: number) => Animated.spring(scale, { toValue, useNativeDriver: true, speed: 50 }).start();
+  const pressTo = (v: number) => Animated.timing(press, { toValue: v, duration: 80, useNativeDriver: true }).start();
+  const sink = press.interpolate({ inputRange: [0, 1], outputRange: [0, EDGE - 1] });
+  const slide = enter.interpolate({ inputRange: [0, 1], outputRange: [40, 0] });
 
-  const cardBg = isDarkMode ? 'rgba(20, 26, 33, 0.94)' : 'rgba(255, 255, 255, 0.97)';
-  const borderColor = isPremium ? theme.premium : theme.borderStrong;
+  const fill = locked ? '#4B5563' : palette.fill;
+  const edge = locked ? '#1F2937' : palette.edge;
+  const textColor = isPremium ? PREMIUM_CHOICE.text : '#FFFFFF';
+
+  const face = (
+    <View style={styles.row}>
+      {locked && <Lock size={17} color="#E5E7EB" strokeWidth={2.4} />}
+      <Text style={[styles.text, { color: textColor }]}>{choice.text}</Text>
+      {isPremium && (
+        <View style={styles.price}>
+          <Gem size={14} color="#5CC8FF" strokeWidth={2.6} />
+          <Text style={styles.priceText}>{gemCost}</Text>
+        </View>
+      )}
+    </View>
+  );
 
   return (
-    <Animated.View style={{ transform: [{ scale }] }}>
+    <Animated.View style={{ opacity: enter, transform: [{ translateX: slide }] }}>
       <Pressable
         accessibilityRole="button"
         accessibilityState={{ disabled: !canTake }}
-        accessibilityLabel={`${choice.text}${isPremium ? `. Costs ${gemCost} gems` : ''}`}
-        style={[styles.card, { backgroundColor: cardBg, borderColor }, isPremium && { backgroundColor: isDarkMode ? 'rgba(18, 38, 52, 0.95)' : '#EEF7FD' }, !canTake && styles.dim]}
+        accessibilityLabel={`${choice.text}${isPremium ? `. Costs ${gemCost} gems` : ''}${locked ? '. Locked' : ''}`}
         onPress={() => canTake && onChoose(choice.id)}
-        onPressIn={() => canTake && animate(0.97)}
-        onPressOut={() => animate(1)}
+        onPressIn={() => canTake && pressTo(1)}
+        onPressOut={() => pressTo(0)}
         disabled={!canTake}
+        style={[styles.wrap, !canTake && !locked && styles.dim]}
       >
-        <View style={styles.row}>
-          {locked && <Lock size={16} color={theme.textMuted} strokeWidth={2.2} />}
-          <Text style={[styles.text, { color: canTake ? theme.textPrimary : theme.textSecondary }]}>{choice.text}</Text>
-          {isPremium && (
-            <View style={[styles.price, { backgroundColor: theme.premium }]}>
-              <Gem size={13} color={theme.background} strokeWidth={2.6} />
-              <Text style={[styles.priceText, { color: theme.background }]}>{gemCost}</Text>
+        {/* the raised edge under the button */}
+        <View style={[styles.edge, { backgroundColor: isPremium ? PREMIUM_CHOICE.edge : edge }]} />
+        <Animated.View style={{ transform: [{ translateY: sink }] }}>
+          {isPremium ? (
+            <LinearGradient colors={[PREMIUM_CHOICE.from, PREMIUM_CHOICE.to]} start={{ x: 0, y: 0 }} end={{ x: 0, y: 1 }} style={styles.face}>
+              {face}
+            </LinearGradient>
+          ) : (
+            <View style={[styles.face, { backgroundColor: fill }]}>
+              <View style={styles.highlight} />
+              {face}
             </View>
           )}
-        </View>
-
-        {choice.statRequirement && (
-          <Text style={[styles.note, { color: req.met ? theme.success : theme.textMuted }]}>
-            {req.met ? '✓ ' : ''}
-            {statLabel ?? choice.statRequirement.stat} {req.current}/{req.required}
-            {req.met ? '' : ' needed'}
-          </Text>
-        )}
+        </Animated.View>
       </Pressable>
 
+      {choice.statRequirement && (
+        <Text style={[styles.note, { color: req.met ? theme.success : '#F3F5F7' }]}>
+          {req.met ? '✓ ' : '🔒 '}
+          {statLabel ?? choice.statRequirement.stat} {req.current}/{req.required}
+          {req.met ? '' : ' needed'}
+        </Text>
+      )}
       {isPremium && !affordable && onGemPurchasePress && (
         <Pressable accessibilityRole="button" onPress={onGemPurchasePress} style={styles.getMore}>
           <Text style={[styles.getMoreText, { color: theme.premium }]}>You need {gemCost - gemBalance} more gems · Get gems</Text>
@@ -110,13 +150,15 @@ export default function ChoiceList({
   statDefs = [],
   onGemPurchasePress,
   disabled,
+  palette = choicePalette(),
 }: ChoiceListProps) {
   const labels = Object.fromEntries(statDefs.map((d) => [d.id, d.label]));
   return (
     <View style={styles.container}>
-      {choices.map((choice) => (
+      {choices.map((choice, i) => (
         <ChoiceItem
           key={choice.id}
+          index={i}
           choice={choice}
           onChoose={onChoose}
           gemBalance={gemBalance}
@@ -124,6 +166,7 @@ export default function ChoiceList({
           statLabel={choice.statRequirement ? labels[choice.statRequirement.stat] : undefined}
           onGemPurchasePress={onGemPurchasePress}
           disabled={disabled}
+          palette={palette}
         />
       ))}
     </View>
@@ -131,21 +174,40 @@ export default function ChoiceList({
 }
 
 const styles = StyleSheet.create({
-  container: { paddingHorizontal: 14, paddingBottom: 16, gap: 10 },
-  card: {
-    borderWidth: 1.5,
-    borderRadius: radius.lg,
+  container: { paddingHorizontal: 16, paddingTop: 4, paddingBottom: 18, gap: 12 },
+  wrap: { paddingBottom: EDGE },
+  dim: { opacity: 0.6 },
+  edge: { position: 'absolute', left: 0, right: 0, bottom: 0, top: EDGE, borderRadius: 20 },
+  face: {
+    minHeight: 56,
+    borderRadius: 20,
+    paddingHorizontal: 20,
     paddingVertical: 14,
-    paddingHorizontal: 18,
-    minHeight: 54,
     justifyContent: 'center',
+    overflow: 'hidden',
   },
-  dim: { opacity: 0.7 },
+  highlight: { position: 'absolute', top: 0, left: 12, right: 12, height: 2, borderRadius: 1, backgroundColor: 'rgba(255,255,255,0.28)' },
   row: { flexDirection: 'row', alignItems: 'center', gap: 10 },
-  text: { flex: 1, fontSize: 16, lineHeight: 22, fontWeight: '600' },
-  price: { flexDirection: 'row', alignItems: 'center', gap: 4, paddingHorizontal: 10, paddingVertical: 6, borderRadius: radius.pill },
-  priceText: { fontSize: 14, fontWeight: '800', fontVariant: ['tabular-nums'] },
-  note: { fontSize: 12, fontWeight: '600', marginTop: 6 },
+  text: { flex: 1, fontSize: 17, lineHeight: 23, fontWeight: '800', letterSpacing: 0.1 },
+  price: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 4,
+    paddingHorizontal: 10,
+    paddingVertical: 6,
+    borderRadius: 999,
+    backgroundColor: 'rgba(20, 16, 6, 0.88)',
+  },
+  priceText: { color: '#FFFFFF', fontSize: 14, fontWeight: '900', fontVariant: ['tabular-nums'] },
+  note: {
+    fontSize: 12,
+    fontWeight: '700',
+    marginTop: 4,
+    marginLeft: 8,
+    textShadowColor: 'rgba(0,0,0,0.8)',
+    textShadowRadius: 4,
+    textShadowOffset: { width: 0, height: 1 },
+  },
   getMore: { paddingVertical: 6, paddingHorizontal: 6, alignSelf: 'flex-end' },
-  getMoreText: { fontSize: 13, fontWeight: '700' },
+  getMoreText: { fontSize: 13, fontWeight: '800' },
 });

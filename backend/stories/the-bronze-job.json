@@ -2387,7 +2387,7 @@
     },
     "bj4_end": {
       "id": "bj4_end",
-      "background": "geneva_lake",
+      "background": "geneva_jetty_night",
       "beats": [
         {
           "id": "b1",
@@ -2923,7 +2923,7 @@
     },
     "bj6_end_ghost": {
       "id": "bj6_end_ghost",
-      "background": "geneva_lake",
+      "background": "benin_museum",
       "beats": [
         {
           "id": "b1",
@@ -2954,7 +2954,7 @@
     },
     "bj6_end_long": {
       "id": "bj6_end_long",
-      "background": "police_interview",
+      "background": "bronze_handover_london",
       "beats": [
         {
           "id": "b1",

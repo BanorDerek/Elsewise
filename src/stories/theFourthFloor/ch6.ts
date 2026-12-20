@@ -5,7 +5,7 @@ import { choice, is, atLeast, n, say, scene, titleCard } from '../dsl';
 export const chapter6: Scene[] = [
   titleCard('ff6_title', 'third_mainland_morning', 'CHAPTER 6', 'DAYLIGHT', 'ff6_stairs', { pov: 'zainab' }),
 
-  scene('ff6_stairs', 'office_night_empty', [
+  scene('ff6_stairs', 'stairwell_emergency_red', [
     n('Pitch dark. The emergency lights flicker on, red, one floor at a time.'),
     n('Footsteps above you. Footsteps below you. Tobi\'s voice somewhere: "It\'s me! It\'s me! Don\'t hit me, I\'m already hit!"'),
     n('A hand grabs your wrist on the third-floor landing. Warm. Steady. You know that hand. It used to stick notes on your monitor that said "Zee, eat lunch."'),

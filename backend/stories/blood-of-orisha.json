@@ -920,7 +920,7 @@
     },
     "bo1_flat": {
       "id": "bo1_flat",
-      "background": "ikoyi_bedroom_night",
+      "background": "amaka_flat_doorway_night",
       "beats": [
         {
           "id": "b1",
@@ -1816,13 +1816,13 @@
           "id": "b7",
           "type": "narration",
           "text": "1983. A younger Grandma Àdùnní, in a green wrapper, standing in a parlour full of men. One of them, heavy, rich, polite, holds out an envelope thick with money. \"Name your price, Madam. My son will be president one day. Help us.\"",
-          "background": "room_dark_glow"
+          "background": "memory_parlour_1983"
         },
         {
           "id": "b8",
           "type": "narration",
           "text": "She tears the envelope in half. \"My price is that you leave my house.\"",
-          "background": "room_dark_glow"
+          "background": "memory_parlour_1983"
         }
       ],
       "choices": [
@@ -1856,19 +1856,19 @@
           "id": "b1",
           "type": "narration",
           "text": "Night. Same house. Grandma kneeling beside a little girl with plaits. Folake. Eight years old, crying.",
-          "background": "room_dark_glow"
+          "background": "memory_parlour_1983"
         },
         {
           "id": "b2",
           "type": "narration",
           "text": "\"I don't want to be the keeper, Mama. It's cold. It talks to me.\"",
-          "background": "room_dark_glow"
+          "background": "memory_parlour_1983"
         },
         {
           "id": "b3",
           "type": "narration",
           "text": "Grandma wraps something black and round in a cloth. The third key. The dark moon. \"Then you don't have to be, my darling. But you will hide this for me. Somewhere you sing. Somewhere no one would think to look.\"",
-          "background": "room_dark_glow"
+          "background": "memory_parlour_1983"
         },
         {
           "id": "b4",
