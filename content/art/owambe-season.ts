@@ -12,7 +12,7 @@ export const art: ArtManifest = {
     cover:
       'Key art for a Lagos wedding romance: a confident young Nigerian woman event planner in a bold coral ankara jumpsuit standing at the centre of a lavish owambe party at night, guests in coral and gold aso-ebi with tall geles behind her, fairy lights, canopies and a lagoon glittering in the background, clear space in the top third for a title',
     yaba_office_morning:
-      'A tiny one-room event-planning office above a phone-repair shop in Yaba, Lagos at early morning: cluttered desk with a laptop, mood boards of wedding decor pinned to the wall, fabric swatches, a mug of tea, a landlord notice on the desk, dusty window with morning light and generator smoke outside',
+      'A tiny one-room event-planning office above a phone-repair shop in Yaba, Lagos at early morning: cluttered desk with a laptop, mood boards of wedding decor pinned to the wall, fabric swatches, a mug of tea, a landlord notice on the desk, two outfits on hangers on the back of the door (a blue and orange ankara two-piece and a cream trouser suit), dusty window with morning light and generator smoke outside',
     ikoyi_mansion_parlour:
       'A grand parlour in an Ikoyi mansion: polished marble floor, cream leather sofas, gold-framed family portraits, a crystal chandelier, tall windows onto a manicured garden, intimidating and very wealthy',
     lagoon_pavilion_day:
@@ -51,6 +51,10 @@ export const art: ArtManifest = {
       look:
         'Ada Nwosu, a 29-year-old Nigerian Igbo woman with dark brown skin, shoulder-length box braids with a few gold cuffs, expressive eyes, small gold hoop earrings, wearing a bold coral ankara top',
       outfits: {
+        ankara:
+          'Ada Nwosu, a 29-year-old Nigerian Igbo woman with dark brown skin, shoulder-length box braids with a few gold cuffs, expressive eyes, small gold hoop earrings, wearing a tailored two-piece ankara outfit in a bold royal blue and orange print, a peplum top with puffed sleeves and matching trousers',
+        corporate_suit:
+          'Ada Nwosu, a 29-year-old Nigerian Igbo woman with dark brown skin, shoulder-length box braids pulled back into a neat low bun, expressive eyes, small gold hoop earrings, wearing a tailored cream trouser suit over a white silk blouse',
         planner_black:
           'Ada Nwosu, a 29-year-old Nigerian Igbo woman with dark brown skin, shoulder-length box braids with a few gold cuffs, expressive eyes, small gold hoop earrings, wearing a sleek black jumpsuit with a thin gold belt',
         aso_ebi_gold:

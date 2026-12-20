@@ -12,7 +12,7 @@
 // Premium choices: the big pitch, the jollof wars, the rooftop question,
 // the dance, and the legendary band.
 
-import { choice, defineStory, gemChoice, is, atLeast, n, say, scene, titleCard } from './dsl';
+import { choice, defineStory, gemChoice, is, atLeast, n, outfit, say, scene, titleCard, wardrobe } from './dsl';
 import { chapter2 } from './owambeSeason/ch2';
 import { chapter3 } from './owambeSeason/ch3';
 import { chapter4 } from './owambeSeason/ch4';
@@ -65,6 +65,7 @@ export const owambeSeason = defineStory(
       { id: 'composure', label: 'Composure', color: '#81D4FA', icon: 'shield', hud: true,
         description: 'How well Ada keeps her head when everything is on fire.' },
       { id: 'bigPitch', label: 'Made the big pitch', color: '#888', icon: 'mask', hidden: true },
+      { id: 'interview', label: 'What Ada wore to the interview', color: '#888', icon: 'mask', hidden: true, description: '1 best ankara, 2 corporate suit' },
       { id: 'look', label: 'What Ada wore to the wedding', color: '#888', icon: 'mask', hidden: true, description: '1 planner black, 2 family gold, 3 emerald silk' },
       { id: 'confronted', label: 'Confronted Kelechi', color: '#888', icon: 'mask', hidden: true },
       { id: 'evening', label: 'Evening plans', color: '#888', icon: 'mask', hidden: true,
@@ -100,6 +101,8 @@ export const owambeSeason = defineStory(
         role: 'Ada Nwosu, 29. Owner of Ada & Co. Events in Yaba. Brilliant, broke, stubborn.',
         intro: 'You are Ada Nwosu, 29, owner of Ada & Co. Events: one room above a phone shop in Yaba. You have planned forty-three weddings. You have never planned one you could afford to attend.',
         outfits: {
+          ankara: { id: 'ankara', name: 'Best ankara', description: 'A tailored ankara two-piece in bold blue and orange. Loud, proud, unmistakably Yaba.' },
+          corporate_suit: { id: 'corporate_suit', name: 'Corporate suit', description: 'A cream trouser suit and white silk blouse. Serious, safe, expensive-looking.' },
           planner_black: { id: 'planner_black', name: 'Planner black', description: 'A sleek black jumpsuit with pockets for everything. Invisible, unstoppable, never outshines the bride.' },
           aso_ebi_gold: { id: 'aso_ebi_gold', name: 'Family gold', description: "The Adebayo-Cokers' gold aso-ebi lace with a matching gele. Mummy will notice." },
           emerald_gown: { id: 'emerald_gown', name: 'Emerald silk', description: 'A floor-length emerald silk gown. Every head turns. Every head.' },
@@ -177,7 +180,7 @@ export const owambeSeason = defineStory(
     titleCard('ow_title', 'cover', 'CHAPTER 1', 'THE INTRODUCTION', 'ow_intro', { pov: 'ada' }),
 
     // ── The call ──────────────────────────────────────────────────────────
-    scene('ow_intro', 'yaba_office_morning', [
+    wardrobe('ow_intro', 'yaba_office_morning', [
       n('Yaba. 6:40 a.m. The generator next door coughs to life like an old man clearing his throat.'),
       n('Your office is one room above a phone-repair shop. The sign on the door says ADA & CO. EVENTS. There is no "Co." There is you, and there is Chioma.'),
       n('On your desk: a final notice from the landlord. Twenty-one days to pay, or pack.'),
@@ -188,22 +191,29 @@ export const owambeSeason = defineStory(
       say('chioma', 'happy', 'Nobody died. Somebody got FIRED. The Adebayo-Cokers sacked their wedding planner last night. Three weeks to the wedding!'),
       say('ada', 'shocked', 'The Adebayo-Cokers? Tolani Adebayo-Coker? The wedding with the guest list longer than the Third Mainland Bridge?'),
       say('chioma', 'happy', 'The same. And guess who their PA just called, asking if you are free for a meeting at ten?'),
-      n('You look at the landlord\'s letter. You look at Chioma. You look at the one good outfit hanging on the back of the door.'),
+      n('You look at the landlord\'s letter. You look at Chioma. You look at the two good outfits hanging on the back of the door.'),
       say('chioma', 'normal', 'So? What are you wearing? Because first impression na everything with these people.'),
-    ], [
-      choice('wear_ankara', 'Your best ankara. Bold colours, bold planner.', 'ow_mansion', { effects: { composure: 1 } }),
-      choice('wear_suit', 'The corporate suit. Play it safe; these are serious people.', 'ow_mansion', { effects: { reputation: 1 } }),
-    ]),
+    ], {
+      character: 'ada',
+      prompt: 'What will Ada wear to meet the Adebayo-Cokers?',
+      options: [
+        outfit('ankara', 0, { effects: { composure: 1 }, set: { interview: 1 } }),
+        outfit('corporate_suit', 0, { effects: { reputation: 1 }, set: { interview: 2 } }),
+      ],
+    }, 'ow_mansion'),
 
     // ── The interview ─────────────────────────────────────────────────────
     scene('ow_mansion', 'ikoyi_mansion_parlour', [
       n('Ikoyi. The gate alone is taller than your building. A man in white gloves leads you across marble so polished you can see your own nervous face in it.'),
       n('Mrs. Remi Adebayo-Coker does not stand when you enter. She waits for you to cross the whole room to her.'),
       say('mummy', 'normal', 'You are the one from Yaba.'),
+      n('Her eyes travel from your shoes to your collar. The cream suit passes inspection. Barely, but it passes.', { condition: is('interview', 2) }),
       say('ada', 'normal', 'Ada Nwosu, ma. Ada & Co. Events. Thank you for having me.'),
       say('mummy', 'normal', 'I have not had you yet. Sit.'),
       n('A blur of sequins and perfume bursts in from the hallway and drops onto the sofa beside you.'),
       say('tolani', 'happy', 'Mummy, is this her? Oh my God, I saw the Ojo-Martins wedding you did. The lanterns on the water? I cried. I literally cried.'),
+      say('tolani', 'happy', 'And look at her ankara! Mummy, look. That is a woman with taste.', { condition: is('interview', 1) }),
+      say('mummy', 'normal', 'I can see it, Tolani. From space.', { condition: is('interview', 1) }),
       say('mummy', 'angry', 'Tolani, sit like a bride.'),
       say('mummy', 'normal', 'Three weeks, Miss Nwosu. One thousand two hundred guests. A live band. Fireworks over the lagoon. And my daughter wants peacocks.'),
       say('ada', 'confused', 'Peacocks, ma?'),
@@ -294,7 +304,7 @@ export const owambeSeason = defineStory(
       choice('back_damola', 'Back Damola: "Ma, this is the best jollof in Lagos. Your guests will talk about it for years."', 'ow_tolani', { effects: { romanceDamola: 2, reputation: -1 } }),
       choice('side_mummy', 'Side with Mrs. Adebayo-Coker and ask Damola, kindly, to tone it down.', 'ow_tolani', { effects: { reputation: 1, romanceDamola: -1 } }),
       gemChoice('jollof_wars', 'Propose "Jollof Wars": his smoky party jollof against a gentle one. The guests vote.', 'ow_tolani', 12, { effects: { reputation: 2, romanceDamola: 2 } }),
-    ]),
+    ], { change: { ada: 'default' } }), // two days later: back in her everyday clothes
 
     scene('ow_tolani', 'ikoyi_mansion_parlour', [
       n('After the tasting, Tolani catches your wrist in the hallway and pulls you into the guest toilet. Gold taps. A chandelier. In a toilet.'),
