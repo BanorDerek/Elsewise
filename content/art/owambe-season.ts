@@ -37,6 +37,8 @@ export const art: ArtManifest = {
       'Balogun Market, Lagos, crowded with lace and aso-ebi fabric stalls from floor to roof in every colour, traders calling out, bright daylight, a man pushing a wheelbarrow of bread through the crowd',
     party_hall:
       'The Eko Hotel ballroom during a lavish Lagos party: three hundred guests in matching gold aso-ebi, chandeliers, a huge tiered cake, indoor sparklers, a live band on stage',
+    reception_drone_sky:
+      'A Nigerian wedding reception by the Lagos lagoon at night seen from the lawn: a thousand glowing drones forming a huge heart and two linked wedding rings in gold light across the dark sky, wooden canoes with glowing lanterns gliding on the water below, guests in coral and gold aso-ebi looking up, fairy-lit marquee at the edge, reflections shimmering on the lagoon',
     reception_night:
       'A glamorous Nigerian wedding reception at night under a lit marquee: gold and white decor, fairy lights, guests dancing and spraying money, a couple at the centre of the dance floor',
     wedding_ceremony:

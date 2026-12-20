@@ -234,7 +234,7 @@ export const owambeSeason = defineStory(
         ],
       }),
       say('mummy', 'normal', 'The last planner told me yes to everything. Then she lost the band, the canopies and the cake in one week.'),
-      say('mummy', 'normal', 'You start today. Do not make me regret Yaba.'),
+      say('mummy', 'normal', 'You start today. Do not make me regret this, Yaba.'),
       say('tolani', 'happy', 'Yes! Oh, and you have to meet Femi\'s people tomorrow at the venue. His best man just flew in from London. Kelechi. He\'s so sweet. You\'ll love him.'),
       n('London. Kelechi.', { effect: 'pulse' }),
       n('There are a lot of Kelechis in Lagos. There are a lot of Kelechis in London.'),

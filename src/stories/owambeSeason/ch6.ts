@@ -59,6 +59,10 @@ export const chapter6: Scene[] = [
   scene('ow6_reception', 'reception_night', [
     n('The rings were in Kelechi\'s inside pocket the whole time. Of course they were. Nobody will ever know except you, him, and the pastor, who winked.'),
     n('Night falls. The storm passes. The reception lights up like a city.'),
+    n('At ten o\'clock, every light on the lawn goes out at once. Twelve hundred guests gasp. Somebody\'s auntie screams.', { condition: is('bigPitch', 1), effect: 'flash' }),
+    n('A thousand drones rise off the lagoon and draw TOLANI & FEMI across the sky in gold. Below them, forty canoes glide past with lanterns on their bows, and the highlife band plays them in. The idea you saved for years, finally out of your notebook.', { condition: is('bigPitch', 1), background: 'reception_drone_sky' }),
+    say('tolani', 'shocked', 'Mummy. MUMMY. Are you crying?', { condition: is('bigPitch', 1), background: 'reception_drone_sky' }),
+    say('mummy', 'sad', 'It is the smoke from the jollof. Be quiet and watch.', { condition: is('bigPitch', 1), background: 'reception_drone_sky' }),
     n('Jollof Wars is the talk of the night. The smoky party jollof wins by four hundred votes. Damola pretends not to care, then lifts the trophy over his head.', { condition: atLeast('romanceDamola', 3) }),
     n('Uncle Sunny and His Golden Stars play until the governor\'s mother is dancing on a chair.', { condition: is('helpFrom', 4) }),
     n('Mrs. Adebayo-Coker takes the microphone for her speech. She thanks God. She thanks her husband. She thanks her daughter.'),
