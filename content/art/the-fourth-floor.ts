@@ -71,6 +71,10 @@ export const art: ArtManifest = {
       look:
         'Chukwuma Obiano, a 50-year-old Nigerian Igbo tech CEO with medium brown skin, salt-and-pepper short hair and beard, rimless glasses, a perfectly tailored charcoal suit with no tie, charismatic',
     },
+    martins: {
+      look:
+        'Dr. Kayode Martins, a 55-year-old Nigerian Yoruba politician with dark brown skin, a broad build, short grey hair and a neat grey moustache, wearing a cream agbada with gold embroidery and a matching fila cap, a pleasant campaign smile that never reaches his eyes',
+    },
     halima: {
       look:
         'Halima Musa, a 38-year-old Nigerian Hausa-Fulani investigator with light brown skin, sharp eyes, wearing a plain navy abaya and a dark headscarf, a calm, watchful presence',

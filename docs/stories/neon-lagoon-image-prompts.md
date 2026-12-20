@@ -166,6 +166,9 @@ After saving images, run `npm run assets`.
   Used in:
   - Ch 1 · nl_tower_run: “Tarkwa Bay. The old tower leans out of the water like a rusted lighthouse. Six Aegis drones are already cir…”
   - Ch 6 · nl6_run: “The sea is standing up again. Bigger than 2089's first surge. Bigger than anything.”
+  - Ch 6 · nl6_overload: “ỌRỌ's sphere goes white. Not cyan. White, like the inside of lightning.”
+  - Ch 6 · nl6_straight: “You open the throttle and the Ajala screams into the red tornado.”
+  - …and 1 more scenes
 
 ## Characters
 

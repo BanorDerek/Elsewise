@@ -63,6 +63,7 @@ export const theBronzeJob = defineStory(
         description: 'How good the plan is. Better plans leave more ways out.' },
       { id: 'risk', label: 'Risk', color: '#EF5350', icon: 'flame', hud: true,
         description: 'How exposed the crew is. Higher is worse.' },
+      { id: 'getaway', label: 'How Osaro got the queen back', color: '#888', icon: 'mask', hidden: true, description: '1 crew moved as one, 2 fought for her, 3 stalled Rennick' },
       { id: 'recruited', label: 'Who she called first', color: '#888', icon: 'mask', hidden: true,
         description: '1 Bisi, 2 Marcus, 3 everyone' },
       { id: 'efeSecret', label: "Learned Auntie Efe's secret", color: '#888', icon: 'mask', hidden: true },

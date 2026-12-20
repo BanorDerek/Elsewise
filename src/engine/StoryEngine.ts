@@ -406,8 +406,10 @@ export class StoryEngine {
   }
 
   meetsRequirement(choice: Choice): boolean {
-    if (!choice.statRequirement) return true;
-    return (this.state.stats[choice.statRequirement.stat] ?? 0) >= choice.statRequirement.minValue;
+    const stats = this.state.stats;
+    if (choice.statRequirement && (stats[choice.statRequirement.stat] ?? 0) < choice.statRequirement.minValue) return false;
+    if (choice.statCost && (stats[choice.statCost.stat] ?? 0) < choice.statCost.amount) return false;
+    return true;
   }
 
   // ── navigation ────────────────────────────────────────────────────────────
@@ -455,6 +457,10 @@ export class StoryEngine {
     this.state.choicePoints.push({ sceneId: scene.id, beatIndex: this.state.beatIndex, choiceId });
     this.state.choicesMade.push({ sceneId: scene.id, choiceId, choiceText: choice.text, chapter: scene.chapter });
 
+    if (choice.statCost) {
+      const { stat, amount } = choice.statCost;
+      this.state.stats[stat] = (this.state.stats[stat] ?? 0) - amount;
+    }
     for (const [key, delta] of Object.entries(choice.effects ?? {})) {
       this.state.stats[key] = (this.state.stats[key] ?? 0) + delta;
     }

@@ -377,6 +377,7 @@ function script(story: Story, order: Scene[]): Paragraph[] {
         if (c.premium) extra.push(`${c.gemCost} gems`);
         if (c.condition) extra.push(`only if ${describeCondition(story, c.condition)}`);
         if (c.statRequirement) extra.push(`needs ${statLabel(story, c.statRequirement.stat)} ≥ ${c.statRequirement.minValue}`);
+        if (c.statCost) extra.push(`⚡ power move: uses ${c.statCost.amount} ${statLabel(story, c.statCost.stat)}`);
         out.push(
           bullet([
             { text: c.premium ? '💎 ' : '' },

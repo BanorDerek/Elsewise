@@ -51,6 +51,15 @@ export function choice(id: string, text: string, nextSceneId: string, opts: Choi
   return { id, text, nextSceneId, ...opts };
 }
 
+/**
+ * A power move: costs `amount` of a stat (the story's power bar), which goes
+ * down when picked. Locked while the reader has less. Always offer a free
+ * choice beside it.
+ */
+export function powerChoice(id: string, text: string, nextSceneId: string, stat: string, amount: number, opts: ChoiceOpts = {}): Choice {
+  return { id, text, nextSceneId, ...opts, statCost: { stat, amount } };
+}
+
 /** A gem-gated choice. */
 export function gemChoice(
   id: string,

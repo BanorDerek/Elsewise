@@ -64,7 +64,7 @@ After saving images, run `npm run assets`.
   - Ch 1 · ff_fourth_tobi: “Tobi badges you through. The fourth floor is blue light and breathing servers, and an office behind frosted…”
   - Ch 1 · ff_tobi_truth: “He turns the phone around so you can see. Six messages from "O." He has answered none of them.”
   - Ch 5 · ff5_title: “CHAPTER 5”
-  - …and 3 more scenes
+  - …and 5 more scenes
 
 - [ ] `assets/stories/the-fourth-floor/backgrounds/funmi_empty_desk.png`
 
@@ -350,3 +350,29 @@ After saving images, run `npm run assets`.
 - [ ] `assets/stories/the-fourth-floor/characters/sule/shocked.png`
 
   Baba Sule, a 62-year-old Nigerian night security supervisor with deep brown skin, a short grey beard, a kind lined face, wearing a navy security uniform and cap, a torch clipped to his belt, shocked expression, wide eyes, eyebrows raised, lips parted, one hand raised towards the chest. vertical 3:4 image, one person shown from the waist up, facing slightly towards the viewer, head in the upper third with space above the hair, both hands inside the frame, same outfit and hairstyle in every image, isolated on a plain flat light-grey studio backdrop with no props and no shadows on it, so the background is easy to remove (save as a transparent PNG so the character stands in the scene). semi-realistic digital painting, visual novel character art, waist-up, clean soft office light with a thin teal rim light, crisp detail, consistent character design
+
+### Dr. Martins
+
+- [ ] `assets/stories/the-fourth-floor/characters/martins/normal.png`
+
+  Dr. Kayode Martins, a 55-year-old Nigerian Yoruba politician with dark brown skin, a broad build, short grey hair and a neat grey moustache, wearing a cream agbada with gold embroidery and a matching fila cap, a pleasant campaign smile that never reaches his eyes, neutral, composed expression, relaxed posture, arms loose at the sides, looking at the viewer. vertical 3:4 image, one person shown from the waist up, facing slightly towards the viewer, head in the upper third with space above the hair, both hands inside the frame, same outfit and hairstyle in every image, isolated on a plain flat light-grey studio backdrop with no props and no shadows on it, so the background is easy to remove (save as a transparent PNG so the character stands in the scene). semi-realistic digital painting, visual novel character art, waist-up, clean soft office light with a thin teal rim light, crisp detail, consistent character design
+
+- [ ] `assets/stories/the-fourth-floor/characters/martins/happy.png`
+
+  Dr. Kayode Martins, a 55-year-old Nigerian Yoruba politician with dark brown skin, a broad build, short grey hair and a neat grey moustache, wearing a cream agbada with gold embroidery and a matching fila cap, a pleasant campaign smile that never reaches his eyes, warm genuine smile, eyes slightly crinkled, open relaxed posture, looking at the viewer. vertical 3:4 image, one person shown from the waist up, facing slightly towards the viewer, head in the upper third with space above the hair, both hands inside the frame, same outfit and hairstyle in every image, isolated on a plain flat light-grey studio backdrop with no props and no shadows on it, so the background is easy to remove (save as a transparent PNG so the character stands in the scene). semi-realistic digital painting, visual novel character art, waist-up, clean soft office light with a thin teal rim light, crisp detail, consistent character design
+
+- [ ] `assets/stories/the-fourth-floor/characters/martins/sad.png`
+
+  Dr. Kayode Martins, a 55-year-old Nigerian Yoruba politician with dark brown skin, a broad build, short grey hair and a neat grey moustache, wearing a cream agbada with gold embroidery and a matching fila cap, a pleasant campaign smile that never reaches his eyes, sad expression, downcast eyes, slight frown, shoulders dropped, one hand holding the other arm. vertical 3:4 image, one person shown from the waist up, facing slightly towards the viewer, head in the upper third with space above the hair, both hands inside the frame, same outfit and hairstyle in every image, isolated on a plain flat light-grey studio backdrop with no props and no shadows on it, so the background is easy to remove (save as a transparent PNG so the character stands in the scene). semi-realistic digital painting, visual novel character art, waist-up, clean soft office light with a thin teal rim light, crisp detail, consistent character design
+
+- [ ] `assets/stories/the-fourth-floor/characters/martins/angry.png`
+
+  Dr. Kayode Martins, a 55-year-old Nigerian Yoruba politician with dark brown skin, a broad build, short grey hair and a neat grey moustache, wearing a cream agbada with gold embroidery and a matching fila cap, a pleasant campaign smile that never reaches his eyes, angry expression, furrowed brows, tight jaw, arms crossed, intense stare at the viewer. vertical 3:4 image, one person shown from the waist up, facing slightly towards the viewer, head in the upper third with space above the hair, both hands inside the frame, same outfit and hairstyle in every image, isolated on a plain flat light-grey studio backdrop with no props and no shadows on it, so the background is easy to remove (save as a transparent PNG so the character stands in the scene). semi-realistic digital painting, visual novel character art, waist-up, clean soft office light with a thin teal rim light, crisp detail, consistent character design
+
+- [ ] `assets/stories/the-fourth-floor/characters/martins/confused.png`
+
+  Dr. Kayode Martins, a 55-year-old Nigerian Yoruba politician with dark brown skin, a broad build, short grey hair and a neat grey moustache, wearing a cream agbada with gold embroidery and a matching fila cap, a pleasant campaign smile that never reaches his eyes, confused expression, one eyebrow raised, head slightly tilted, one hand raised a little, palm up. vertical 3:4 image, one person shown from the waist up, facing slightly towards the viewer, head in the upper third with space above the hair, both hands inside the frame, same outfit and hairstyle in every image, isolated on a plain flat light-grey studio backdrop with no props and no shadows on it, so the background is easy to remove (save as a transparent PNG so the character stands in the scene). semi-realistic digital painting, visual novel character art, waist-up, clean soft office light with a thin teal rim light, crisp detail, consistent character design
+
+- [ ] `assets/stories/the-fourth-floor/characters/martins/shocked.png`
+
+  Dr. Kayode Martins, a 55-year-old Nigerian Yoruba politician with dark brown skin, a broad build, short grey hair and a neat grey moustache, wearing a cream agbada with gold embroidery and a matching fila cap, a pleasant campaign smile that never reaches his eyes, shocked expression, wide eyes, eyebrows raised, lips parted, one hand raised towards the chest. vertical 3:4 image, one person shown from the waist up, facing slightly towards the viewer, head in the upper third with space above the hair, both hands inside the frame, same outfit and hairstyle in every image, isolated on a plain flat light-grey studio backdrop with no props and no shadows on it, so the background is easy to remove (save as a transparent PNG so the character stands in the scene). semi-realistic digital painting, visual novel character art, waist-up, clean soft office light with a thin teal rim light, crisp detail, consistent character design

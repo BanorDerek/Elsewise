@@ -65,8 +65,10 @@ function Transition({ story, subtitle, onDone }: { story: Story; subtitle: strin
 }
 
 /** The first visible stat a choice changed, for the floating popup. */
-function popupFor(story: Story, before: Record<string, number>, after: Record<string, number>): StatPopupData | null {
-  for (const def of story.stats) {
+function popupFor(story: Story, before: Record<string, number>, after: Record<string, number>, first?: string): StatPopupData | null {
+  // A power move shows what it used up first.
+  const ordered = first ? [...story.stats].sort((a, b) => (a.id === first ? -1 : b.id === first ? 1 : 0)) : story.stats;
+  for (const def of ordered) {
     if (def.hidden) continue;
     const delta = (after[def.id] ?? 0) - (before[def.id] ?? 0);
     if (delta !== 0) return { def, value: delta };
@@ -211,7 +213,7 @@ export default function StoryScreen({ storyId, onExit, onGemPurchase }: Props) {
         } else {
           engine.choose(choiceId);
         }
-        setStatPopup(popupFor(story, before, engine.getStats()));
+        setStatPopup(popupFor(story, before, engine.getStats(), choice.statCost?.stat));
         void ContinuePlayingService.refresh();
       } catch (e) {
         if (e instanceof PremiumChoiceNotPaidError) return;

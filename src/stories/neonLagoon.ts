@@ -82,6 +82,7 @@ export const neonLagoon = defineStory(
       { id: 'hasSwitch', label: 'Carrying the kill switch', color: '#888', icon: 'mask', hidden: true },
       { id: 'ronkeAlly', label: 'Ronke Balogun is helping', color: '#888', icon: 'mask', hidden: true },
       { id: 'warned', label: 'Warned the city', color: '#888', icon: 'mask', hidden: true },
+      { id: 'run', label: 'How Kite reached the tower', color: '#888', icon: 'mask', hidden: true, description: '1 ỌRỌ overload, 2 straight through, 3 drifted in dark, 4 Makoko fleet' },
       { id: 'seyiWith', label: 'Seyi in the boat', color: '#888', icon: 'mask', hidden: true },
       { id: 'refusedMerge', label: 'ỌRỌ refused to merge', color: '#888', icon: 'mask', hidden: true },
       { id: 'opened', label: 'ỌRỌ was tempted', color: '#888', icon: 'mask', hidden: true },

@@ -1,6 +1,6 @@
 // Blood of the Orísà — Chapter 6: Moonrise
 import { Scene } from '../../engine/types';
-import { all, any, choice, gemChoice, is, atLeast, n, say, scene, titleCard } from '../dsl';
+import { all, any, choice, gemChoice, is, atLeast, n, not, powerChoice, say, scene, titleCard } from '../dsl';
 
 export const chapter6: Scene[] = [
   titleCard('bo6_title', 'lagoon_shrine_eclipse', 'CHAPTER 6', 'MOONRISE', 'bo6_shrine', { pov: 'amaka' }),
@@ -14,21 +14,63 @@ export const chapter6: Scene[] = [
     say('senator', 'normal', 'Put the crescent and the dark moon in the stone, Amaka. Put your hand on it. Say yes. And she remembers everything.'),
     n('Behind him, Dàda holds a gun loosely at his side, like an afterthought.'),
     n('The keys in your bag are Baba Àdìó\'s fakes. The real ones are sewn into the lining of Kunle\'s jacket, ten metres behind you.', { condition: is('plan', 2) }),
+    say('senator', 'angry', 'Dàda. Help her decide.'),
+    n('Dàda lifts the gun. Not at you. At Aunty Folake, who smiles at him politely, the way she smiles at strangers.', { effect: 'shake' }),
+    n('Under your shirt, the crescent burns. Every keeper who ever wore it is awake, and waiting to see what you do.'),
+  ], [
+    powerChoice('blast', 'Call on the crescent. Let every keeper before you strike through your hand.', 'bo6_blast', 'bond', 4, { effects: { folakeTrust: 1 }, set: { dada: 1 } }),
+    choice('shield', 'Step in front of Folake. Hold the crescent up like a shield.', 'bo6_shield', { effects: { folakeTrust: 1, heat: 1 }, set: { dada: 2 } }),
+    choice('rush', 'Throw yourself at Dàda before he can fire.', 'bo6_rush', { effects: { heat: 2 }, set: { dada: 3 } }),
+  ]),
+
+  scene('bo6_blast', 'lagoon_shrine_eclipse', [
+    n('You don\'t decide to do it. You just open your hand.'),
+    n('Light comes out of the crescent like a struck match the size of a house. White, then gold, then the deep brass colour of the bronze itself.', { effect: 'flash' }),
+    n('It hits Dàda in the chest and lifts him off his feet. He lands in the shallows ten metres away. The gun goes somewhere at the bottom of Lekki lagoon and stays there.', { effect: 'shake' }),
+    n('For one second you hear them: a hundred women\'s voices, laughing, the way your grandmother laughed when she won at ludo.'),
+    say('senator', 'shocked', 'That is not possible. The keeper does not fight. The keeper opens.'),
+    say('amaka', 'angry', 'This keeper does both.'),
+    n('The crescent cools against your skin. It feels lighter. It cost you something. You can feel the gap where it was.'),
+    say('folake', 'confused', 'That was very bright, dear.', { condition: atLeast('folakeTrust', 2) }),
+  ], 'bo6_tunde'),
+
+  scene('bo6_shield', 'lagoon_shrine_eclipse', [
+    n('You step in front of Aunty Folake and hold up the crescent, and you are absolutely sure you are about to die.'),
+    n('The gun goes off. The crescent flares. The bullet hits something that is not quite air and spins away into the dark.', { effect: 'flash' }),
+    n('The second shot does not miss completely. It tears across your upper arm, hot and then cold. You stay standing. You don\'t know how.', { effect: 'shake' }),
+    say('amaka', 'angry', 'You will have to shoot through me. And I don\'t think it will let you.'),
+    n('Dàda looks at the gun as if it has betrayed him. He doesn\'t fire again. But he doesn\'t drop it either.'),
+  ], 'bo6_tunde'),
+
+  scene('bo6_rush', 'lagoon_shrine_eclipse', [
+    n('You run. Three steps on wet rock. You hit Dàda at the waist and the two of you go down hard.', { effect: 'shake' }),
+    n('The gun fires once into the sky. Somewhere behind you, Kunle screams a word your grandmother would have washed his mouth out for.'),
+    n('Dàda is twice your size. He rolls, pins you, and his forearm is across your throat, and the moon is still going dark above his head.'),
+    say('senator', 'normal', 'Don\'t hurt her hands. I need her hands.'),
   ], 'bo6_tunde'),
 
   scene('bo6_tunde', 'lagoon_shrine_eclipse', [
     n('You are flat on the wet rocks below the platform with a phone propped against a stone.'),
     n('Live. 48,000 watching. 61,000. Ijeoma is narrating from the boat in a voice so calm it makes you calmer. The comments are scrolling too fast to read.', { condition: is('plan', 3) }),
     n('In your jacket: the poison invoice, the pathologist\'s payment slip, and a recording of Dàda telling the Senator "the old woman won\'t be a problem after Thursday."', { condition: atLeast('evidence', 5) }),
-    n('Dàda\'s gun hand is drifting toward Amaka. The moon is three-quarters gone.'),
+    n('Dàda\'s gun hand is drifting toward Amaka. The moon is three-quarters gone.', {
+      variants: [
+        { condition: is('dada', 1), text: 'Dàda is on his back in the shallows, gun gone, groaning. Amaka did that. With light. You are going to need a very long time to process this. The moon is three-quarters gone.' },
+        { condition: is('dada', 2), text: 'Amaka is bleeding. She is standing in front of her aunt with her arm running red and the pendant blazing, and Dàda still has the gun. The moon is three-quarters gone.' },
+        { condition: is('dada', 3), text: 'Dàda has Amaka pinned on the rock with his arm across her throat. Her heels are kicking. The moon is three-quarters gone.' },
+      ],
+    }),
   ], [
-    choice('move_now', 'Move now. Take Dàda down before the moon goes dark.', 'bo6_ritual', { effects: { tunde: 1, heat: 1 } }),
+    choice('secure', 'Get to Dàda before he gets up. Tie his hands with your belt.', 'bo6_ritual', { effects: { tunde: 1, evidence: 1 }, condition: is('dada', 1) }),
+    choice('move_now', 'Move now. Take Dàda down before the moon goes dark.', 'bo6_ritual', { effects: { tunde: 1, heat: 1 }, condition: not(is('dada', 1)) }),
     choice('wait', 'Wait for Amaka\'s signal. She knows what she\'s doing.', 'bo6_ritual', { effects: { tunde: 2 } }),
   ], { pov: 'tunde' }),
 
   scene('bo6_ritual', 'lagoon_shrine_eclipse', [
     n('Below the platform, a shout, a scuffle, a gun skittering across the rock into the lagoon. Tunde has Dàda face-down on the stone.', {
-      variants: [{ condition: atLeast('tunde', 7), text: 'You don\'t give a signal. You don\'t have to. You glance once at the rocks and Tunde is already moving, and Dàda is face-down on the stone before he knows what hit him.' }],
+      variants: [
+        { condition: is('dada', 1), text: 'In the shallows, Tunde sits on a groaning Dàda and ties his wrists with a belt. The gun is at the bottom of the lagoon, where you sent it. The Senator is alone now, and he knows it.' },
+        { condition: is('dada', 3), text: 'The weight comes off your throat all at once. Tunde has Dàda by the collar and drives him face-first into the rock, and the gun goes skittering into the lagoon. You breathe. It hurts. You breathe anyway.' },{ condition: atLeast('tunde', 7), text: 'You don\'t give a signal. You don\'t have to. You glance once at the rocks and Tunde is already moving, and Dàda is face-down on the stone before he knows what hit him.' }],
     }),
     n('Totality. The moon goes black. The lagoon goes black. The torches gutter out all at once.', { effect: 'flash' }),
     n('The three keys are on the stone. You don\'t remember putting them there. Your hand is on the crescent.'),
