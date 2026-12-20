@@ -6,7 +6,7 @@
 // a designed swatch, so the picker never looks broken.
 
 import React, { useEffect, useRef, useState } from 'react';
-import { Animated, Easing, Image, ImageSourcePropType, Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { Animated, Easing, Image, ImageSourcePropType, Pressable, ScrollView, StyleSheet, View, useWindowDimensions } from 'react-native';
 import LinearGradient from 'react-native-linear-gradient';
 import GradientView from './ui/GradientView';
 import { Check, Gem, Shirt, Sparkles } from 'lucide-react-native';
@@ -36,11 +36,17 @@ type Props = {
   onGetGems: () => void;
 };
 
-const CARD_W = 150;
-const CARD_H = 210;
+// Cards shrink on shorter phones so the description and the Wear button
+// always fit on screen under the dialogue box.
+const MAX_CARD_H = 210;
+const MIN_CARD_H = 120;
+const CARD_RATIO = 0.88; // width / height
 
 export default function WardrobePicker({ prompt, cards, gemBalance, palette, busy, onWear, onGetGems }: Props) {
   const { theme } = useTheme();
+  const { height } = useWindowDimensions();
+  const cardH = Math.round(Math.max(MIN_CARD_H, Math.min(MAX_CARD_H, height * 0.16)));
+  const cardSize = { width: Math.round(cardH * CARD_RATIO), height: cardH };
   const [selected, setSelected] = useState(cards[0]?.outfitId);
   const enter = useRef(new Animated.Value(0)).current;
 
@@ -79,6 +85,7 @@ export default function WardrobePicker({ prompt, cards, gemBalance, palette, bus
               onPress={() => setSelected(c.outfitId)}
               style={[
                 styles.card,
+                cardSize,
                 { borderColor: isSel ? (premium ? PREMIUM_CHOICE.to : palette.fill) : 'rgba(255,255,255,0.14)' },
                 isSel && styles.cardSelected,
               ]}
@@ -92,7 +99,7 @@ export default function WardrobePicker({ prompt, cards, gemBalance, palette, bus
                   end={{ x: 1, y: 1 }}
                   style={[styles.preview, styles.swatch]}
                 >
-                  <Shirt size={44} color="rgba(255,255,255,0.9)" strokeWidth={1.6} />
+                  <Shirt size={36} color="rgba(255,255,255,0.9)" strokeWidth={1.6} />
                 </GradientView>
               )}
               <LinearGradient colors={['rgba(0,0,0,0)', 'rgba(0,0,0,0.85)']} style={styles.cardShade} pointerEvents="none" />
@@ -160,19 +167,19 @@ function Tag({ bg, color, label, icon }: { bg: string; color: string; label: str
 const styles = StyleSheet.create({
   panel: {
     marginHorizontal: 12,
-    marginBottom: 14,
-    padding: 14,
+    marginBottom: 10,
+    padding: 12,
     borderRadius: radius.xl,
     backgroundColor: 'rgba(11, 15, 20, 0.92)',
     borderWidth: 1,
     borderColor: 'rgba(255,255,255,0.12)',
-    gap: 12,
+    gap: 10,
   },
   header: { flexDirection: 'row', alignItems: 'center', gap: 10 },
   headerIcon: { width: 30, height: 30, borderRadius: 15, alignItems: 'center', justifyContent: 'center' },
   prompt: { flex: 1, color: '#FFFFFF', fontSize: 17, lineHeight: 22, fontWeight: '800' },
   cards: { gap: 12, paddingVertical: 4, paddingRight: 4 },
-  card: { width: CARD_W, height: CARD_H, borderRadius: 18, borderWidth: 3, overflow: 'hidden', backgroundColor: '#1D252E' },
+  card: { borderRadius: 18, borderWidth: 3, overflow: 'hidden', backgroundColor: '#1D252E' },
   cardSelected: { transform: [{ translateY: -3 }] },
   preview: { width: '100%', height: '100%' },
   swatch: { alignItems: 'center', justifyContent: 'center' },
@@ -181,7 +188,7 @@ const styles = StyleSheet.create({
   tag: { flexDirection: 'row', alignItems: 'center', gap: 4, paddingHorizontal: 8, paddingVertical: 4, borderRadius: 999 },
   tagText: { fontSize: 12, fontWeight: '900' },
   cardText: { position: 'absolute', left: 10, right: 10, bottom: 10 },
-  cardName: { color: '#FFFFFF', fontSize: 15, lineHeight: 19, fontWeight: '800' },
+  cardName: { color: '#FFFFFF', fontSize: 14, lineHeight: 18, fontWeight: '800' },
   check: { position: 'absolute', top: 8, right: 8, width: 24, height: 24, borderRadius: 12, alignItems: 'center', justifyContent: 'center' },
   description: { color: 'rgba(255,255,255,0.8)', fontSize: 14, lineHeight: 20 },
   button: { alignSelf: 'stretch' },
