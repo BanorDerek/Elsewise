@@ -85,6 +85,7 @@ export const theFourthFloor = defineStory(
       { id: 'obianoDeal', label: 'Deal with Obiano', color: '#888', icon: 'mask', hidden: true },
       { id: 'wired', label: 'Wore the wire to Obiano', color: '#888', icon: 'mask', hidden: true },
       { id: 'funmiTold', label: 'Funmi told her sister', color: '#888', icon: 'mask', hidden: true },
+      { id: 'escape', label: 'How Zainab got out of the server room', color: '#888', icon: 'mask', hidden: true, description: '1 bluffed Martins, 2 ran, 3 fire alarm' },
       { id: 'copying', label: 'Kept the drive copying', color: '#888', icon: 'mask', hidden: true },
       { id: 'funmiIn', label: 'Funmi went in', color: '#888', icon: 'mask', hidden: true },
     ],

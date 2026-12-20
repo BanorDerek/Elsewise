@@ -1,7 +1,7 @@
 import { StoryEngine, PremiumChoiceNotPaidError, OutfitNotPaidError, SaveStorage, SAVE_KEY_PREFIX } from '../src/engine/StoryEngine';
 import { validateStory } from '../src/engine/validateStory';
 import { conditionPasses } from '../src/engine/conditions';
-import { branch, choice, defineStory, gemChoice, is, atLeast, n, outfit, say, scene, wardrobe } from '../src/stories/dsl';
+import { branch, choice, defineStory, gemChoice, is, atLeast, n, outfit, powerChoice, say, scene, wardrobe } from '../src/stories/dsl';
 
 function memoryStorage(): SaveStorage & { data: Record<string, string> } {
   const data: Record<string, string> = {};
@@ -352,3 +352,61 @@ describe('outfits', () => {
   });
 });
 
+
+describe('power moves (statCost)', () => {
+  const powerStory = defineStory(
+    {
+      id: 'power-story',
+      title: 'Power',
+      tagline: 't',
+      synopsis: 's',
+      genre: [],
+      coverImage: 'bg',
+      estimatedPlayTime: 1,
+      protagonist: 'hero',
+      chapters: [{ number: 1, title: 'One', startSceneId: 'start' }],
+      stats: [{ id: 'power', label: 'Power', color: '#FFB547', icon: 'bond', hud: true }],
+      characters: { hero: { id: 'hero', name: 'Hero', playable: true, intro: 'You.' } },
+      endings: { end: { id: 'end', title: 'End', description: 'd' } },
+    },
+    [
+      scene('start', 'bg', [n('train')], [choice('train', 'Train', 'fight', { effects: { power: 3 } }), choice('rest', 'Rest', 'fight')]),
+      scene('fight', 'bg', [n('fight')], [
+        powerChoice('blast', 'Blast', 'won', 'power', 2),
+        choice('shield', 'Shield', 'won'),
+      ]),
+      scene('won', 'bg', [n('won')], { ending: 'end' }),
+    ],
+  );
+
+  const play = (first: string) => {
+    const e = new StoryEngine(powerStory, null, memoryStorage());
+    e.acknowledgePov();
+    e.choose(first);
+    return e;
+  };
+
+  it('validates', () => {
+    expect(validateStory(powerStory).errors).toEqual([]);
+  });
+
+  it('uses up the stat when picked', () => {
+    const e = play('train');
+    expect(e.meetsRequirement(e.getAvailableChoices()[0])).toBe(true);
+    e.choose('blast');
+    expect(e.getStats().power).toBe(1);
+  });
+
+  it('is locked without enough', () => {
+    const e = play('rest');
+    expect(e.meetsRequirement(e.getAvailableChoices()[0])).toBe(false);
+    expect(() => e.choose('blast')).toThrow(/locked/);
+    e.choose('shield');
+    expect(e.getCurrentSceneId()).toBe('won');
+  });
+
+  it('a scene with only power moves is rejected', () => {
+    const bad = { ...powerStory, scenes: { ...powerStory.scenes, fight: { ...powerStory.scenes.fight, choices: [powerStory.scenes.fight.choices![0]] } } };
+    expect(validateStory(bad).errors.join(' ')).toMatch(/no always-available free choice/);
+  });
+});

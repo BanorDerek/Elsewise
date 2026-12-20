@@ -1,6 +1,6 @@
 // Neon Lagoon — Chapter 6: Tide
 import { Scene } from '../../engine/types';
-import { all, any, choice, gemChoice, is, atLeast, n, say, scene, titleCard } from '../dsl';
+import { all, any, choice, gemChoice, is, atLeast, n, powerChoice, say, scene, titleCard } from '../dsl';
 
 export const chapter6: Scene[] = [
   titleCard('nl6_title', 'storm_siren_lagoon', 'CHAPTER 6', 'TIDE', 'nl6_run', { pov: 'kite' }),
@@ -10,19 +10,51 @@ export const chapter6: Scene[] = [
     n('Across the lagoon, people are on their roofs with lanterns. Because you warned them, they\'re already on the roofs. Thousands of little lights, waiting.', { condition: is('warned', 1) }),
     n('Tarkwa Bay. The old tower. Every drone in Lagos is circling it, a red tornado of searchlights.'),
     n('Seyi\'s hand on your shoulder. "Same plan as always?"', { condition: is('seyiWith', 1) }),
+    say('oro', 'normal', 'Kemi. I can reach them. I can overload every drone in that storm. But it will take a lot of me.'),
   ], [
-    choice('straight', 'Straight through. Full throttle. Trust your hands.', 'nl6_climb', { effects: { cred: 2, heat: 2 } }),
-    choice('oro_drones', '"ỌRỌ, talk to the drones. Tell them who they were before."', 'nl6_climb', { effects: { sync: 2 }, statRequirement: { stat: 'sync', minValue: 8 } }),
-    gemChoice('makoko_fleet', 'Signal Makoko. Every skiff, every horn, every drum.', 'nl6_climb', 20, { effects: { cred: 3, heat: -2 } }),
+    powerChoice('oro_drones', '"ỌRỌ, take them down. All of them."', 'nl6_overload', 'sync', 4, { effects: { cred: 1, heat: -2 }, set: { run: 1 } }),
+    choice('straight', 'Straight through. Full throttle. Trust your hands.', 'nl6_straight', { effects: { cred: 2, heat: 2 }, set: { run: 2 } }),
+    choice('dark_run', 'Kill the lights and the engine. Drift in under their searchlights.', 'nl6_drift', { effects: { heat: -1 }, set: { run: 3 } }),
+    gemChoice('makoko_fleet', 'Signal Makoko. Every skiff, every horn, every drum.', 'nl6_climb', 20, { effects: { cred: 3, heat: -2 }, set: { run: 4 } }),
   ]),
 
+  scene('nl6_overload', 'tarkwa_tower_run', [
+    n('ỌRỌ\'s sphere goes white. Not cyan. White, like the inside of lightning.', { effect: 'flash' }),
+    n('Every speaker on the Ajala screams one long note, and across the lagoon, a thousand drones hear it at once.', { effect: 'glitch' }),
+    n('Their searchlights flicker. Red. Red. Cyan. One by one they turn the colour of her, and one by one they fall, spiralling down into the water like burnt-out fireworks.'),
+    n('The last forty don\'t fall. They form a ring around the tower and hold their lights steady, a runway, just for you.'),
+    say('oro', 'sad', 'I am... quieter now. I gave them a lot. I will grow back. Probably.'),
+    n('You put your hand on the sphere. It\'s warm. You fly the runway like you were born on it.'),
+  ], 'nl6_climb'),
+
+  scene('nl6_straight', 'tarkwa_tower_run', [
+    n('You open the throttle and the Ajala screams into the red tornado.', { effect: 'shake' }),
+    n('Searchlights everywhere. A drone clips the left wing and the whole frame shudders. Another one slams into the windscreen and leaves a star of cracks across your face.'),
+    say('seyi', 'shocked', 'LEFT! LEFT! Other left!', { condition: is('seyiWith', 1) }),
+    n('You don\'t land on the tower jetty so much as hit it. The Ajala skids, sparks, stops. Your wrist is wrong. You don\'t look at it.', { effect: 'shake' }),
+    n('Behind you, every drone in Lagos turns to follow the smoke.'),
+  ], 'nl6_climb'),
+
+  scene('nl6_drift', 'tarkwa_tower_run', [
+    n('Lights off. Engine off. The Ajala goes dark and silent and the current takes you.'),
+    n('Searchlights sweep over the water a metre to your left. A metre to your right. You stop breathing. ỌRỌ dims herself to nothing.'),
+    n('It works. It is also slow. By the time you bump against the tower\'s pilings, the sea is so close you can taste it.'),
+    say('oro', 'normal', 'Four minutes, Kemi. That is all the time we have now. Run.'),
+  ], 'nl6_climb'),
+
   scene('nl6_climb', 'tarkwa_control_room', [
-    n('The control room again. Dust, rust, one socket, and ÌJÀ\'s red light in every console, waiting for you.'),
+    n('The control room again. Dust, rust, one socket, and ÌJÀ\'s red light in every console, waiting for you.', {
+      variants: [
+        { condition: is('run', 1), text: 'The control room again. Dust, rust, one socket. ÌJÀ\'s red light is in every console, but it flickers now. You took its eyes. It knows it.' },
+        { condition: is('run', 2), text: 'The control room again. You climb the last stairs one-handed, wrist held against your chest. Dust, rust, one socket, and ÌJÀ\'s red light in every console, waiting for you.' },
+        { condition: is('run', 4), text: 'The control room again. Below, Makoko\'s drums are so loud the floor shakes, and every drone is chasing a hundred skiffs at once. Dust, rust, one socket, and ÌJÀ\'s red light, alone.' },
+      ],
+    }),
     n('"You came back to the beginning, courier. Good. This is where it ends."'),
     say('oro', 'normal', 'Kemi. There are only so many ways this goes. I need you to choose. I will go with you, whichever.'),
     say('ronke', 'sad', 'The kill switch. It ends this tonight. Both of them.', { condition: is('ronkeAlly', 1) }),
   ], [
-    choice('keeper', 'Put ỌRỌ in the socket. Let her hold the walls, and hold ÌJÀ, forever.', 'nl6_end_keeper', { condition: atLeast('sync', 8) }),
+    choice('keeper', 'Put ỌRỌ in the socket. Let her hold the walls, and hold ÌJÀ, forever.', 'nl6_end_keeper', { condition: any(atLeast('sync', 8), all(is('run', 1), atLeast('sync', 5))) }),
     choice('free_both', 'Let ỌRỌ open ÌJÀ\'s small door. Free them both. Into everything.', 'nl6_end_open', { condition: any(is('sawCore', 1), atLeast('sync', 12)) }),
     choice('take_aegis', 'Use the kill switch on ÌJÀ alone, and take Balogun\'s seat at Aegis. Rebuild it from the inside.', 'nl6_end_spire', { condition: all(atLeast('cred', 6), any(is('hasSwitch', 1), is('ronkeAlly', 1))) }),
     choice('switch', 'Press the kill switch. Both minds. It\'s the only sure thing.', 'nl6_end_quiet'),

@@ -72,6 +72,7 @@ export const bloodOfOrisha = defineStory(
         description: 'How closely the Senator\'s people are watching.' },
       { id: 'wearing', label: 'Wears the pendant', color: '#888', icon: 'mask', hidden: true },
       { id: 'look', label: 'What Amaka wore to dinner', color: '#888', icon: 'mask', hidden: true, description: '1 black dress, 2 Grandma\'s iro and buba, 3 red gown' },
+      { id: 'dada', label: 'How Amaka stopped Dàda', color: '#888', icon: 'mask', hidden: true, description: '1 crescent blast, 2 shield, 3 rushed him' },
       { id: 'folakeTrust', label: 'Folake trusts Amaka', color: '#888', icon: 'mask', hidden: true,
         description: 'Rises when Amaka is gentle with Folake, falls when she pushes.' },
       { id: 'journal', label: 'Pages of the journal found', color: '#888', icon: 'mask', hidden: true,
