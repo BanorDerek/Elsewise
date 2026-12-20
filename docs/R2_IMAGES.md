@@ -49,7 +49,18 @@ Then run one of:
 npm run art:upload
 npm run art:upload -- blood-of-orisha
 npm run art:upload -- --dry-run
+npm run art:upload -- --fresh
 ```
+
+`--fresh` deletes every file in the bucket and then uploads all art again.
+It asks you to type `delete` first. You don't need it just because you
+changed some pictures: a changed picture is uploaded under a new name
+automatically. Use it to clear out old versions.
+
+If a folder has both `normal.png` and `normal.jpg`, the one saved most
+recently is used. Character pictures should be PNG (or WebP) with a
+transparent background; JPG has no transparency, so a JPG character shows
+as a card instead of standing in the scene.
 
 The script:
 

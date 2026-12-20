@@ -6,6 +6,8 @@
 //   npm run art:upload                      every story
 //   npm run art:upload -- blood-of-orisha   one story
 //   npm run art:upload -- --dry-run         convert and report, upload nothing
+//   npm run art:upload -- --fresh           delete EVERYTHING in the bucket first,
+//                                           then upload all art again (asks first)
 //
 // It reads the same folders the app bundles from:
 //   assets/stories/<storyId>/backgrounds/<key>.png|jpg|webp
@@ -36,7 +38,8 @@ import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';
 import dotenv from 'dotenv';
-import { S3Client, PutObjectCommand, GetObjectCommand, ListObjectsV2Command } from '@aws-sdk/client-s3';
+import readline from 'node:readline/promises';
+import { S3Client, PutObjectCommand, GetObjectCommand, ListObjectsV2Command, DeleteObjectsCommand } from '@aws-sdk/client-s3';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const IMAGE = /\.(png|jpe?g|webp)$/i;
@@ -52,6 +55,8 @@ const QUALITY = 82;
 
 const args = process.argv.slice(2);
 const dryRun = args.includes('--dry-run');
+const fresh = args.includes('--fresh');
+const assumeYes = args.includes('--yes');
 const fromIdx = args.indexOf('--from');
 const SOURCE = fromIdx >= 0 ? path.resolve(args[fromIdx + 1]) : path.join(ROOT, 'assets', 'stories');
 const onlyStories = args.filter((a, i) => !a.startsWith('--') && args[i - 1] !== '--from');
@@ -61,22 +66,27 @@ const onlyStories = args.filter((a, i) => !a.startsWith('--') && args[i - 1] !==
 const listDirs = (dir) =>
   fs.existsSync(dir) ? fs.readdirSync(dir).filter((d) => fs.statSync(path.join(dir, d)).isDirectory()).sort() : [];
 
+/**
+ * Image files in a folder, one per name. If both normal.png and normal.jpg
+ * exist, the one saved most recently wins.
+ */
 function listImages(dir) {
   if (!fs.existsSync(dir)) return [];
-  const seen = new Set();
-  return fs
-    .readdirSync(dir)
-    .filter((f) => IMAGE.test(f) && fs.statSync(path.join(dir, f)).size >= MIN_BYTES)
-    .sort()
-    .filter((f) => {
-      const key = f.replace(IMAGE, '');
-      if (seen.has(key)) {
-        console.warn(`  ! two files for "${key}" in ${path.relative(ROOT, dir)} - using the first`);
-        return false;
-      }
-      seen.add(key);
-      return true;
-    });
+  const byKey = new Map();
+  for (const f of fs.readdirSync(dir).sort()) {
+    if (!IMAGE.test(f)) continue;
+    const stat = fs.statSync(path.join(dir, f));
+    if (stat.size < MIN_BYTES) continue;
+    const key = f.replace(IMAGE, '');
+    const prev = byKey.get(key);
+    if (prev) {
+      const keep = stat.mtimeMs > prev.mtime ? f : prev.file;
+      console.warn(`  ! "${key}" has two files in ${path.relative(ROOT, dir)} (${prev.file}, ${f}) - using the newer one, ${keep}`);
+      if (keep === prev.file) continue;
+    }
+    byKey.set(key, { file: f, mtime: stat.mtimeMs });
+  }
+  return [...byKey.values()].map((v) => v.file).sort();
 }
 
 /** Every image in one story, with where it goes in the manifest. */
@@ -158,6 +168,28 @@ async function existingKeys(s3, bucket, prefix) {
   return keys;
 }
 
+/** Deletes every object in the bucket. Returns how many. */
+async function deleteEverything(s3, bucket) {
+  const keys = [...(await existingKeys(s3, bucket, ''))];
+  for (let i = 0; i < keys.length; i += 1000) {
+    await s3.send(
+      new DeleteObjectsCommand({
+        Bucket: bucket,
+        Delete: { Objects: keys.slice(i, i + 1000).map((Key) => ({ Key })), Quiet: true },
+      }),
+    );
+  }
+  return keys.length;
+}
+
+async function confirm(question) {
+  if (assumeYes) return true;
+  const rl = readline.createInterface({ input: process.stdin, output: process.stdout });
+  const answer = await rl.question(question);
+  rl.close();
+  return answer.trim().toLowerCase() === 'delete';
+}
+
 async function readManifest(s3, bucket) {
   try {
     const res = await s3.send(new GetObjectCommand({ Bucket: bucket, Key: MANIFEST_KEY }));
@@ -181,7 +213,22 @@ async function main() {
 
   const s3 = dryRun ? null : r2Client(); // also loads .env.r2
   const bucketName = process.env.R2_BUCKET || 'storyloom-assets';
-  const manifest = (s3 && (await readManifest(s3, bucketName))) || { version: 1, stories: {} };
+
+  if (fresh && s3) {
+    if (onlyStories.length) {
+      console.error('--fresh deletes the whole bucket, so it always re-uploads every story. Run it without a story name.');
+      process.exit(1);
+    }
+    const ok = await confirm(`This deletes EVERY file in the "${bucketName}" bucket, then uploads all art again.\nType delete to continue: `);
+    if (!ok) {
+      console.log('Cancelled. Nothing was deleted.');
+      return;
+    }
+    const removed = await deleteEverything(s3, bucketName);
+    console.log(`Deleted ${removed} files from ${bucketName}.\n`);
+  }
+
+  const manifest = (s3 && !fresh && (await readManifest(s3, bucketName))) || { version: 1, stories: {} };
 
   let uploaded = 0;
   let skipped = 0;
