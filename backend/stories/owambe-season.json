@@ -100,6 +100,14 @@
       "hidden": true
     },
     {
+      "id": "look",
+      "label": "What Ada wore to the wedding",
+      "color": "#888",
+      "icon": "mask",
+      "hidden": true,
+      "description": "1 planner black, 2 family gold, 3 emerald silk"
+    },
+    {
       "id": "confronted",
       "label": "Confronted Kelechi",
       "color": "#888",
@@ -234,14 +242,38 @@
       "name": "Ada",
       "playable": true,
       "role": "Ada Nwosu, 29. Owner of Ada & Co. Events in Yaba. Brilliant, broke, stubborn.",
-      "intro": "You are Ada Nwosu, 29, owner of Ada & Co. Events: one room above a phone shop in Yaba. You have planned forty-three weddings. You have never planned one you could afford to attend."
+      "intro": "You are Ada Nwosu, 29, owner of Ada & Co. Events: one room above a phone shop in Yaba. You have planned forty-three weddings. You have never planned one you could afford to attend.",
+      "outfits": {
+        "planner_black": {
+          "id": "planner_black",
+          "name": "Planner black",
+          "description": "A sleek black jumpsuit with pockets for everything. Invisible, unstoppable, never outshines the bride."
+        },
+        "aso_ebi_gold": {
+          "id": "aso_ebi_gold",
+          "name": "Family gold",
+          "description": "The Adebayo-Cokers' gold aso-ebi lace with a matching gele. Mummy will notice."
+        },
+        "emerald_gown": {
+          "id": "emerald_gown",
+          "name": "Emerald silk",
+          "description": "A floor-length emerald silk gown. Every head turns. Every head."
+        }
+      }
     },
     "chioma": {
       "id": "chioma",
       "name": "Chioma",
       "playable": true,
       "role": "Ada's assistant and best friend. Loud, loyal, speaks fluent Pidgin and gossip.",
-      "intro": "You are Chioma, Ada's assistant, best friend and bodyguard. Five foot one. Fluent in Pidgin, gossip and getting into places you are not invited."
+      "intro": "You are Chioma, Ada's assistant, best friend and bodyguard. Five foot one. Fluent in Pidgin, gossip and getting into places you are not invited.",
+      "outfits": {
+        "waitress": {
+          "id": "waitress",
+          "name": "Undercover waitress",
+          "description": "Black waitress uniform, a slightly crooked wig and a nine-thousand-naira earpiece."
+        }
+      }
     },
     "kelechi": {
       "id": "kelechi",
@@ -261,7 +293,14 @@
     "tolani": {
       "id": "tolani",
       "name": "Tolani",
-      "role": "The bride, 27. Bubbly, dramatic, secretly kinder than her mother."
+      "role": "The bride, 27. Bubbly, dramatic, secretly kinder than her mother.",
+      "outfits": {
+        "bride": {
+          "id": "bride",
+          "name": "Wedding dress",
+          "description": "Ivory lace with forty metres of train."
+        }
+      }
     },
     "bisola": {
       "id": "bisola",
@@ -3124,6 +3163,9 @@
         }
       ],
       "pov": "chioma",
+      "change": {
+        "chioma": "waitress"
+      },
       "choices": [
         {
           "id": "photo_phone",
@@ -3345,6 +3387,9 @@
           "effect": "glitch"
         }
       ],
+      "change": {
+        "chioma": "default"
+      },
       "chapterEnd": true,
       "nextSceneId": "ow5_title",
       "chapter": 4
@@ -3768,7 +3813,62 @@
           "text": "THE WEDDING OF THE YEAR"
         }
       ],
+      "nextSceneId": "ow6_dress",
+      "chapter": 6
+    },
+    "ow6_dress": {
+      "id": "ow6_dress",
+      "background": "ada_flat_mirror",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "Saturday, 6 a.m. Your flat in Yaba. Three outfits hanging on the wardrobe door, and one mirror that has never lied to you."
+        },
+        {
+          "id": "b2",
+          "type": "dialogue",
+          "speakerId": "chioma",
+          "expression": "happy",
+          "text": "Ada. Today, the planner is also a guest. Wear something that says \"I built this wedding with my bare hands.\""
+        },
+        {
+          "id": "b3",
+          "type": "narration",
+          "text": "The planner's rule: never outshine the bride. Today, you're not sure the rule applies."
+        }
+      ],
       "nextSceneId": "ow6_storm",
+      "wardrobe": {
+        "character": "ada",
+        "prompt": "What will Ada wear to the wedding of the year?",
+        "options": [
+          {
+            "outfitId": "planner_black"
+          },
+          {
+            "outfitId": "aso_ebi_gold",
+            "gemCost": 20,
+            "effects": {
+              "reputation": 1
+            },
+            "set": {
+              "look": 2
+            }
+          },
+          {
+            "outfitId": "emerald_gown",
+            "gemCost": 30,
+            "effects": {
+              "romanceKelechi": 1,
+              "romanceDamola": 1
+            },
+            "set": {
+              "look": 3
+            }
+          }
+        ]
+      },
       "chapter": 6
     },
     "ow6_storm": {
@@ -3872,6 +3972,24 @@
         {
           "id": "b2",
           "type": "narration",
+          "text": "Mrs. Adebayo-Coker sees you in the family's gold aso-ebi lace, gele tied exactly the way she ties hers. For one second, she looks at you like a daughter.",
+          "condition": {
+            "stat": "look",
+            "equals": 2
+          }
+        },
+        {
+          "id": "b3",
+          "type": "narration",
+          "text": "You arrive in emerald silk. The rain stops for you, briefly, out of respect. Across the lawn, Kelechi forgets the word \"rings\". By the kitchen tent, Damola drops a spoon.",
+          "condition": {
+            "stat": "look",
+            "equals": 3
+          }
+        },
+        {
+          "id": "b4",
+          "type": "narration",
           "text": "Tolani walks down the aisle on her father's arm in a dress with forty metres of train. She chose her own song. Not the one Mummy chose. Femi starts crying before she reaches the second row.",
           "variants": [
             {
@@ -3884,17 +4002,20 @@
           ]
         },
         {
-          "id": "b3",
+          "id": "b5",
           "type": "narration",
           "text": "The pastor reaches the rings. Kelechi, best man, reaches into his pocket."
         },
         {
-          "id": "b4",
+          "id": "b6",
           "type": "narration",
           "text": "He reaches into his other pocket. His face changes.",
           "effect": "pulse"
         }
       ],
+      "change": {
+        "tolani": "bride"
+      },
       "choices": [
         {
           "id": "spare_rings",
@@ -3956,12 +4077,19 @@
         {
           "id": "b6",
           "type": "dialogue",
+          "speakerId": "tolani",
+          "expression": "happy",
+          "text": "Ada! Forty metres of train and not one drop of rain on it. You let me have my song. I owe you my whole life."
+        },
+        {
+          "id": "b7",
+          "type": "dialogue",
           "speakerId": "mummy",
           "expression": "happy",
           "text": "And I would like to thank Ada Nwosu of Ada & Co. Events. The best decision I made this year was to listen to a girl from Yaba."
         },
         {
-          "id": "b7",
+          "id": "b8",
           "type": "narration",
           "text": "Twelve hundred people turn to look at you. Chioma is screaming somewhere near the cake."
         }

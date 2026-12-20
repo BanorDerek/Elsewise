@@ -250,6 +250,33 @@ class UserDataService {
     return true;
   }
 
+  // ── outfits bought with gems ──────────────────────────────────────────────
+
+  /** Outfits are bought once per story and character, then free forever. */
+  ownsOutfit(storyId: string, characterId: string, outfitId: string): boolean {
+    return (this.getUserData().ownedOutfits ?? []).includes(`${storyId}/${characterId}/${outfitId}`);
+  }
+
+  /**
+   * Buy a wardrobe outfit. Uses the same offline-first spend as premium
+   * choices; the server prices it from the story file ("outfit:<id>").
+   */
+  async buyOutfit(args: { storyId: string; sceneId: string; characterId: string; outfitId: string; cost: number }): Promise<boolean> {
+    if (this.ownsOutfit(args.storyId, args.characterId, args.outfitId)) return true;
+    const paid = await this.spendGems({
+      amount: args.cost,
+      storyId: args.storyId,
+      sceneId: args.sceneId,
+      choiceId: `outfit:${args.outfitId}`,
+    });
+    if (!paid) return false;
+    const user = this.getUserData();
+    user.ownedOutfits = [...(user.ownedOutfits ?? []), `${args.storyId}/${args.characterId}/${args.outfitId}`];
+    await this.save();
+    this.notify();
+    return true;
+  }
+
   /** First time a player reaches an ending, the server may award a few gems. */
   async claimChapterReward(storyId: string, endingId: string): Promise<number> {
     const res = await this.authedFetch<{ reward: number; newBalance: number }>('/gems/chapter-reward', {

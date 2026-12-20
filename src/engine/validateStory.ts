@@ -68,6 +68,23 @@ export function validateStory(story: Story): ValidationResult {
     }
     if (scene.branches?.length && scene.choices?.length) err(`${where} has both branches and choices`);
     if (!scene.chapter) err(`${where} has no chapter (build the story with defineStory)`);
+    for (const [charId, outfitId] of Object.entries({ ...(scene.wear ?? {}), ...(scene.change ?? {}) })) {
+      const c = story.characters[charId];
+      if (!c) err(`${where} wear: "${charId}" is not a character`);
+      else if (outfitId !== 'default' && !c.outfits?.[outfitId]) err(`${where} wear: ${charId} has no outfit "${outfitId}"`);
+    }
+    if (scene.wardrobe) {
+      const w = scene.wardrobe;
+      const c = story.characters[w.character];
+      if (!c) err(`${where} wardrobe: "${w.character}" is not a character`);
+      if (scene.choices?.length) err(`${where} has both a wardrobe and choices`);
+      if (!scene.nextSceneId) err(`${where} wardrobe needs a next scene`);
+      if (!w.options.some((o) => !o.gemCost)) err(`${where} wardrobe needs at least one free outfit`);
+      for (const o of w.options) {
+        if (o.outfitId !== 'default' && !c?.outfits?.[o.outfitId]) err(`${where} wardrobe: ${w.character} has no outfit "${o.outfitId}"`);
+        if (o.gemCost !== undefined && (!Number.isInteger(o.gemCost) || o.gemCost < 0)) err(`${where} wardrobe: bad gem cost for "${o.outfitId}"`);
+      }
+    }
     if (scene.pov) {
       const c = story.characters[scene.pov];
       if (!c) err(`${where} pov "${scene.pov}" is not a character`);
@@ -197,6 +214,8 @@ export function validateStory(story: Story): ValidationResult {
 export function artUsedBy(story: Story): {
   backgrounds: string[];
   faces: Record<string, string[]>;
+  /** artId → outfit ids. Each outfit needs the full set of standard expressions. */
+  outfits: Record<string, string[]>;
 } {
   const backgrounds = new Set<string>([story.coverImage]);
   const faces: Record<string, Set<string>> = {};
@@ -210,8 +229,14 @@ export function artUsedBy(story: Story): {
       }
     }
   }
+  const outfits: Record<string, string[]> = {};
+  for (const c of Object.values(story.characters)) {
+    const ids = Object.keys(c.outfits ?? {});
+    if (ids.length) outfits[c.artId ?? c.id] = ids.sort();
+  }
   return {
     backgrounds: [...backgrounds].sort(),
     faces: Object.fromEntries(Object.entries(faces).map(([k, v]) => [k, [...v].sort()])),
+    outfits,
   };
 }

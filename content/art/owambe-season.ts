@@ -43,15 +43,29 @@ export const art: ArtManifest = {
       'A luxury lagoon-side wedding pavilion on Victoria Island under a dark bruised storm sky: white chairs in rows, florists racing to cover flowers, palm trees bending in the wind',
     yacht_party:
       'A white yacht leaving Lekki marina at pink sunset, forty young women in matching rhinestone robes dancing on deck, champagne, the Lagos skyline behind',
+    ada_flat_mirror:
+      'A small stylish bedroom in a Yaba, Lagos flat at dawn: a tall standing mirror, three outfits hanging on the wardrobe door (a black jumpsuit, gold lace with a gele, an emerald silk gown), a dressing table with makeup and a ring light, soft pink morning light through the curtains',
   },
   characters: {
     ada: {
       look:
         'Ada Nwosu, a 29-year-old Nigerian Igbo woman with dark brown skin, shoulder-length box braids with a few gold cuffs, expressive eyes, small gold hoop earrings, wearing a bold coral ankara top',
+      outfits: {
+        planner_black:
+          'Ada Nwosu, a 29-year-old Nigerian Igbo woman with dark brown skin, shoulder-length box braids with a few gold cuffs, expressive eyes, small gold hoop earrings, wearing a sleek black jumpsuit with a thin gold belt',
+        aso_ebi_gold:
+          'Ada Nwosu, a 29-year-old Nigerian Igbo woman with dark brown skin, shoulder-length box braids with a few gold cuffs, expressive eyes, small gold hoop earrings, braids tucked under a tall gold gele headtie, wearing a fitted gold lace aso-ebi blouse and wrapper',
+        emerald_gown:
+          'Ada Nwosu, a 29-year-old Nigerian Igbo woman with dark brown skin, shoulder-length box braids with a few gold cuffs, expressive eyes, small gold hoop earrings, wearing a floor-length emerald silk gown with an off-the-shoulder neckline',
+      },
     },
     chioma: {
       look:
         'Chioma, a 27-year-old Nigerian woman with deep brown skin, round face, short curly natural hair dyed copper at the tips, big personality, wearing a bright yellow blouse, small gold hoop earrings and a stack of colourful beaded bracelets on one wrist',
+      outfits: {
+        waitress:
+          'Chioma, a 27-year-old Nigerian woman with deep brown skin, round face, big personality, wearing a straight shoulder-length black wig sitting slightly crooked, a black waitress uniform with a white collar and a small black earpiece',
+      },
     },
     kelechi: {
       look:
@@ -68,6 +82,10 @@ export const art: ArtManifest = {
     tolani: {
       look:
         'Tolani Adebayo-Coker, a 27-year-old glamorous Nigerian bride-to-be with light brown skin, long sleek straight hair, flawless glam makeup, wearing a chic blush-pink silk two-piece, bubbly',
+      outfits: {
+        bride:
+          'Tolani Adebayo-Coker, a 27-year-old glamorous Nigerian woman with light brown skin, long sleek straight hair, flawless glam makeup, wearing an ivory lace wedding gown with a long sheer veil',
+      },
     },
     bisola: {
       look:

@@ -92,6 +92,9 @@ export const theBronzeJob = defineStory(
     characters: {
       osaro: {
         id: 'osaro', name: 'Osaro', playable: true,
+        outfits: {
+          caterer: { id: 'caterer', name: "Caterer's jacket", description: "A white caterer's jacket from Auntie Efe's cousin's company. Nobody looks twice at the help." },
+        },
         role: 'Osaro Igbinedion, 30. Art conservator from Benin City, working in London. Patient hands, impatient heart.',
         intro: 'You are Osaro Igbinedion, 30, senior conservator at a Mayfair auction house. You grew up in Benin City, where your grandfather taught you to cast bronze on Igun Street. You have a rule: never get attached to anything that comes down to the basement.',
       },
@@ -101,7 +104,12 @@ export const theBronzeJob = defineStory(
         intro: 'You are Bisi "Ghost" Akande, 27: forger, hacker, terrible singer, and the best in London at all three. You live in Peckham with four screens and two cats. Nobody hacks Ghost.',
       },
       marcus: { id: 'marcus', name: 'Marcus', role: 'Marcus Bell, 38. Designed half the security systems in Mayfair. Owes the wrong people money.' },
-      efe: { id: 'efe', name: 'Auntie Efe', role: 'Auntie Efe Osagie, 60s. Runs a Nigerian restaurant in Peckham. Knows everyone. Forgets nothing.' },
+      efe: {
+        id: 'efe',
+        name: 'Auntie Efe',
+        role: 'Auntie Efe Osagie, 60s. Runs a Nigerian restaurant in Peckham. Knows everyone. Forgets nothing.',
+        outfits: { caterer: { id: 'caterer', name: "Caterer's jacket", description: 'A white catering jacket and a trolley of tiny Swiss cakes.' } },
+      },
       voss: { id: 'voss', name: 'Ms. Voss', role: 'Clara Voss, 45. Head of security for the collector. Former Interpol. Never blinks first.' },
       rennick: { id: 'rennick', name: 'Rennick', role: 'Edward Rennick, 62. Art dealer. Soft voice, soft hands, thirty years of laundered history in a Geneva vault.' },
       ashcombe: { id: 'ashcombe', name: 'Sir Julian', role: 'Sir Julian Ashcombe, 70. Collector. Grandson of an officer on the 1897 expedition. Thinks of himself as a guardian.' },
@@ -295,7 +303,7 @@ export const theBronzeJob = defineStory(
       choice('fire_alarm', 'Signal Bisi to trip the fire alarm.', 'bj_swap', { effects: { risk: 1 } }),
       choice('wait_speech', 'Wait. When the speech ends, everyone goes to the terrace for the fireworks.', 'bj_swap', { effects: { planQuality: 1 } }),
       gemChoice('ashcombe_tour', 'Ask Sir Julian, in your best posh accent, to show you the piece himself.', 'bj_swap', 10, { effects: { planQuality: 2, cover: 1 } }),
-    ]),
+    ], { change: { osaro: 'caterer' } }),
 
     scene('bj_van', 'm25_night_van', [
       n('Friday, 5:40 a.m. The M25, junction 14, the airport exit. Rain, sodium lights, and an armoured van with two guards who are on their third coffee.'),

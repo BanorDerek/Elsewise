@@ -87,11 +87,21 @@ export const art: ArtManifest = {
       'A dreamlike memory of a 1980s Lagos parlour at night: patterned sofas with lace covers, a wall clock, family photos, a younger Yoruba woman in a green wrapper standing tall before a group of well-dressed men, soft sepia haze and glowing edges like an old photograph',
     amaka_flat_doorway_night:
       'The front door of a modest Lagos flat at night standing half open, light from the corridor spilling into a dark hallway, rain on the window, a pair of shoes kicked off by the door, an uneasy quiet',
+    folake_spare_room:
+      'A tidy spare bedroom in a Lagos family house in late afternoon: three outfits laid across a bed (a simple black dress, an emerald hand-woven iro and buba wrapped in tissue paper, a blood-red satin gown), an old wooden wardrobe, a standing fan, warm low sunlight through lace curtains',
   },
   characters: {
     amaka: {
       look:
         'Amaka, a Nigerian woman in her late twenties with dark brown skin, long curly hair pulled up into a loose high bun with tendrils around her face, a thin gold chain necklace, wearing a black top',
+      outfits: {
+        black_dress:
+          'Amaka, a Nigerian woman in her late twenties with dark brown skin, long curly hair pulled up into a loose high bun with tendrils around her face, a thin gold chain necklace, wearing a simple fitted black dress',
+        iro_buba:
+          'Amaka, a Nigerian woman in her late twenties with dark brown skin, long curly hair pulled up into a loose high bun with tendrils around her face, a thin gold chain necklace, hair wrapped in an emerald gele, wearing an emerald hand-woven aso-oke iro and buba',
+        red_gown:
+          'Amaka, a Nigerian woman in her late twenties with dark brown skin, long curly hair pulled up into a loose high bun with tendrils around her face, a thin gold chain necklace, wearing a floor-length blood-red satin gown',
+      },
     },
     folake: {
       look:

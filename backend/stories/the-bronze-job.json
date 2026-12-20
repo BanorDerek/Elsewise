@@ -242,6 +242,13 @@
       "id": "osaro",
       "name": "Osaro",
       "playable": true,
+      "outfits": {
+        "caterer": {
+          "id": "caterer",
+          "name": "Caterer's jacket",
+          "description": "A white caterer's jacket from Auntie Efe's cousin's company. Nobody looks twice at the help."
+        }
+      },
       "role": "Osaro Igbinedion, 30. Art conservator from Benin City, working in London. Patient hands, impatient heart.",
       "intro": "You are Osaro Igbinedion, 30, senior conservator at a Mayfair auction house. You grew up in Benin City, where your grandfather taught you to cast bronze on Igun Street. You have a rule: never get attached to anything that comes down to the basement."
     },
@@ -260,7 +267,14 @@
     "efe": {
       "id": "efe",
       "name": "Auntie Efe",
-      "role": "Auntie Efe Osagie, 60s. Runs a Nigerian restaurant in Peckham. Knows everyone. Forgets nothing."
+      "role": "Auntie Efe Osagie, 60s. Runs a Nigerian restaurant in Peckham. Knows everyone. Forgets nothing.",
+      "outfits": {
+        "caterer": {
+          "id": "caterer",
+          "name": "Caterer's jacket",
+          "description": "A white catering jacket and a trolley of tiny Swiss cakes."
+        }
+      }
     },
     "voss": {
       "id": "voss",
@@ -1161,6 +1175,9 @@
           "text": "Polite applause. Your hand tightens on the tray until the glasses rattle."
         }
       ],
+      "change": {
+        "osaro": "caterer"
+      },
       "choices": [
         {
           "id": "fire_alarm",
@@ -2481,6 +2498,9 @@
           "text": "Papa Nosa's copy is in a catering crate under a tray of tiny Swiss cakes. Auntie Efe is pushing the trolley in a white jacket."
         }
       ],
+      "change": {
+        "efe": "caterer"
+      },
       "choices": [
         {
           "id": "loop",

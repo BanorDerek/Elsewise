@@ -1,9 +1,29 @@
 // Owambe Season — Chapter 6: The Wedding of the Year
 import { Scene } from '../../engine/types';
-import { choice, gemChoice, is, atLeast, n, say, scene, titleCard } from '../dsl';
+import { choice, gemChoice, is, atLeast, n, outfit, say, scene, titleCard, wardrobe } from '../dsl';
 
 export const chapter6: Scene[] = [
-  titleCard('ow6_title', 'wedding_storm', 'CHAPTER 6', 'THE WEDDING OF THE YEAR', 'ow6_storm'),
+  titleCard('ow6_title', 'wedding_storm', 'CHAPTER 6', 'THE WEDDING OF THE YEAR', 'ow6_dress'),
+
+  wardrobe(
+    'ow6_dress',
+    'ada_flat_mirror',
+    [
+      n('Saturday, 6 a.m. Your flat in Yaba. Three outfits hanging on the wardrobe door, and one mirror that has never lied to you.'),
+      say('chioma', 'happy', 'Ada. Today, the planner is also a guest. Wear something that says "I built this wedding with my bare hands."'),
+      n('The planner\'s rule: never outshine the bride. Today, you\'re not sure the rule applies.'),
+    ],
+    {
+      character: 'ada',
+      prompt: 'What will Ada wear to the wedding of the year?',
+      options: [
+        outfit('planner_black'),
+        outfit('aso_ebi_gold', 20, { effects: { reputation: 1 }, set: { look: 2 } }),
+        outfit('emerald_gown', 30, { effects: { romanceKelechi: 1, romanceDamola: 1 }, set: { look: 3 } }),
+      ],
+    },
+    'ow6_storm',
+  ),
 
   scene('ow6_storm', 'wedding_storm', [
     n('Saturday, 11 a.m. The Lagoon Pavilion. The sky over Victoria Island is the colour of a bruise.'),
@@ -24,6 +44,8 @@ export const chapter6: Scene[] = [
         { condition: is('plan', 3), text: '2 p.m. Twelve hundred clear umbrellas on the lawn, rain streaming down them like glass, the lagoon silver behind. Every photographer in Lagos is crying. Mrs. Adebayo-Coker is crying. Tolani is laughing so hard her mascara runs, and she doesn\'t care.' },
       ],
     }),
+    n('Mrs. Adebayo-Coker sees you in the family\'s gold aso-ebi lace, gele tied exactly the way she ties hers. For one second, she looks at you like a daughter.', { condition: is('look', 2) }),
+    n('You arrive in emerald silk. The rain stops for you, briefly, out of respect. Across the lawn, Kelechi forgets the word "rings". By the kitchen tent, Damola drops a spoon.', { condition: is('look', 3) }),
     n('Tolani walks down the aisle on her father\'s arm in a dress with forty metres of train. She chose her own song. Not the one Mummy chose. Femi starts crying before she reaches the second row.', {
       variants: [{ condition: is('tolaniWish', 1), text: 'Tolani walks down the aisle to the song she told you about on the yacht: the playlist Femi made her when she had malaria. Her one thing. Femi recognises it after three notes and has to sit down.' }],
     }),
@@ -32,7 +54,7 @@ export const chapter6: Scene[] = [
   ], [
     choice('spare_rings', 'You always carry spare rings. Hand them to him without anyone noticing.', 'ow6_reception', { effects: { reputation: 2, composure: 1 } }),
     choice('stall', 'Signal the quartet to play a long interlude while you search.', 'ow6_reception', { effects: { composure: 1 } }),
-  ]),
+  ], { change: { tolani: 'bride' } }),
 
   scene('ow6_reception', 'reception_night', [
     n('The rings were in Kelechi\'s inside pocket the whole time. Of course they were. Nobody will ever know except you, him, and the pastor, who winked.'),
@@ -40,6 +62,7 @@ export const chapter6: Scene[] = [
     n('Jollof Wars is the talk of the night. The smoky party jollof wins by four hundred votes. Damola pretends not to care, then lifts the trophy over his head.', { condition: atLeast('romanceDamola', 3) }),
     n('Uncle Sunny and His Golden Stars play until the governor\'s mother is dancing on a chair.', { condition: is('helpFrom', 4) }),
     n('Mrs. Adebayo-Coker takes the microphone for her speech. She thanks God. She thanks her husband. She thanks her daughter.'),
+    say('tolani', 'happy', 'Ada! Forty metres of train and not one drop of rain on it. You let me have my song. I owe you my whole life.'),
     say('mummy', 'happy', 'And I would like to thank Ada Nwosu of Ada & Co. Events. The best decision I made this year was to listen to a girl from Yaba.'),
     n('Twelve hundred people turn to look at you. Chioma is screaming somewhere near the cake.'),
   ], 'ow6_final'),

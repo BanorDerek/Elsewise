@@ -17,6 +17,8 @@ import {
   Beat,
   BeatEffect,
   Choice,
+  WardrobeDef,
+  WardrobeOption,
   Condition,
   Scene,
   SceneBranch,
@@ -70,11 +72,22 @@ type SceneExit =
 type SceneOpts = {
   /** The reader plays this character from this scene on. */
   pov?: string;
+  /** Outfits for this scene only, e.g. { chioma: 'waitress' }. */
+  wear?: Record<string, string>;
+  /** Outfits that stay on until the chapter ends, e.g. { osaro: 'caterer' }. */
+  change?: Record<string, string>;
 };
 
 export function scene(id: string, background: string, beats: BeatInput[], exit: SceneExit, opts: SceneOpts = {}): Scene {
   const withIds: Beat[] = beats.map((b, i) => ({ id: `b${i + 1}`, ...b }));
-  const base: Scene = { id, background, beats: withIds, ...(opts.pov ? { pov: opts.pov } : {}) };
+  const base: Scene = {
+    id,
+    background,
+    beats: withIds,
+    ...(opts.pov ? { pov: opts.pov } : {}),
+    ...(opts.wear ? { wear: opts.wear } : {}),
+    ...(opts.change ? { change: opts.change } : {}),
+  };
   if (typeof exit === 'string') return { ...base, nextSceneId: exit };
   if (Array.isArray(exit)) return { ...base, choices: exit };
   if ('branches' in exit) return { ...base, branches: exit.branches, nextSceneId: exit.otherwise };
@@ -97,6 +110,26 @@ export function titleCard(
   opts: SceneOpts = {},
 ): Scene {
   return scene(id, background, [n(chapterLabel, { effect: 'fade' }), n(chapterTitle)], next, opts);
+}
+
+/**
+ * A wardrobe moment: the beats play, then the reader picks what `character`
+ * wears for the rest of the chapter. At least one option must be free.
+ */
+export function wardrobe(
+  id: string,
+  background: string,
+  beats: BeatInput[],
+  def: WardrobeDef,
+  next: string,
+  opts: SceneOpts = {},
+): Scene {
+  return { ...scene(id, background, beats, next, opts), wardrobe: def };
+}
+
+/** An outfit option for wardrobe(): free unless a gem cost is given. */
+export function outfit(outfitId: string, gemCost = 0, extra: Omit<WardrobeOption, 'outfitId' | 'gemCost'> = {}): WardrobeOption {
+  return { outfitId, ...(gemCost > 0 ? { gemCost } : {}), ...extra };
 }
 
 /**

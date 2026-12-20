@@ -1,6 +1,6 @@
 // Blood of the Orísà — Chapter 4: The Senator's Table
 import { Scene } from '../../engine/types';
-import { choice, gemChoice, is, atLeast, n, say, scene, titleCard } from '../dsl';
+import { choice, gemChoice, is, atLeast, n, outfit, say, scene, titleCard, wardrobe } from '../dsl';
 
 export const chapter4: Scene[] = [
   titleCard('bo4_title', 'ikoyi_mansion_day', 'CHAPTER 4', 'THE SENATOR\'S TABLE', 'bo4_plan', { pov: 'amaka' }),
@@ -14,10 +14,30 @@ export const chapter4: Scene[] = [
     say('folake', 'sad', 'He won\'t hurt you at dinner. He needs you to say yes. That\'s what makes him dangerous. He will be charming.'),
     n('The crescent hums against your collarbone. The question is where it should be tonight.'),
   ], [
-    choice('wear_open', 'Wear it openly. Let him see you\'re not afraid.', 'bo4_arrival', { set: { wearing: 1 }, effects: { bond: 1, heat: 1 } }),
-    choice('with_kunle', 'Leave it with Kunle in the car. He can\'t take what isn\'t there.', 'bo4_arrival', { set: { wearing: 0 }, effects: { kunle: 2 } }),
-    choice('hidden', 'Wear it under your dress, out of sight.', 'bo4_arrival', { set: { wearing: 1 } }),
+    choice('wear_open', 'Wear it openly. Let him see you\'re not afraid.', 'bo4_dress', { set: { wearing: 1 }, effects: { bond: 1, heat: 1 } }),
+    choice('with_kunle', 'Leave it with Kunle in the car. He can\'t take what isn\'t there.', 'bo4_dress', { set: { wearing: 0 }, effects: { kunle: 2 } }),
+    choice('hidden', 'Wear it under your dress, out of sight.', 'bo4_dress', { set: { wearing: 1 } }),
   ]),
+
+  wardrobe(
+    'bo4_dress',
+    'folake_spare_room',
+    [
+      n('Aunty Folake\'s spare room. She lays three outfits across the bed like cards in a hand of poker.'),
+      say('folake', 'normal', 'He will be charming. So you will be something he did not expect.'),
+      n('The last one is wrapped in tissue paper that smells of camphor. Emerald. Hand-woven. Your grandmother\'s.'),
+    ],
+    {
+      character: 'amaka',
+      prompt: 'What will Amaka wear to the Senator\'s table?',
+      options: [
+        outfit('black_dress'),
+        outfit('iro_buba', 15, { effects: { bond: 1 }, set: { look: 2 } }),
+        outfit('red_gown', 25, { effects: { evidence: 1 }, set: { look: 3 } }),
+      ],
+    },
+    'bo4_arrival',
+  ),
 
   scene('bo4_arrival', 'convoy_night', [
     n('7:40 p.m. Bourdillon Road, Ikoyi. A convoy of black SUVs pulls into the Senator\'s compound, sirens chirping for no reason except that they can.'),
@@ -31,6 +51,8 @@ export const chapter4: Scene[] = [
 
   scene('bo4_dinner', 'senator_dining', [
     n('The dining room could seat forty. Tonight it seats three: the Senator at the head, Aunty Folake on his left, you on his right.'),
+    n('When you walk in wearing your grandmother\'s emerald iro and buba, the Senator stops halfway out of his chair. For one second the politician is gone, and there is only an old man who has seen a ghost.', { condition: is('look', 2) }),
+    n('The red gown does what Aunty Folake said it would. Every guard, every servant, the Senator himself: all eyes on you. Upstairs, Tunde has the hallway to himself.', { condition: is('look', 3) }),
     n('Senator Olúṣẹ̀gun Akinlàdé is smaller than his billboards. Soft-spoken. Beautiful agbada. He pours your wine himself.'),
     say('senator', 'happy', 'Amaka. A sound engineer. I listened to the live album you mixed for Asa\'s Lagos show. Extraordinary. Your grandmother would be proud.'),
     say('senator', 'sad', 'She and I disagreed about history. That\'s all. Two people who loved this country in different ways.'),

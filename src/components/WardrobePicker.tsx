@@ -1,0 +1,188 @@
+// src/components/WardrobePicker.tsx
+//
+// A wardrobe moment: "What will Ada wear to the wedding?" The reader swipes
+// through outfit cards, taps one, and wears it. Free looks say Free, bought
+// ones say Owned, the rest show their gem price. Outfits without art yet show
+// a designed swatch, so the picker never looks broken.
+
+import React, { useEffect, useRef, useState } from 'react';
+import { Animated, Easing, Image, ImageSourcePropType, Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import LinearGradient from 'react-native-linear-gradient';
+import { Check, Gem, Shirt, Sparkles } from 'lucide-react-native';
+import { Text } from './ui/Text';
+import Button from './ui/Button';
+import { useTheme } from '../context/ThemeContext';
+import { ChoicePalette, PREMIUM_CHOICE } from '../theme/storyColors';
+import { radius } from '../theme/tokens';
+
+export type WardrobeCard = {
+  outfitId: string;
+  name: string;
+  description?: string;
+  gemCost: number;
+  owned: boolean;
+  /** Art of the character in this outfit; null when it hasn't been made yet. */
+  preview: ImageSourcePropType | null;
+};
+
+type Props = {
+  prompt: string;
+  cards: WardrobeCard[];
+  gemBalance: number;
+  palette: ChoicePalette;
+  busy?: boolean;
+  onWear: (outfitId: string) => void;
+  onGetGems: () => void;
+};
+
+const CARD_W = 150;
+const CARD_H = 210;
+
+export default function WardrobePicker({ prompt, cards, gemBalance, palette, busy, onWear, onGetGems }: Props) {
+  const { theme } = useTheme();
+  const [selected, setSelected] = useState(cards[0]?.outfitId);
+  const enter = useRef(new Animated.Value(0)).current;
+
+  useEffect(() => {
+    Animated.timing(enter, { toValue: 1, duration: 320, easing: Easing.out(Easing.cubic), useNativeDriver: true }).start();
+  }, [enter]);
+
+  const card = cards.find((c) => c.outfitId === selected) ?? cards[0];
+  const mustBuy = !!card && card.gemCost > 0 && !card.owned;
+  const short = mustBuy ? card.gemCost - gemBalance : 0;
+
+  return (
+    <Animated.View
+      style={[
+        styles.panel,
+        { opacity: enter, transform: [{ translateY: enter.interpolate({ inputRange: [0, 1], outputRange: [30, 0] }) }] },
+      ]}
+    >
+      <View style={styles.header}>
+        <View style={[styles.headerIcon, { backgroundColor: palette.fill }]}>
+          <Shirt size={16} color="#FFFFFF" strokeWidth={2.4} />
+        </View>
+        <Text style={styles.prompt}>{prompt}</Text>
+      </View>
+
+      <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.cards}>
+        {cards.map((c) => {
+          const isSel = c.outfitId === card?.outfitId;
+          const premium = c.gemCost > 0;
+          return (
+            <Pressable
+              key={c.outfitId}
+              accessibilityRole="button"
+              accessibilityState={{ selected: isSel }}
+              accessibilityLabel={`${c.name}. ${premium && !c.owned ? `${c.gemCost} gems` : c.owned ? 'Owned' : 'Free'}`}
+              onPress={() => setSelected(c.outfitId)}
+              style={[
+                styles.card,
+                { borderColor: isSel ? (premium ? PREMIUM_CHOICE.to : palette.fill) : 'rgba(255,255,255,0.14)' },
+                isSel && styles.cardSelected,
+              ]}
+            >
+              {c.preview ? (
+                <Image source={c.preview} style={styles.preview} resizeMode="cover" />
+              ) : (
+                <LinearGradient
+                  colors={premium ? [PREMIUM_CHOICE.from, PREMIUM_CHOICE.edge] : [palette.glow, palette.edge]}
+                  start={{ x: 0, y: 0 }}
+                  end={{ x: 1, y: 1 }}
+                  style={[styles.preview, styles.swatch]}
+                >
+                  <Shirt size={44} color="rgba(255,255,255,0.9)" strokeWidth={1.6} />
+                </LinearGradient>
+              )}
+              <LinearGradient colors={['rgba(0,0,0,0)', 'rgba(0,0,0,0.85)']} style={styles.cardShade} pointerEvents="none" />
+
+              <View style={styles.tagRow}>
+                {c.owned && premium ? (
+                  <Tag bg="rgba(11,15,20,0.85)" color="#FFFFFF" icon={<Check size={11} color="#3DD68C" strokeWidth={3} />} label="Owned" />
+                ) : premium ? (
+                  <Tag bg={PREMIUM_CHOICE.to} color={PREMIUM_CHOICE.text} icon={<Gem size={11} color={PREMIUM_CHOICE.text} strokeWidth={2.6} />} label={String(c.gemCost)} />
+                ) : (
+                  <Tag bg="rgba(11,15,20,0.85)" color="#FFFFFF" label="Free" />
+                )}
+              </View>
+
+              <View style={styles.cardText}>
+                <Text style={styles.cardName} numberOfLines={2}>
+                  {c.name}
+                </Text>
+              </View>
+              {isSel && (
+                <View style={[styles.check, { backgroundColor: premium ? PREMIUM_CHOICE.to : palette.fill }]}>
+                  <Check size={14} color={premium ? PREMIUM_CHOICE.text : '#FFFFFF'} strokeWidth={3} />
+                </View>
+              )}
+            </Pressable>
+          );
+        })}
+      </ScrollView>
+
+      {card?.description ? (
+        <Text style={styles.description} numberOfLines={2}>
+          {card.description}
+        </Text>
+      ) : null}
+
+      {mustBuy && short > 0 ? (
+        <Button label={`Get ${short} more gems`} icon={Gem} size="lg" variant="secondary" onPress={onGetGems} style={styles.button} />
+      ) : (
+        <Button
+          label={mustBuy ? `Wear it for ${card.gemCost} gems` : 'Wear this'}
+          icon={mustBuy ? Sparkles : Check}
+          size="lg"
+          loading={busy}
+          onPress={() => card && onWear(card.outfitId)}
+          tint={mustBuy ? { bg: PREMIUM_CHOICE.to, fg: PREMIUM_CHOICE.text } : { bg: palette.fill, fg: '#FFFFFF' }}
+          style={styles.button}
+        />
+      )}
+      {mustBuy && (
+        <Text style={[styles.small, { color: theme.textMuted }]}>Yours to keep for every replay of this story.</Text>
+      )}
+    </Animated.View>
+  );
+}
+
+function Tag({ bg, color, label, icon }: { bg: string; color: string; label: string; icon?: React.ReactNode }) {
+  return (
+    <View style={[styles.tag, { backgroundColor: bg }]}>
+      {icon}
+      <Text style={[styles.tagText, { color }]}>{label}</Text>
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  panel: {
+    marginHorizontal: 12,
+    marginBottom: 14,
+    padding: 14,
+    borderRadius: radius.xl,
+    backgroundColor: 'rgba(11, 15, 20, 0.92)',
+    borderWidth: 1,
+    borderColor: 'rgba(255,255,255,0.12)',
+    gap: 12,
+  },
+  header: { flexDirection: 'row', alignItems: 'center', gap: 10 },
+  headerIcon: { width: 30, height: 30, borderRadius: 15, alignItems: 'center', justifyContent: 'center' },
+  prompt: { flex: 1, color: '#FFFFFF', fontSize: 17, lineHeight: 22, fontWeight: '800' },
+  cards: { gap: 12, paddingVertical: 4, paddingRight: 4 },
+  card: { width: CARD_W, height: CARD_H, borderRadius: 18, borderWidth: 3, overflow: 'hidden', backgroundColor: '#1D252E' },
+  cardSelected: { transform: [{ translateY: -3 }] },
+  preview: { width: '100%', height: '100%' },
+  swatch: { alignItems: 'center', justifyContent: 'center' },
+  cardShade: { position: 'absolute', left: 0, right: 0, bottom: 0, height: '45%' },
+  tagRow: { position: 'absolute', top: 8, left: 8 },
+  tag: { flexDirection: 'row', alignItems: 'center', gap: 4, paddingHorizontal: 8, paddingVertical: 4, borderRadius: 999 },
+  tagText: { fontSize: 12, fontWeight: '900' },
+  cardText: { position: 'absolute', left: 10, right: 10, bottom: 10 },
+  cardName: { color: '#FFFFFF', fontSize: 15, lineHeight: 19, fontWeight: '800' },
+  check: { position: 'absolute', top: 8, right: 8, width: 24, height: 24, borderRadius: 12, alignItems: 'center', justifyContent: 'center' },
+  description: { color: 'rgba(255,255,255,0.8)', fontSize: 14, lineHeight: 20 },
+  button: { alignSelf: 'stretch' },
+  small: { fontSize: 12, textAlign: 'center', marginTop: -4 },
+});

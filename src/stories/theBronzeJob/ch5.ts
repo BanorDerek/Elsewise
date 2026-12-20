@@ -14,7 +14,7 @@ export const chapter5: Scene[] = [
     choice('loop', 'Loop the cameras the old way. Slow. Safe.', 'bj5_inside', { effects: { risk: -1 } }),
     choice('marcus_blind', 'Use Marcus\'s blind spot. Ninety seconds every twelve minutes.', 'bj5_inside', { condition: is('marcusIn', 1), effects: { planQuality: 2 } }),
     gemChoice('own_it', 'Take over the whole building. Every screen. Show off.', 'bj5_inside', 15, { effects: { planQuality: 3, risk: 1 } }),
-  ]),
+  ], { change: { efe: 'caterer' } }),
 
   scene('bj5_inside', 'freeport_vault', [
     n('Vault 7-C. Concrete. Climate control humming. Four buyers in good coats sipping champagne.'),

@@ -83,6 +83,13 @@ After saving images, run `npm run assets`.
   - Ch 4 · bo4_end: “1 a.m. You drive to Gbagada to check on Aunty Folake before you go home.”
   - …and 2 more scenes
 
+- [ ] `assets/stories/blood-of-orisha/backgrounds/folake_spare_room.png`
+
+  A tidy spare bedroom in a Lagos family house in late afternoon: three outfits laid across a bed (a simple black dress, an emerald hand-woven iro and buba wrapped in tissue paper, a blood-red satin gown), an old wooden wardrobe, a standing fan, warm low sunlight through lace curtains. vertical 9:16 phone-screen composition, no text, no logos, no watermark, keep the bottom third darker and less busy so dialogue text stays readable. photorealistic cinematic still, dark moody supernatural thriller, Lagos at night in heavy rain, warm tungsten practical lights against deep shadows, shallow depth of field, film grain
+
+  Used in:
+  - Ch 4 · bo4_dress: “Aunty Folake's spare room. She lays three outfits across the bed like cards in a hand of poker.”
+
 - [x] `assets/stories/blood-of-orisha/backgrounds/freedom_park.png`
 
   Freedom Park on Lagos Island in daylight: old colonial prison walls turned into a garden memorial, stone archways, palm trees, a pond, scattered visitors, overcast sky. vertical 9:16 phone-screen composition, no text, no logos, no watermark, keep the bottom third darker and less busy so dialogue text stays readable. photorealistic cinematic still, dark moody supernatural thriller, Lagos at night in heavy rain, warm tungsten practical lights against deep shadows, shallow depth of field, film grain
@@ -526,3 +533,91 @@ After saving images, run `npm run assets`.
 - [ ] `assets/stories/blood-of-orisha/characters/hungry/shocked.png`
 
   Eni-Ebi, the Hungry One: a tall shadowy spirit made of dark smoke and red-black water, a long face with no clear features except two dim ember eyes and a too-wide mouth, the faint suggestion of beads and old cloth inside the smoke, smoke torn apart, eyes flaring white. vertical 3:4 image, the figure shown from the waist up and fading into mist at the bottom, head in the upper third, isolated on a plain flat dark-grey backdrop with no props, so the background is easy to remove (save as a transparent PNG). photorealistic cinematic character render, waist-up, soft even front light with a warm amber rim light on one edge, sharp focus on the whole figure, consistent character design
+
+## Outfits
+
+Make each outfit from the character's usual `normal` image as the reference, so the face and hair stay the same. Until an outfit exists, the app shows their usual clothes.
+
+### Amaka: Little black dress
+
+_Simple, elegant, impossible to read. Exactly what he expects._
+
+- [ ] `assets/stories/blood-of-orisha/characters/amaka/black_dress/normal.png`
+
+  Amaka, a Nigerian woman in her late twenties with dark brown skin, long curly hair pulled up into a loose high bun with tendrils around her face, a thin gold chain necklace, wearing a simple fitted black dress, neutral, composed expression, relaxed posture, arms loose at the sides, looking at the viewer. vertical 3:4 image, one person shown from the waist up, facing slightly towards the viewer, head in the upper third with space above the hair, both hands inside the frame, same outfit and hairstyle in every image, isolated on a plain flat light-grey studio backdrop with no props and no shadows on it, so the background is easy to remove (save as a transparent PNG so the character stands in the scene). photorealistic cinematic character render, waist-up, soft even front light with a warm amber rim light on one edge, sharp focus on the whole figure, consistent character design
+
+- [ ] `assets/stories/blood-of-orisha/characters/amaka/black_dress/happy.png`
+
+  Amaka, a Nigerian woman in her late twenties with dark brown skin, long curly hair pulled up into a loose high bun with tendrils around her face, a thin gold chain necklace, wearing a simple fitted black dress, warm genuine smile, eyes slightly crinkled, open relaxed posture, looking at the viewer. vertical 3:4 image, one person shown from the waist up, facing slightly towards the viewer, head in the upper third with space above the hair, both hands inside the frame, same outfit and hairstyle in every image, isolated on a plain flat light-grey studio backdrop with no props and no shadows on it, so the background is easy to remove (save as a transparent PNG so the character stands in the scene). photorealistic cinematic character render, waist-up, soft even front light with a warm amber rim light on one edge, sharp focus on the whole figure, consistent character design
+
+- [ ] `assets/stories/blood-of-orisha/characters/amaka/black_dress/sad.png`
+
+  Amaka, a Nigerian woman in her late twenties with dark brown skin, long curly hair pulled up into a loose high bun with tendrils around her face, a thin gold chain necklace, wearing a simple fitted black dress, sad expression, downcast eyes, slight frown, shoulders dropped, one hand holding the other arm. vertical 3:4 image, one person shown from the waist up, facing slightly towards the viewer, head in the upper third with space above the hair, both hands inside the frame, same outfit and hairstyle in every image, isolated on a plain flat light-grey studio backdrop with no props and no shadows on it, so the background is easy to remove (save as a transparent PNG so the character stands in the scene). photorealistic cinematic character render, waist-up, soft even front light with a warm amber rim light on one edge, sharp focus on the whole figure, consistent character design
+
+- [ ] `assets/stories/blood-of-orisha/characters/amaka/black_dress/angry.png`
+
+  Amaka, a Nigerian woman in her late twenties with dark brown skin, long curly hair pulled up into a loose high bun with tendrils around her face, a thin gold chain necklace, wearing a simple fitted black dress, angry expression, furrowed brows, tight jaw, arms crossed, intense stare at the viewer. vertical 3:4 image, one person shown from the waist up, facing slightly towards the viewer, head in the upper third with space above the hair, both hands inside the frame, same outfit and hairstyle in every image, isolated on a plain flat light-grey studio backdrop with no props and no shadows on it, so the background is easy to remove (save as a transparent PNG so the character stands in the scene). photorealistic cinematic character render, waist-up, soft even front light with a warm amber rim light on one edge, sharp focus on the whole figure, consistent character design
+
+- [ ] `assets/stories/blood-of-orisha/characters/amaka/black_dress/confused.png`
+
+  Amaka, a Nigerian woman in her late twenties with dark brown skin, long curly hair pulled up into a loose high bun with tendrils around her face, a thin gold chain necklace, wearing a simple fitted black dress, confused expression, one eyebrow raised, head slightly tilted, one hand raised a little, palm up. vertical 3:4 image, one person shown from the waist up, facing slightly towards the viewer, head in the upper third with space above the hair, both hands inside the frame, same outfit and hairstyle in every image, isolated on a plain flat light-grey studio backdrop with no props and no shadows on it, so the background is easy to remove (save as a transparent PNG so the character stands in the scene). photorealistic cinematic character render, waist-up, soft even front light with a warm amber rim light on one edge, sharp focus on the whole figure, consistent character design
+
+- [ ] `assets/stories/blood-of-orisha/characters/amaka/black_dress/shocked.png`
+
+  Amaka, a Nigerian woman in her late twenties with dark brown skin, long curly hair pulled up into a loose high bun with tendrils around her face, a thin gold chain necklace, wearing a simple fitted black dress, shocked expression, wide eyes, eyebrows raised, lips parted, one hand raised towards the chest. vertical 3:4 image, one person shown from the waist up, facing slightly towards the viewer, head in the upper third with space above the hair, both hands inside the frame, same outfit and hairstyle in every image, isolated on a plain flat light-grey studio backdrop with no props and no shadows on it, so the background is easy to remove (save as a transparent PNG so the character stands in the scene). photorealistic cinematic character render, waist-up, soft even front light with a warm amber rim light on one edge, sharp focus on the whole figure, consistent character design
+
+### Amaka: Grandma's iro and buba
+
+_Hand-woven emerald aṣọ-òkè from 1983, and her gele. He will know whose it was._
+
+- [ ] `assets/stories/blood-of-orisha/characters/amaka/iro_buba/normal.png`
+
+  Amaka, a Nigerian woman in her late twenties with dark brown skin, long curly hair pulled up into a loose high bun with tendrils around her face, a thin gold chain necklace, hair wrapped in an emerald gele, wearing an emerald hand-woven aso-oke iro and buba, neutral, composed expression, relaxed posture, arms loose at the sides, looking at the viewer. vertical 3:4 image, one person shown from the waist up, facing slightly towards the viewer, head in the upper third with space above the hair, both hands inside the frame, same outfit and hairstyle in every image, isolated on a plain flat light-grey studio backdrop with no props and no shadows on it, so the background is easy to remove (save as a transparent PNG so the character stands in the scene). photorealistic cinematic character render, waist-up, soft even front light with a warm amber rim light on one edge, sharp focus on the whole figure, consistent character design
+
+- [ ] `assets/stories/blood-of-orisha/characters/amaka/iro_buba/happy.png`
+
+  Amaka, a Nigerian woman in her late twenties with dark brown skin, long curly hair pulled up into a loose high bun with tendrils around her face, a thin gold chain necklace, hair wrapped in an emerald gele, wearing an emerald hand-woven aso-oke iro and buba, warm genuine smile, eyes slightly crinkled, open relaxed posture, looking at the viewer. vertical 3:4 image, one person shown from the waist up, facing slightly towards the viewer, head in the upper third with space above the hair, both hands inside the frame, same outfit and hairstyle in every image, isolated on a plain flat light-grey studio backdrop with no props and no shadows on it, so the background is easy to remove (save as a transparent PNG so the character stands in the scene). photorealistic cinematic character render, waist-up, soft even front light with a warm amber rim light on one edge, sharp focus on the whole figure, consistent character design
+
+- [ ] `assets/stories/blood-of-orisha/characters/amaka/iro_buba/sad.png`
+
+  Amaka, a Nigerian woman in her late twenties with dark brown skin, long curly hair pulled up into a loose high bun with tendrils around her face, a thin gold chain necklace, hair wrapped in an emerald gele, wearing an emerald hand-woven aso-oke iro and buba, sad expression, downcast eyes, slight frown, shoulders dropped, one hand holding the other arm. vertical 3:4 image, one person shown from the waist up, facing slightly towards the viewer, head in the upper third with space above the hair, both hands inside the frame, same outfit and hairstyle in every image, isolated on a plain flat light-grey studio backdrop with no props and no shadows on it, so the background is easy to remove (save as a transparent PNG so the character stands in the scene). photorealistic cinematic character render, waist-up, soft even front light with a warm amber rim light on one edge, sharp focus on the whole figure, consistent character design
+
+- [ ] `assets/stories/blood-of-orisha/characters/amaka/iro_buba/angry.png`
+
+  Amaka, a Nigerian woman in her late twenties with dark brown skin, long curly hair pulled up into a loose high bun with tendrils around her face, a thin gold chain necklace, hair wrapped in an emerald gele, wearing an emerald hand-woven aso-oke iro and buba, angry expression, furrowed brows, tight jaw, arms crossed, intense stare at the viewer. vertical 3:4 image, one person shown from the waist up, facing slightly towards the viewer, head in the upper third with space above the hair, both hands inside the frame, same outfit and hairstyle in every image, isolated on a plain flat light-grey studio backdrop with no props and no shadows on it, so the background is easy to remove (save as a transparent PNG so the character stands in the scene). photorealistic cinematic character render, waist-up, soft even front light with a warm amber rim light on one edge, sharp focus on the whole figure, consistent character design
+
+- [ ] `assets/stories/blood-of-orisha/characters/amaka/iro_buba/confused.png`
+
+  Amaka, a Nigerian woman in her late twenties with dark brown skin, long curly hair pulled up into a loose high bun with tendrils around her face, a thin gold chain necklace, hair wrapped in an emerald gele, wearing an emerald hand-woven aso-oke iro and buba, confused expression, one eyebrow raised, head slightly tilted, one hand raised a little, palm up. vertical 3:4 image, one person shown from the waist up, facing slightly towards the viewer, head in the upper third with space above the hair, both hands inside the frame, same outfit and hairstyle in every image, isolated on a plain flat light-grey studio backdrop with no props and no shadows on it, so the background is easy to remove (save as a transparent PNG so the character stands in the scene). photorealistic cinematic character render, waist-up, soft even front light with a warm amber rim light on one edge, sharp focus on the whole figure, consistent character design
+
+- [ ] `assets/stories/blood-of-orisha/characters/amaka/iro_buba/shocked.png`
+
+  Amaka, a Nigerian woman in her late twenties with dark brown skin, long curly hair pulled up into a loose high bun with tendrils around her face, a thin gold chain necklace, hair wrapped in an emerald gele, wearing an emerald hand-woven aso-oke iro and buba, shocked expression, wide eyes, eyebrows raised, lips parted, one hand raised towards the chest. vertical 3:4 image, one person shown from the waist up, facing slightly towards the viewer, head in the upper third with space above the hair, both hands inside the frame, same outfit and hairstyle in every image, isolated on a plain flat light-grey studio backdrop with no props and no shadows on it, so the background is easy to remove (save as a transparent PNG so the character stands in the scene). photorealistic cinematic character render, waist-up, soft even front light with a warm amber rim light on one edge, sharp focus on the whole figure, consistent character design
+
+### Amaka: Blood-red gown
+
+_Every eye in the room on you, which means no eyes on Tunde upstairs._
+
+- [ ] `assets/stories/blood-of-orisha/characters/amaka/red_gown/normal.png`
+
+  Amaka, a Nigerian woman in her late twenties with dark brown skin, long curly hair pulled up into a loose high bun with tendrils around her face, a thin gold chain necklace, wearing a floor-length blood-red satin gown, neutral, composed expression, relaxed posture, arms loose at the sides, looking at the viewer. vertical 3:4 image, one person shown from the waist up, facing slightly towards the viewer, head in the upper third with space above the hair, both hands inside the frame, same outfit and hairstyle in every image, isolated on a plain flat light-grey studio backdrop with no props and no shadows on it, so the background is easy to remove (save as a transparent PNG so the character stands in the scene). photorealistic cinematic character render, waist-up, soft even front light with a warm amber rim light on one edge, sharp focus on the whole figure, consistent character design
+
+- [ ] `assets/stories/blood-of-orisha/characters/amaka/red_gown/happy.png`
+
+  Amaka, a Nigerian woman in her late twenties with dark brown skin, long curly hair pulled up into a loose high bun with tendrils around her face, a thin gold chain necklace, wearing a floor-length blood-red satin gown, warm genuine smile, eyes slightly crinkled, open relaxed posture, looking at the viewer. vertical 3:4 image, one person shown from the waist up, facing slightly towards the viewer, head in the upper third with space above the hair, both hands inside the frame, same outfit and hairstyle in every image, isolated on a plain flat light-grey studio backdrop with no props and no shadows on it, so the background is easy to remove (save as a transparent PNG so the character stands in the scene). photorealistic cinematic character render, waist-up, soft even front light with a warm amber rim light on one edge, sharp focus on the whole figure, consistent character design
+
+- [ ] `assets/stories/blood-of-orisha/characters/amaka/red_gown/sad.png`
+
+  Amaka, a Nigerian woman in her late twenties with dark brown skin, long curly hair pulled up into a loose high bun with tendrils around her face, a thin gold chain necklace, wearing a floor-length blood-red satin gown, sad expression, downcast eyes, slight frown, shoulders dropped, one hand holding the other arm. vertical 3:4 image, one person shown from the waist up, facing slightly towards the viewer, head in the upper third with space above the hair, both hands inside the frame, same outfit and hairstyle in every image, isolated on a plain flat light-grey studio backdrop with no props and no shadows on it, so the background is easy to remove (save as a transparent PNG so the character stands in the scene). photorealistic cinematic character render, waist-up, soft even front light with a warm amber rim light on one edge, sharp focus on the whole figure, consistent character design
+
+- [ ] `assets/stories/blood-of-orisha/characters/amaka/red_gown/angry.png`
+
+  Amaka, a Nigerian woman in her late twenties with dark brown skin, long curly hair pulled up into a loose high bun with tendrils around her face, a thin gold chain necklace, wearing a floor-length blood-red satin gown, angry expression, furrowed brows, tight jaw, arms crossed, intense stare at the viewer. vertical 3:4 image, one person shown from the waist up, facing slightly towards the viewer, head in the upper third with space above the hair, both hands inside the frame, same outfit and hairstyle in every image, isolated on a plain flat light-grey studio backdrop with no props and no shadows on it, so the background is easy to remove (save as a transparent PNG so the character stands in the scene). photorealistic cinematic character render, waist-up, soft even front light with a warm amber rim light on one edge, sharp focus on the whole figure, consistent character design
+
+- [ ] `assets/stories/blood-of-orisha/characters/amaka/red_gown/confused.png`
+
+  Amaka, a Nigerian woman in her late twenties with dark brown skin, long curly hair pulled up into a loose high bun with tendrils around her face, a thin gold chain necklace, wearing a floor-length blood-red satin gown, confused expression, one eyebrow raised, head slightly tilted, one hand raised a little, palm up. vertical 3:4 image, one person shown from the waist up, facing slightly towards the viewer, head in the upper third with space above the hair, both hands inside the frame, same outfit and hairstyle in every image, isolated on a plain flat light-grey studio backdrop with no props and no shadows on it, so the background is easy to remove (save as a transparent PNG so the character stands in the scene). photorealistic cinematic character render, waist-up, soft even front light with a warm amber rim light on one edge, sharp focus on the whole figure, consistent character design
+
+- [ ] `assets/stories/blood-of-orisha/characters/amaka/red_gown/shocked.png`
+
+  Amaka, a Nigerian woman in her late twenties with dark brown skin, long curly hair pulled up into a loose high bun with tendrils around her face, a thin gold chain necklace, wearing a floor-length blood-red satin gown, shocked expression, wide eyes, eyebrows raised, lips parted, one hand raised towards the chest. vertical 3:4 image, one person shown from the waist up, facing slightly towards the viewer, head in the upper third with space above the hair, both hands inside the frame, same outfit and hairstyle in every image, isolated on a plain flat light-grey studio backdrop with no props and no shadows on it, so the background is easy to remove (save as a transparent PNG so the character stands in the scene). photorealistic cinematic character render, waist-up, soft even front light with a warm amber rim light on one edge, sharp focus on the whole figure, consistent character design

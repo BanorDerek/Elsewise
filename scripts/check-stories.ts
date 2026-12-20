@@ -48,7 +48,15 @@ for (const { story } of BUNDLED_STORIES) {
     for (const e of new Set([...STANDARD_EXPRESSIONS, ...exprs, ...extras])) {
       if (!hasImage(path.join(dir, 'characters', charId, e))) missingFaces.push(`${charId}/${e}`);
     }
+  }  // Each outfit needs the full set of standard expressions.
+  for (const [charId, outfits] of Object.entries(used.outfits)) {
+    for (const o of outfits) {
+      for (const e of STANDARD_EXPRESSIONS) {
+        if (!hasImage(path.join(dir, 'characters', charId, o, e))) missingFaces.push(`${charId}/${o}/${e}`);
+      }
+    }
   }
+
 
   const scenes = Object.keys(story.scenes).length;
   const beats = Object.values(story.scenes).reduce((n, s) => n + s.beats.length, 0);

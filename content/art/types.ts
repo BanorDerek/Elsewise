@@ -27,6 +27,12 @@ export interface CharacterArt {
   expressionOverrides?: Record<string, string>;
   /** Replace the standard waist-up framing (e.g. for a character who isn't a person). */
   framing?: string;
+  /**
+   * The full look for each extra outfit: the same person (face, skin, hair)
+   * in different clothes. Make these from the character's usual "normal"
+   * image as the reference, so the face stays the same.
+   */
+  outfits?: Record<string, string>;
 }
 
 export interface ArtManifest {
@@ -62,8 +68,9 @@ export function backgroundPrompt(art: ArtManifest, key: string): string {
   return `${art.backgrounds[key]}. ${BACKGROUND_FRAMING}. ${art.backgroundStyle}`;
 }
 
-export function facePrompt(art: ArtManifest, characterId: string, expression: string): string {
-  const c = art.characters[characterId];
+export function facePrompt(art: ArtManifest, characterId: string, expression: string, outfit?: string): string {
+  const base = art.characters[characterId];
+  const c = outfit ? { ...base, look: base.outfits?.[outfit] ?? base.look } : base;
   const expr =
     c.expressionOverrides?.[expression] ??
     c.extraExpressions?.[expression] ??

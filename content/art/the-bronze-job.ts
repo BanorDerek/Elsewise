@@ -62,6 +62,10 @@ export const art: ArtManifest = {
     osaro: {
       look:
         'Osaro Igbinedion, a 30-year-old Nigerian Edo woman with dark brown skin, a short tapered natural afro, high cheekbones, small coral bead earrings, wearing a fitted black long-sleeve top and a slim gold chain',
+      outfits: {
+        caterer:
+          'Osaro Igbinedion, a 30-year-old Nigerian Edo woman with dark brown skin, a short tapered natural afro, high cheekbones, small coral bead earrings, wearing a white double-breasted caterer\'s jacket',
+      },
     },
     bisi: {
       look:
@@ -74,6 +78,10 @@ export const art: ArtManifest = {
     efe: {
       look:
         'Auntie Efe Osagie, a 64-year-old Nigerian Edo woman with deep brown skin, a red coral bead necklace, a patterned head tie, wearing a bright patterned wrapper and matching blouse, sharp warm eyes',
+      outfits: {
+        caterer:
+          'Auntie Efe Osagie, a 64-year-old Nigerian Edo woman with deep brown skin, a red coral bead necklace, a patterned head tie, sharp warm eyes, wearing a white catering jacket over her patterned wrapper',
+      },
     },
     voss: {
       look:
