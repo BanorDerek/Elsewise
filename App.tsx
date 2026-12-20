@@ -16,6 +16,7 @@ import SettingsScreen from './src/screens/SettingsScreen';
 import { TabKey } from './src/components/Bottombar';
 import UserDataService from './src/services/UserDataService';
 import PurchaseService from './src/services/PurchaseService';
+import RemoteArtService from './src/services/RemoteArtService';
 
 type ModalKind = 'gems' | 'settings' | null;
 
@@ -27,6 +28,7 @@ function AppContent() {
 
   useEffect(() => {
     void UserDataService.initialize();
+    void RemoteArtService.initialize();
     // Starting the store connection early lets it hand back any purchase
     // that was paid for but not yet credited (e.g. the app was closed mid-purchase).
     void PurchaseService.start();

@@ -2,9 +2,10 @@
 import React, { useState, useEffect } from 'react';
 import { View, StyleSheet, SafeAreaView, ScrollView, TouchableOpacity, Switch, ActivityIndicator } from 'react-native';
 import { Text } from '../components/ui/Text';
-import { X, Moon, Bell, Download, Shield, HelpCircle, Sun, SlidersHorizontal } from 'lucide-react-native';
+import { X, Moon, Bell, Download, Shield, HelpCircle, Sun, SlidersHorizontal, HardDrive } from 'lucide-react-native';
 import { useTheme } from '../context/ThemeContext';
 import RewardedAdService from '../services/RewardedAdService';
+import RemoteArtService from '../services/RemoteArtService';
 
 type Props = {
   onClose: () => void;
@@ -46,6 +47,16 @@ export default function SettingsScreen({ onClose }: Props) {
   const [autoDownload, setAutoDownload] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
   const [adPrivacy, setAdPrivacy] = useState(false);
+  const [artBytes, setArtBytes] = useState<number | null>(null);
+
+  useEffect(() => {
+    RemoteArtService.savedBytes().then(setArtBytes).catch(() => setArtBytes(0));
+  }, []);
+
+  const clearArt = async () => {
+    await RemoteArtService.clearSaved();
+    setArtBytes(0);
+  };
 
   useEffect(() => {
     RewardedAdService.privacyOptionsRequired().then(setAdPrivacy).catch(() => {});
@@ -156,7 +167,7 @@ export default function SettingsScreen({ onClose }: Props) {
           <SettingItem
             icon={Download}
             title="Auto-Download"
-            subtitle="Download new stories automatically"
+            subtitle="Save every story's art on Wi-Fi, for offline reading"
             rightElement={
               <Switch
                 value={autoDownload}
@@ -164,6 +175,24 @@ export default function SettingsScreen({ onClose }: Props) {
                 trackColor={{ false: theme.border, true: theme.accent }}
                 thumbColor="#FFFFFF"
               />
+            }
+            theme={theme}
+          />
+
+          <SettingItem
+            icon={HardDrive}
+            title="Saved story art"
+            subtitle={artBytes === null ? 'Checking…' : `${(artBytes / 1024 / 1024).toFixed(1)} MB on this phone`}
+            rightElement={
+              <TouchableOpacity
+                accessibilityRole="button"
+                accessibilityLabel="Clear saved story art"
+                disabled={!artBytes}
+                onPress={clearArt}
+                style={[styles.clearButton, { borderColor: theme.border, opacity: artBytes ? 1 : 0.4 }]}
+              >
+                <Text style={[styles.clearText, { color: theme.textPrimary }]}>Clear</Text>
+              </TouchableOpacity>
             }
             theme={theme}
           />
@@ -232,6 +261,16 @@ const styles = StyleSheet.create({
     borderRadius: 20,
     alignItems: 'center',
     justifyContent: 'center',
+  },
+  clearButton: {
+    borderWidth: 1,
+    borderRadius: 999,
+    paddingHorizontal: 14,
+    paddingVertical: 6,
+  },
+  clearText: {
+    fontSize: 14,
+    fontWeight: '700',
   },
   loadingContainer: {
     flex: 1,

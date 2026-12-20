@@ -54,3 +54,6 @@ backend/certs/google/
 *.p8
 service-account*.json
 backend/.env
+
+# Cloudflare R2 upload key (never commit)
+.env.r2

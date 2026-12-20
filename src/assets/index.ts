@@ -3,9 +3,15 @@
 // One place to look up any image. Story files refer to art by key only
 // (e.g. background 'suya_spot_night', face 'amaka' + 'sad'); the generated
 // registry maps keys to bundled files.
+//
+// Art on the art server (Cloudflare R2, see RemoteArtService) wins over the
+// bundled copy, so new or fixed art reaches players without an app update.
+// Offline and not yet saved on the phone? The bundled copy is used.
 
 import type { ImageSourcePropType } from 'react-native';
+import { useSyncExternalStore } from 'react';
 import { ASSETS } from './registry.generated';
+import RemoteArt from '../services/RemoteArtService';
 
 export const PLACEHOLDER_BACKGROUND: ImageSourcePropType = require('../../assets/app/placeholder_background.png');
 
@@ -20,41 +26,43 @@ export interface ResolvedImage {
 }
 
 export function getBackground(storyId: string, key: string): ResolvedImage {
+  const expectedPath = `assets/stories/${storyId}/backgrounds/${key}.png`;
+  const remote = RemoteArt.background(storyId, key);
+  if (remote) return { source: { uri: remote.uri }, missing: false, expectedPath };
   const source = ASSETS[storyId]?.backgrounds[key];
   return {
     source: source ?? PLACEHOLDER_BACKGROUND,
     missing: !source,
-    expectedPath: `assets/stories/${storyId}/backgrounds/${key}.png`,
+    expectedPath,
   };
+}
+
+/** One exact face: the art server first, then the art bundled in the app. */
+function exactFace(storyId: string, setId: string, expression: string): { source: ImageSourcePropType; cutout: boolean } | null {
+  const remote = RemoteArt.face(storyId, setId, expression);
+  if (remote) return { source: { uri: remote.uri }, cutout: remote.cutout };
+  const bundled = ASSETS[storyId]?.faces?.[setId]?.[expression];
+  if (!bundled) return null;
+  return { source: bundled, cutout: (ASSETS[storyId]?.cutouts ?? []).includes(`${setId}/${expression}`) };
 }
 
 /**
  * A character's face card. Falls back to their "normal" face if the exact
  * expression is missing, and to null (initials badge) if they have no art.
- */
-/**
- * A character's face card. With an outfit, looks in characters/<artId>/<outfit>/
- * first and falls back to their usual clothes, so a missing outfit never
- * breaks a scene.
+ * With an outfit, looks in characters/<artId>/<outfit>/ first and falls back
+ * to their usual clothes, so a missing outfit never breaks a scene.
  */
 export function getFace(storyId: string, artId: string, expression = 'normal', outfit?: string): ResolvedImage | null {
-  const faces = ASSETS[storyId]?.faces;
-  const cutouts = ASSETS[storyId]?.cutouts ?? [];
+  const setId = outfit ? `${artId}/${outfit}` : artId;
+  const expectedPath = `assets/stories/${storyId}/characters/${setId}/${expression}.png`;
+  const exact = exactFace(storyId, setId, expression);
+  if (exact) return { ...exact, missing: false, expectedPath };
+  const normal = exactFace(storyId, setId, 'normal');
+  if (normal) return { ...normal, missing: true, expectedPath };
   if (outfit) {
-    const setId = `${artId}/${outfit}`;
-    const set = faces?.[setId];
-    const expectedPath = `assets/stories/${storyId}/characters/${artId}/${outfit}/${expression}.png`;
-    if (set?.[expression]) return { source: set[expression], missing: false, expectedPath, cutout: cutouts.includes(`${setId}/${expression}`) };
-    if (set?.normal) return { source: set.normal, missing: true, expectedPath, cutout: cutouts.includes(`${setId}/normal`) };
     const usual = getFace(storyId, artId, expression);
     return usual ? { ...usual, missing: true, expectedPath } : null;
   }
-  const set = faces?.[artId];
-  const expectedPath = `assets/stories/${storyId}/characters/${artId}/${expression}.png`;
-  if (!set) return null;
-  const exact = set[expression];
-  if (exact) return { source: exact, missing: false, expectedPath, cutout: cutouts.includes(`${artId}/${expression}`) };
-  if (set.normal) return { source: set.normal, missing: true, expectedPath, cutout: cutouts.includes(`${artId}/normal`) };
   return null;
 }
 
@@ -67,6 +75,15 @@ export function getCover(storyId: string, coverImage: string | undefined): Resol
 }
 
 export function hasStoryArt(storyId: string): boolean {
+  if (RemoteArt.hasStory(storyId)) return true;
   const a = ASSETS[storyId];
   return !!a && (Object.keys(a.backgrounds).length > 0 || Object.keys(a.faces).length > 0);
+}
+
+/**
+ * Redraws the calling screen when the art list arrives from the server or the
+ * phone goes online/offline, so pictures switch to the right source.
+ */
+export function useArtVersion(): number {
+  return useSyncExternalStore(RemoteArt.subscribe, RemoteArt.getVersion);
 }

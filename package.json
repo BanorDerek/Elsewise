@@ -12,7 +12,8 @@
     "test": "jest",
     "stories:check": "tsx scripts/check-stories.ts",
     "stories:export": "tsx scripts/export-stories.ts",
-    "stories:docs": "tsx scripts/build-story-docs.ts"
+    "stories:docs": "tsx scripts/build-story-docs.ts",
+    "art:upload": "node scripts/upload-art.mjs"
   },
   "dependencies": {
     "@react-native-async-storage/async-storage": "^3.1.1",
@@ -22,6 +23,7 @@
     "react": "19.2.3",
     "react-native": "0.86.0",
     "react-native-config": "^1.6.1",
+    "react-native-file-access": "^4.0.4",
     "react-native-google-mobile-ads": "^17.6.1",
     "react-native-iap": "^17.6.3",
     "react-native-linear-gradient": "^2.8.3",
@@ -30,6 +32,7 @@
     "react-native-svg": "^15.15.5"
   },
   "devDependencies": {
+    "@aws-sdk/client-s3": "^3.1194.0",
     "@babel/core": "^7.25.2",
     "@babel/preset-env": "^7.25.3",
     "@babel/runtime": "^7.25.0",
@@ -45,10 +48,12 @@
     "@types/react": "^19.2.0",
     "@types/react-test-renderer": "^19.1.0",
     "docx": "^9.18.0",
+    "dotenv": "^18.0.10",
     "eslint": "^8.19.0",
     "jest": "^29.6.3",
     "prettier": "2.8.8",
     "react-test-renderer": "19.2.3",
+    "sharp": "^0.35.6",
     "tsx": "^4.23.16",
     "typescript": "^5.8.3"
   },

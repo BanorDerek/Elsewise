@@ -11,7 +11,8 @@ import LinearGradient from 'react-native-linear-gradient';
 import { OutfitNotPaidError, PremiumChoiceNotPaidError, StoryEngine, isGemChoice } from '../engine/StoryEngine';
 import { asyncSaveStorage } from '../engine/storage';
 import { Story, StatDef, StoryTransition as TransitionConfig } from '../engine/types';
-import { getBackground, getFace } from '../assets';
+import { getBackground, getFace, useArtVersion } from '../assets';
+import RemoteArtService from '../services/RemoteArtService';
 import DialogueBox from '../components/DialogueBox';
 import ChoiceList from '../components/ChoiceList';
 import EndingSummaryScreen from '../components/EndingSummaryScreen';
@@ -86,6 +87,12 @@ export default function StoryScreen({ storyId, onExit, onGemPurchase }: Props) {
   const [statPopup, setStatPopup] = useState<StatPopupData | null>(null);
   const [showChapters, setShowChapters] = useState(false);
   const [effect, setEffect] = useState<{ type: Effect; key: number }>({ type: 'none', key: 0 });
+  useArtVersion();
+
+  // Save this story's pictures on the phone so it plays offline next time.
+  useEffect(() => {
+    void RemoteArtService.downloadStory(storyId).catch(() => {});
+  }, [storyId]);
   const effectKey = useRef(0);
 
   // ── load ────────────────────────────────────────────────────────────────
