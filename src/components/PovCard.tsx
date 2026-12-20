@@ -1,13 +1,16 @@
 // src/components/PovCard.tsx
 //
 // Full-screen card that tells the reader who they are playing:
-//   "YOU ARE PLAYING AS"  at the start of a story
+//   "YOU ARE PLAYING AS"  at the start of a story (or a replayed chapter)
 //   "NOW PLAYING AS"      whenever the story switches to another character
 // Tapping anywhere continues.
 
 import React, { useEffect, useRef } from 'react';
-import { Animated, Image, ImageSourcePropType, Pressable, StyleSheet, Text, View } from 'react-native';
+import { Animated, Image, ImageSourcePropType, Pressable, StyleSheet, View } from 'react-native';
+import { Text } from './ui/Text';
+import Button from './ui/Button';
 import { useTheme } from '../context/ThemeContext';
+import { radius } from '../theme/tokens';
 
 type Props = {
   name: string;
@@ -26,12 +29,12 @@ function initialsOf(name: string) {
 export default function PovCard({ name, intro, face, isSwitch, chapterLabel, onContinue }: Props) {
   const { theme } = useTheme();
   const fade = useRef(new Animated.Value(0)).current;
-  const rise = useRef(new Animated.Value(24)).current;
+  const rise = useRef(new Animated.Value(20)).current;
 
   useEffect(() => {
     Animated.parallel([
-      Animated.timing(fade, { toValue: 1, duration: 450, useNativeDriver: true }),
-      Animated.timing(rise, { toValue: 0, duration: 450, useNativeDriver: true }),
+      Animated.timing(fade, { toValue: 1, duration: 400, useNativeDriver: true }),
+      Animated.timing(rise, { toValue: 0, duration: 400, useNativeDriver: true }),
     ]).start();
   }, [fade, rise]);
 
@@ -40,12 +43,20 @@ export default function PovCard({ name, intro, face, isSwitch, chapterLabel, onC
       accessibilityRole="button"
       accessibilityLabel={`${isSwitch ? 'Now playing as' : 'You are playing as'} ${name}. Tap to continue.`}
       onPress={onContinue}
-      style={[StyleSheet.absoluteFill, styles.backdrop, { backgroundColor: theme.background + 'F2' }]}
+      style={[StyleSheet.absoluteFill, styles.backdrop, { backgroundColor: theme.scrimStrong }]}
     >
-      <Animated.View style={[styles.card, { opacity: fade, transform: [{ translateY: rise }] }]}>
-        {chapterLabel ? <Text style={[styles.chapter, { color: theme.textMuted }]}>{chapterLabel}</Text> : null}
-        <Text style={[styles.kicker, { color: theme.accent }]}>{isSwitch ? 'NOW PLAYING AS' : 'YOU ARE PLAYING AS'}</Text>
-        <View style={[styles.portrait, { borderColor: theme.accent }]}>
+      <Animated.View
+        style={[styles.card, { backgroundColor: theme.surface, borderColor: theme.border, opacity: fade, transform: [{ translateY: rise }] }]}
+      >
+        {chapterLabel ? (
+          <Text style={[styles.chapter, { color: theme.textMuted }]} numberOfLines={2}>
+            {chapterLabel}
+          </Text>
+        ) : null}
+        <View style={[styles.kickerPill, { backgroundColor: theme.accentSoft }]}>
+          <Text style={[styles.kicker, { color: theme.accent }]}>{isSwitch ? 'NOW PLAYING AS' : 'YOU ARE PLAYING AS'}</Text>
+        </View>
+        <View style={[styles.portrait, { borderColor: theme.accent, backgroundColor: theme.surfaceElevated }]}>
           {face ? (
             <Image source={face} style={styles.portraitImage} resizeMode="cover" />
           ) : (
@@ -54,32 +65,42 @@ export default function PovCard({ name, intro, face, isSwitch, chapterLabel, onC
         </View>
         <Text style={[styles.name, { color: theme.textPrimary }]}>{name}</Text>
         {intro ? <Text style={[styles.intro, { color: theme.textSecondary }]}>{intro}</Text> : null}
-        <Text style={[styles.tap, { color: theme.textMuted }]}>Tap to continue</Text>
+        <Button label="Continue" onPress={onContinue} size="lg" style={styles.button} />
       </Animated.View>
     </Pressable>
   );
 }
 
-const PORTRAIT = 132;
+const PORTRAIT = 120;
 
 const styles = StyleSheet.create({
-  backdrop: { zIndex: 50, alignItems: 'center', justifyContent: 'center', padding: 28 },
-  card: { alignItems: 'center', maxWidth: 420 },
-  chapter: { fontSize: 12, letterSpacing: 2, marginBottom: 10 },
-  kicker: { fontSize: 13, fontWeight: '700', letterSpacing: 3, marginBottom: 22 },
+  backdrop: { zIndex: 50, alignItems: 'center', justifyContent: 'center', padding: 20 },
+  card: {
+    width: '100%',
+    maxWidth: 420,
+    alignItems: 'center',
+    borderRadius: radius.xl,
+    borderWidth: 1,
+    paddingHorizontal: 24,
+    paddingTop: 24,
+    paddingBottom: 20,
+  },
+  chapter: { fontSize: 12, fontWeight: '700', letterSpacing: 1.2, marginBottom: 12, textAlign: 'center' },
+  kickerPill: { paddingHorizontal: 12, paddingVertical: 6, borderRadius: radius.pill, marginBottom: 20 },
+  kicker: { fontSize: 12, fontWeight: '800', letterSpacing: 1.6 },
   portrait: {
     width: PORTRAIT,
     height: PORTRAIT,
     borderRadius: PORTRAIT / 2,
-    borderWidth: 2,
+    borderWidth: 3,
     overflow: 'hidden',
     alignItems: 'center',
     justifyContent: 'center',
-    marginBottom: 18,
+    marginBottom: 16,
   },
   portraitImage: { width: '100%', height: '100%' },
-  initials: { fontSize: 44, fontWeight: '700', letterSpacing: 2 },
-  name: { fontSize: 28, fontWeight: '700', marginBottom: 12, textAlign: 'center' },
-  intro: { fontSize: 15, lineHeight: 22, textAlign: 'center', marginBottom: 28 },
-  tap: { fontSize: 12, letterSpacing: 1 },
+  initials: { fontSize: 40, fontWeight: '800', letterSpacing: 1 },
+  name: { fontSize: 28, lineHeight: 34, fontWeight: '800', marginBottom: 10, textAlign: 'center' },
+  intro: { fontSize: 16, lineHeight: 24, textAlign: 'center', marginBottom: 22 },
+  button: { alignSelf: 'stretch' },
 });

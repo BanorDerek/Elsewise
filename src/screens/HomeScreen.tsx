@@ -1,46 +1,25 @@
 // src/screens/HomeScreen.tsx
-import React, { useEffect, useState, useRef, useCallback } from 'react';
-import {
-  View,
-  Text,
-  TouchableOpacity,
-  StyleSheet,
-  ScrollView,
-  SafeAreaView,
-  Animated,
-  ImageBackground,
-  Alert,
-  ActivityIndicator,
-  Dimensions,
-  Image,
-  ImageSourcePropType,
-} from 'react-native';
-import {
-  Gem,
-  BookOpen,
-  Download,
-  Sparkles,
-  Crown,
-  Radio,
-  Clock,
-  Play,
-  BookMarked,
-  Library,
-} from 'lucide-react-native';
+import React, { useCallback, useEffect, useState } from 'react';
+import { ActivityIndicator, Alert, Pressable, SafeAreaView, ScrollView, StyleSheet, View } from 'react-native';
+import { BookMarked, Crown, Download, Gem, Play, Radio, Sparkles } from 'lucide-react-native';
+import { Text } from '../components/ui/Text';
+import StoryCover from '../components/ui/StoryCover';
 import StoryStorageService from '../services/StoryStorageService';
 import UserDataService from '../services/UserDataService';
 import ContinuePlayingService, { ContinueEntry } from '../services/ContinuePlayingService';
 import { StoryAccessChecker, StoryAccessStatus } from '../utils/StoryAccessChecker';
 import { StoryMetadata } from '../engine/types';
-import { getCover } from '../assets';
 import { FEATURED_STORY_ID } from '../stories';
 import StoryDownloadModal from '../components/StoryDownloadModal';
 import FeaturedStoryHero from '../components/FeaturedStoryHero';
 import TopBar from '../components/TopBar';
 import BottomTabBar, { TabKey } from '../components/Bottombar';
 import { useTheme } from '../context/ThemeContext';
+import { ThemeColors } from '../theme/colors';
+import { radius } from '../theme/tokens';
 
-const CARD_WIDTH = 148;
+const CARD_WIDTH = 150;
+const CONTINUE_WIDTH = 280;
 
 type Props = {
   onSelectStory: (storyId: string) => void;
@@ -50,139 +29,93 @@ type Props = {
   onSettingsPress: () => void;
 };
 
-type StorySection = {
-  key: string;
-  title: string;
-  Icon: React.ComponentType<{ size?: number; color?: string; strokeWidth?: number }>;
-  data: StoryMetadata[];
-  accentColor: string;
-  accentSoft: string;
-};
+type StorySection = { key: string; title: string; data: StoryMetadata[] };
 
-// Covers come from each story's bundled art (or a URL for server stories).
-const getImageSource = (story: StoryMetadata): ImageSourcePropType => getCover(story.id, story.coverImage).source;
+type Badge = { label: string; Icon: typeof Gem; color: string; bg: string };
 
-// ============ VERTICAL CAROUSEL CARD ============
-const CarouselCard: React.FC<{
-  story: StoryMetadata;
-  onPress: () => void;
-  theme: any;
-}> = ({ story, onPress, theme }) => {
-  const badge = getStatusBadge(story, theme);
-  const imageSource = getImageSource(story);
-
-  return (
-    <TouchableOpacity style={[styles.carouselCard]} onPress={onPress} activeOpacity={0.85}>
-      <ImageBackground
-        source={imageSource}
-        style={styles.carouselImage}
-        imageStyle={styles.carouselImageStyle}
-        onError={(e) => console.warn(`❌ Image load error for ${story.id}:`, e.nativeEvent.error)}
-      >
-        <View style={styles.carouselScrim} />
-        <View style={[styles.carouselBadge, { backgroundColor: badge.bg }]}>
-          <badge.Icon size={10} color={badge.color} strokeWidth={2.4} />
-          <Text style={[styles.carouselBadgeText, { color: badge.color }]}>{badge.label}</Text>
-        </View>
-      </ImageBackground>
-      <Text style={[styles.carouselTitle, { color: theme.textPrimary }]} numberOfLines={1}>
-        {story.title}
-      </Text>
-      <View style={styles.carouselMeta}>
-        <Clock size={10} color={theme.textMuted} strokeWidth={2} />
-        <Text style={[styles.carouselMetaText, { color: theme.textMuted }]}>
-          {story.estimatedPlayTime} min
-        </Text>
-      </View>
-    </TouchableOpacity>
-  );
-};
-
-function getStatusBadge(story: StoryMetadata, theme: any) {
-  if (story.accessType === 'base') {
-    return { 
-      label: 'IN LIBRARY', 
-      Icon: BookMarked, 
-      color: theme.accent,
-      bg: theme.accentSoft
-    };
-  }
-  if (story.isDownloaded) {
-    return { label: 'SAVED', Icon: Download, color: theme.accent, bg: theme.accentSoft };
-  }
-  if (story.accessType === 'premium') {
-    return { label: `${story.price}`, Icon: Gem, color: theme.premium, bg: theme.premiumSoft };
-  }
-  if (story.accessType === 'subscription') {
-    return { label: story.subscriptionTier, Icon: Crown, color: theme.subscription, bg: theme.subscriptionSoft };
-  }
-  if (story.accessType === 'free') {
-    return { label: 'FREE', Icon: Download, color: theme.free, bg: theme.freeSoft };
-  }
-  if (story.accessType === 'live') {
-    return { label: 'LIVE', Icon: Radio, color: theme.live, bg: theme.liveSoft };
-  }
-  return { label: 'NEW', Icon: Sparkles, color: theme.accent, bg: theme.accentSoft };
+function getStatusBadge(story: StoryMetadata, theme: ThemeColors): Badge | null {
+  if (story.accessType === 'base') return null; // included with the app: no badge needed
+  if (story.isDownloaded) return { label: 'Saved', Icon: Download, color: theme.textPrimary, bg: theme.scrimStrong };
+  if (story.accessType === 'premium') return { label: `${story.price}`, Icon: Gem, color: theme.premium, bg: theme.scrimStrong };
+  if (story.accessType === 'subscription') return { label: story.subscriptionTier, Icon: Crown, color: theme.subscription, bg: theme.scrimStrong };
+  if (story.accessType === 'free') return { label: 'Free', Icon: Download, color: theme.free, bg: theme.scrimStrong };
+  if (story.accessType === 'live') return { label: 'Live', Icon: Radio, color: theme.live, bg: theme.scrimStrong };
+  return { label: 'New', Icon: Sparkles, color: theme.accent, bg: theme.scrimStrong };
 }
 
-// ============ CONTINUE PLAYING CARD ============
-const ContinueCard: React.FC<{
-  entry: ContinueEntry;
-  onPress: () => void;
-  theme: any;
-}> = ({ entry, onPress, theme }) => {
-  const getProgressText = (percent: number) => {
-    if (percent < 25) return 'Just started';
-    if (percent < 50) return 'Getting into it';
-    if (percent < 75) return 'Halfway through';
-    if (percent < 90) return 'Nearly done';
-    return 'Almost finished';
-  };
-
-  const imageSource = getImageSource(entry.metadata);
-
+// ── story card ──────────────────────────────────────────────────────────────
+function StoryCard({ story, onPress, theme }: { story: StoryMetadata; onPress: () => void; theme: ThemeColors }) {
+  const badge = getStatusBadge(story, theme);
   return (
-    <TouchableOpacity style={styles.continueCard} onPress={onPress} activeOpacity={0.85}>
-      <ImageBackground
-        source={imageSource}
-        style={styles.continueImage}
-        imageStyle={styles.continueImageStyle}
-        onError={(e) => console.warn(`❌ Continue image error for ${entry.metadata.id}:`, e.nativeEvent.error)}
-      >
-        <View style={styles.continueScrim} />
-        <View style={[styles.continuePlayButton, { backgroundColor: theme.accent }]}>
-          <Play size={14} color={theme.background} fill={theme.background} strokeWidth={0} />
-        </View>
-      </ImageBackground>
-      <View style={styles.continueTextWrap}>
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel={`${story.title}. ${story.chapters} chapters, ${story.estimatedPlayTime} minutes`}
+      onPress={onPress}
+      style={({ pressed }) => [styles.card, pressed && styles.pressed]}
+    >
+      <StoryCover story={story} radius={radius.lg} style={styles.cardCover}>
+        {badge && (
+          <View style={[styles.badge, { backgroundColor: badge.bg }]}>
+            <badge.Icon size={12} color={badge.color} strokeWidth={2.4} />
+            <Text style={[styles.badgeText, { color: badge.color }]} numberOfLines={1}>
+              {badge.label}
+            </Text>
+          </View>
+        )}
+      </StoryCover>
+      <Text style={[styles.cardTitle, { color: theme.textPrimary }]} numberOfLines={2}>
+        {story.title}
+      </Text>
+      <Text style={[styles.cardMeta, { color: theme.textMuted }]} numberOfLines={1}>
+        {story.chapters} chapters · {story.estimatedPlayTime} min
+      </Text>
+    </Pressable>
+  );
+}
+
+// ── continue card ───────────────────────────────────────────────────────────
+function ContinueCard({ entry, onPress, theme }: { entry: ContinueEntry; onPress: () => void; theme: ThemeColors }) {
+  return (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel={`Continue ${entry.metadata.title}`}
+      onPress={onPress}
+      style={({ pressed }) => [styles.continueCard, { backgroundColor: theme.surface, borderColor: theme.border }, pressed && styles.pressed]}
+    >
+      <StoryCover story={entry.metadata} radius={radius.md} style={styles.continueThumb} showTitle={false} />
+      <View style={styles.continueBody}>
         <Text style={[styles.continueTitle, { color: theme.textPrimary }]} numberOfLines={1}>
           {entry.metadata.title}
         </Text>
-        <Text style={[styles.continueProgressText, { color: theme.textMuted }]}>
-          {getProgressText(entry.progressPercent)}
+        <Text style={[styles.continueChapter, { color: theme.textSecondary }]} numberOfLines={1}>
+          {entry.chapterNumber ? `Chapter ${entry.chapterNumber} · ${entry.chapterTitle}` : 'In progress'}
         </Text>
-        <View style={[styles.progressTrack, { backgroundColor: theme.surfaceElevated }]}>
-          <View style={[styles.progressFill, { width: `${entry.progressPercent}%`, backgroundColor: theme.accent }]} />
-        </View>
-        <View style={styles.continueButtonContainer}>
-          <View style={[styles.continueButton, { backgroundColor: theme.accentSoft, borderColor: theme.accent }]}>
-            <Text style={[styles.continueButtonText, { color: theme.accent }]}>Continue</Text>
-            <Play size={10} color={theme.accent} fill={theme.accent} strokeWidth={0} style={styles.continueIcon} />
-          </View>
+        <View style={[styles.track, { backgroundColor: theme.surfaceElevated }]}>
+          <View style={[styles.fill, { width: `${entry.progressPercent}%`, backgroundColor: theme.accent }]} />
         </View>
       </View>
-    </TouchableOpacity>
+      <View style={[styles.playButton, { backgroundColor: theme.accent }]}>
+        <Play size={16} color={theme.onAccent} fill={theme.onAccent} strokeWidth={0} />
+      </View>
+    </Pressable>
   );
-};
+}
 
-// ============ MAIN SCREEN ============
-export default function HomeScreen({
-  onSelectStory,
-  activeTab,
-  onTabPress,
-  onGemPress,
-  onSettingsPress,
-}: Props) {
+function SectionHeader({ title, count, theme }: { title: string; count?: number; theme: ThemeColors }) {
+  return (
+    <View style={styles.sectionHeader}>
+      <Text style={[styles.sectionTitle, { color: theme.textPrimary }]}>{title}</Text>
+      {count !== undefined && (
+        <View style={[styles.countPill, { backgroundColor: theme.surfaceElevated }]}>
+          <Text style={[styles.countText, { color: theme.textSecondary }]}>{count}</Text>
+        </View>
+      )}
+    </View>
+  );
+}
+
+// ── screen ──────────────────────────────────────────────────────────────────
+export default function HomeScreen({ onSelectStory, activeTab, onTabPress, onGemPress, onSettingsPress }: Props) {
   const { theme } = useTheme();
   const [sections, setSections] = useState<StorySection[]>([]);
   const [featuredStory, setFeaturedStory] = useState<StoryMetadata | null>(null);
@@ -194,65 +127,28 @@ export default function HomeScreen({
   const [isDownloading, setIsDownloading] = useState(false);
   const [isPurchasing, setIsPurchasing] = useState(false);
   const [accessStatus, setAccessStatus] = useState<StoryAccessStatus>(StoryAccessStatus.NOT_AVAILABLE);
-  const headerOpacity = useRef(new Animated.Value(0)).current;
-
-  useEffect(() => {
-    Animated.timing(headerOpacity, { toValue: 1, duration: 600, useNativeDriver: true }).start();
-    loadStories();
-  }, []);
 
   const loadStories = useCallback(async () => {
     setIsLoading(true);
-
     await StoryStorageService.initialize();
     await UserDataService.initialize();
-
     setGemBalance(UserDataService.getUserData().gems);
 
     const allStories = StoryStorageService.getAllMetadata();
-    
-    // Find featured story
-    const featured = allStories.find((s) => s.id === FEATURED_STORY_ID) ?? null;
-    setFeaturedStory(featured);
-
-    // Organize stories by type
-    setSections(organizeStoriesByType(allStories, theme));
-
-    // Get continue entries
-    const inProgress = await ContinuePlayingService.getInProgressStories();
-    setContinueEntries(inProgress);
-
+    setFeaturedStory(allStories.find((s) => s.id === FEATURED_STORY_ID) ?? null);
+    setSections(organizeStoriesByType(allStories));
+    setContinueEntries(await ContinuePlayingService.getInProgressStories());
     setIsLoading(false);
-  }, [theme]);
+  }, []);
 
-  const organizeStoriesByType = (allStories: StoryMetadata[], theme: any): StorySection[] => {
-    const sectionConfigs: Omit<StorySection, 'data'>[] = [
-      { 
-        key: 'base', 
-        title: 'Story Library', 
-        Icon: Library, 
-        accentColor: theme.free, 
-        accentSoft: theme.freeSoft 
-      },
-      { key: 'free', title: 'Free Stories', Icon: Download, accentColor: theme.accent, accentSoft: theme.accentSoft },
-      { key: 'premium', title: 'Premium Stories', Icon: Gem, accentColor: theme.premium, accentSoft: theme.premiumSoft },
-      { key: 'subscription', title: 'Subscription Stories', Icon: Crown, accentColor: theme.subscription, accentSoft: theme.subscriptionSoft },
-      { key: 'live', title: 'Live Stories', Icon: Radio, accentColor: theme.live, accentSoft: theme.liveSoft },
-    ];
-
-    const result: StorySection[] = [];
-    for (const config of sectionConfigs) {
-      const filtered = allStories.filter((s) => s.accessType === config.key);
-      if (filtered.length > 0) {
-        result.push({ ...config, data: filtered });
-      }
-    }
-    return result;
-  };
+  useEffect(() => {
+    void loadStories();
+    const unsubscribe = UserDataService.subscribe((user) => setGemBalance(user.gems));
+    return unsubscribe;
+  }, [loadStories]);
 
   const handleStoryPress = async (story: StoryMetadata) => {
     const access = await StoryAccessChecker.checkAccess(story.id);
-
     if (access.canPlay) {
       onSelectStory(story.id);
     } else if (access.needsPurchase || access.needsDownload || access.needsSubscription) {
@@ -260,29 +156,24 @@ export default function HomeScreen({
       setAccessStatus(access.status);
       setShowDownloadModal(true);
     } else {
-      Alert.alert('Not Available', access.reason || 'This story is not available.', [{ text: 'OK' }]);
+      Alert.alert('Not available', access.reason || 'This story is not available.', [{ text: 'OK' }]);
     }
   };
 
   const handleDownload = async () => {
     if (!selectedStory) return;
     setIsDownloading(true);
-
     try {
       const storyData = await StoryStorageService.getStory(selectedStory.id);
-
       if (!storyData) {
         Alert.alert('Error', 'Could not retrieve story content. Please check your connection and try again.');
         setIsDownloading(false);
         return;
       }
-
       const success = await StoryStorageService.downloadStory(selectedStory.id, storyData);
-
       if (success) {
         await loadStories();
         setShowDownloadModal(false);
-
         const access = await StoryAccessChecker.checkAccess(selectedStory.id);
         if (access.canPlay) onSelectStory(selectedStory.id);
       } else {
@@ -292,44 +183,32 @@ export default function HomeScreen({
       console.warn('Download failed:', error);
       Alert.alert('Error', 'Failed to download story.');
     }
-
     setIsDownloading(false);
   };
 
   const handlePurchase = async () => {
     if (!selectedStory) return;
     setIsPurchasing(true);
-
     try {
       const success = await UserDataService.purchaseStory(selectedStory.id, selectedStory.price);
-
       if (success) {
-        const userData = UserDataService.getUserData();
-        if (userData) setGemBalance(userData.gems);
-
+        setGemBalance(UserDataService.getUserData().gems);
         await handleDownload();
         await loadStories();
       } else {
         Alert.alert('Error', 'Failed to purchase story.');
       }
-    } catch (error) {
+    } catch {
       Alert.alert('Error', 'Failed to purchase story.');
     }
-
     setIsPurchasing(false);
-  };
-
-  const handleDownloadPress = (story: StoryMetadata) => {
-    setSelectedStory(story);
-    setShowDownloadModal(true);
-    StoryAccessChecker.checkAccess(story.id).then((access) => setAccessStatus(access.status));
   };
 
   if (isLoading) {
     return (
-      <SafeAreaView style={[styles.safe, { backgroundColor: theme.background }]}>
+      <SafeAreaView style={[styles.safe, styles.center, { backgroundColor: theme.background }]}>
         <ActivityIndicator size="large" color={theme.accent} />
-        <Text style={[styles.loadingText, { color: theme.textSecondary }]}>Loading stories...</Text>
+        <Text style={[styles.loadingText, { color: theme.textSecondary }]}>Loading stories…</Text>
       </SafeAreaView>
     );
   }
@@ -338,95 +217,40 @@ export default function HomeScreen({
     <SafeAreaView style={[styles.safe, { backgroundColor: theme.background }]}>
       <TopBar gemBalance={gemBalance} onGemPress={onGemPress} onSettingsPress={onSettingsPress} />
 
-      <ScrollView
-        contentContainerStyle={styles.scrollContent}
-        showsVerticalScrollIndicator={false}
-        scrollEventThrottle={16}
-      >
-        <Animated.View style={{ opacity: headerOpacity, paddingHorizontal: 20 }}>
-          <Text style={[styles.appSubtitle, { color: theme.accent }]}>
-            One choice can change everything.
-          </Text>
-        </Animated.View>
+      <ScrollView contentContainerStyle={styles.scrollContent} showsVerticalScrollIndicator={false}>
+        <Text style={[styles.subtitle, { color: theme.textSecondary }]}>One choice can change everything.</Text>
 
         {featuredStory && (
-          <FeaturedStoryHero
-            story={featuredStory}
-            previewText={featuredStory.synopsis}
-            onPress={() => handleStoryPress(featuredStory)}
-            image={getImageSource(featuredStory)}
-          />
+          <FeaturedStoryHero story={featuredStory} previewText={featuredStory.synopsis} onPress={() => handleStoryPress(featuredStory)} />
         )}
 
-        {/* Continue Reading Section */}
         {continueEntries.length > 0 && (
-          <View style={styles.sectionBlock}>
-            <View style={styles.sectionHeaderRow}>
-              <BookOpen size={15} color={theme.accent} strokeWidth={2.2} />
-              <Text style={[styles.sectionHeaderTitle, { color: theme.textPrimary }]}>
-                Continue Reading
-              </Text>
-              <Text style={[styles.sectionCount, { color: theme.textMuted }]}>
-                ({continueEntries.length})
-              </Text>
-            </View>
-            <ScrollView
-              horizontal
-              showsHorizontalScrollIndicator={false}
-              contentContainerStyle={styles.carouselRow}
-            >
+          <View style={styles.section}>
+            <SectionHeader title="Continue reading" theme={theme} />
+            <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.row}>
               {continueEntries.map((entry) => (
-                <ContinueCard
-                  key={entry.metadata.id}
-                  entry={entry}
-                  onPress={() => onSelectStory(entry.metadata.id)}
-                  theme={theme}
-                />
+                <ContinueCard key={entry.metadata.id} entry={entry} onPress={() => onSelectStory(entry.metadata.id)} theme={theme} />
               ))}
             </ScrollView>
           </View>
         )}
 
-        {/* Story Sections */}
         {sections.map((section) => (
-          <View key={section.key} style={styles.sectionBlock}>
-            <View style={styles.sectionHeaderRow}>
-              <section.Icon size={15} color={section.accentColor} strokeWidth={2.2} />
-              <Text style={[styles.sectionHeaderTitle, { color: section.accentColor }]}>
-                {section.title}
-              </Text>
-              <Text style={[styles.sectionCount, { color: theme.textMuted }]}>
-                ({section.data.length})
-              </Text>
-            </View>
-            <ScrollView
-              horizontal
-              showsHorizontalScrollIndicator={false}
-              contentContainerStyle={styles.carouselRow}
-            >
+          <View key={section.key} style={styles.section}>
+            <SectionHeader title={section.title} count={section.data.length} theme={theme} />
+            <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.row}>
               {section.data.map((story) => (
-                <CarouselCard
-                  key={story.id}
-                  story={story}
-                  onPress={() => handleStoryPress(story)}
-                  theme={theme}
-                />
+                <StoryCard key={story.id} story={story} onPress={() => handleStoryPress(story)} theme={theme} />
               ))}
             </ScrollView>
           </View>
         ))}
 
-        <View style={styles.footer}>
-          <Text style={[styles.footerText, { color: theme.textMuted }]}>
-            More stories coming soon...
-          </Text>
-        </View>
+        <Text style={[styles.footer, { color: theme.textMuted }]}>More stories coming soon</Text>
       </ScrollView>
 
-      {/* Bottom Tab Bar */}
       <BottomTabBar activeTab={activeTab} onTabPress={onTabPress} />
 
-      {/* Download Modal */}
       <StoryDownloadModal
         visible={showDownloadModal}
         metadata={selectedStory}
@@ -445,152 +269,68 @@ export default function HomeScreen({
   );
 }
 
+function organizeStoriesByType(allStories: StoryMetadata[]): StorySection[] {
+  const configs: Omit<StorySection, 'data'>[] = [
+    { key: 'base', title: 'All stories' },
+    { key: 'free', title: 'Free to download' },
+    { key: 'premium', title: 'Premium' },
+    { key: 'subscription', title: 'With a subscription' },
+    { key: 'live', title: 'Live' },
+  ];
+  return configs
+    .map((c) => ({ ...c, data: allStories.filter((s) => s.accessType === c.key) }))
+    .filter((s) => s.data.length > 0);
+}
+
 const styles = StyleSheet.create({
   safe: { flex: 1 },
-  centerContent: { justifyContent: 'center', alignItems: 'center' },
-  scrollContent: { paddingBottom: 20 },
-  loadingText: { marginTop: 12, fontSize: 14 },
+  center: { justifyContent: 'center', alignItems: 'center' },
+  scrollContent: { paddingBottom: 24 },
+  loadingText: { marginTop: 12, fontSize: 15 },
+  subtitle: { fontSize: 15, paddingHorizontal: 20, marginBottom: 16 },
+  pressed: { opacity: 0.85, transform: [{ scale: 0.98 }] },
 
-  appSubtitle: {
-    fontSize: 13,
-    letterSpacing: 0.2,
-    marginBottom: 14,
-  },
+  section: { marginBottom: 28 },
+  sectionHeader: { flexDirection: 'row', alignItems: 'center', gap: 8, paddingHorizontal: 20, marginBottom: 12 },
+  sectionTitle: { fontSize: 20, fontWeight: '800', letterSpacing: -0.3 },
+  countPill: { minWidth: 26, height: 22, paddingHorizontal: 8, borderRadius: 11, alignItems: 'center', justifyContent: 'center' },
+  countText: { fontSize: 12, fontWeight: '700' },
+  row: { paddingHorizontal: 20, gap: 14 },
 
-  sectionBlock: { marginBottom: 22 },
-  sectionHeaderRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 7,
-    paddingHorizontal: 20,
-    marginBottom: 12,
-  },
-  sectionHeaderTitle: { fontSize: 15, fontWeight: '700', letterSpacing: 0.2 },
-  sectionCount: { fontSize: 12 },
-
-  carouselRow: { paddingHorizontal: 20, gap: 12 },
-
-  carouselCard: { width: CARD_WIDTH },
-  carouselImage: { 
-    width: CARD_WIDTH, 
-    height: CARD_WIDTH * 1.4, 
-    borderRadius: 14, 
-    overflow: 'hidden' 
-  },
-  carouselImageStyle: { borderRadius: 14 },
-  carouselScrim: {
-    position: 'absolute', 
-    top: 0, 
-    left: 0, 
-    right: 0, 
-    bottom: 0,
-    backgroundColor: 'rgba(21, 17, 28, 0.2)', 
-    borderRadius: 14,
-  },
-  carouselBadge: {
-    position: 'absolute', 
-    bottom: 8, 
+  card: { width: CARD_WIDTH },
+  cardCover: { width: CARD_WIDTH, height: CARD_WIDTH * 1.45 },
+  badge: {
+    position: 'absolute',
+    top: 8,
     left: 8,
-    flexDirection: 'row', 
-    alignItems: 'center', 
+    maxWidth: CARD_WIDTH - 16,
+    flexDirection: 'row',
+    alignItems: 'center',
     gap: 4,
-    paddingHorizontal: 7, 
-    paddingVertical: 3, 
-    borderRadius: 7,
-  },
-  carouselBadgeText: { 
-    fontSize: 8, 
-    fontWeight: '700', 
-    letterSpacing: 0.3 
-  },
-  carouselTitle: { 
-    fontSize: 13, 
-    fontWeight: '600', 
-    marginTop: 8 
-  },
-  carouselMeta: { 
-    flexDirection: 'row', 
-    alignItems: 'center', 
-    gap: 4, 
-    marginTop: 3 
-  },
-  carouselMetaText: { fontSize: 10 },
-
-  continueCard: { width: CARD_WIDTH + 20 },
-  continueImage: { 
-    width: CARD_WIDTH + 20, 
-    height: 100, 
-    borderRadius: 14, 
-    overflow: 'hidden', 
-    justifyContent: 'center', 
-    alignItems: 'center' 
-  },
-  continueImageStyle: { borderRadius: 14 },
-  continueScrim: {
-    position: 'absolute', 
-    top: 0, 
-    left: 0, 
-    right: 0, 
-    bottom: 0,
-    backgroundColor: 'rgba(21, 17, 28, 0.45)', 
-    borderRadius: 14,
-  },
-  continuePlayButton: {
-    width: 34, 
-    height: 34, 
-    borderRadius: 17,
-    justifyContent: 'center', 
-    alignItems: 'center',
-  },
-  continueTextWrap: { marginTop: 8, width: '100%' },
-  continueTitle: { 
-    fontSize: 13, 
-    fontWeight: '600', 
-    marginBottom: 2 
-  },
-  continueProgressText: { 
-    fontSize: 10, 
-    marginBottom: 4 
-  },
-  progressTrack: {
-    height: 3, 
-    borderRadius: 1.5, 
-    overflow: 'hidden', 
-    width: '100%',
-  },
-  progressFill: { 
-    height: '100%', 
-    borderRadius: 1.5 
-  },
-  continueButtonContainer: {
-    marginTop: 6,
-    flexDirection: 'row',
-    alignItems: 'center',
-  },
-  continueButton: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    paddingHorizontal: 10,
+    paddingHorizontal: 8,
     paddingVertical: 4,
-    borderRadius: 8,
-    borderWidth: 1,
-    gap: 4,
+    borderRadius: radius.pill,
   },
-  continueButtonText: {
-    fontSize: 10,
-    fontWeight: '600',
-  },
-  continueIcon: {
-    marginLeft: 2,
-  },
+  badgeText: { fontSize: 11, fontWeight: '700', flexShrink: 1, textTransform: 'capitalize' },
+  cardTitle: { fontSize: 15, lineHeight: 20, fontWeight: '700', marginTop: 10 },
+  cardMeta: { fontSize: 12, marginTop: 2 },
 
-  footer: { 
-    marginTop: 8, 
-    alignItems: 'center', 
-    paddingVertical: 20 
+  continueCard: {
+    width: CONTINUE_WIDTH,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 12,
+    padding: 10,
+    borderRadius: radius.lg,
+    borderWidth: 1,
   },
-  footerText: { 
-    fontSize: 13, 
-    letterSpacing: 0.2 
-  },
+  continueThumb: { width: 56, height: 76 },
+  continueBody: { flex: 1, gap: 4 },
+  continueTitle: { fontSize: 15, fontWeight: '700' },
+  continueChapter: { fontSize: 13 },
+  track: { height: 4, borderRadius: 2, overflow: 'hidden', marginTop: 4 },
+  fill: { height: '100%', borderRadius: 2 },
+  playButton: { width: 40, height: 40, borderRadius: 20, alignItems: 'center', justifyContent: 'center', paddingLeft: 2 },
+
+  footer: { textAlign: 'center', fontSize: 13, paddingVertical: 12 },
 });

@@ -1,35 +1,39 @@
 // src/components/DialogueBox.tsx
 //
-// The bottom text container. Two visual modes:
-// - narration beat: full-width text, no portrait
-// - dialogue beat: a large, elegant portrait with depth
+// The reading panel at the bottom of the story screen.
+// - narration: text only
+// - dialogue: the speaker's portrait sits on the panel's top edge, with
+//   their name in a pill; "(you)" marks the character the reader plays
 //
-// Tapping anywhere on the box calls onNext().
-//
-// Effects:
-// - glitch: text jitters and distorts (supernatural moments)
-// - flash: white flash overlay (shock/surprise)
-// - shake: box shakes violently (car chase, action)
-// - pulse: box pulses like a heartbeat (tension)
-// - fade: box fades in/out (calm/resolve)
+// Tapping anywhere on the panel calls onNext(). Beat effects (shake, pulse,
+// glitch, flash, fade) animate the panel.
 
 import React, { useEffect, useRef } from 'react';
-import { View, Text, TouchableOpacity, StyleSheet, Image, Animated, Easing, Dimensions } from 'react-native';
+import { Animated, Easing, Image, Pressable, StyleSheet, View } from 'react-native';
+import { ChevronRight } from 'lucide-react-native';
+import { Text } from './ui/Text';
 import { Beat } from '../engine/types';
 import { useTheme } from '../context/ThemeContext';
-
-const { width: SCREEN_WIDTH } = Dimensions.get('window');
+import { MAX_FONT_SCALE, radius } from '../theme/tokens';
 
 type Props = {
   beat: Beat;
   /** The beat's text after variants are applied. Defaults to beat.text. */
   text?: string;
   speakerName?: string;
+  /** True when the speaker is the character the reader is playing. */
+  isYou?: boolean;
   faceImage?: any;
   /** Dev builds: the face file the app looked for and did not find. */
   missingArtPath?: string;
+  /** Hide the "Tap to continue" hint (e.g. when choices are showing). */
+  hideHint?: boolean;
+  /** Overrides the hint text, e.g. "Tap to finish Chapter 2". */
+  hint?: string;
   onNext: () => void;
 };
+
+const PORTRAIT = 84;
 
 function initialsOf(name?: string) {
   if (!name) return '?';
@@ -37,473 +41,178 @@ function initialsOf(name?: string) {
   return (parts[0]?.[0] ?? '?').toUpperCase() + (parts[1]?.[0] ?? '').toUpperCase();
 }
 
-export default function DialogueBox({ beat, text, speakerName, faceImage, missingArtPath, onNext }: Props) {
-  const { theme } = useTheme();
+export default function DialogueBox({ beat, text, speakerName, isYou, faceImage, missingArtPath, hideHint, hint, onNext }: Props) {
+  const { theme, isDarkMode } = useTheme();
   const isDialogue = beat.type === 'dialogue';
   const effect = beat.effect || 'none';
 
-  // ALL hooks must be called unconditionally
-  const shakeAnim = useRef(new Animated.Value(0)).current;
-  const pulseAnim = useRef(new Animated.Value(1)).current;
-  const fadeAnim = useRef(new Animated.Value(1)).current;
-  const glitchOffsetX = useRef(new Animated.Value(0)).current;
-  const glitchOffsetY = useRef(new Animated.Value(0)).current;
-  const flashOpacity = useRef(new Animated.Value(0)).current;
-  const entryAnim = useRef(new Animated.Value(0)).current;
+  const entry = useRef(new Animated.Value(0)).current;
+  const shake = useRef(new Animated.Value(0)).current;
+  const pulse = useRef(new Animated.Value(1)).current;
+  const fade = useRef(new Animated.Value(1)).current;
+  const flash = useRef(new Animated.Value(0)).current;
 
-  // Entry animation
   useEffect(() => {
-    entryAnim.setValue(0);
-    Animated.timing(entryAnim, {
-      toValue: 1,
-      duration: 320,
-      easing: Easing.out(Easing.cubic),
-      useNativeDriver: true,
-    }).start();
-  }, [beat.id, entryAnim]);
+    entry.setValue(0);
+    Animated.timing(entry, { toValue: 1, duration: 260, easing: Easing.out(Easing.cubic), useNativeDriver: true }).start();
+  }, [beat.id, entry]);
 
-  // Effect animations
   useEffect(() => {
-    shakeAnim.setValue(0);
-    pulseAnim.setValue(1);
-    fadeAnim.setValue(1);
-    glitchOffsetX.setValue(0);
-    glitchOffsetY.setValue(0);
-    flashOpacity.setValue(0);
-
-    shakeAnim.stopAnimation();
-    pulseAnim.stopAnimation();
-    fadeAnim.stopAnimation();
-    glitchOffsetX.stopAnimation();
-    glitchOffsetY.stopAnimation();
-    flashOpacity.stopAnimation();
-
-    if (!effect || effect === 'none') {
-      return;
-    }
-
+    shake.setValue(0);
+    pulse.setValue(1);
+    fade.setValue(1);
+    flash.setValue(0);
+    let anim: Animated.CompositeAnimation | null = null;
+    const seq = (values: number[]) =>
+      Animated.sequence(values.map((v) => Animated.timing(shake, { toValue: v, duration: 40, useNativeDriver: true })));
     switch (effect) {
       case 'shake':
-        Animated.sequence([
-          Animated.timing(shakeAnim, { toValue: 1.5, duration: 40, useNativeDriver: true }),
-          Animated.timing(shakeAnim, { toValue: -1.2, duration: 40, useNativeDriver: true }),
-          Animated.timing(shakeAnim, { toValue: 1.2, duration: 40, useNativeDriver: true }),
-          Animated.timing(shakeAnim, { toValue: -0.8, duration: 40, useNativeDriver: true }),
-          Animated.timing(shakeAnim, { toValue: 0.8, duration: 40, useNativeDriver: true }),
-          Animated.timing(shakeAnim, { toValue: -0.6, duration: 40, useNativeDriver: true }),
-          Animated.timing(shakeAnim, { toValue: 0.6, duration: 40, useNativeDriver: true }),
-          Animated.timing(shakeAnim, { toValue: -0.4, duration: 40, useNativeDriver: true }),
-          Animated.timing(shakeAnim, { toValue: 0.4, duration: 40, useNativeDriver: true }),
-          Animated.timing(shakeAnim, { toValue: 0, duration: 40, useNativeDriver: true }),
-        ]).start();
+        anim = seq([12, -10, 9, -7, 5, -4, 3, -2, 0]);
         break;
-
-      case 'pulse':
-        Animated.loop(
+      case 'glitch':
+        anim = Animated.parallel([
+          seq([8, -6, 5, -3, 0]),
           Animated.sequence([
-            Animated.timing(pulseAnim, { toValue: 1.02, duration: 250, useNativeDriver: true }),
-            Animated.timing(pulseAnim, { toValue: 0.98, duration: 250, useNativeDriver: true }),
-            Animated.timing(pulseAnim, { toValue: 1, duration: 250, useNativeDriver: true }),
-          ]),
-          { iterations: 3 }
-        ).start();
-        break;
-
-      case 'fade':
-        fadeAnim.setValue(0.3);
-        Animated.timing(fadeAnim, {
-          toValue: 1,
-          duration: 500,
-          useNativeDriver: true,
-          easing: Easing.ease,
-        }).start();
-        break;
-
-      case 'glitch': {
-        const glitchSequence = Animated.sequence([
-          Animated.parallel([
-            Animated.timing(glitchOffsetX, { toValue: 10, duration: 30, useNativeDriver: true }),
-            Animated.timing(glitchOffsetY, { toValue: -6, duration: 30, useNativeDriver: true }),
-          ]),
-          Animated.parallel([
-            Animated.timing(glitchOffsetX, { toValue: -8, duration: 30, useNativeDriver: true }),
-            Animated.timing(glitchOffsetY, { toValue: 4, duration: 30, useNativeDriver: true }),
-          ]),
-          Animated.parallel([
-            Animated.timing(glitchOffsetX, { toValue: 6, duration: 30, useNativeDriver: true }),
-            Animated.timing(glitchOffsetY, { toValue: -3, duration: 30, useNativeDriver: true }),
-          ]),
-          Animated.parallel([
-            Animated.timing(glitchOffsetX, { toValue: -4, duration: 30, useNativeDriver: true }),
-            Animated.timing(glitchOffsetY, { toValue: 2, duration: 30, useNativeDriver: true }),
-          ]),
-          Animated.parallel([
-            Animated.timing(glitchOffsetX, { toValue: 0, duration: 30, useNativeDriver: true }),
-            Animated.timing(glitchOffsetY, { toValue: 0, duration: 30, useNativeDriver: true }),
+            Animated.timing(flash, { toValue: 0.35, duration: 40, useNativeDriver: true }),
+            Animated.timing(flash, { toValue: 0, duration: 260, useNativeDriver: true }),
           ]),
         ]);
-
-        Animated.sequence([
-          Animated.timing(flashOpacity, { toValue: 0.4, duration: 30, useNativeDriver: true }),
-          Animated.timing(flashOpacity, { toValue: 0, duration: 200, useNativeDriver: true }),
-          Animated.timing(flashOpacity, { toValue: 0.2, duration: 30, useNativeDriver: true }),
-          Animated.timing(flashOpacity, { toValue: 0, duration: 200, useNativeDriver: true }),
-          Animated.timing(flashOpacity, { toValue: 0.1, duration: 30, useNativeDriver: true }),
-          Animated.timing(flashOpacity, { toValue: 0, duration: 300, useNativeDriver: true }),
-        ]).start();
-
-        glitchSequence.start();
         break;
-      }
-
+      case 'pulse':
+        anim = Animated.loop(
+          Animated.sequence([
+            Animated.timing(pulse, { toValue: 1.02, duration: 240, useNativeDriver: true }),
+            Animated.timing(pulse, { toValue: 1, duration: 240, useNativeDriver: true }),
+          ]),
+          { iterations: 3 },
+        );
+        break;
+      case 'fade':
+        fade.setValue(0.25);
+        anim = Animated.timing(fade, { toValue: 1, duration: 600, useNativeDriver: true });
+        break;
       case 'flash':
-        Animated.sequence([
-          Animated.timing(flashOpacity, { toValue: 0.9, duration: 40, useNativeDriver: true }),
-          Animated.timing(flashOpacity, {
-            toValue: 0,
-            duration: 400,
-            useNativeDriver: true,
-            easing: Easing.ease,
-          }),
-        ]).start();
-        break;
-
-      default:
+        anim = Animated.sequence([
+          Animated.timing(flash, { toValue: 0.8, duration: 40, useNativeDriver: true }),
+          Animated.timing(flash, { toValue: 0, duration: 420, useNativeDriver: true }),
+        ]);
         break;
     }
+    anim?.start();
+    return () => anim?.stop();
+  }, [effect, shake, pulse, fade, flash]);
 
-    return () => {
-      shakeAnim.stopAnimation();
-      pulseAnim.stopAnimation();
-      fadeAnim.stopAnimation();
-      glitchOffsetX.stopAnimation();
-      glitchOffsetY.stopAnimation();
-      flashOpacity.stopAnimation();
-    };
-  }, [effect, shakeAnim, pulseAnim, fadeAnim, glitchOffsetX, glitchOffsetY, flashOpacity]);
-
-  // Interpolations
-  const shakeTranslateX = shakeAnim.interpolate({
-    inputRange: [-1.5, -1.2, -0.8, -0.6, -0.4, 0, 0.4, 0.6, 0.8, 1.2, 1.5],
-    outputRange: [-14, -10, -7, -5, -3, 0, 3, 5, 7, 10, 14],
-  });
-
-  const shakeTranslateY = shakeAnim.interpolate({
-    inputRange: [-1.5, -1.2, -0.8, -0.6, -0.4, 0, 0.4, 0.6, 0.8, 1.2, 1.5],
-    outputRange: [8, 6, 4, 3, 2, 0, -2, -3, -4, -6, -8],
-  });
-
-  const entryTranslateY = entryAnim.interpolate({
-    inputRange: [0, 1],
-    outputRange: [20, 0],
-  });
-
-  let transform: any[] = [{ translateY: entryTranslateY }];
-  let boxOpacity: any = entryAnim;
-  let textOpacity = 1;
-
-  if (effect === 'shake') {
-    transform = [{ translateX: shakeTranslateX }, { translateY: shakeTranslateY }];
-    boxOpacity = 1;
-  } else if (effect === 'glitch') {
-    transform = [{ translateX: glitchOffsetX }, { translateY: glitchOffsetY }];
-    boxOpacity = 1;
-  } else if (effect === 'pulse') {
-    transform = [{ scale: pulseAnim }];
-    boxOpacity = 1;
-  } else if (effect === 'fade') {
-    boxOpacity = fadeAnim as any;
-    textOpacity = fadeAnim as any;
-  }
-
-  const showFlash = effect === 'flash' || effect === 'glitch';
-  const showGlitch = effect === 'glitch';
-  const showBorderGlow = effect === 'glitch' || effect === 'flash';
+  const translateY = entry.interpolate({ inputRange: [0, 1], outputRange: [14, 0] });
+  const panelBg = isDarkMode ? 'rgba(20, 26, 33, 0.94)' : 'rgba(255, 255, 255, 0.96)';
+  const glow = effect === 'glitch' || effect === 'flash';
 
   return (
-    <TouchableOpacity activeOpacity={0.92} onPress={onNext} style={styles.container}>
-      {/* Large Portrait - prominent and elegant */}
-      {isDialogue && (
-        <Animated.View
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel={`${speakerName ? speakerName + ': ' : ''}${text ?? beat.text}`}
+      accessibilityHint={hideHint ? undefined : 'Tap to continue'}
+      onPress={onNext}
+      style={styles.container}
+    >
+      <Animated.View
+        style={{
+          opacity: Animated.multiply(entry, fade),
+          transform: [{ translateY }, { translateX: shake }, { scale: pulse }],
+        }}
+      >
+        {isDialogue && (
+          <View style={styles.portraitRow}>
+            <View style={[styles.portrait, { borderColor: isYou ? theme.accent : theme.borderStrong, backgroundColor: theme.surfaceElevated }]}>
+              {faceImage ? (
+                <Image source={faceImage} style={styles.portraitImage} resizeMode="cover" />
+              ) : (
+                <Text style={[styles.initials, { color: theme.textSecondary }]}>{initialsOf(speakerName)}</Text>
+              )}
+            </View>
+          </View>
+        )}
+
+        <View
           style={[
-            styles.portraitWrap,
-            {
-              transform: [
-                { translateY: entryTranslateY },
-                ...(effect === 'pulse' ? [{ scale: pulseAnim }] : []),
-                ...(effect === 'glitch' ? [{ translateX: glitchOffsetX }, { translateY: glitchOffsetY }] : []),
-              ],
-              opacity: entryAnim,
-            },
+            styles.panel,
+            isDialogue && styles.panelWithPortrait,
+            { backgroundColor: panelBg, borderColor: glow ? theme.accent : theme.border },
           ]}
         >
-          <View style={[styles.portraitContainer, { shadowColor: theme.accent }]}>
-            <View style={[styles.portraitGlow, { backgroundColor: theme.accent + '0A', shadowColor: theme.accent }]} />
-            {faceImage ? (
-              <Image source={faceImage} style={styles.portraitImage} resizeMode="cover" />
-            ) : (
-              <View style={[styles.portraitImage, styles.initials, { borderColor: theme.accent + '55' }]}>
-                <Text style={[styles.initialsText, { color: theme.accent }]}>{initialsOf(speakerName)}</Text>
-              </View>
-            )}
-            <View style={[styles.portraitAccent, { borderColor: theme.accent + '33' }]} />
-            {showGlitch && <View style={styles.portraitGlitchOverlay} />}
-          </View>
-        </Animated.View>
-      )}
-
-      <Animated.View
-        style={[
-          styles.box,
-          isDialogue && styles.boxWithPortrait,
-          {
-            opacity: boxOpacity,
-            transform,
-            backgroundColor: theme.surface + 'EE',
-            borderColor: theme.border,
-          },
-          showBorderGlow && [styles.glowBorder, { borderColor: theme.accent, shadowColor: theme.accent }],
-        ]}
-      >
-        <View style={[styles.decorativeGoldLine, { backgroundColor: theme.accent + '26' }]} />
-
-        <View style={styles.textArea}>
-          {isDialogue && speakerName && (
-            <View style={styles.speakerPlaque}>
-              <View style={[styles.speakerDot, { backgroundColor: theme.accent }]} />
-              <Animated.Text
-                style={[
-                  styles.speakerName,
-                  { color: theme.accent },
-                  effect === 'fade' ? { opacity: fadeAnim } : {},
-                  effect === 'glitch' && styles.glitchText,
-                ]}
-              >
+          {isDialogue && speakerName ? (
+            <View style={styles.nameRow}>
+              <Text style={[styles.name, { color: theme.textPrimary }]} numberOfLines={1}>
                 {speakerName}
-              </Animated.Text>
+              </Text>
+              {isYou && (
+                <View style={[styles.youPill, { backgroundColor: theme.accent }]}>
+                  <Text style={[styles.youText, { color: theme.onAccent }]}>YOU</Text>
+                </View>
+              )}
             </View>
-          )}
+          ) : null}
+
           <Animated.Text
-            style={[
-              styles.bodyText,
-              { color: theme.textPrimary },
-              effect === 'fade' ? { opacity: fadeAnim } : {},
-              effect === 'glitch' && styles.glitchText,
-            ]}
+            maxFontSizeMultiplier={MAX_FONT_SCALE}
+            style={[styles.body, { color: theme.textPrimary }, !isDialogue && styles.narration]}
           >
             {text ?? beat.text}
           </Animated.Text>
-          {__DEV__ && missingArtPath && (
-            <Text style={styles.missingArt}>art missing: {missingArtPath}</Text>
+
+          {__DEV__ && missingArtPath ? <Text style={[styles.missingArt, { color: theme.danger }]}>art missing: {missingArtPath}</Text> : null}
+
+          {!hideHint && (
+            <View style={styles.hintRow}>
+              <Text style={[styles.hint, { color: hint ? theme.accent : theme.textMuted }]} numberOfLines={1}>
+                {hint ?? 'Tap to continue'}
+              </Text>
+              <ChevronRight size={14} color={hint ? theme.accent : theme.textMuted} strokeWidth={2.4} />
+            </View>
           )}
+
+          <Animated.View pointerEvents="none" style={[styles.flash, { opacity: flash }]} />
         </View>
-
-        {showFlash && (
-          <Animated.View style={[styles.flashOverlay, { opacity: flashOpacity }]} />
-        )}
-
-        {showGlitch && <Animated.View style={[styles.glitchOverlay, { opacity: 0.08 }]} />}
-
-        {showGlitch && (
-          <Animated.View
-            style={[styles.scanline, { transform: [{ translateY: glitchOffsetY }] }]}
-          />
-        )}
       </Animated.View>
-
-      <Animated.Text
-        style={[
-          styles.nextHint,
-          { color: theme.textMuted },
-          effect === 'fade' ? { opacity: fadeAnim } : {},
-        ]}
-      >
-        tap to continue ▸
-      </Animated.Text>
-    </TouchableOpacity>
+    </Pressable>
   );
 }
 
-const PORTRAIT_SIZE = 110;
-
 const styles = StyleSheet.create({
-  container: {
-    paddingHorizontal: 16,
-    paddingBottom: 12,
-  },
-  portraitWrap: {
-    alignItems: 'flex-start',
-    marginLeft: 16,
-    zIndex: 2,
-  },
-  portraitContainer: {
-    width: PORTRAIT_SIZE,
-    height: PORTRAIT_SIZE,
-    borderRadius: PORTRAIT_SIZE / 2,
-    position: 'relative',
-    overflow: 'visible',
-    shadowOffset: { width: 0, height: 6 },
-    shadowOpacity: 0.2,
-    shadowRadius: 24,
-    elevation: 12,
-  },
-  portraitGlow: {
-    position: 'absolute',
-    top: -12,
-    left: -12,
-    right: -12,
-    bottom: -12,
-    borderRadius: (PORTRAIT_SIZE + 24) / 2,
-    shadowOffset: { width: 0, height: 0 },
-    shadowOpacity: 0.15,
-    shadowRadius: 30,
-  },
-  initials: {
+  container: { paddingHorizontal: 14, paddingBottom: 10 },
+  portraitRow: { paddingLeft: 18, zIndex: 2, marginBottom: -PORTRAIT / 2 },
+  portrait: {
+    width: PORTRAIT,
+    height: PORTRAIT,
+    borderRadius: PORTRAIT / 2,
+    borderWidth: 2.5,
+    overflow: 'hidden',
     alignItems: 'center',
     justifyContent: 'center',
+  },
+  portraitImage: { width: '100%', height: '100%' },
+  initials: { fontSize: 28, fontWeight: '800', letterSpacing: 1 },
+  panel: {
+    borderRadius: radius.xl,
     borderWidth: 1,
-  },
-  initialsText: {
-    fontSize: 40,
-    fontWeight: '700',
-    letterSpacing: 2,
-  },
-  missingArt: {
-    marginTop: 6,
-    fontSize: 10,
-    color: '#FF8A80',
-  },
-  portraitImage: {
-    width: '100%',
-    height: '100%',
-    borderRadius: PORTRAIT_SIZE / 2,
-    backgroundColor: '#0F0B14',
-  },
-  portraitAccent: {
-    position: 'absolute',
-    top: -2,
-    left: -2,
-    right: -2,
-    bottom: -2,
-    borderRadius: (PORTRAIT_SIZE + 4) / 2,
-    borderWidth: 0.5,
-  },
-  portraitGlitchOverlay: {
-    position: 'absolute',
-    top: 0,
-    left: 0,
-    right: 0,
-    bottom: 0,
-    borderRadius: PORTRAIT_SIZE / 2,
-    backgroundColor: 'rgba(74, 144, 217, 0.12)',
-  },
-  box: {
-    borderRadius: 24,
-    borderWidth: 0.5,
-    padding: 24,
-    paddingRight: 20,
-    paddingLeft: 28,
-    minHeight: 100,
-    justifyContent: 'center',
-    position: 'relative',
+    paddingHorizontal: 22,
+    paddingTop: 20,
+    paddingBottom: 14,
     overflow: 'hidden',
     shadowColor: '#000',
     shadowOffset: { width: 0, height: 10 },
-    shadowOpacity: 0.4,
-    shadowRadius: 24,
-    elevation: 12,
+    shadowOpacity: 0.35,
+    shadowRadius: 20,
+    elevation: 10,
   },
-  boxWithPortrait: {
-    marginTop: -(PORTRAIT_SIZE / 2) - 8,
-    paddingTop: PORTRAIT_SIZE / 2 + 24,
-    paddingLeft: 28,
-  },
-  glowBorder: {
-    borderWidth: 1.5,
-    shadowOffset: { width: 0, height: 0 },
-    shadowOpacity: 0.25,
-    shadowRadius: 24,
-    elevation: 16,
-  },
-  decorativeGoldLine: {
-    position: 'absolute',
-    left: 0,
-    top: 24,
-    bottom: 24,
-    width: 2.5,
-    borderRadius: 2,
-  },
-  textArea: {
-    justifyContent: 'center',
-    paddingLeft: 8,
-  },
-  speakerPlaque: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    alignSelf: 'flex-start',
-    marginBottom: 6,
-  },
-  speakerDot: {
-    width: 6,
-    height: 6,
-    borderRadius: 3,
-    marginRight: 10,
-    opacity: 0.6,
-  },
-  speakerName: {
-    fontWeight: '500',
-    fontSize: 13,
-    textTransform: 'uppercase',
-    letterSpacing: 2,
-    opacity: 0.75,
-  },
-  bodyText: {
-    fontSize: 17,
-    lineHeight: 26,
-    letterSpacing: 0.4,
-    fontWeight: '400',
-  },
-  glitchText: {
-    textShadowColor: 'rgba(74, 144, 217, 0.3)',
-    textShadowOffset: { width: 0, height: 0 },
-    textShadowRadius: 4,
-  },
-  nextHint: {
-    fontSize: 11,
-    textAlign: 'right',
-    marginTop: 8,
-    marginRight: 8,
-    letterSpacing: 0.6,
-    opacity: 0.35,
-  },
-  flashOverlay: {
-    position: 'absolute',
-    top: 0,
-    left: 0,
-    right: 0,
-    bottom: 0,
-    backgroundColor: 'rgba(255, 255, 255, 0.6)',
-    borderRadius: 24,
-    pointerEvents: 'none',
-  },
-  glitchOverlay: {
-    position: 'absolute',
-    top: 0,
-    left: 0,
-    right: 0,
-    bottom: 0,
-    backgroundColor: 'rgba(74, 144, 217, 0.05)',
-    borderRadius: 24,
-    pointerEvents: 'none',
-  },
-  scanline: {
-    position: 'absolute',
-    left: 0,
-    right: 0,
-    height: 2,
-    backgroundColor: 'rgba(74, 144, 217, 0.1)',
-    borderRadius: 24,
-    pointerEvents: 'none',
-    top: '50%',
-  },
+  panelWithPortrait: { paddingTop: PORTRAIT / 2 + 10 },
+  nameRow: { flexDirection: 'row', alignItems: 'center', gap: 8, marginBottom: 6 },
+  name: { fontSize: 15, fontWeight: '800', letterSpacing: 0.2, flexShrink: 1 },
+  youPill: { paddingHorizontal: 7, paddingVertical: 2, borderRadius: 6 },
+  youText: { fontSize: 10, fontWeight: '900', letterSpacing: 0.8 },
+  body: { fontSize: 18, lineHeight: 28, fontWeight: '400', letterSpacing: 0.1 },
+  narration: { fontStyle: 'normal' },
+  missingArt: { marginTop: 6, fontSize: 11 },
+  hintRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'flex-end', gap: 2, marginTop: 10 },
+  hint: { fontSize: 12, fontWeight: '600', letterSpacing: 0.3 },
+  flash: { position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, backgroundColor: '#FFFFFF' },
 });

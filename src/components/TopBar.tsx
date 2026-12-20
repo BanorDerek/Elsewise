@@ -1,47 +1,58 @@
 // src/components/TopBar.tsx
 import React from 'react';
-import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
+import { Pressable, StyleSheet, View } from 'react-native';
 import { Gem, Plus, Settings } from 'lucide-react-native';
+import { Text } from './ui/Text';
 import { useTheme } from '../context/ThemeContext';
+import { HIT, radius } from '../theme/tokens';
 
 interface Props {
   gemBalance: number;
   onGemPress: () => void;
   onSettingsPress: () => void;
+  /** Big page title under the bar (e.g. "Shelf"). Defaults to the app name. */
+  title?: string;
 }
 
-export default function TopBar({ gemBalance, onGemPress, onSettingsPress }: Props) {
+export default function TopBar({ gemBalance, onGemPress, onSettingsPress, title = 'StoryLoom' }: Props) {
   const { theme } = useTheme();
 
   return (
     <View style={styles.container}>
-      <Text style={[styles.appName, { color: theme.textPrimary }]}>Story Loom</Text>
+      <Text style={[styles.appName, { color: theme.textPrimary }]} numberOfLines={1}>
+        {title}
+      </Text>
 
       <View style={styles.rightGroup}>
-        <TouchableOpacity 
-          style={[
-            styles.gemPill, 
-            { 
-              backgroundColor: theme.surface,
-              borderColor: theme.border,
-            }
-          ]} 
-          onPress={onGemPress} 
-          activeOpacity={0.8}
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel={`${gemBalance} gems. Get more gems`}
+          onPress={onGemPress}
+          style={({ pressed }) => [
+            styles.gemPill,
+            { backgroundColor: theme.premiumSoft, borderColor: theme.border, opacity: pressed ? 0.8 : 1 },
+          ]}
         >
-          <Gem size={14} color={theme.premium} strokeWidth={2.2} />
-          <Text style={[styles.gemText, { color: theme.premium }]}>{gemBalance}</Text>
+          <Gem size={16} color={theme.premium} strokeWidth={2.2} />
+          <Text style={[styles.gemText, { color: theme.textPrimary }]} numberOfLines={1}>
+            {gemBalance}
+          </Text>
           <View style={[styles.plusBadge, { backgroundColor: theme.premium }]}>
-            <Plus size={10} color={theme.background} strokeWidth={3} />
+            <Plus size={12} color={theme.background} strokeWidth={3} />
           </View>
-        </TouchableOpacity>
+        </Pressable>
 
-        <TouchableOpacity 
-          style={[styles.iconButton, { backgroundColor: theme.surface, borderColor: theme.border }]} 
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel="Settings"
           onPress={onSettingsPress}
+          style={({ pressed }) => [
+            styles.iconButton,
+            { backgroundColor: theme.surface, borderColor: theme.border, opacity: pressed ? 0.8 : 1 },
+          ]}
         >
-          <Settings size={19} color={theme.textSecondary} strokeWidth={2} />
-        </TouchableOpacity>
+          <Settings size={20} color={theme.textSecondary} strokeWidth={2} />
+        </Pressable>
       </View>
     </View>
   );
@@ -53,49 +64,28 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'space-between',
     paddingHorizontal: 20,
-    paddingVertical: 12,
+    paddingTop: 8,
+    paddingBottom: 8,
+    gap: 12,
   },
-  appName: {
-    fontSize: 20,
-    fontWeight: '700',
-    letterSpacing: 0.3,
-  },
-  rightGroup: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 10,
-  },
+  appName: { fontSize: 26, fontWeight: '800', letterSpacing: -0.5, flexShrink: 1 },
+  rightGroup: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   gemPill: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: 6,
-    paddingLeft: 10,
+    height: 40,
+    paddingLeft: 12,
     paddingRight: 6,
-    paddingVertical: 6,
-    borderRadius: 16,
+    borderRadius: radius.pill,
     borderWidth: 1,
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 1 },
-    shadowOpacity: 0.05,
-    shadowRadius: 2,
-    elevation: 1,
   },
-  gemText: {
-    fontSize: 13,
-    fontWeight: '700',
-  },
-  plusBadge: {
-    width: 16,
-    height: 16,
-    borderRadius: 8,
-    justifyContent: 'center',
-    alignItems: 'center',
-    marginLeft: 2,
-  },
+  gemText: { fontSize: 15, fontWeight: '700', fontVariant: ['tabular-nums'] },
+  plusBadge: { width: 26, height: 26, borderRadius: 13, justifyContent: 'center', alignItems: 'center' },
   iconButton: {
-    width: 36,
-    height: 36,
-    borderRadius: 18,
+    width: HIT - 4,
+    height: HIT - 4,
+    borderRadius: radius.pill,
     borderWidth: 1,
     justifyContent: 'center',
     alignItems: 'center',

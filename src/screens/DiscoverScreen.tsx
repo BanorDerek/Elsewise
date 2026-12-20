@@ -1,27 +1,16 @@
 // src/screens/DiscoverScreen.tsx
-import React, { useEffect, useState, useMemo, useRef } from 'react';
-import {
-  View,
-  Text,
-  TouchableOpacity,
-  StyleSheet,
-  ScrollView,
-  SafeAreaView,
-  ImageBackground,
-  ActivityIndicator,
-  Animated,
-  LayoutChangeEvent,
-  Image,
-  ImageSourcePropType,
-} from 'react-native';
-import { Search, Tag } from 'lucide-react-native';
+// The Shelf: every story in a two-column grid, filtered by genre.
 
+import React, { useEffect, useMemo, useState } from 'react';
+import { ActivityIndicator, Pressable, SafeAreaView, ScrollView, StyleSheet, View, useWindowDimensions } from 'react-native';
+import { Text } from '../components/ui/Text';
+import StoryCover from '../components/ui/StoryCover';
 import StoryStorageService from '../services/StoryStorageService';
 import UserDataService from '../services/UserDataService';
 import { StoryMetadata } from '../engine/types';
-import { getCover } from '../assets';
 import { useTheme } from '../context/ThemeContext';
-
+import { ThemeColors } from '../theme/colors';
+import { radius } from '../theme/tokens';
 import TopBar from '../components/TopBar';
 import BottomBar, { TabKey } from '../components/Bottombar';
 
@@ -33,41 +22,27 @@ type Props = {
   onSettingsPress: () => void;
 };
 
-// Helper function to get image source (this is not a hook, it's fine)
-const getImageSource = (story: StoryMetadata): ImageSourcePropType => getCover(story.id, story.coverImage).source;
+const PAD = 20;
+const GAP = 14;
 
-export default function DiscoverScreen({
-  onSelectStory,
-  activeTab,
-  onTabPress,
-  onGemPress,
-  onSettingsPress,
-}: Props) {
-  // ALL HOOKS MUST BE CALLED AT THE TOP LEVEL
+export default function DiscoverScreen({ onSelectStory, activeTab, onTabPress, onGemPress, onSettingsPress }: Props) {
   const { theme } = useTheme();
+  const { width } = useWindowDimensions();
   const [stories, setStories] = useState<StoryMetadata[]>([]);
   const [activeGenre, setActiveGenre] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(true);
-  const [genreRowHeight, setGenreRowHeight] = useState(0);
   const [gemBalance, setGemBalance] = useState(0);
 
-  // Load data effect - at top level
   useEffect(() => {
-    loadData();
+    (async () => {
+      await StoryStorageService.initialize();
+      await UserDataService.initialize();
+      setGemBalance(UserDataService.getUserData().gems);
+      setStories(StoryStorageService.getAllMetadata());
+      setIsLoading(false);
+    })();
+    return UserDataService.subscribe((u) => setGemBalance(u.gems));
   }, []);
-
-  const loadData = async () => {
-    await StoryStorageService.initialize();
-    await UserDataService.initialize();
-    
-    const userData = UserDataService.getUserData();
-    if (userData) {
-      setGemBalance(userData.gems);
-    }
-    
-    setStories(StoryStorageService.getAllMetadata());
-    setIsLoading(false);
-  };
 
   const genres = useMemo(() => {
     const set = new Set<string>();
@@ -75,144 +50,64 @@ export default function DiscoverScreen({
     return Array.from(set).sort();
   }, [stories]);
 
-  const filteredStories = useMemo(() => {
-    if (!activeGenre) return stories;
-    return stories.filter((s) => s.genre.includes(activeGenre));
-  }, [stories, activeGenre]);
+  const filtered = useMemo(
+    () => (activeGenre ? stories.filter((s) => s.genre.includes(activeGenre)) : stories),
+    [stories, activeGenre],
+  );
 
-  const handleGenreRowLayout = (event: LayoutChangeEvent) => {
-    const { height } = event.nativeEvent.layout;
-    setGenreRowHeight(height);
-  };
+  const cardWidth = Math.floor((Math.min(width, 700) - PAD * 2 - GAP) / 2);
 
-  // Loading state - after all hooks
   if (isLoading) {
     return (
-      <SafeAreaView style={[styles.safe, styles.centerContent, { backgroundColor: theme.background }]}>
+      <SafeAreaView style={[styles.safe, styles.center, { backgroundColor: theme.background }]}>
         <ActivityIndicator size="large" color={theme.accent} />
       </SafeAreaView>
     );
   }
 
-  // Main render - after all hooks and conditional checks
   return (
     <SafeAreaView style={[styles.safe, { backgroundColor: theme.background }]}>
-      <TopBar
-        gemBalance={gemBalance}
-        onGemPress={onGemPress}
-        onSettingsPress={onSettingsPress}
-      />
+      <TopBar title="Shelf" gemBalance={gemBalance} onGemPress={onGemPress} onSettingsPress={onSettingsPress} />
+      <Text style={[styles.subtitle, { color: theme.textSecondary }]}>
+        {stories.length} stories · filter by genre
+      </Text>
 
-      {/* FIXED HEADER - always visible */}
-      <View style={styles.header}>
-        <View style={styles.headerTitleRow}>
-          <Search size={18} color={theme.textPrimary} strokeWidth={2.2} />
-          <Text style={[styles.headerTitle, { color: theme.textPrimary }]}>Shelf</Text>
-        </View>
-        <Text style={[styles.headerSubtitle, { color: theme.textSecondary }]}>Browse by genre</Text>
-      </View>
-
-      {/* GENRE TABS - fixed height */}
-      <View 
-        style={styles.genreRowWrapper}
-        onLayout={handleGenreRowLayout}
-      >
-        <ScrollView
-          horizontal
-          showsHorizontalScrollIndicator={false}
-          contentContainerStyle={styles.genreRowContent}
-        >
-          <TouchableOpacity
-            style={[
-              styles.genreTab,
-              { 
-                backgroundColor: 'rgba(255,255,255,0.04)',
-                borderColor: 'rgba(255,255,255,0.08)',
-              },
-              !activeGenre && [styles.genreTabActive, { backgroundColor: theme.accent, borderColor: theme.accent }],
-            ]}
-            onPress={() => setActiveGenre(null)}
-          >
-            <Tag
-              size={13}
-              color={!activeGenre ? theme.background : theme.textMuted}
-            />
-            <Text
-              style={[
-                styles.genreTabText,
-                { color: theme.textMuted },
-                !activeGenre && [styles.genreTabTextActive, { color: theme.background }],
-              ]}
-            >
-              All
-            </Text>
-          </TouchableOpacity>
-
-          {genres.map((genre) => {
-            const isActive = activeGenre === genre;
-
-            return (
-              <TouchableOpacity
-                key={genre}
-                style={[
-                  styles.genreTab,
-                  { 
-                    backgroundColor: 'rgba(255,255,255,0.04)',
-                    borderColor: 'rgba(255,255,255,0.08)',
-                  },
-                  isActive && [styles.genreTabActive, { backgroundColor: theme.accent, borderColor: theme.accent }],
-                ]}
-                onPress={() => setActiveGenre(genre)}
-              >
-                <Tag
-                  size={13}
-                  color={isActive ? theme.background : theme.textMuted}
-                />
-                <Text
-                  style={[
-                    styles.genreTabText,
-                    { color: theme.textMuted },
-                    isActive && [styles.genreTabTextActive, { color: theme.background }],
-                  ]}
-                >
-                  {genre}
-                </Text>
-              </TouchableOpacity>
-            );
-          })}
+      <View>
+        <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.chips}>
+          <Chip label="All" active={!activeGenre} onPress={() => setActiveGenre(null)} theme={theme} />
+          {genres.map((g) => (
+            <Chip key={g} label={g} active={activeGenre === g} onPress={() => setActiveGenre(g)} theme={theme} />
+          ))}
         </ScrollView>
       </View>
 
-      {/* FIXED GRID - consistent spacing */}
-      <ScrollView
-        showsVerticalScrollIndicator={false}
-        contentContainerStyle={[
-          styles.gridContainer,
-          { paddingTop: 12 }
-        ]}
-        decelerationRate="fast"
-      >
+      <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={styles.gridContainer}>
         <View style={styles.grid}>
-          {filteredStories.map((story) => (
-            <PremiumCard
+          {filtered.map((story) => (
+            <Pressable
               key={story.id}
-              story={story}
+              accessibilityRole="button"
+              accessibilityLabel={story.title}
               onPress={() => onSelectStory(story.id)}
-              theme={theme}
-            />
+              style={({ pressed }) => [{ width: cardWidth }, pressed && styles.pressed]}
+            >
+              <StoryCover story={story} radius={radius.lg} style={{ width: cardWidth, height: cardWidth * 1.45 }} />
+              <Text style={[styles.title, { color: theme.textPrimary }]} numberOfLines={2}>
+                {story.title}
+              </Text>
+              <Text style={[styles.tagline, { color: theme.textSecondary }]} numberOfLines={2}>
+                {story.tagline}
+              </Text>
+              <Text style={[styles.meta, { color: theme.textMuted }]} numberOfLines={1}>
+                {story.chapters} chapters · {story.estimatedPlayTime} min
+              </Text>
+            </Pressable>
           ))}
         </View>
 
-        {filteredStories.length === 0 && (
-          <View style={styles.emptyState}>
-            <Text style={[styles.emptyStateText, { color: theme.textMuted }]}>
-              No stories in this genre yet.
-            </Text>
-          </View>
+        {filtered.length === 0 && (
+          <Text style={[styles.empty, { color: theme.textMuted }]}>No stories in this genre yet.</Text>
         )}
-        
-        {/* Add bottom padding to ensure content doesn't get cut off */}
-        <View style={{ height: 20 }} />
       </ScrollView>
 
       <BottomBar activeTab={activeTab} onTabPress={onTabPress} />
@@ -220,173 +115,38 @@ export default function DiscoverScreen({
   );
 }
 
-const PremiumCard = ({ story, onPress, theme }: any) => {
-  // All hooks at top level
-  const scale = useRef(new Animated.Value(1)).current;
-  const imageSource = getImageSource(story);
-
-  const onPressIn = () => {
-    Animated.spring(scale, {
-      toValue: 0.96,
-      useNativeDriver: true,
-    }).start();
-  };
-
-  const onPressOut = () => {
-    Animated.spring(scale, {
-      toValue: 1,
-      useNativeDriver: true,
-    }).start();
-  };
-
+function Chip({ label, active, onPress, theme }: { label: string; active: boolean; onPress: () => void; theme: ThemeColors }) {
   return (
-    <Animated.View style={{ transform: [{ scale }], width: '48%' }}>
-      <TouchableOpacity
-        activeOpacity={0.9}
-        onPress={onPress}
-        onPressIn={onPressIn}
-        onPressOut={onPressOut}
-      >
-        <ImageBackground
-          source={imageSource}
-          style={styles.gridImage}
-          imageStyle={styles.gridImageStyle}
-        >
-          <View style={styles.gridScrim} />
-        </ImageBackground>
-
-        <Text style={[styles.gridTitle, { color: theme.textPrimary }]} numberOfLines={1}>
-          {story.title}
-        </Text>
-
-        <Text style={[styles.gridTagline, { color: theme.textMuted }]} numberOfLines={1}>
-          {story.tagline}
-        </Text>
-      </TouchableOpacity>
-    </Animated.View>
+    <Pressable
+      accessibilityRole="button"
+      accessibilityState={{ selected: active }}
+      onPress={onPress}
+      style={[
+        styles.chip,
+        active
+          ? { backgroundColor: theme.textPrimary, borderColor: theme.textPrimary }
+          : { backgroundColor: theme.surface, borderColor: theme.border },
+      ]}
+    >
+      <Text style={[styles.chipText, { color: active ? theme.background : theme.textSecondary }]} numberOfLines={1}>
+        {label}
+      </Text>
+    </Pressable>
   );
-};
+}
 
 const styles = StyleSheet.create({
-  safe: {
-    flex: 1,
-  },
-
-  centerContent: {
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
-
-  header: {
-    paddingHorizontal: 20,
-    paddingTop: 16,
-    paddingBottom: 8,
-  },
-
-  headerTitleRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 8,
-  },
-
-  headerTitle: {
-    fontSize: 24,
-    fontWeight: '700',
-  },
-
-  headerSubtitle: {
-    fontSize: 13,
-    marginTop: 2,
-  },
-
-  // GENRE TABS - fixed height wrapper
-  genreRowWrapper: {
-    height: 48,
-    justifyContent: 'center',
-  },
-
-  genreRowContent: {
-    paddingHorizontal: 20,
-    paddingVertical: 4,
-    gap: 8,
-  },
-
-  genreTab: {
-    height: 36,
-    minWidth: 80,
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
-    paddingHorizontal: 14,
-    borderRadius: 18,
-    borderWidth: 1,
-  },
-
-  genreTabActive: {
-    borderColor: 'transparent',
-  },
-
-  genreTabText: {
-    fontSize: 12,
-    fontWeight: '600',
-    marginLeft: 5,
-  },
-
-  genreTabTextActive: {
-    color: 'transparent',
-  },
-
-  // FIXED GRID SPACING
-  gridContainer: {
-    paddingHorizontal: 20,
-    paddingBottom: 20,
-  },
-
-  grid: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    justifyContent: 'space-between',
-    rowGap: 16,
-  },
-
-  gridImage: {
-    width: '100%',
-    aspectRatio: 2 / 3,
-    borderRadius: 16,
-    overflow: 'hidden',
-    shadowColor: '#000',
-    shadowOpacity: 0.2,
-    shadowRadius: 10,
-    shadowOffset: { width: 0, height: 6 },
-    elevation: 6,
-  },
-
-  gridImageStyle: {
-    borderRadius: 16,
-  },
-
-  gridScrim: {
-    ...StyleSheet.absoluteFill,
-    backgroundColor: 'rgba(21, 17, 28, 0.2)',
-  },
-
-  gridTitle: {
-    fontSize: 14,
-    fontWeight: '700',
-    marginTop: 8,
-  },
-
-  gridTagline: {
-    fontSize: 12,
-    marginTop: 2,
-  },
-
-  emptyState: {
-    alignItems: 'center',
-    paddingVertical: 60,
-  },
-
-  emptyStateText: {
-    fontSize: 14,
-  },
+  safe: { flex: 1 },
+  center: { justifyContent: 'center', alignItems: 'center' },
+  subtitle: { fontSize: 15, paddingHorizontal: PAD, marginBottom: 12 },
+  chips: { paddingHorizontal: PAD, gap: 8, paddingBottom: 12 },
+  chip: { height: 38, paddingHorizontal: 16, borderRadius: radius.pill, borderWidth: 1, alignItems: 'center', justifyContent: 'center' },
+  chipText: { fontSize: 14, fontWeight: '700' },
+  gridContainer: { paddingHorizontal: PAD, paddingTop: 4, paddingBottom: 28 },
+  grid: { flexDirection: 'row', flexWrap: 'wrap', columnGap: GAP, rowGap: 22 },
+  pressed: { opacity: 0.85, transform: [{ scale: 0.98 }] },
+  title: { fontSize: 16, lineHeight: 21, fontWeight: '800', marginTop: 10 },
+  tagline: { fontSize: 13, lineHeight: 18, marginTop: 2 },
+  meta: { fontSize: 12, marginTop: 4, fontWeight: '600' },
+  empty: { textAlign: 'center', paddingVertical: 60, fontSize: 15 },
 });

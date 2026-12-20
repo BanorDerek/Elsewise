@@ -3,14 +3,8 @@
 // Modal for downloading or purchasing stories
 
 import React from 'react';
-import {
-  View,
-  Text,
-  TouchableOpacity,
-  StyleSheet,
-  Modal,
-  ActivityIndicator,
-} from 'react-native';
+import { View, TouchableOpacity, StyleSheet, Modal, ActivityIndicator } from 'react-native';
+import { Text } from './ui/Text';
 import { X, Gem, Download, Crown, AlertTriangle, Check } from 'lucide-react-native';
 import { StoryMetadata } from '../engine/types';
 import { StoryAccessStatus } from '../utils/StoryAccessChecker';

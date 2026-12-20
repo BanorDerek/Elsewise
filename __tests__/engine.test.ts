@@ -208,4 +208,60 @@ describe('chapters and viewpoints', () => {
     expect(twoChapters.scenes.a2.chapterEnd).toBe(true);
     expect(twoChapters.scenes.a2.nextSceneId).toBe('b');
   });
+
+  it('replays a finished chapter, resets what came after, and locks later chapters', () => {
+    const e = new StoryEngine(twoChapters);
+    e.acknowledgePov();
+    expect(e.getChapterProgress().map((c) => c.status)).toEqual(['current', 'locked']);
+
+    e.choose('go');
+    expect(e.getStats().trust).toBe(1);
+    e.advance();
+    expect(e.getChapterProgress().map((c) => c.status)).toEqual(['done', 'next']);
+    e.continueToNextChapter();
+    expect(e.getChapterProgress().map((c) => c.status)).toEqual(['done', 'current']);
+    expect(e.canReplayChapter(2)).toBe(true);
+
+    // Replaying chapter 1 restores its starting stats and locks chapter 2 again.
+    e.replayChapter(1);
+    expect(e.getCurrentSceneId()).toBe('a');
+    expect(e.getStats().trust).toBe(0);
+    expect(e.needsPovIntro()).toBe(true);
+    expect(e.getChapterProgress().map((c) => c.status)).toEqual(['current', 'locked']);
+    expect(e.canReplayChapter(2)).toBe(false);
+    expect(() => e.replayChapter(2)).toThrow();
+
+    // Playing through again unlocks chapter 2.
+    e.acknowledgePov();
+    e.choose('go');
+    e.advance();
+    e.continueToNextChapter();
+    expect(e.canReplayChapter(2)).toBe(true);
+  });
+
+  it('replays the current chapter from its start, keeping earlier choices', () => {
+    const e = new StoryEngine(twoChapters);
+    e.choose('go');
+    e.advance();
+    e.continueToNextChapter();
+    e.advance();
+    expect(e.getCurrentSceneId()).toBe('b2');
+    e.replayChapter(2);
+    expect(e.getCurrentSceneId()).toBe('b');
+    expect(e.getStats().trust).toBe(1);
+    expect(e.getPov()?.id).toBe('sidekick');
+  });
+
+  it('marks every reached chapter done once the story is finished', () => {
+    const e = new StoryEngine(twoChapters);
+    e.choose('go');
+    e.advance();
+    e.continueToNextChapter();
+    e.advance();
+    e.advance();
+    expect(e.isCompleted()).toBe(true);
+    expect(e.getChapterProgress().map((c) => c.status)).toEqual(['done', 'done']);
+    e.replayChapter(2);
+    expect(e.isCompleted()).toBe(false);
+  });
 });

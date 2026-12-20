@@ -1,15 +1,7 @@
 // src/screens/SettingsScreen.tsx
 import React, { useState, useEffect } from 'react';
-import {
-  View,
-  Text,
-  StyleSheet,
-  SafeAreaView,
-  ScrollView,
-  TouchableOpacity,
-  Switch,
-  ActivityIndicator,
-} from 'react-native';
+import { View, StyleSheet, SafeAreaView, ScrollView, TouchableOpacity, Switch, ActivityIndicator } from 'react-native';
+import { Text } from '../components/ui/Text';
 import { X, Moon, Bell, Download, Shield, HelpCircle, Sun } from 'lucide-react-native';
 import { useTheme } from '../context/ThemeContext';
 
@@ -33,12 +25,12 @@ const SettingItem = ({
   return (
     <View style={[styles.settingItem, { borderTopColor: theme.border }]}>
       <View style={styles.settingLeft}>
-        <View style={[styles.settingIconWrap, { backgroundColor: theme.background }]}>
-          <Icon size={18} color={theme.textSecondary} strokeWidth={2} />
+        <View style={[styles.settingIconWrap, { backgroundColor: theme.accentSoft }]}>
+          <Icon size={18} color={theme.accent} strokeWidth={2.2} />
         </View>
-        <View>
+        <View style={{ flex: 1 }}>
           <Text style={[styles.settingTitle, { color: theme.textPrimary }]}>{title}</Text>
-          {subtitle && <Text style={[styles.settingSubtitle, { color: theme.textMuted }]}>{subtitle}</Text>}
+          {subtitle && <Text style={[styles.settingSubtitle, { color: theme.textSecondary }]}>{subtitle}</Text>}
         </View>
       </View>
       {rightElement}
@@ -116,8 +108,8 @@ export default function SettingsScreen({ onClose }: Props) {
     <SafeAreaView style={[styles.safe, { backgroundColor: theme.background }]}>
       <View style={styles.header}>
         <Text style={[styles.title, { color: theme.textPrimary }]}>Settings</Text>
-        <TouchableOpacity onPress={onClose} style={styles.closeButton}>
-          <X size={24} color={theme.textPrimary} />
+        <TouchableOpacity accessibilityLabel="Close settings" onPress={onClose} style={[styles.closeButton, { backgroundColor: theme.surfaceElevated }]}>
+          <X size={20} color={theme.textSecondary} strokeWidth={2.2} />
         </TouchableOpacity>
       </View>
 
@@ -134,7 +126,7 @@ export default function SettingsScreen({ onClose }: Props) {
                 value={isDarkMode}
                 onValueChange={setDarkMode}
                 trackColor={{ false: theme.border, true: theme.accent }}
-                thumbColor={theme.background}
+                thumbColor="#FFFFFF"
               />
             }
             theme={theme}
@@ -149,7 +141,7 @@ export default function SettingsScreen({ onClose }: Props) {
                 value={notifications}
                 onValueChange={handleNotificationsToggle}
                 trackColor={{ false: theme.border, true: theme.accent }}
-                thumbColor={theme.background}
+                thumbColor="#FFFFFF"
               />
             }
             theme={theme}
@@ -164,7 +156,7 @@ export default function SettingsScreen({ onClose }: Props) {
                 value={autoDownload}
                 onValueChange={handleAutoDownloadToggle}
                 trackColor={{ false: theme.border, true: theme.accent }}
-                thumbColor={theme.background}
+                thumbColor="#FFFFFF"
               />
             }
             theme={theme}
@@ -192,7 +184,7 @@ export default function SettingsScreen({ onClose }: Props) {
         </View>
 
         <View style={styles.versionContainer}>
-          <Text style={[styles.versionText, { color: theme.textMuted }]}>Story Loom v1.0.0</Text>
+          <Text style={[styles.versionText, { color: theme.textMuted }]}>StoryLoom v1.0.0</Text>
         </View>
       </ScrollView>
     </SafeAreaView>
@@ -211,11 +203,16 @@ const styles = StyleSheet.create({
     paddingVertical: 16,
   },
   title: {
-    fontSize: 22,
-    fontWeight: '700',
+    fontSize: 28,
+    fontWeight: '800',
+    letterSpacing: -0.4,
   },
   closeButton: {
-    padding: 4,
+    width: 40,
+    height: 40,
+    borderRadius: 20,
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   loadingContainer: {
     flex: 1,
@@ -227,16 +224,16 @@ const styles = StyleSheet.create({
     paddingBottom: 40,
   },
   section: {
-    marginBottom: 24,
-    borderRadius: 16,
+    marginBottom: 20,
+    borderRadius: 20,
     borderWidth: 1,
     overflow: 'hidden',
   },
   sectionTitle: {
     fontSize: 12,
-    fontWeight: '600',
+    fontWeight: '800',
     textTransform: 'uppercase',
-    letterSpacing: 0.5,
+    letterSpacing: 1.2,
     paddingHorizontal: 16,
     paddingTop: 14,
     paddingBottom: 8,
@@ -247,27 +244,30 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     paddingHorizontal: 16,
     paddingVertical: 12,
-    borderTopWidth: 1,
+    minHeight: 60,
+    gap: 12,
+    borderTopWidth: StyleSheet.hairlineWidth,
   },
   settingLeft: {
+    flex: 1,
     flexDirection: 'row',
     alignItems: 'center',
     gap: 12,
   },
   settingIconWrap: {
-    width: 32,
-    height: 32,
-    borderRadius: 8,
+    width: 36,
+    height: 36,
+    borderRadius: 10,
     justifyContent: 'center',
     alignItems: 'center',
   },
   settingTitle: {
-    fontSize: 14,
-    fontWeight: '500',
+    fontSize: 16,
+    fontWeight: '600',
   },
   settingSubtitle: {
-    fontSize: 11,
-    marginTop: 1,
+    fontSize: 13,
+    marginTop: 2,
   },
   menuItem: {
     flexDirection: 'row',
@@ -275,16 +275,19 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     paddingHorizontal: 16,
     paddingVertical: 14,
-    borderTopWidth: 1,
+    minHeight: 56,
+    borderTopWidth: StyleSheet.hairlineWidth,
   },
   menuLeft: {
+    flex: 1,
     flexDirection: 'row',
     alignItems: 'center',
     gap: 12,
   },
   menuText: {
-    fontSize: 14,
-    fontWeight: '400',
+    fontSize: 16,
+    fontWeight: '500',
+    flexShrink: 1,
   },
   menuArrow: {
     fontSize: 18,

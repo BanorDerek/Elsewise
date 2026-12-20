@@ -4,8 +4,10 @@
 // unlocks, art) comes from the story data and the asset registry.
 
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { View, Text, TouchableOpacity, StyleSheet, SafeAreaView, ImageBackground, Alert } from 'react-native';
-import { Gem, ArrowLeft, X } from 'lucide-react-native';
+import { View, Pressable, StyleSheet, SafeAreaView, ImageBackground, Alert } from 'react-native';
+import { Text } from '../components/ui/Text';
+import { Gem, ArrowLeft, X, ListOrdered } from 'lucide-react-native';
+import LinearGradient from 'react-native-linear-gradient';
 import { PremiumChoiceNotPaidError, StoryEngine, isGemChoice } from '../engine/StoryEngine';
 import { asyncSaveStorage } from '../engine/storage';
 import { Story, StatDef, StoryTransition as TransitionConfig } from '../engine/types';
@@ -16,6 +18,9 @@ import EndingSummaryScreen from '../components/EndingSummaryScreen';
 import StatPopup, { StatPopupData } from '../components/StatPopup';
 import StatIcon from '../components/StatIcon';
 import PovCard from '../components/PovCard';
+import ChapterSelectSheet from '../components/ChapterSelectSheet';
+import { onArt } from '../theme/colors';
+import { radius } from '../theme/tokens';
 import { FlashEffect, GlitchEffect, ShakeEffect, PulseEffect, FadeEffect } from '../components/ScreenEffects';
 import { VortexTransition, BloodTransition, DreamTransition, FadeTransition } from '../components/transitions';
 import StoryStorageService from '../services/StoryStorageService';
@@ -76,6 +81,7 @@ export default function StoryScreen({ storyId, onExit, onGemPurchase }: Props) {
   const [gemBalance, setGemBalance] = useState(0);
   const [busy, setBusy] = useState(false);
   const [statPopup, setStatPopup] = useState<StatPopupData | null>(null);
+  const [showChapters, setShowChapters] = useState(false);
   const [effect, setEffect] = useState<{ type: Effect; key: number }>({ type: 'none', key: 0 });
   const effectKey = useRef(0);
 
@@ -205,6 +211,28 @@ export default function StoryScreen({ storyId, onExit, onGemPurchase }: Props) {
     [engine, story, busy, storyId, onGemPurchase],
   );
 
+  const handleReplayChapter = useCallback(
+    async (n: number) => {
+      if (!engine) return;
+      engine.replayChapter(n);
+      setShowChapters(false);
+      setShowSummary(false);
+      setShowTransition(true);
+      await ContinuePlayingService.refresh();
+    },
+    [engine],
+  );
+
+  const chapterSheet = engine && story && (
+    <ChapterSelectSheet
+      visible={showChapters}
+      storyTitle={story.title}
+      chapters={engine.getChapterProgress()}
+      onReplay={handleReplayChapter}
+      onClose={() => setShowChapters(false)}
+    />
+  );
+
   const handleRestart = useCallback(async () => {
     if (!engine) return;
     engine.restart();
@@ -234,8 +262,11 @@ export default function StoryScreen({ storyId, onExit, onGemPurchase }: Props) {
           chapterNumber={story.chapters.length}
           background={background.source}
           onRestart={handleRestart}
+          onChapters={() => setShowChapters(true)}
           onExit={onExit}
-        />
+        >
+          {chapterSheet}
+        </EndingSummaryScreen>
       );
     }
   }
@@ -262,8 +293,11 @@ export default function StoryScreen({ storyId, onExit, onGemPurchase }: Props) {
         continueLabel={chapterSummary.next ? `Continue to Chapter ${chapterSummary.next.number}` : 'Continue'}
         onContinue={handleContinueChapter}
         onRestart={handleRestart}
+        onChapters={() => setShowChapters(true)}
         onExit={onExit}
-      />
+      >
+        {chapterSheet}
+      </EndingSummaryScreen>
     );
   }
 
@@ -279,7 +313,14 @@ export default function StoryScreen({ storyId, onExit, onGemPurchase }: Props) {
   const povFace = pov ? getFace(story.id, pov.artId ?? pov.id, 'normal') : null;
   const showPovCard = !showTransition && engine.needsPovIntro() && !!pov;
   const chapter = engine.getChapter();
-  const speakerLabel = speaker ? (speaker.id === pov?.id ? `${speaker.name} (you)` : speaker.name) : undefined;
+  const isYou = !!speaker && speaker.id === pov?.id;
+  const endHint = engine.isOnLastBeat()
+    ? scene.chapterEnd
+      ? `Tap to finish Chapter ${chapter.number}`
+      : scene.isEnding
+        ? 'Tap to see how your story ended'
+        : undefined
+    : undefined;
 
   return (
     <ImageBackground source={background.source} style={[styles.background, { backgroundColor: theme.background }]} resizeMode="cover">
@@ -304,61 +345,86 @@ export default function StoryScreen({ storyId, onExit, onGemPurchase }: Props) {
       {effect.type === 'fade' && <FadeEffect key={effect.key} active />}
 
       <SafeAreaView style={styles.overlay}>
-        <View style={[styles.headerContainer, { backgroundColor: theme.surface + 'E6' }]}>
-          <View style={styles.headerTopRow}>
-            <View style={styles.headerLeft}>
-              <TouchableOpacity accessibilityLabel="Close story" onPress={onExit} style={[styles.headerButton, { borderColor: theme.border }]}>
-                <X size={18} color={theme.textPrimary} strokeWidth={2} />
-              </TouchableOpacity>
+        <LinearGradient colors={['rgba(11,15,20,0.85)', 'rgba(11,15,20,0)']} style={styles.topShade} pointerEvents="none" />
+        <View style={styles.header}>
+          <View style={styles.headerRow}>
+            <View style={styles.headerSide}>
+              <IconButton label="Close story" onPress={onExit}>
+                <X size={20} color={onArt.title} strokeWidth={2.4} />
+              </IconButton>
               {canGoBack && (
-                <TouchableOpacity
-                  accessibilityLabel="Previous line"
-                  onPress={() => engine.goBack()}
-                  style={[styles.headerButton, styles.backButton, { borderColor: theme.border }]}
-                >
-                  <ArrowLeft size={18} color={theme.accent} strokeWidth={2} />
-                </TouchableOpacity>
+                <IconButton label="Previous line" onPress={() => engine.goBack()}>
+                  <ArrowLeft size={20} color={onArt.title} strokeWidth={2.4} />
+                </IconButton>
               )}
             </View>
-            <View style={styles.headerCenter}>
-              <Text style={[styles.storyTitle, { color: theme.textPrimary }]} numberOfLines={1}>
+
+            <Pressable
+              accessibilityRole="button"
+              accessibilityLabel={`Chapter ${chapter.number}, ${chapter.title}. Open chapters`}
+              onPress={() => setShowChapters(true)}
+              style={styles.headerCenter}
+            >
+              <Text style={styles.storyTitle} numberOfLines={1}>
                 {story.title}
               </Text>
-              <Text style={[styles.povChip, { color: theme.textMuted }]} numberOfLines={1}>
-                Ch. {chapter.number}
-                {pov ? ` · Playing as ${pov.name}` : ''}
-              </Text>
-            </View>
-            <TouchableOpacity accessibilityLabel={`${gemBalance} gems. Get more`} onPress={onGemPurchase} style={styles.headerRight}>
-              <View style={[styles.gemDisplay, { backgroundColor: theme.premiumSoft, borderColor: theme.border }]}>
-                <Gem size={14} color={theme.premium} strokeWidth={2.2} />
-                <Text style={[styles.gemBalance, { color: theme.premium }]}>{gemBalance}</Text>
+              <View style={styles.chapterChip}>
+                <ListOrdered size={13} color={onArt.body} strokeWidth={2.4} />
+                <Text style={styles.chapterChipText} numberOfLines={1}>
+                  Chapter {chapter.number} of {story.chapters.length}
+                </Text>
               </View>
-            </TouchableOpacity>
+            </Pressable>
+
+            <View style={[styles.headerSide, styles.headerRight]}>
+              <Pressable
+                accessibilityRole="button"
+                accessibilityLabel={`${gemBalance} gems. Get more`}
+                onPress={onGemPurchase}
+                style={({ pressed }) => [styles.gemPill, { opacity: pressed ? 0.8 : 1 }]}
+              >
+                <Gem size={15} color={theme.premium} strokeWidth={2.4} />
+                <Text style={styles.gemText}>{gemBalance}</Text>
+              </Pressable>
+            </View>
           </View>
 
-          {hudStats.length > 0 && (
-            <View style={styles.statsRow}>
-              {hudStats.map((def, i) => (
-                <View key={def.id} accessibilityLabel={`${def.label} ${stats[def.id] ?? 0}`} style={[styles.statChip, i > 0 && styles.statDivider]}>
-                  <StatIcon name={def.icon} size={15} color={def.color} />
-                  <Text style={[styles.statChipValue, { color: def.color }]}>{stats[def.id] ?? 0}</Text>
-                </View>
-              ))}
-            </View>
-          )}
+          <View style={styles.subRow}>
+            {pov && (
+              <View style={styles.povPill}>
+                <View style={[styles.povDot, { backgroundColor: theme.accent }]} />
+                <Text style={styles.povText} numberOfLines={1}>
+                  Playing as <Text style={styles.povName}>{pov.name}</Text>
+                </Text>
+              </View>
+            )}
+            {hudStats.length > 0 && (
+              <View style={styles.statsRow}>
+                {hudStats.map((def) => (
+                  <View key={def.id} accessibilityLabel={`${def.label} ${stats[def.id] ?? 0}`} style={styles.statChip}>
+                    <StatIcon name={def.icon} size={14} color={def.color} />
+                    <Text style={styles.statValue}>{stats[def.id] ?? 0}</Text>
+                  </View>
+                ))}
+              </View>
+            )}
+          </View>
         </View>
 
         <View style={styles.flexFill} />
 
+        <LinearGradient colors={['rgba(11,15,20,0)', 'rgba(11,15,20,0.6)']} style={styles.bottomShade} pointerEvents="none" />
         <View>
           <DialogueBox
             key={beatKey}
             beat={beat}
             text={engine.getCurrentText()}
-            speakerName={speakerLabel}
+            speakerName={speaker?.name}
+            isYou={isYou}
             faceImage={face?.source}
             missingArtPath={missingArt}
+            hideHint={showChoices}
+            hint={endHint}
             onNext={showChoices ? () => {} : handleNext}
           />
           {showChoices && (
@@ -372,158 +438,54 @@ export default function StoryScreen({ storyId, onExit, onGemPurchase }: Props) {
               disabled={busy}
             />
           )}
-          {scene.chapterEnd && engine.isOnLastBeat() && (
-            <Text style={[styles.endHint, { color: theme.accent }]}>Tap to finish Chapter {chapter.number}</Text>
-          )}
-          {scene.isEnding && engine.isOnLastBeat() && (
-            <Text style={[styles.endHint, { color: theme.accent }]}>Tap to see how your story ended</Text>
-          )}
         </View>
       </SafeAreaView>
+      {chapterSheet}
     </ImageBackground>
   );
 }
 
+function IconButton({ label, onPress, children }: { label: string; onPress: () => void; children: React.ReactNode }) {
+  return (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel={label}
+      onPress={onPress}
+      hitSlop={6}
+      style={({ pressed }) => [styles.iconButton, { opacity: pressed ? 0.75 : 1 }]}
+    >
+      {children}
+    </Pressable>
+  );
+}
+
+const glass = { backgroundColor: 'rgba(11, 15, 20, 0.62)', borderColor: 'rgba(255, 255, 255, 0.14)', borderWidth: 1 };
+
 const styles = StyleSheet.create({
-  povChip: { fontSize: 11, marginTop: 2, letterSpacing: 0.3 },
-  endHint: { textAlign: 'center', fontSize: 12, marginBottom: 12, letterSpacing: 0.5 },
   safe: { flex: 1 },
   loading: { textAlign: 'center', marginTop: 40, fontSize: 16 },
   background: { flex: 1 },
   overlay: { flex: 1 },
   flexFill: { flex: 1 },
-  headerContainer: {
-    paddingHorizontal: 16,
-    paddingTop: 8,
-    paddingBottom: 6,
-    borderBottomWidth: 1,
-    borderBottomColor: 'rgba(255,255,255,0.06)',
-    // Background is now more opaque with 'E6' (90% opacity)
-  },
-  headerTopRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-  },
-  headerLeft: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 8,
-    minWidth: 60,
-  },
-  headerCenter: {
-    flex: 1,
-    alignItems: 'center',
-    paddingHorizontal: 8,
-  },
-  headerRight: {
-    minWidth: 60,
-    alignItems: 'flex-end',
-  },
-  headerButton: {
-    width: 32,
-    height: 32,
-    borderRadius: 16,
-    backgroundColor: 'rgba(255,255,255,0.08)',
-    borderWidth: 1,
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
-  backButton: {
-    borderColor: 'rgba(201, 166, 107, 0.4)',
-  },
-  storyTitle: {
-    fontSize: 14,
-    fontWeight: '600',
-    letterSpacing: 0.5,
-    opacity: 0.95,
-  },
-  gemDisplay: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    paddingHorizontal: 8,
-    paddingVertical: 3,
-    borderRadius: 10,
-    borderWidth: 0.5,
-    gap: 3,
-  },
-  gemBalance: {
-    fontSize: 13,
-    fontWeight: '600',
-  },
-  statsRow: {
-    flexDirection: 'row',
-    justifyContent: 'space-around',
-    paddingHorizontal: 2,
-    paddingTop: 6,
-    paddingBottom: 2,
-    marginTop: 2,
-  },
-  statChip: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 4,
-    paddingHorizontal: 6,
-    paddingVertical: 2,
-  },
-  statDivider: {
-    borderLeftWidth: 0.5,
-    borderLeftColor: 'rgba(255,255,255,0.06)',
-    paddingLeft: 10,
-  },
-  statChipValue: {
-    fontSize: 12,
-    fontWeight: '600',
-    minWidth: 16,
-    textAlign: 'center',
-    textShadowColor: 'rgba(0,0,0,0.5)',
-    textShadowOffset: { width: 0, height: 0.5 },
-    textShadowRadius: 2,
-  },
-  exitText: {
-    fontSize: 14,
-    fontWeight: '400',
-  },
-  endingBox: {
-    margin: 16,
-    borderRadius: 20,
-    padding: 24,
-    alignItems: 'center',
-    borderWidth: 1,
-  },
-  endingLabel: {
-    fontSize: 18,
-    fontWeight: '700',
-    letterSpacing: 3,
-    marginBottom: 12,
-  },
-  endingText: {
-    fontSize: 15,
-    lineHeight: 24,
-    textAlign: 'center',
-    marginBottom: 20,
-  },
-  restartButton: {
-    borderRadius: 12,
-    paddingVertical: 14,
-    paddingHorizontal: 32,
-    shadowOffset: { width: 0, height: 0 },
-    shadowOpacity: 0.3,
-    shadowRadius: 12,
-    elevation: 6,
-  },
-  restartText: {
-    fontWeight: '700',
-    fontSize: 15,
-    letterSpacing: 0.5,
-  },
-  effectOverlay: {
-    position: 'absolute',
-    top: 0,
-    left: 0,
-    right: 0,
-    bottom: 0,
-    zIndex: 10,
-    pointerEvents: 'none',
-  },
+  topShade: { position: 'absolute', top: 0, left: 0, right: 0, height: 170 },
+  bottomShade: { position: 'absolute', left: 0, right: 0, bottom: 0, height: 320 },
+  header: { paddingHorizontal: 14, paddingTop: 6, gap: 10 },
+  headerRow: { flexDirection: 'row', alignItems: 'center', gap: 8 },
+  headerSide: { flexDirection: 'row', alignItems: 'center', gap: 8, minWidth: 92 },
+  headerRight: { justifyContent: 'flex-end' },
+  iconButton: { width: 40, height: 40, borderRadius: 20, alignItems: 'center', justifyContent: 'center', ...glass },
+  headerCenter: { flex: 1, alignItems: 'center', gap: 4 },
+  storyTitle: { color: onArt.title, fontSize: 15, fontWeight: '800', letterSpacing: 0.1 },
+  chapterChip: { flexDirection: 'row', alignItems: 'center', gap: 5, paddingHorizontal: 10, paddingVertical: 4, borderRadius: radius.pill, ...glass },
+  chapterChipText: { color: onArt.body, fontSize: 12, fontWeight: '700' },
+  gemPill: { flexDirection: 'row', alignItems: 'center', gap: 5, height: 36, paddingHorizontal: 12, borderRadius: radius.pill, ...glass },
+  gemText: { color: onArt.title, fontSize: 14, fontWeight: '800', fontVariant: ['tabular-nums'] },
+  subRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 8 },
+  povPill: { flexDirection: 'row', alignItems: 'center', gap: 7, paddingHorizontal: 12, height: 32, borderRadius: radius.pill, flexShrink: 1, ...glass },
+  povDot: { width: 8, height: 8, borderRadius: 4 },
+  povText: { color: onArt.body, fontSize: 13, fontWeight: '600', flexShrink: 1 },
+  povName: { color: onArt.title, fontWeight: '800' },
+  statsRow: { flexDirection: 'row', alignItems: 'center', gap: 4, paddingHorizontal: 6, height: 32, borderRadius: radius.pill, ...glass },
+  statChip: { flexDirection: 'row', alignItems: 'center', gap: 4, paddingHorizontal: 5 },
+  statValue: { color: onArt.title, fontSize: 13, fontWeight: '800', minWidth: 10, fontVariant: ['tabular-nums'] },
 });

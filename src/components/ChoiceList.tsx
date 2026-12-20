@@ -1,14 +1,17 @@
 // src/components/ChoiceList.tsx
 //
+// The choices for the current scene. Free choices are plain cards; premium
+// choices show their gem price on the right, never on top of the text. A
+// choice you can't take yet says why underneath it.
 // Each choice is its own component so its press animation has its own hook.
-// (The old version called useRef inside .map(), which crashes React as soon as
-// two scenes in a row have a different number of choices.)
 
 import React, { useRef } from 'react';
-import { View, Text, TouchableOpacity, StyleSheet, Animated } from 'react-native';
-import { Gem } from 'lucide-react-native';
+import { Animated, Pressable, StyleSheet, View } from 'react-native';
+import { Gem, Lock } from 'lucide-react-native';
+import { Text } from './ui/Text';
 import { Choice, StatDef } from '../engine/types';
 import { useTheme } from '../context/ThemeContext';
+import { radius } from '../theme/tokens';
 
 interface ChoiceListProps {
   choices: Choice[];
@@ -43,7 +46,7 @@ function ChoiceItem({
   onGemPurchasePress?: () => void;
   disabled?: boolean;
 }) {
-  const { theme } = useTheme();
+  const { theme, isDarkMode } = useTheme();
   const scale = useRef(new Animated.Value(1)).current;
 
   const isPremium = choice.premium === true && (choice.gemCost ?? 0) > 0;
@@ -51,86 +54,49 @@ function ChoiceItem({
   const affordable = !isPremium || gemBalance >= gemCost;
   const req = requirementStatus(choice, stats);
   const canTake = affordable && req.met && !disabled;
+  const locked = !req.met;
 
-  const animate = (toValue: number) =>
-    Animated.spring(scale, { toValue, useNativeDriver: true, speed: 50 }).start();
+  const animate = (toValue: number) => Animated.spring(scale, { toValue, useNativeDriver: true, speed: 50 }).start();
 
-  const reason = !req.met
-    ? `${statLabel ?? choice.statRequirement?.stat}: ${req.current}/${req.required}`
-    : !affordable
-      ? `Need ${gemCost - gemBalance} more gems`
-      : null;
+  const cardBg = isDarkMode ? 'rgba(20, 26, 33, 0.94)' : 'rgba(255, 255, 255, 0.97)';
+  const borderColor = isPremium ? theme.premium : theme.borderStrong;
 
   return (
-    <Animated.View style={[styles.choiceWrapper, { transform: [{ scale }], opacity: canTake ? 1 : 0.9 }]}>
-      <TouchableOpacity
+    <Animated.View style={{ transform: [{ scale }] }}>
+      <Pressable
         accessibilityRole="button"
         accessibilityState={{ disabled: !canTake }}
-        accessibilityHint={isPremium ? `Premium choice, costs ${gemCost} gems` : undefined}
-        style={[
-          styles.choiceButton,
-          { backgroundColor: theme.surface + 'E6', borderColor: theme.border, shadowColor: theme.accent },
-          isPremium && [styles.premiumButton, { borderColor: theme.accent, backgroundColor: theme.accent + '20' }],
-          !req.met && { borderColor: '#4A90D970', backgroundColor: '#4A90D920' },
-          !canTake && { borderColor: theme.borderStrong },
-        ]}
+        accessibilityLabel={`${choice.text}${isPremium ? `. Costs ${gemCost} gems` : ''}`}
+        style={[styles.card, { backgroundColor: cardBg, borderColor }, isPremium && { backgroundColor: isDarkMode ? 'rgba(18, 38, 52, 0.95)' : '#EEF7FD' }, !canTake && styles.dim]}
         onPress={() => canTake && onChoose(choice.id)}
-        onPressIn={() => canTake && animate(0.96)}
+        onPressIn={() => canTake && animate(0.97)}
         onPressOut={() => animate(1)}
-        activeOpacity={0.7}
         disabled={!canTake}
       >
-        {isPremium && (
-          <View style={[styles.premiumBadge, { backgroundColor: theme.accent + '40' }]}>
-            <Text style={[styles.premiumBadgeText, { color: theme.accent }]}>✦ PREMIUM</Text>
-          </View>
-        )}
-        <View style={styles.choiceContent}>
-          <View style={styles.choiceTextContainer}>
-            <Text
-              style={[
-                styles.choiceText,
-                { color: theme.textPrimary },
-                isPremium && [styles.premiumText, { color: theme.accent }],
-                !canTake && { color: theme.textSecondary },
-              ]}
-            >
-              {choice.text}
-            </Text>
-            {choice.statRequirement && (
-              <View style={[styles.requirementBadge, { backgroundColor: (req.met ? theme.free : theme.live) + '30' }]}>
-                <Text style={[styles.requirementText, { color: req.met ? theme.free : theme.live }]}>
-                  {statLabel ?? choice.statRequirement.stat} {req.current}/{req.required}
-                </Text>
-              </View>
-            )}
-          </View>
+        <View style={styles.row}>
+          {locked && <Lock size={16} color={theme.textMuted} strokeWidth={2.2} />}
+          <Text style={[styles.text, { color: canTake ? theme.textPrimary : theme.textSecondary }]}>{choice.text}</Text>
           {isPremium && (
-            <View
-              style={[
-                styles.gemBadge,
-                {
-                  backgroundColor: (affordable ? theme.accent : theme.live) + '30',
-                  borderColor: (affordable ? theme.accent : theme.live) + '60',
-                },
-              ]}
-            >
-              <Gem size={14} color={affordable ? theme.accent : theme.live} strokeWidth={2.2} />
-              <Text style={[styles.gemCostText, { color: affordable ? theme.accent : theme.live }]}>{gemCost}</Text>
+            <View style={[styles.price, { backgroundColor: theme.premium }]}>
+              <Gem size={13} color={theme.background} strokeWidth={2.6} />
+              <Text style={[styles.priceText, { color: theme.background }]}>{gemCost}</Text>
             </View>
           )}
         </View>
-        {!canTake && reason && (
-          <Text style={[styles.disabledReasonText, { color: theme.textSecondary }]}>{reason}</Text>
+
+        {choice.statRequirement && (
+          <Text style={[styles.note, { color: req.met ? theme.success : theme.textMuted }]}>
+            {req.met ? '✓ ' : ''}
+            {statLabel ?? choice.statRequirement.stat} {req.current}/{req.required}
+            {req.met ? '' : ' needed'}
+          </Text>
         )}
-      </TouchableOpacity>
+      </Pressable>
 
       {isPremium && !affordable && onGemPurchasePress && (
-        <TouchableOpacity style={styles.getMore} onPress={onGemPurchasePress} activeOpacity={0.7}>
-          <Text style={[styles.getMoreText, { color: theme.live }]}>
-            Need {gemCost - gemBalance} more gems • Tap to get more
-          </Text>
-        </TouchableOpacity>
+        <Pressable accessibilityRole="button" onPress={onGemPurchasePress} style={styles.getMore}>
+          <Text style={[styles.getMoreText, { color: theme.premium }]}>You need {gemCost - gemBalance} more gems · Get gems</Text>
+        </Pressable>
       )}
     </Animated.View>
   );
@@ -165,42 +131,21 @@ export default function ChoiceList({
 }
 
 const styles = StyleSheet.create({
-  container: { paddingHorizontal: 16, paddingBottom: 20, gap: 10 },
-  choiceWrapper: { width: '100%' },
-  choiceButton: {
+  container: { paddingHorizontal: 14, paddingBottom: 16, gap: 10 },
+  card: {
     borderWidth: 1.5,
-    borderRadius: 14,
-    paddingVertical: 16,
-    paddingHorizontal: 20,
+    borderRadius: radius.lg,
+    paddingVertical: 14,
+    paddingHorizontal: 18,
     minHeight: 54,
     justifyContent: 'center',
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.15,
-    shadowRadius: 8,
-    elevation: 3,
-    overflow: 'hidden',
   },
-  premiumButton: { borderWidth: 2, shadowOpacity: 0.2, shadowRadius: 12, elevation: 5 },
-  choiceContent: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
-  choiceTextContainer: { flex: 1, flexDirection: 'row', alignItems: 'center', flexWrap: 'wrap', gap: 8 },
-  choiceText: { fontSize: 15, fontWeight: '500', letterSpacing: 0.3, flexShrink: 1 },
-  premiumText: { fontWeight: '600', letterSpacing: 0.5, paddingRight: 56 },
-  requirementBadge: { paddingHorizontal: 8, paddingVertical: 3, borderRadius: 8 },
-  requirementText: { fontSize: 10, fontWeight: '600' },
-  gemBadge: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    paddingHorizontal: 10,
-    paddingVertical: 4,
-    borderRadius: 12,
-    marginLeft: 10,
-    gap: 4,
-    borderWidth: 0.5,
-  },
-  gemCostText: { fontSize: 12, fontWeight: '600' },
-  disabledReasonText: { fontSize: 10, marginTop: 4, textAlign: 'right' },
-  getMore: { marginTop: 4, paddingVertical: 4, paddingHorizontal: 8, alignSelf: 'flex-end' },
-  getMoreText: { fontSize: 12, fontWeight: '500', textDecorationLine: 'underline' },
-  premiumBadge: { position: 'absolute', top: 8, right: 8, paddingHorizontal: 8, paddingVertical: 2, borderRadius: 4, zIndex: 2 },
-  premiumBadgeText: { fontSize: 8, fontWeight: '700', letterSpacing: 0.5 },
+  dim: { opacity: 0.7 },
+  row: { flexDirection: 'row', alignItems: 'center', gap: 10 },
+  text: { flex: 1, fontSize: 16, lineHeight: 22, fontWeight: '600' },
+  price: { flexDirection: 'row', alignItems: 'center', gap: 4, paddingHorizontal: 10, paddingVertical: 6, borderRadius: radius.pill },
+  priceText: { fontSize: 14, fontWeight: '800', fontVariant: ['tabular-nums'] },
+  note: { fontSize: 12, fontWeight: '600', marginTop: 6 },
+  getMore: { paddingVertical: 6, paddingHorizontal: 6, alignSelf: 'flex-end' },
+  getMoreText: { fontSize: 13, fontWeight: '700' },
 });
