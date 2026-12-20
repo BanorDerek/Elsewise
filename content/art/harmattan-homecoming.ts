@@ -35,6 +35,22 @@ export const art: ArtManifest = {
       'A Nigerian wake-keeping at night in a village compound: canopies with string lights, a highlife band, plastic chairs, people eating and dancing, palm wine in calabashes',
     burial_ground:
       'A family burial behind a village house at midday: a casket being lowered, mourners in black and white, an umbrella shading the family, harmattan haze making the sun white',
+    atlanta_icu:
+      'A busy American hospital intensive care unit at 4 a.m.: monitors glowing, a nurse in navy scrubs doing CPR at a bed, cold blue light, a clock on the wall',
+    enugu_courthouse:
+      'Inside the Federal High Court in Enugu, Nigeria: wooden benches packed with villagers in their best clothes, lawyers in black gowns and white wigs, a judge\'s raised bench, ceiling fans, light through tall windows',
+    hospital_enugu:
+      'A corridor in a government teaching hospital in Enugu: green painted walls, a laboratory window, plastic chairs, a hand-written sign for the DNA testing unit, harmattan haze outside',
+    new_yam_festival:
+      'The New Yam festival in an Igbo village square: masquerades in raffia and mirrors dancing, drummers, crowds in colourful wrappers, pyramids of yams on palm fronds, a traditional ruler in a beaded crown under a red canopy, dusty harmattan sunlight',
+    nike_lake_dinner:
+      'A private dining room overlooking Nike Lake in Enugu at night: white tablecloth, candles, a gold pen resting on a contract, the black still lake through the window',
+    nsukka_room:
+      'A small two-room flat behind the university in Nsukka: a single bed, a desk piled with geology books and rock samples, a crucifix, an old radio, harmattan dust on the window',
+    ugwu_oma_hill:
+      'A gentle hill in Enugu state at golden hour: cassava and yam farms climbing its slopes, a footpath to the top, a few small farmers working, the brown harmattan haze over the valley below',
+    ugwu_oma_night_fire:
+      'A yam barn and farmland burning on a hillside in an Igbo village at 2 a.m.: orange flames against the night sky, villagers running with buckets, the silhouette of a truck driving away with its lights off',
   },
   characters: {
     nneka: {

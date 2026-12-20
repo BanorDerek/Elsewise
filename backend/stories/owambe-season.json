@@ -1,7 +1,7 @@
 {
   "id": "owambe-season",
   "title": "Owambe Season",
-  "tagline": "Chapter 1: The Wedding of the Year",
+  "tagline": "Three weeks. One wedding. Two men. Zero chill.",
   "synopsis": "Ada's event business is three weeks from closing when Ikoyi's richest family hires her to rescue the wedding of the year. Then the best man walks in: Kelechi, the ex who left for London with a text message. And the caterer, Damola, is about to make her life very difficult, and very interesting.",
   "genre": [
     "Romance",
@@ -9,13 +9,46 @@
     "Drama"
   ],
   "coverImage": "cover",
-  "chapter": {
-    "number": 1,
-    "title": "The Wedding of the Year"
-  },
-  "estimatedPlayTime": 25,
+  "estimatedPlayTime": 30,
   "matureContent": false,
-  "startSceneId": "ow_title",
+  "protagonist": "ada",
+  "chapters": [
+    {
+      "number": 1,
+      "title": "The Introduction",
+      "startSceneId": "ow_title",
+      "teaser": "Nineteen days to go, someone in the family wants it ruined, and the lace is the wrong colour."
+    },
+    {
+      "number": 2,
+      "title": "Aso-Ebi Wars",
+      "startSceneId": "ow2_title",
+      "teaser": "Forty girls, one yacht, two men, and nowhere to run."
+    },
+    {
+      "number": 3,
+      "title": "The Yacht",
+      "startSceneId": "ow3_title",
+      "teaser": "Lagos Gist knows your business. Chioma goes undercover."
+    },
+    {
+      "number": 4,
+      "title": "Lagos Gist",
+      "startSceneId": "ow4_title",
+      "teaser": "Your office is padlocked, the clock is ticking, and the thief is closer than you think."
+    },
+    {
+      "number": 5,
+      "title": "Six Days",
+      "startSceneId": "ow5_title",
+      "teaser": "A storm is coming to the wedding of the year."
+    },
+    {
+      "number": 6,
+      "title": "The Wedding of the Year",
+      "startSceneId": "ow6_title"
+    }
+  ],
   "transition": {
     "type": "dream",
     "duration": 2400,
@@ -24,8 +57,7 @@
       "secondary": "#F9A825",
       "accent": "#FFD54F"
     },
-    "title": "Owambe Season",
-    "subtitle": "Chapter 1: The Wedding of the Year"
+    "title": "Owambe Season"
   },
   "stats": [
     {
@@ -117,18 +149,99 @@
       "color": "#888",
       "icon": "mask",
       "hidden": true
+    },
+    {
+      "id": "route",
+      "label": "Who Ada walked to after the introduction",
+      "color": "#888",
+      "icon": "mask",
+      "hidden": true,
+      "description": "1 Kelechi, 2 Damola, 3 her car"
+    },
+    {
+      "id": "bisolaSuspect",
+      "label": "Suspects Aunt Bisola",
+      "color": "#888",
+      "icon": "mask",
+      "hidden": true
+    },
+    {
+      "id": "graceWary",
+      "label": "Wary of Grace",
+      "color": "#888",
+      "icon": "mask",
+      "hidden": true
+    },
+    {
+      "id": "tolaniWish",
+      "label": "Promised Tolani one thing of her own",
+      "color": "#888",
+      "icon": "mask",
+      "hidden": true
+    },
+    {
+      "id": "danceWith",
+      "label": "Danced with on the yacht",
+      "color": "#888",
+      "icon": "mask",
+      "hidden": true,
+      "description": "1 Kelechi, 2 Damola, 3 Tolani"
+    },
+    {
+      "id": "evidence",
+      "label": "Evidence against Grace",
+      "color": "#888",
+      "icon": "mask",
+      "hidden": true,
+      "description": "1 photos of her phone, 2 the phone itself"
+    },
+    {
+      "id": "graceMethod",
+      "label": "How Ada exposed Grace",
+      "color": "#888",
+      "icon": "mask",
+      "hidden": true,
+      "description": "1 confronted her, 2 told Mummy, 3 set a trap"
+    },
+    {
+      "id": "openedBy",
+      "label": "Who got the office back",
+      "color": "#888",
+      "icon": "mask",
+      "hidden": true,
+      "description": "1 Kelechi, 2 Damola, 3 Chioma"
+    },
+    {
+      "id": "business",
+      "label": "The future of Ada & Co.",
+      "color": "#888",
+      "icon": "mask",
+      "hidden": true,
+      "description": "1 Mummy invests, 2 stays independent, 3 Chioma made partner"
+    },
+    {
+      "id": "plan",
+      "label": "Storm plan",
+      "color": "#888",
+      "icon": "mask",
+      "hidden": true,
+      "description": "1 indoors, 2 tents, 3 a wedding in the rain"
     }
   ],
   "characters": {
     "ada": {
       "id": "ada",
       "name": "Ada",
-      "role": "Ada Nwosu, 29. Owner of Ada & Co. Events in Yaba. Brilliant, broke, stubborn."
+      "playable": true,
+      "role": "Ada Nwosu, 29. Owner of Ada & Co. Events in Yaba. Brilliant, broke, stubborn.",
+      "intro": "You are Ada Nwosu, 29, owner of Ada & Co. Events: one room above a phone shop in Yaba. You have planned forty-three weddings. You have never planned one you could afford to attend."
     },
     "chioma": {
       "id": "chioma",
       "name": "Chioma",
-      "role": "Ada's assistant and best friend. Loud, loyal, speaks fluent Pidgin and gossip."
+      "playable": true,
+      "role": "Ada's assistant and best friend. Loud, loyal, speaks fluent Pidgin and gossip.",
+      "intro": "You are Chioma, Ada's assistant, best friend and bodyguard. Five foot one. Fluent in Pidgin, gossip and getting into places you are not invited."
     },
     "kelechi": {
       "id": "kelechi",
@@ -149,68 +262,57 @@
       "id": "tolani",
       "name": "Tolani",
       "role": "The bride, 27. Bubbly, dramatic, secretly kinder than her mother."
+    },
+    "bisola": {
+      "id": "bisola",
+      "name": "Aunty Bisola",
+      "role": "Tolani's aunt. Gold kaftans, sunglasses indoors, opinions about everyone."
+    },
+    "grace": {
+      "id": "grace",
+      "name": "Grace",
+      "role": "Grace Oyebanji, 54. Mrs. Adebayo-Coker's personal assistant for twenty-two years. Handles all the invoices."
     }
   },
   "endings": {
     "second-chance": {
       "id": "second-chance",
       "title": "Second Chance",
-      "description": "You walked toward Kelechi. Four years of silence, and somehow the first thing you both did was laugh.",
-      "variants": [
-        {
-          "condition": {
-            "stat": "kelechiTruth",
-            "equals": 1
-          },
-          "text": "You walked toward Kelechi, and the ring he never gave you sat between you like a question neither of you is ready to answer. Not yet."
-        }
-      ]
+      "description": "Kelechi stayed in Lagos. Four years late, right on time. The ring is still in his pocket, and for once neither of you is in a hurry."
     },
     "new-flame": {
       "id": "new-flame",
       "title": "New Flame",
-      "description": "You walked toward Damola, who pretended he was only there to collect his chafing dishes. He was not.",
-      "variants": [
-        {
-          "condition": {
-            "stat": "danced",
-            "equals": 1
-          },
-          "text": "You walked toward Damola. He hummed the Fela song from the suya shop under his breath, badly, and did not stop when you laughed."
-        }
-      ]
+      "description": "Smoke & Pepper reopened in Lekki with a queue round the block, and the planner sat at table one. Every Sunday, he cooks. Every Sunday, you argue about the pepper."
     },
     "boss-moves": {
       "id": "boss-moves",
       "title": "Boss Moves",
-      "description": "You walked to your car alone. The wedding of the year is yours to save, and you are not done.",
+      "description": "The wedding of the year was yours. By January, Ada & Co. had a real office, a waiting list, and a partner called Chioma who refuses to stop shouting.",
       "variants": [
         {
           "condition": {
-            "stat": "allyMummy",
+            "stat": "business",
             "equals": 1
           },
-          "text": "You walked to your car alone, with Mrs. Adebayo-Coker's private number saved in your phone. Whoever wants this wedding to fail is now up against both of you."
+          "text": "The wedding of the year was yours. By January, Ada & Co. had an office in Ikoyi, nine staff, and Mrs. Adebayo-Coker on the board, terrifying everyone, including you."
+        },
+        {
+          "condition": {
+            "stat": "business",
+            "equals": 2
+          },
+          "text": "The wedding of the year was yours, and so is your company: still one room in Yaba, still yours, now with a waiting list until 2028."
         }
       ]
     }
   },
   "unlocks": [
     {
-      "id": "the_planner",
-      "name": "Ada & Co. Events",
-      "icon": "💼",
-      "description": "Hired for the wedding of the year. Your business lives another month.",
-      "condition": {
-        "stat": "reputation",
-        "min": 0
-      }
-    },
-    {
       "id": "mummy_ally",
       "name": "Mrs. Adebayo-Coker (Ally)",
       "icon": "👑",
-      "description": "The most frightening woman in Ikoyi is on your side. For now.",
+      "description": "The most frightening woman in Ikoyi is on your side.",
       "condition": {
         "stat": "allyMummy",
         "equals": 1
@@ -237,16 +339,6 @@
       }
     },
     {
-      "id": "the_saboteur",
-      "name": "The Saboteur",
-      "icon": "🕵🏾‍♀️",
-      "description": "Someone has been cancelling vendors on purpose. The last planner was set up.",
-      "condition": {
-        "stat": "foundSabotage",
-        "equals": 1
-      }
-    },
-    {
       "id": "uncle_sunny",
       "name": "Uncle Sunny & His Golden Stars",
       "icon": "🎺",
@@ -254,6 +346,36 @@
       "condition": {
         "stat": "helpFrom",
         "equals": 4
+      }
+    },
+    {
+      "id": "agent_chioma",
+      "name": "Agent Chioma",
+      "icon": "🕶️",
+      "description": "Undercover at Eko Hotel with a nine-thousand-naira earpiece. Flawless.",
+      "condition": {
+        "stat": "evidence",
+        "min": 1
+      }
+    },
+    {
+      "id": "grace_exposed",
+      "name": "The Invoice Thief",
+      "icon": "🧾",
+      "description": "Twenty-two years of loyalty, eighty million naira, one fake generator invoice.",
+      "condition": {
+        "stat": "graceMethod",
+        "min": 1
+      }
+    },
+    {
+      "id": "wedding_in_rain",
+      "name": "Twelve Hundred Umbrellas",
+      "icon": "☔",
+      "description": "The most photographed wedding in Lagos history.",
+      "condition": {
+        "stat": "plan",
+        "equals": 3
       }
     }
   ],
@@ -271,10 +393,12 @@
         {
           "id": "b2",
           "type": "narration",
-          "text": "THE WEDDING OF THE YEAR"
+          "text": "THE INTRODUCTION"
         }
       ],
-      "nextSceneId": "ow_intro"
+      "pov": "ada",
+      "nextSceneId": "ow_intro",
+      "chapter": 1
     },
     "ow_intro": {
       "id": "ow_intro",
@@ -371,7 +495,8 @@
             "reputation": 1
           }
         }
-      ]
+      ],
+      "chapter": 1
     },
     "ow_mansion": {
       "id": "ow_mansion",
@@ -491,7 +616,8 @@
             "bigPitch": 1
           }
         }
-      ]
+      ],
+      "chapter": 1
     },
     "ow_hired": {
       "id": "ow_hired",
@@ -563,7 +689,8 @@
           "text": "Kelechi. Wonderful. Can't wait."
         }
       ],
-      "nextSceneId": "ow_venue"
+      "nextSceneId": "ow_venue",
+      "chapter": 1
     },
     "ow_venue": {
       "id": "ow_venue",
@@ -675,7 +802,8 @@
             "reputation": 1
           }
         }
-      ]
+      ],
+      "chapter": 1
     },
     "ow_kelechi": {
       "id": "ow_kelechi",
@@ -758,7 +886,8 @@
             "confronted": 1
           }
         }
-      ]
+      ],
+      "chapter": 1
     },
     "ow_after": {
       "id": "ow_after",
@@ -821,7 +950,8 @@
           "text": "I don't believe you."
         }
       ],
-      "nextSceneId": "ow_tasting"
+      "nextSceneId": "ow_tasting",
+      "chapter": 1
     },
     "ow_tasting": {
       "id": "ow_tasting",
@@ -906,7 +1036,8 @@
             "romanceDamola": 2
           }
         }
-      ]
+      ],
+      "chapter": 1
     },
     "ow_tolani": {
       "id": "ow_tolani",
@@ -987,7 +1118,8 @@
             "reputation": -1
           }
         }
-      ]
+      ],
+      "chapter": 1
     },
     "ow_evening": {
       "id": "ow_evening",
@@ -1062,7 +1194,8 @@
             "reputation": 1
           }
         }
-      ]
+      ],
+      "chapter": 1
     },
     "ow_rooftop": {
       "id": "ow_rooftop",
@@ -1159,7 +1292,8 @@
             "kelechiTruth": 1
           }
         }
-      ]
+      ],
+      "chapter": 1
     },
     "ow_ring": {
       "id": "ow_ring",
@@ -1198,7 +1332,8 @@
           "effect": "pulse"
         }
       ],
-      "nextSceneId": "ow_crisis"
+      "nextSceneId": "ow_crisis",
+      "chapter": 1
     },
     "ow_suya": {
       "id": "ow_suya",
@@ -1300,7 +1435,8 @@
             "danced": 1
           }
         }
-      ]
+      ],
+      "chapter": 1
     },
     "ow_dance": {
       "id": "ow_dance",
@@ -1339,7 +1475,8 @@
           "text": "If you tell anybody I danced, I will deny it in court."
         }
       ],
-      "nextSceneId": "ow_crisis"
+      "nextSceneId": "ow_crisis",
+      "chapter": 1
     },
     "ow_late": {
       "id": "ow_late",
@@ -1399,7 +1536,8 @@
           "text": "Somebody who doesn't want this wedding to happen."
         }
       ],
-      "nextSceneId": "ow_crisis_late"
+      "nextSceneId": "ow_crisis_late",
+      "chapter": 1
     },
     "ow_crisis_late": {
       "id": "ow_crisis_late",
@@ -1434,7 +1572,8 @@
             "reputation": 1
           }
         }
-      ]
+      ],
+      "chapter": 1
     },
     "ow_crisis": {
       "id": "ow_crisis",
@@ -1532,7 +1671,8 @@
             "reputation": 3
           }
         }
-      ]
+      ],
+      "chapter": 1
     },
     "ow_ceremony": {
       "id": "ow_ceremony",
@@ -1661,7 +1801,8 @@
             "minValue": 3
           }
         }
-      ]
+      ],
+      "chapter": 1
     },
     "ow_final": {
       "id": "ow_final",
@@ -1718,6 +1859,9 @@
           "condition": {
             "stat": "romanceKelechi",
             "min": 3
+          },
+          "set": {
+            "route": 1
           }
         },
         {
@@ -1727,14 +1871,21 @@
           "condition": {
             "stat": "romanceDamola",
             "min": 3
+          },
+          "set": {
+            "route": 2
           }
         },
         {
           "id": "to_car",
           "text": "Walk to your car. The wedding comes first.",
-          "nextSceneId": "ow_end_solo"
+          "nextSceneId": "ow_end_solo",
+          "set": {
+            "route": 3
+          }
         }
-      ]
+      ],
+      "chapter": 1
     },
     "ow_end_kelechi": {
       "id": "ow_end_kelechi",
@@ -1782,8 +1933,9 @@
           "text": "\"Stay away from this wedding. Last warning.\""
         }
       ],
-      "isEnding": true,
-      "endingId": "second-chance"
+      "chapterEnd": true,
+      "nextSceneId": "ow2_title",
+      "chapter": 1
     },
     "ow_end_damola": {
       "id": "ow_end_damola",
@@ -1827,8 +1979,9 @@
           "text": "\"Stay away from this wedding. Last warning.\""
         }
       ],
-      "isEnding": true,
-      "endingId": "new-flame"
+      "chapterEnd": true,
+      "nextSceneId": "ow2_title",
+      "chapter": 1
     },
     "ow_end_solo": {
       "id": "ow_end_solo",
@@ -1861,8 +2014,2114 @@
           "text": "You save the photo. You screenshot the number. Then you text Chioma: \"Wake up. We have a saboteur to catch.\""
         }
       ],
+      "chapterEnd": true,
+      "nextSceneId": "ow2_title",
+      "chapter": 1
+    },
+    "ow2_title": {
+      "id": "ow2_title",
+      "background": "fabric_market",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "CHAPTER 2",
+          "effect": "fade"
+        },
+        {
+          "id": "b2",
+          "type": "narration",
+          "text": "ASO-EBI WARS"
+        }
+      ],
+      "nextSceneId": "ow2_morning",
+      "chapter": 2
+    },
+    "ow2_morning": {
+      "id": "ow2_morning",
+      "background": "yaba_office_morning",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "Monday. Nineteen days to the wedding. You slept four hours with the photo of your own office door on your phone screen.",
+          "variants": [
+            {
+              "condition": {
+                "stat": "route",
+                "equals": 1
+              },
+              "text": "Monday. Nineteen days to the wedding. Kelechi walked you to your car and texted \"home safe?\" at 1 a.m. You slept four hours with that text, and the photo of your office door, on the same screen."
+            },
+            {
+              "condition": {
+                "stat": "route",
+                "equals": 2
+              },
+              "text": "Monday. Nineteen days to the wedding. Damola sent you home with a cooler of jollof \"for evidence purposes.\" You slept four hours. You ate the jollof for breakfast."
+            }
+          ]
+        },
+        {
+          "id": "b2",
+          "type": "dialogue",
+          "speakerId": "chioma",
+          "expression": "shocked",
+          "text": "Ada, somebody snapped our door. OUR door. With our sign. This is a threat with a postcode!"
+        },
+        {
+          "id": "b3",
+          "type": "dialogue",
+          "speakerId": "ada",
+          "expression": "normal",
+          "text": "Somebody wants this wedding to fail and they think we're the weak link. They're wrong."
+        },
+        {
+          "id": "b4",
+          "type": "dialogue",
+          "speakerId": "chioma",
+          "expression": "normal",
+          "text": "So what do we do? Police? Pastor? Both?"
+        }
+      ],
+      "choices": [
+        {
+          "id": "camera",
+          "text": "Install a camera on the stairs and keep working. Quietly.",
+          "nextSceneId": "ow2_market",
+          "effects": {
+            "composure": 1
+          }
+        },
+        {
+          "id": "tell_mummy",
+          "text": "Tell Mrs. Adebayo-Coker. She should know her wedding has an enemy.",
+          "nextSceneId": "ow2_market",
+          "effects": {
+            "reputation": 1
+          }
+        },
+        {
+          "id": "tell_tolani",
+          "text": "Tell Tolani. Quietly. She already suspects something.",
+          "nextSceneId": "ow2_market",
+          "effects": {
+            "reputation": 1,
+            "composure": 1
+          }
+        }
+      ],
+      "chapter": 2
+    },
+    "ow2_market": {
+      "id": "ow2_market",
+      "background": "fabric_market",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "Balogun Market. Lace stalls from floor to roof, traders calling \"fine sister, come and see,\" a man selling Agege bread from a wheelbarrow through the crowd."
+        },
+        {
+          "id": "b2",
+          "type": "narration",
+          "text": "Alhaja Kudi has supplied aso-ebi to half of Lagos society. Today she unrolls a bolt of 1,200 yards of lace with enormous pride."
+        },
+        {
+          "id": "b3",
+          "type": "narration",
+          "text": "It's salmon. Not coral. Salmon.",
+          "effect": "shake"
+        },
+        {
+          "id": "b4",
+          "type": "dialogue",
+          "speakerId": "chioma",
+          "expression": "shocked",
+          "text": "Alhaja, this one is salmon! Mrs. Adebayo-Coker will faint! Then she will wake up and kill us!"
+        },
+        {
+          "id": "b5",
+          "type": "narration",
+          "text": "Alhaja shows you the order email. Changed last Thursday. \"Coral\" crossed out, \"salmon\" typed in. From an address one letter off the family's. Again."
+        },
+        {
+          "id": "b6",
+          "type": "narration",
+          "text": "Twelve hundred guests are collecting their fabric on Saturday."
+        }
+      ],
+      "choices": [
+        {
+          "id": "haggle",
+          "text": "Haggle for a rush order. Promise Alhaja the next three weddings.",
+          "nextSceneId": "ow2_bisola",
+          "effects": {
+            "reputation": 1,
+            "composure": -1
+          }
+        },
+        {
+          "id": "pivot",
+          "text": "Make salmon the theme. \"Coral is so 2025, ma.\" Sell it to Mummy.",
+          "nextSceneId": "ow2_bisola",
+          "effects": {
+            "composure": 2
+          }
+        },
+        {
+          "id": "damola_aunty",
+          "text": "Call Damola's aunt in Cotonou. He said she sells lace to presidents.",
+          "nextSceneId": "ow2_bisola",
+          "premium": true,
+          "gemCost": 12,
+          "effects": {
+            "reputation": 2,
+            "romanceDamola": 2
+          }
+        }
+      ],
+      "chapter": 2
+    },
+    "ow2_bisola": {
+      "id": "ow2_bisola",
+      "background": "ikoyi_mansion_parlour",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "The first fitting. Tolani in a cloud of tulle. Mummy on the sofa, reviewing swatches like a general reviewing troops."
+        },
+        {
+          "id": "b2",
+          "type": "narration",
+          "text": "And a new face. A tall woman in a gold kaftan, sunglasses indoors, already disappointed in everything."
+        },
+        {
+          "id": "b3",
+          "type": "dialogue",
+          "speakerId": "bisola",
+          "expression": "normal",
+          "text": "So this is the Yaba planner. Remi, darling, she's younger than your driver."
+        },
+        {
+          "id": "b4",
+          "type": "dialogue",
+          "speakerId": "tolani",
+          "expression": "angry",
+          "text": "Aunty Bisola, be nice."
+        },
+        {
+          "id": "b5",
+          "type": "dialogue",
+          "speakerId": "bisola",
+          "expression": "happy",
+          "text": "I'm always nice. I hear you had trouble with Alhaja Kudi's lace. Such a shame. She used to be so reliable."
+        },
+        {
+          "id": "b6",
+          "type": "narration",
+          "text": "Nobody outside your office and Balogun Market knows about the lace. It happened three hours ago.",
+          "effect": "pulse"
+        }
+      ],
+      "choices": [
+        {
+          "id": "needle",
+          "text": "\"Who told you about the lace, Aunty?\" Sweetly.",
+          "nextSceneId": "ow2_route",
+          "effects": {
+            "composure": 1
+          },
+          "set": {
+            "bisolaSuspect": 1
+          }
+        },
+        {
+          "id": "flatter",
+          "text": "Compliment her kaftan. Make her think you're harmless.",
+          "nextSceneId": "ow2_route",
+          "effects": {
+            "reputation": 1
+          }
+        },
+        {
+          "id": "record",
+          "text": "Excuse yourself to \"check the steamer\" and switch on your phone recorder.",
+          "nextSceneId": "ow2_route",
+          "set": {
+            "bisolaSuspect": 1
+          }
+        }
+      ],
+      "chapter": 2
+    },
+    "ow2_route": {
+      "id": "ow2_route",
+      "background": "yaba_office_night",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "That evening, your phone buzzes twice in a row."
+        }
+      ],
+      "branches": [
+        {
+          "condition": {
+            "stat": "route",
+            "equals": 1
+          },
+          "nextSceneId": "ow2_kelechi"
+        },
+        {
+          "condition": {
+            "stat": "route",
+            "equals": 2
+          },
+          "nextSceneId": "ow2_damola"
+        }
+      ],
+      "nextSceneId": "ow2_girls",
+      "chapter": 2
+    },
+    "ow2_kelechi": {
+      "id": "ow2_kelechi",
+      "background": "hotel_rooftop_night",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "Kelechi takes you to dinner at the rooftop. Same table. He remembered."
+        },
+        {
+          "id": "b2",
+          "type": "dialogue",
+          "speakerId": "kelechi",
+          "expression": "happy",
+          "text": "I asked the waiter for \"the table where I was an idiot four years ago.\" He knew exactly which one."
+        },
+        {
+          "id": "b3",
+          "type": "dialogue",
+          "speakerId": "kelechi",
+          "expression": "normal",
+          "text": "Tell me about the lace. Tell me everything. I'm not just the best man. I'm a contracts lawyer. If somebody is forging emails, that's fraud."
+        },
+        {
+          "id": "b4",
+          "type": "narration",
+          "text": "Your phone lights up on the table. Damola: \"Tasting tomorrow at 10. Bring your tongue and your attitude.\""
+        },
+        {
+          "id": "b5",
+          "type": "narration",
+          "text": "Kelechi sees it. He doesn't say anything. He doesn't have to."
+        }
+      ],
+      "choices": [
+        {
+          "id": "k_lawyer",
+          "text": "Let him help. Send him the fake emails.",
+          "nextSceneId": "ow2_landlord",
+          "effects": {
+            "romanceKelechi": 2,
+            "reputation": 1
+          }
+        },
+        {
+          "id": "k_slow",
+          "text": "\"Kelechi, we're just having dinner. Slowly. Please.\"",
+          "nextSceneId": "ow2_landlord",
+          "effects": {
+            "romanceKelechi": 1,
+            "composure": 1
+          }
+        }
+      ],
+      "chapter": 2
+    },
+    "ow2_damola": {
+      "id": "ow2_damola",
+      "background": "suya_shop_night",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "Damola is waiting at the grill with two plates and a bottle of zobo."
+        },
+        {
+          "id": "b2",
+          "type": "dialogue",
+          "speakerId": "damola",
+          "expression": "happy",
+          "text": "I made a new pepper sauce. I named it after you. It's called \"Difficult.\""
+        },
+        {
+          "id": "b3",
+          "type": "dialogue",
+          "speakerId": "damola",
+          "expression": "normal",
+          "text": "Seriously, though. Somebody changed my gas order last week. Same trick. Wrong address, one letter off. Whoever this is, they're after me too."
+        },
+        {
+          "id": "b4",
+          "type": "narration",
+          "text": "Your phone lights up on the counter. Kelechi: \"Dinner Thursday? I'll behave.\""
+        },
+        {
+          "id": "b5",
+          "type": "narration",
+          "text": "Damola glances at it, then very carefully turns the suya."
+        }
+      ],
+      "choices": [
+        {
+          "id": "d_team",
+          "text": "\"Then we catch them together. You and me.\"",
+          "nextSceneId": "ow2_landlord",
+          "effects": {
+            "romanceDamola": 2,
+            "composure": 1
+          }
+        },
+        {
+          "id": "d_honest",
+          "text": "\"Kelechi and I have history. I won't lie to you about that.\"",
+          "nextSceneId": "ow2_landlord",
+          "effects": {
+            "romanceDamola": 1,
+            "reputation": 1
+          }
+        }
+      ],
+      "chapter": 2
+    },
+    "ow2_girls": {
+      "id": "ow2_girls",
+      "background": "yaba_office_night",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "You and Chioma on the office floor with shawarma and a spreadsheet of every vendor, every email, every date."
+        },
+        {
+          "id": "b2",
+          "type": "dialogue",
+          "speakerId": "chioma",
+          "expression": "normal",
+          "text": "Kelechi texted. Damola texted. You ignored both. I'm proud of you and also I think you're mad."
+        },
+        {
+          "id": "b3",
+          "type": "dialogue",
+          "speakerId": "chioma",
+          "expression": "happy",
+          "text": "Look. Every fake email was sent between 11 p.m. and 1 a.m. Whoever this is, they have a day job."
+        },
+        {
+          "id": "b4",
+          "type": "narration",
+          "text": "A pattern. Small, but real."
+        }
+      ],
+      "choices": [
+        {
+          "id": "g_pattern",
+          "text": "Map every fake email against the family's calendar.",
+          "nextSceneId": "ow2_landlord",
+          "effects": {
+            "composure": 2
+          }
+        },
+        {
+          "id": "g_reply",
+          "text": "Reply to both of them. You're allowed a life.",
+          "nextSceneId": "ow2_landlord",
+          "effects": {
+            "romanceKelechi": 1,
+            "romanceDamola": 1
+          }
+        }
+      ],
+      "chapter": 2
+    },
+    "ow2_landlord": {
+      "id": "ow2_landlord",
+      "background": "yaba_office_morning",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "Friday. Your landlord, Chief Adewale, arrives with two boys and a padlock."
+        },
+        {
+          "id": "b2",
+          "type": "narration",
+          "text": "\"Madam Planner. Seven days' notice expired. Rent or go.\""
+        },
+        {
+          "id": "b3",
+          "type": "narration",
+          "text": "Chioma stands in the doorway like a bouncer. She is five foot one."
+        }
+      ],
+      "choices": [
+        {
+          "id": "pay_deposit",
+          "text": "Pay him from the wedding deposit. You'll make it back.",
+          "nextSceneId": "ow2_end",
+          "effects": {
+            "composure": -1
+          },
+          "condition": {
+            "stat": "reputation",
+            "min": 3
+          }
+        },
+        {
+          "id": "chioma_savings",
+          "text": "Chioma pulls out her phone. \"I have savings. Don't argue.\"",
+          "nextSceneId": "ow2_end",
+          "effects": {
+            "composure": 1
+          }
+        },
+        {
+          "id": "charm",
+          "text": "Promise him front-row seats at the wedding of the year.",
+          "nextSceneId": "ow2_end",
+          "effects": {
+            "reputation": 1
+          }
+        }
+      ],
+      "chapter": 2
+    },
+    "ow2_end": {
+      "id": "ow2_end",
+      "background": "yaba_office_night",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "Saturday, 1:14 a.m. Chioma wakes you with a phone call and a scream."
+        },
+        {
+          "id": "b2",
+          "type": "dialogue",
+          "speakerId": "chioma",
+          "expression": "shocked",
+          "text": "The camera, Ada! The camera caught someone!"
+        },
+        {
+          "id": "b3",
+          "type": "narration",
+          "text": "Grainy night footage. A woman climbing your stairs at 12:51 a.m. Huge gele hiding her face. Red-soled heels. She tries your door handle, takes a photo, leaves."
+        },
+        {
+          "id": "b4",
+          "type": "narration",
+          "text": "You zoom in on her wrist. A coral-bead bracelet with a gold clasp shaped like a crown."
+        },
+        {
+          "id": "b5",
+          "type": "narration",
+          "text": "You've seen that bracelet. The Adebayo-Coker family crest. Every woman in the family wore one at the introduction ceremony.",
+          "effect": "pulse"
+        }
+      ],
+      "chapterEnd": true,
+      "nextSceneId": "ow3_title",
+      "chapter": 2
+    },
+    "ow3_title": {
+      "id": "ow3_title",
+      "background": "yacht_party",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "CHAPTER 3",
+          "effect": "fade"
+        },
+        {
+          "id": "b2",
+          "type": "narration",
+          "text": "THE YACHT"
+        }
+      ],
+      "nextSceneId": "ow3_brief",
+      "chapter": 3
+    },
+    "ow3_brief": {
+      "id": "ow3_brief",
+      "background": "ikoyi_mansion_parlour",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "Twelve days to the wedding. Mrs. Adebayo-Coker summons you to discuss Tolani's bachelorette."
+        },
+        {
+          "id": "b2",
+          "type": "dialogue",
+          "speakerId": "mummy",
+          "expression": "normal",
+          "text": "A yacht. Saturday. Forty girls. Champagne, a DJ, and absolutely no photographs on social media until I approve them."
+        },
+        {
+          "id": "b3",
+          "type": "dialogue",
+          "speakerId": "mummy",
+          "expression": "normal",
+          "text": "You will attend. As staff, not as a guest."
+        },
+        {
+          "id": "b4",
+          "type": "narration",
+          "text": "A soft-spoken woman in a grey suit refills Mummy's tea without being asked. Fifties. Reading glasses on a chain. A clipboard she holds like a shield."
+        },
+        {
+          "id": "b5",
+          "type": "dialogue",
+          "speakerId": "grace",
+          "expression": "happy",
+          "text": "Grace Oyebanji. I'm Madam's personal assistant, twenty-two years. I handle all the invoices. Anything you need paid, you send to me."
+        },
+        {
+          "id": "b6",
+          "type": "dialogue",
+          "speakerId": "grace",
+          "expression": "normal",
+          "text": "Could you send me your full vendor list tonight? Names, numbers, bank details. Madam likes to keep everything in one place."
+        },
+        {
+          "id": "b7",
+          "type": "narration",
+          "text": "Your eyes go to her wrist, the way they go to every woman's wrist now. No coral bracelet. Just a cheap black watch."
+        }
+      ],
+      "choices": [
+        {
+          "id": "give_list",
+          "text": "Send her the list. She's been with the family twenty-two years.",
+          "nextSceneId": "ow3_yacht",
+          "effects": {
+            "reputation": 1
+          }
+        },
+        {
+          "id": "hold_list",
+          "text": "\"I'll send it after the wedding, ma. My vendors are a bit shy.\"",
+          "nextSceneId": "ow3_yacht",
+          "effects": {
+            "composure": 1
+          },
+          "set": {
+            "graceWary": 1
+          }
+        }
+      ],
+      "chapter": 3
+    },
+    "ow3_yacht": {
+      "id": "ow3_yacht",
+      "background": "yacht_party",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "Saturday. A white yacht sliding out from Lekki marina into a pink sunset. Forty girls in matching robes that say \"TEAM TOLANI\" in rhinestones."
+        },
+        {
+          "id": "b2",
+          "type": "narration",
+          "text": "Damola is in the galley, sweating over a grill the size of a coffin, plating small chops faster than they can be eaten.",
+          "condition": {
+            "stat": "romanceDamola",
+            "min": 1
+          }
+        },
+        {
+          "id": "b3",
+          "type": "narration",
+          "text": "At 7 p.m., a speedboat pulls alongside. Femi's groomsmen, uninvited, waving bottles. Kelechi is the only one who looks embarrassed."
+        },
+        {
+          "id": "b4",
+          "type": "dialogue",
+          "speakerId": "tolani",
+          "expression": "happy",
+          "text": "Oh my God, they CRASHED it? That's so romantic! Let them on, let them on!"
+        },
+        {
+          "id": "b5",
+          "type": "dialogue",
+          "speakerId": "chioma",
+          "expression": "shocked",
+          "text": "(whispering) Ada. Both of them. On one boat. In the middle of the sea. With nowhere to run."
+        }
+      ],
+      "nextSceneId": "ow3_tolani",
+      "chapter": 3
+    },
+    "ow3_tolani": {
+      "id": "ow3_tolani",
+      "background": "yacht_party",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "Later, Tolani finds you at the rail, tipsy, her robe slipping off one shoulder."
+        },
+        {
+          "id": "b2",
+          "type": "dialogue",
+          "speakerId": "tolani",
+          "expression": "sad",
+          "text": "Can I tell you something? Sometimes I think Mummy is marrying Femi, not me."
+        },
+        {
+          "id": "b3",
+          "type": "dialogue",
+          "speakerId": "tolani",
+          "expression": "sad",
+          "text": "She checks his family's bank statements. She asked his mother for his school reports. From primary school."
+        },
+        {
+          "id": "b4",
+          "type": "dialogue",
+          "speakerId": "tolani",
+          "expression": "normal",
+          "text": "I love him, Ada. He makes me laugh. He made me a playlist when I had malaria. I just want one thing in this wedding to be mine."
+        }
+      ],
+      "choices": [
+        {
+          "id": "reassure",
+          "text": "\"Then we'll make one thing yours. Tell me what it is.\"",
+          "nextSceneId": "ow3_dance",
+          "effects": {
+            "reputation": 2
+          },
+          "set": {
+            "tolaniWish": 1
+          }
+        },
+        {
+          "id": "honest",
+          "text": "\"Then tell your mother that. Before the wedding, not after.\"",
+          "nextSceneId": "ow3_dance",
+          "effects": {
+            "composure": 1,
+            "reputation": 1
+          }
+        }
+      ],
+      "chapter": 3
+    },
+    "ow3_dance": {
+      "id": "ow3_dance",
+      "background": "yacht_party",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "The DJ plays the song. You know the song. Everyone at every Lagos party knows the song."
+        },
+        {
+          "id": "b2",
+          "type": "narration",
+          "text": "Kelechi is walking toward you from the bow."
+        },
+        {
+          "id": "b3",
+          "type": "narration",
+          "text": "Damola is walking toward you from the galley, wiping his hands on his apron.",
+          "condition": {
+            "stat": "romanceDamola",
+            "min": 1
+          }
+        },
+        {
+          "id": "b4",
+          "type": "narration",
+          "text": "Tolani is on the dance floor waving both arms at you, shouting \"ADA! THIS IS OUR SONG!\""
+        }
+      ],
+      "choices": [
+        {
+          "id": "dance_kelechi",
+          "text": "Dance with Kelechi.",
+          "nextSceneId": "ow3_grace",
+          "effects": {
+            "romanceKelechi": 2
+          },
+          "set": {
+            "danceWith": 1
+          }
+        },
+        {
+          "id": "dance_damola",
+          "text": "Dance with Damola.",
+          "nextSceneId": "ow3_grace",
+          "effects": {
+            "romanceDamola": 2
+          },
+          "set": {
+            "danceWith": 2
+          },
+          "condition": {
+            "stat": "romanceDamola",
+            "min": 1
+          }
+        },
+        {
+          "id": "dance_tolani",
+          "text": "Dance with the bride. You're staff.",
+          "nextSceneId": "ow3_grace",
+          "effects": {
+            "reputation": 2
+          },
+          "set": {
+            "danceWith": 3
+          }
+        },
+        {
+          "id": "dance_all",
+          "text": "Grab all three of them and start a Shaku Shaku line across the deck.",
+          "nextSceneId": "ow3_grace",
+          "premium": true,
+          "gemCost": 12,
+          "effects": {
+            "reputation": 2,
+            "romanceKelechi": 1,
+            "romanceDamola": 1,
+            "composure": 1
+          },
+          "set": {
+            "danceWith": 3
+          }
+        }
+      ],
+      "chapter": 3
+    },
+    "ow3_grace": {
+      "id": "ow3_grace",
+      "background": "yacht_party",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "After the song, you go below deck for more ice and nearly walk into Grace, alone in the corridor, on her phone."
+        },
+        {
+          "id": "b2",
+          "type": "narration",
+          "text": "She wasn't on the guest list. She wasn't on the staff list.",
+          "condition": {
+            "stat": "graceWary",
+            "equals": 1
+          }
+        },
+        {
+          "id": "b3",
+          "type": "dialogue",
+          "speakerId": "grace",
+          "expression": "happy",
+          "text": "Madam asked me to keep an eye on things. You know how she is."
+        },
+        {
+          "id": "b4",
+          "type": "narration",
+          "text": "Her phone screen goes dark the moment she sees you. But not before you see the app. A blog dashboard. Pink and gold."
+        },
+        {
+          "id": "b5",
+          "type": "narration",
+          "text": "You've seen that pink and gold before. Everybody in Lagos has. Lagos Gist. The most vicious gossip blog in Nigeria.",
+          "condition": {
+            "stat": "graceWary",
+            "equals": 1
+          }
+        }
+      ],
+      "choices": [
+        {
+          "id": "ask_grace",
+          "text": "\"Grace, what app was that?\"",
+          "nextSceneId": "ow3_photo",
+          "effects": {
+            "composure": 1
+          },
+          "set": {
+            "graceWary": 1
+          }
+        },
+        {
+          "id": "ignore_grace",
+          "text": "Smile, get the ice, go back up. It's probably nothing.",
+          "nextSceneId": "ow3_photo"
+        }
+      ],
+      "chapter": 3
+    },
+    "ow3_photo": {
+      "id": "ow3_photo",
+      "background": "yacht_party",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "Midnight. The yacht turns back toward the marina, music low, girls asleep on cushions."
+        },
+        {
+          "id": "b2",
+          "type": "narration",
+          "text": "Kelechi finds you on the back deck. He's quiet. So are you. The city lights come closer across the black water.",
+          "variants": [
+            {
+              "condition": {
+                "stat": "danceWith",
+                "equals": 2
+              },
+              "text": "Damola finds you on the back deck with two plates of leftover asun. \"Staff dinner.\" You eat with your fingers, shoulder to shoulder, watching the city lights come closer across the black water."
+            },
+            {
+              "condition": {
+                "stat": "danceWith",
+                "equals": 3
+              },
+              "text": "Kelechi finds you on the back deck. \"You danced with the bride. Smart.\" He stands close. Too close, maybe. The city lights come closer across the black water."
+            }
+          ]
+        },
+        {
+          "id": "b3",
+          "type": "narration",
+          "text": "For one moment, his hand is on your waist. Just one moment. You don't step away.",
+          "variants": [
+            {
+              "condition": {
+                "stat": "danceWith",
+                "equals": 2
+              },
+              "text": "For one moment, he wipes pepper from the corner of your mouth with his thumb. Just one moment. You don't step away."
+            }
+          ]
+        },
+        {
+          "id": "b4",
+          "type": "narration",
+          "text": "Somewhere behind you, in the dark, a phone camera clicks."
+        }
+      ],
+      "nextSceneId": "ow3_end",
+      "chapter": 3
+    },
+    "ow3_end": {
+      "id": "ow3_end",
+      "background": "yaba_office_morning",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "Sunday, 7:03 a.m. Chioma's voice note is just screaming for nine seconds."
+        },
+        {
+          "id": "b2",
+          "type": "narration",
+          "text": "LAGOS GIST — EXCLUSIVE: \"WEDDING OF THE YEAR PLANNER IN SECRET AFFAIR WITH BEST MAN!! Is Ada & Co. using rich clients to chase old flames?? Pictures inside!!\"",
+          "effect": "shake",
+          "variants": [
+            {
+              "condition": {
+                "stat": "danceWith",
+                "equals": 2
+              },
+              "text": "LAGOS GIST — EXCLUSIVE: \"WEDDING PLANNER CAUGHT CANOODLING WITH CATERER ON BRIDE'S YACHT!! Ada & Co. mixing business with pleasure?? Pictures inside!!\""
+            }
+          ]
+        },
+        {
+          "id": "b3",
+          "type": "narration",
+          "text": "Forty-one thousand likes. Your phone has eighty missed calls. One of them is from an Ikoyi number you now know by heart."
+        },
+        {
+          "id": "b4",
+          "type": "narration",
+          "text": "Text from Mrs. Adebayo-Coker: \"My house. 10 a.m. Do not be late.\""
+        }
+      ],
+      "chapterEnd": true,
+      "nextSceneId": "ow4_title",
+      "chapter": 3
+    },
+    "ow4_title": {
+      "id": "ow4_title",
+      "background": "yaba_office_night",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "CHAPTER 4",
+          "effect": "fade"
+        },
+        {
+          "id": "b2",
+          "type": "narration",
+          "text": "LAGOS GIST"
+        }
+      ],
+      "pov": "ada",
+      "nextSceneId": "ow4_mummy",
+      "chapter": 4
+    },
+    "ow4_mummy": {
+      "id": "ow4_mummy",
+      "background": "ikoyi_mansion_parlour",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "10 a.m. The parlour. Mrs. Adebayo-Coker does not offer you a seat this time either."
+        },
+        {
+          "id": "b2",
+          "type": "dialogue",
+          "speakerId": "mummy",
+          "expression": "angry",
+          "text": "My daughter's wedding is a joke on the internet. My friends are sending me voice notes. My pastor sent me a voice note."
+        },
+        {
+          "id": "b3",
+          "type": "dialogue",
+          "speakerId": "mummy",
+          "expression": "angry",
+          "text": "I took a risk on a girl from Yaba because she told me the truth about peacocks. So tell me the truth now."
+        },
+        {
+          "id": "b4",
+          "type": "narration",
+          "text": "Grace stands behind the sofa, clipboard to her chest, face full of sympathy."
+        }
+      ],
+      "choices": [
+        {
+          "id": "truth",
+          "text": "Tell her the truth. All of it. The ex, the caterer, the yacht, the camera footage.",
+          "nextSceneId": "ow4_tolani",
+          "effects": {
+            "reputation": 1,
+            "composure": 1
+          }
+        },
+        {
+          "id": "blame_blog",
+          "text": "\"Lagos Gist makes things up, ma. Everyone knows that.\"",
+          "nextSceneId": "ow4_tolani",
+          "effects": {
+            "reputation": -1
+          }
+        },
+        {
+          "id": "forty_eight",
+          "text": "\"Give me forty-eight hours, ma. I'll bring you the person behind every sabotage, including this.\"",
+          "nextSceneId": "ow4_tolani",
+          "effects": {
+            "reputation": 2
+          },
+          "statRequirement": {
+            "stat": "composure",
+            "minValue": 4
+          }
+        }
+      ],
+      "chapter": 4
+    },
+    "ow4_tolani": {
+      "id": "ow4_tolani",
+      "background": "ikoyi_mansion_parlour",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "Mummy gives you two days. Then, very quietly: \"Don't disappoint me twice.\""
+        },
+        {
+          "id": "b2",
+          "type": "narration",
+          "text": "Tolani catches you in the drive, sunglasses on, coffee in both hands."
+        },
+        {
+          "id": "b3",
+          "type": "dialogue",
+          "speakerId": "tolani",
+          "expression": "normal",
+          "text": "For the record, I don't care who you kiss. I care that you're the only person who's asked me what I want.",
+          "condition": {
+            "stat": "tolaniWish",
+            "equals": 1
+          }
+        },
+        {
+          "id": "b4",
+          "type": "dialogue",
+          "speakerId": "tolani",
+          "expression": "normal",
+          "text": "Aunty Bisola's birthday is tomorrow night at Eko Hotel. Every woman in my family will be there. If someone in my family is doing this, they'll be wearing that bracelet."
+        },
+        {
+          "id": "b5",
+          "type": "dialogue",
+          "speakerId": "tolani",
+          "expression": "happy",
+          "text": "Mummy hired a catering company for it. Guess which catering company is short of waitresses?"
+        },
+        {
+          "id": "b6",
+          "type": "dialogue",
+          "speakerId": "chioma",
+          "expression": "happy",
+          "text": "Me. The answer is me. I have always wanted to be a spy."
+        }
+      ],
+      "nextSceneId": "ow4_party",
+      "chapter": 4
+    },
+    "ow4_party": {
+      "id": "ow4_party",
+      "background": "party_hall",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "Eko Hotel ballroom. Three hundred guests in gold. A cake shaped like Aunty Bisola's face. Fireworks indoors, which feels illegal."
+        },
+        {
+          "id": "b2",
+          "type": "narration",
+          "text": "You are in a black waitress uniform with a tray of champagne and an earpiece Ada bought from Computer Village for nine thousand naira."
+        },
+        {
+          "id": "b3",
+          "type": "narration",
+          "text": "Bracelets. Coral and gold, on eleven different wrists. Aunty Bisola. Mummy. Four cousins. Tolani. Femi's sister. And..."
+        },
+        {
+          "id": "b4",
+          "type": "narration",
+          "text": "Grace. Standing by the cake. Grace, who wasn't wearing one on Friday.",
+          "effect": "pulse"
+        },
+        {
+          "id": "b5",
+          "type": "narration",
+          "text": "She's typing on a phone you've never seen. Second phone. Pink case."
+        }
+      ],
+      "pov": "chioma",
+      "choices": [
+        {
+          "id": "photo_phone",
+          "text": "Walk past with the tray and snap her screen with your phone under the napkins.",
+          "nextSceneId": "ow4_caught",
+          "effects": {
+            "composure": 1
+          },
+          "set": {
+            "evidence": 1
+          }
+        },
+        {
+          "id": "follow_grace",
+          "text": "Follow her. Wherever she goes with that phone, that's the secret.",
+          "nextSceneId": "ow4_caught",
+          "set": {
+            "evidence": 1
+          }
+        },
+        {
+          "id": "spill",
+          "text": "Spill a whole glass of champagne on her. Accidentally. Grab the phone in the chaos.",
+          "nextSceneId": "ow4_caught",
+          "premium": true,
+          "gemCost": 15,
+          "set": {
+            "evidence": 2
+          },
+          "effects": {
+            "reputation": 1
+          }
+        }
+      ],
+      "chapter": 4
+    },
+    "ow4_caught": {
+      "id": "ow4_caught",
+      "background": "party_hall",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "Grace's eyes meet yours across the room. She knows you. Of course she knows you; you've been in Ada's office every single day.",
+          "variants": [
+            {
+              "condition": {
+                "stat": "evidence",
+                "equals": 2
+              },
+              "text": "In the chaos, the pink phone slides into your apron pocket. Thirty seconds later, Grace is patting her bag, then looking slowly around the room. Her eyes meet yours."
+            }
+          ]
+        },
+        {
+          "id": "b2",
+          "type": "narration",
+          "text": "She walks toward you. Calm. Smiling. Clipboard smile."
+        },
+        {
+          "id": "b3",
+          "type": "dialogue",
+          "speakerId": "grace",
+          "expression": "happy",
+          "text": "Chioma, isn't it? Ada's girl? Funny place to find you."
+        }
+      ],
+      "pov": "chioma",
+      "choices": [
+        {
+          "id": "pidgin",
+          "text": "Go full Pidgin. \"Aunty, na me be Chioma? Ah, you dey mistake me o. I be Blessing from Ajegunle.\"",
+          "nextSceneId": "ow4_reveal",
+          "effects": {
+            "composure": 1
+          }
+        },
+        {
+          "id": "run",
+          "text": "Put the tray down. Walk. Fast. Do not run. Run.",
+          "nextSceneId": "ow4_reveal"
+        }
+      ],
+      "chapter": 4
+    },
+    "ow4_reveal": {
+      "id": "ow4_reveal",
+      "background": "yaba_office_night",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "Midnight. Chioma bursts into your office, uniform still on, wig sideways, triumphant."
+        },
+        {
+          "id": "b2",
+          "type": "dialogue",
+          "speakerId": "chioma",
+          "expression": "happy",
+          "text": "Ada. It's Grace. It was always Grace.",
+          "condition": {
+            "stat": "evidence",
+            "min": 1
+          }
+        },
+        {
+          "id": "b3",
+          "type": "narration",
+          "text": "The photos tell the story. The pink phone is logged into Lagos Gist as an editor. And into a second email account, the one-letter-off address that cancelled the band, the canopies, the lace.",
+          "condition": {
+            "stat": "evidence",
+            "equals": 1
+          }
+        },
+        {
+          "id": "b4",
+          "type": "narration",
+          "text": "Better than photos: the phone itself. Grace never locks it. Lagos Gist, the fake email account, and a spreadsheet called \"W.O.Y. invoices.\" Every emergency replacement vendor billed at triple the price. Every one of them owned by Grace's cousins.",
+          "condition": {
+            "stat": "evidence",
+            "equals": 2
+          }
+        },
+        {
+          "id": "b5",
+          "type": "dialogue",
+          "speakerId": "ada",
+          "expression": "shocked",
+          "text": "She's been sabotaging the vendors so the emergency replacements, her people, get paid. And when it all went wrong, the Yaba planner takes the blame."
+        },
+        {
+          "id": "b6",
+          "type": "dialogue",
+          "speakerId": "chioma",
+          "expression": "angry",
+          "text": "Eighty million naira, Ada. She has stolen eighty million naira from this one wedding.",
+          "condition": {
+            "stat": "evidence",
+            "equals": 2
+          }
+        },
+        {
+          "id": "b7",
+          "type": "narration",
+          "text": "Forty hours until Mummy's deadline."
+        }
+      ],
+      "pov": "ada",
+      "choices": [
+        {
+          "id": "confront",
+          "text": "Go to Grace directly tomorrow. Give her a chance to confess.",
+          "nextSceneId": "ow4_end",
+          "set": {
+            "graceMethod": 1
+          },
+          "effects": {
+            "composure": -1
+          }
+        },
+        {
+          "id": "tell_mummy",
+          "text": "Take the evidence straight to Mrs. Adebayo-Coker.",
+          "nextSceneId": "ow4_end",
+          "set": {
+            "graceMethod": 2
+          },
+          "effects": {
+            "reputation": 1
+          }
+        },
+        {
+          "id": "trap",
+          "text": "Set a trap: send Grace a fake \"emergency\" invoice and let her steal it on camera.",
+          "nextSceneId": "ow4_end",
+          "premium": true,
+          "gemCost": 15,
+          "set": {
+            "graceMethod": 3
+          },
+          "effects": {
+            "composure": 2,
+            "reputation": 1
+          }
+        }
+      ],
+      "chapter": 4
+    },
+    "ow4_end": {
+      "id": "ow4_end",
+      "background": "yaba_office_morning",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "Monday, 7 a.m. You arrive at the office with two coffees and a plan."
+        },
+        {
+          "id": "b2",
+          "type": "narration",
+          "text": "There's a new padlock on the door. A big one. And a notice from Chief Adewale: \"PREMISES CLOSED FOR RENOVATION. ANY ENQUIRIES SEE MY LAWYER.\""
+        },
+        {
+          "id": "b3",
+          "type": "narration",
+          "text": "Your laptop is inside. Every contract. Every seating chart. Every vendor's phone number."
+        },
+        {
+          "id": "b4",
+          "type": "dialogue",
+          "speakerId": "chioma",
+          "expression": "shocked",
+          "text": "Renovation? This building has not been renovated since Shagari!"
+        },
+        {
+          "id": "b5",
+          "type": "narration",
+          "text": "Your phone pings. Unknown number. \"Six days, Ada. Be smart. Walk away from this wedding. — a friend.\"",
+          "effect": "glitch"
+        }
+      ],
+      "chapterEnd": true,
+      "nextSceneId": "ow5_title",
+      "chapter": 4
+    },
+    "ow5_title": {
+      "id": "ow5_title",
+      "background": "yaba_office_morning",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "CHAPTER 5",
+          "effect": "fade"
+        },
+        {
+          "id": "b2",
+          "type": "narration",
+          "text": "SIX DAYS"
+        }
+      ],
+      "nextSceneId": "ow5_padlock",
+      "chapter": 5
+    },
+    "ow5_padlock": {
+      "id": "ow5_padlock",
+      "background": "yaba_office_morning",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "Six days to the wedding, and your whole business is behind a padlock the size of a dinner plate."
+        },
+        {
+          "id": "b2",
+          "type": "dialogue",
+          "speakerId": "chioma",
+          "expression": "angry",
+          "text": "Somebody paid Chief Adewale. That man has never paid for renovation in his life; he is too stingy to buy a bulb."
+        }
+      ],
+      "choices": [
+        {
+          "id": "call_kelechi",
+          "text": "Call Kelechi. \"You said you were a contracts lawyer.\"",
+          "nextSceneId": "ow5_open",
+          "effects": {
+            "romanceKelechi": 2
+          },
+          "set": {
+            "openedBy": 1
+          }
+        },
+        {
+          "id": "call_damola",
+          "text": "Call Damola. His cousin is a locksmith in Mushin.",
+          "nextSceneId": "ow5_open",
+          "effects": {
+            "romanceDamola": 2
+          },
+          "set": {
+            "openedBy": 2
+          }
+        },
+        {
+          "id": "chioma_chief",
+          "text": "Send Chioma to talk to Chief Adewale's wife.",
+          "nextSceneId": "ow5_open",
+          "effects": {
+            "composure": 1
+          },
+          "set": {
+            "openedBy": 3
+          }
+        }
+      ],
+      "chapter": 5
+    },
+    "ow5_open": {
+      "id": "ow5_open",
+      "background": "yaba_office_morning",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "By noon, the padlock is gone.",
+          "variants": [
+            {
+              "condition": {
+                "stat": "openedBy",
+                "equals": 1
+              },
+              "text": "Kelechi arrives in a suit at 9:40 with a printed copy of the Lagos State Tenancy Law, highlighted in three colours. By 10:15, Chief Adewale is apologising and handing over the key, and Kelechi is pretending it wasn't the most fun he's had in a year."
+            },
+            {
+              "condition": {
+                "stat": "openedBy",
+                "equals": 2
+              },
+              "text": "Damola arrives with his cousin Tunji, a toolbox, and a cooler of puff-puff for the neighbours. The padlock is off in four minutes. \"It's not breaking in,\" he says, \"if it's your own office. I checked. Mostly.\""
+            },
+            {
+              "condition": {
+                "stat": "openedBy",
+                "equals": 3
+              },
+              "text": "Chioma comes back from Chief Adewale's house with the key and a story. His wife had no idea about the \"renovation.\" She had a lot of ideas about her husband's new car, though."
+            }
+          ]
+        },
+        {
+          "id": "b2",
+          "type": "narration",
+          "text": "Chief Adewale, cornered, admits it: a woman paid him five hundred thousand naira to lock you out for a week. Grey suit. Reading glasses on a chain."
+        },
+        {
+          "id": "b3",
+          "type": "narration",
+          "text": "Grace."
+        }
+      ],
+      "branches": [
+        {
+          "condition": {
+            "stat": "graceMethod",
+            "equals": 3
+          },
+          "nextSceneId": "ow5_trap"
+        },
+        {
+          "condition": {
+            "stat": "graceMethod",
+            "equals": 1
+          },
+          "nextSceneId": "ow5_confront"
+        }
+      ],
+      "nextSceneId": "ow5_mummy",
+      "chapter": 5
+    },
+    "ow5_trap": {
+      "id": "ow5_trap",
+      "background": "ikoyi_mansion_parlour",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "The trap. You email Grace an \"emergency\" invoice: a backup generator company, ₦12 million, \"Madam already approved verbally, please pay today.\""
+        },
+        {
+          "id": "b2",
+          "type": "narration",
+          "text": "The generator company is Chioma's cousin's phone number. The camera is in Mummy's study, pointing at Grace's desk."
+        },
+        {
+          "id": "b3",
+          "type": "narration",
+          "text": "At 2:17 p.m., on a laptop in Mummy's parlour, the three of you watch Grace change the bank details on the invoice to her own nephew's account.",
+          "effect": "pulse"
+        },
+        {
+          "id": "b4",
+          "type": "narration",
+          "text": "Mrs. Adebayo-Coker watches the whole thing without blinking. Then she takes off her reading glasses."
+        },
+        {
+          "id": "b5",
+          "type": "dialogue",
+          "speakerId": "mummy",
+          "expression": "sad",
+          "text": "Twenty-two years. I paid for her son's university. I was godmother to her daughter."
+        }
+      ],
+      "nextSceneId": "ow5_exposed",
+      "chapter": 5
+    },
+    "ow5_confront": {
+      "id": "ow5_confront",
+      "background": "ikoyi_mansion_parlour",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "You find Grace alone in the study, filing. You put the photos on the desk in front of her."
+        },
+        {
+          "id": "b2",
+          "type": "dialogue",
+          "speakerId": "ada",
+          "expression": "normal",
+          "text": "Grace. I know. The emails, the blog, the vendors, the padlock. Tell her yourself, before I do."
+        },
+        {
+          "id": "b3",
+          "type": "dialogue",
+          "speakerId": "grace",
+          "expression": "angry",
+          "text": "You think she'll believe a girl from Yaba over me? Twenty-two years, Ada."
+        },
+        {
+          "id": "b4",
+          "type": "narration",
+          "text": "Behind you, the study door opens. Tolani, who heard everything from the hallway, holds up her phone. It's been recording.",
+          "condition": {
+            "stat": "reputation",
+            "min": 6
+          }
+        }
+      ],
+      "nextSceneId": "ow5_exposed",
+      "chapter": 5
+    },
+    "ow5_mummy": {
+      "id": "ow5_mummy",
+      "background": "ikoyi_mansion_parlour",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "You put everything in front of Mrs. Adebayo-Coker: the photos, the invoices, the landlord's confession, the blog dashboard."
+        },
+        {
+          "id": "b2",
+          "type": "narration",
+          "text": "She reads every page. Slowly. Grace stands by the door the whole time, her face going from grey to white."
+        },
+        {
+          "id": "b3",
+          "type": "dialogue",
+          "speakerId": "mummy",
+          "expression": "sad",
+          "text": "Twenty-two years."
+        }
+      ],
+      "nextSceneId": "ow5_exposed",
+      "chapter": 5
+    },
+    "ow5_exposed": {
+      "id": "ow5_exposed",
+      "background": "ikoyi_mansion_parlour",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "dialogue",
+          "speakerId": "grace",
+          "expression": "sad",
+          "text": "Madam, I was going to pay it back. My son's visa, my husband's hospital..."
+        },
+        {
+          "id": "b2",
+          "type": "dialogue",
+          "speakerId": "mummy",
+          "expression": "angry",
+          "text": "You could have asked me. I would have given it to you. You made me shout at an honest girl instead."
+        },
+        {
+          "id": "b3",
+          "type": "narration",
+          "text": "Grace leaves with a security guard on either side and her clipboard left behind on the sofa."
+        },
+        {
+          "id": "b4",
+          "type": "narration",
+          "text": "Then Mrs. Remi Adebayo-Coker, Ikoyi royalty, who has never said sorry in her life, turns to you."
+        },
+        {
+          "id": "b5",
+          "type": "dialogue",
+          "speakerId": "mummy",
+          "expression": "sad",
+          "text": "Miss Nwosu. I owe you an apology. And a great deal more than that."
+        }
+      ],
+      "nextSceneId": "ow5_offers",
+      "chapter": 5
+    },
+    "ow5_offers": {
+      "id": "ow5_offers",
+      "background": "hotel_rooftop_night",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "Wednesday. Three days to the wedding. Your phone has never been busier."
+        },
+        {
+          "id": "b2",
+          "type": "narration",
+          "text": "Kelechi sends a long message at midnight: a London events company wants a Lagos-side partner. \"They saw the introduction ceremony photos. They want you. I swear I didn't send them. Okay, I sent them one.\"",
+          "condition": {
+            "stat": "romanceKelechi",
+            "min": 3
+          }
+        },
+        {
+          "id": "b3",
+          "type": "narration",
+          "text": "Damola sends a menu with a new restaurant name at the top: SMOKE & PEPPER — LEKKI — REOPENING. \"I need someone to plan the opening night. And maybe sit at table one with me after.\"",
+          "condition": {
+            "stat": "romanceDamola",
+            "min": 3
+          }
+        },
+        {
+          "id": "b4",
+          "type": "narration",
+          "text": "And Mrs. Adebayo-Coker calls in person, at 7 a.m., which is somehow more terrifying than anything."
+        },
+        {
+          "id": "b5",
+          "type": "dialogue",
+          "speakerId": "mummy",
+          "expression": "normal",
+          "text": "I would like to invest in Ada & Co. Fifty million naira. A real office. Staff. Chioma as a partner, if she wants it. Think about it.",
+          "condition": {
+            "stat": "reputation",
+            "min": 6
+          }
+        },
+        {
+          "id": "b6",
+          "type": "dialogue",
+          "speakerId": "mummy",
+          "expression": "normal",
+          "text": "When this is over, I would like to talk about the future of your little company. Think about what you want.",
+          "condition": {
+            "stat": "reputation",
+            "max": 5
+          }
+        }
+      ],
+      "choices": [
+        {
+          "id": "accept_mummy",
+          "text": "Accept Mummy's offer. Ada & Co. goes big.",
+          "nextSceneId": "ow5_end",
+          "set": {
+            "business": 1
+          },
+          "effects": {
+            "reputation": 2
+          }
+        },
+        {
+          "id": "stay_small",
+          "text": "Thank her, and say no. You want to build it yourself.",
+          "nextSceneId": "ow5_end",
+          "set": {
+            "business": 2
+          },
+          "effects": {
+            "composure": 2
+          }
+        },
+        {
+          "id": "chioma_partner",
+          "text": "Make Chioma a full partner today, offer or no offer.",
+          "nextSceneId": "ow5_end",
+          "premium": true,
+          "gemCost": 10,
+          "set": {
+            "business": 3
+          },
+          "effects": {
+            "composure": 1,
+            "reputation": 1
+          }
+        }
+      ],
+      "chapter": 5
+    },
+    "ow5_end": {
+      "id": "ow5_end",
+      "background": "yaba_office_night",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "Friday night. Rehearsal dinner done. Seating chart done. Twelve hundred coral fans stacked in boxes taller than Chioma."
+        },
+        {
+          "id": "b2",
+          "type": "narration",
+          "text": "Your phone buzzes one last time before bed. A weather alert."
+        },
+        {
+          "id": "b3",
+          "type": "narration",
+          "text": "\"NiMet: Unseasonal thunderstorms expected across Lagos Saturday afternoon. Strong winds on the lagoon.\"",
+          "effect": "shake"
+        },
+        {
+          "id": "b4",
+          "type": "narration",
+          "text": "The wedding is at 2 p.m. Outdoors. On the lagoon."
+        },
+        {
+          "id": "b5",
+          "type": "dialogue",
+          "speakerId": "chioma",
+          "expression": "shocked",
+          "text": "Ada. Ada. Who prays for rain in December? Who did this?"
+        }
+      ],
+      "chapterEnd": true,
+      "nextSceneId": "ow6_title",
+      "chapter": 5
+    },
+    "ow6_title": {
+      "id": "ow6_title",
+      "background": "wedding_storm",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "CHAPTER 6",
+          "effect": "fade"
+        },
+        {
+          "id": "b2",
+          "type": "narration",
+          "text": "THE WEDDING OF THE YEAR"
+        }
+      ],
+      "nextSceneId": "ow6_storm",
+      "chapter": 6
+    },
+    "ow6_storm": {
+      "id": "ow6_storm",
+      "background": "wedding_storm",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "Saturday, 11 a.m. The Lagoon Pavilion. The sky over Victoria Island is the colour of a bruise."
+        },
+        {
+          "id": "b2",
+          "type": "narration",
+          "text": "Twelve hundred chairs on the lawn by the water. White roses on every one. Twelve hundred coral fans. A string quartet tuning up under a tree that is starting to bend."
+        },
+        {
+          "id": "b3",
+          "type": "dialogue",
+          "speakerId": "chioma",
+          "expression": "shocked",
+          "text": "The wind just took a whole flower arch. It's in the lagoon. It's floating to Ikorodu."
+        },
+        {
+          "id": "b4",
+          "type": "dialogue",
+          "speakerId": "mummy",
+          "expression": "normal",
+          "text": "Miss Nwosu. Whatever you decide, I trust you. Decide quickly."
+        },
+        {
+          "id": "b5",
+          "type": "narration",
+          "text": "Mrs. Adebayo-Coker said \"I trust you.\" Out loud. In front of people. You will think about that later."
+        }
+      ],
+      "choices": [
+        {
+          "id": "indoors",
+          "text": "Move everything inside the glass pavilion. Tight, but dry.",
+          "nextSceneId": "ow6_ceremony",
+          "effects": {
+            "composure": 1
+          },
+          "set": {
+            "plan": 1
+          }
+        },
+        {
+          "id": "tents",
+          "text": "Call every tent company that owes you a favour. Keep it on the lawn.",
+          "nextSceneId": "ow6_ceremony",
+          "effects": {
+            "reputation": 1
+          },
+          "set": {
+            "plan": 2
+          }
+        },
+        {
+          "id": "rain_wedding",
+          "text": "Lean into it. Clear umbrellas for every guest. A wedding in the rain on the water.",
+          "nextSceneId": "ow6_ceremony",
+          "premium": true,
+          "gemCost": 20,
+          "effects": {
+            "reputation": 3
+          },
+          "set": {
+            "plan": 3
+          }
+        }
+      ],
+      "chapter": 6
+    },
+    "ow6_ceremony": {
+      "id": "ow6_ceremony",
+      "background": "wedding_ceremony",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "2 p.m. The rain arrives exactly on time, like a guest who RSVP'd.",
+          "variants": [
+            {
+              "condition": {
+                "stat": "plan",
+                "equals": 1
+              },
+              "text": "2 p.m. The rain hammers the glass roof of the pavilion like applause. Inside, twelve hundred people in coral are packed together, warm and dry and slightly too close to their in-laws."
+            },
+            {
+              "condition": {
+                "stat": "plan",
+                "equals": 3
+              },
+              "text": "2 p.m. Twelve hundred clear umbrellas on the lawn, rain streaming down them like glass, the lagoon silver behind. Every photographer in Lagos is crying. Mrs. Adebayo-Coker is crying. Tolani is laughing so hard her mascara runs, and she doesn't care."
+            }
+          ]
+        },
+        {
+          "id": "b2",
+          "type": "narration",
+          "text": "Tolani walks down the aisle on her father's arm in a dress with forty metres of train. She chose her own song. Not the one Mummy chose. Femi starts crying before she reaches the second row.",
+          "variants": [
+            {
+              "condition": {
+                "stat": "tolaniWish",
+                "equals": 1
+              },
+              "text": "Tolani walks down the aisle to the song she told you about on the yacht: the playlist Femi made her when she had malaria. Her one thing. Femi recognises it after three notes and has to sit down."
+            }
+          ]
+        },
+        {
+          "id": "b3",
+          "type": "narration",
+          "text": "The pastor reaches the rings. Kelechi, best man, reaches into his pocket."
+        },
+        {
+          "id": "b4",
+          "type": "narration",
+          "text": "He reaches into his other pocket. His face changes.",
+          "effect": "pulse"
+        }
+      ],
+      "choices": [
+        {
+          "id": "spare_rings",
+          "text": "You always carry spare rings. Hand them to him without anyone noticing.",
+          "nextSceneId": "ow6_reception",
+          "effects": {
+            "reputation": 2,
+            "composure": 1
+          }
+        },
+        {
+          "id": "stall",
+          "text": "Signal the quartet to play a long interlude while you search.",
+          "nextSceneId": "ow6_reception",
+          "effects": {
+            "composure": 1
+          }
+        }
+      ],
+      "chapter": 6
+    },
+    "ow6_reception": {
+      "id": "ow6_reception",
+      "background": "reception_night",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "The rings were in Kelechi's inside pocket the whole time. Of course they were. Nobody will ever know except you, him, and the pastor, who winked."
+        },
+        {
+          "id": "b2",
+          "type": "narration",
+          "text": "Night falls. The storm passes. The reception lights up like a city."
+        },
+        {
+          "id": "b3",
+          "type": "narration",
+          "text": "Jollof Wars is the talk of the night. The smoky party jollof wins by four hundred votes. Damola pretends not to care, then lifts the trophy over his head.",
+          "condition": {
+            "stat": "romanceDamola",
+            "min": 3
+          }
+        },
+        {
+          "id": "b4",
+          "type": "narration",
+          "text": "Uncle Sunny and His Golden Stars play until the governor's mother is dancing on a chair.",
+          "condition": {
+            "stat": "helpFrom",
+            "equals": 4
+          }
+        },
+        {
+          "id": "b5",
+          "type": "narration",
+          "text": "Mrs. Adebayo-Coker takes the microphone for her speech. She thanks God. She thanks her husband. She thanks her daughter."
+        },
+        {
+          "id": "b6",
+          "type": "dialogue",
+          "speakerId": "mummy",
+          "expression": "happy",
+          "text": "And I would like to thank Ada Nwosu of Ada & Co. Events. The best decision I made this year was to listen to a girl from Yaba."
+        },
+        {
+          "id": "b7",
+          "type": "narration",
+          "text": "Twelve hundred people turn to look at you. Chioma is screaming somewhere near the cake."
+        }
+      ],
+      "nextSceneId": "ow6_final",
+      "chapter": 6
+    },
+    "ow6_final": {
+      "id": "ow6_final",
+      "background": "ceremony_night_carpark",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "Midnight. The last guests stumble to their cars with plates of small chops wrapped in foil."
+        },
+        {
+          "id": "b2",
+          "type": "narration",
+          "text": "You walk out to the car park with your shoes in your hand, again. Some things never change."
+        },
+        {
+          "id": "b3",
+          "type": "narration",
+          "text": "Kelechi is waiting by the gate, tie undone, the old velvet box in his hand.",
+          "condition": {
+            "stat": "romanceKelechi",
+            "min": 6
+          }
+        },
+        {
+          "id": "b4",
+          "type": "narration",
+          "text": "Damola is sitting on the bumper of the catering van, two plates on his knees, the Jollof Wars trophy beside him.",
+          "condition": {
+            "stat": "romanceDamola",
+            "min": 6
+          }
+        },
+        {
+          "id": "b5",
+          "type": "narration",
+          "text": "And somewhere behind you, Chioma is shouting \"ADA! THE ICE SCULPTURE IS LEAVING WITHOUT PAYING!\""
+        }
+      ],
+      "choices": [
+        {
+          "id": "kelechi",
+          "text": "Walk to Kelechi.",
+          "nextSceneId": "ow6_end_kelechi",
+          "condition": {
+            "stat": "romanceKelechi",
+            "min": 6
+          }
+        },
+        {
+          "id": "damola",
+          "text": "Walk to Damola.",
+          "nextSceneId": "ow6_end_damola",
+          "condition": {
+            "stat": "romanceDamola",
+            "min": 6
+          }
+        },
+        {
+          "id": "chioma",
+          "text": "Go and catch the ice sculpture. Then celebrate with your best friend.",
+          "nextSceneId": "ow6_end_boss"
+        }
+      ],
+      "chapter": 6
+    },
+    "ow6_end_kelechi": {
+      "id": "ow6_end_kelechi",
+      "background": "ceremony_night_carpark",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "dialogue",
+          "speakerId": "kelechi",
+          "expression": "normal",
+          "text": "I'm not asking you anything tonight. I promised myself I wouldn't."
+        },
+        {
+          "id": "b2",
+          "type": "dialogue",
+          "speakerId": "kelechi",
+          "expression": "happy",
+          "text": "But I'm staying in Lagos. I told the London firm this morning. So if one day you want to ask me something, I'll be around."
+        },
+        {
+          "id": "b3",
+          "type": "narration",
+          "text": "He puts the velvet box back in his pocket. You take his hand anyway. Four years late, right on time."
+        }
+      ],
       "isEnding": true,
-      "endingId": "boss-moves"
+      "endingId": "second-chance",
+      "chapter": 6
+    },
+    "ow6_end_damola": {
+      "id": "ow6_end_damola",
+      "background": "ceremony_night_carpark",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "dialogue",
+          "speakerId": "damola",
+          "expression": "happy",
+          "text": "I won. I want it on record. Officially the best jollof in Lagos."
+        },
+        {
+          "id": "b2",
+          "type": "dialogue",
+          "speakerId": "damola",
+          "expression": "normal",
+          "text": "Plan my opening night. Then sit at table one with me. Then let me cook for you every Sunday for the rest of your life. In that order."
+        },
+        {
+          "id": "b3",
+          "type": "narration",
+          "text": "You sit on the bumper beside him. The jollof is cold. It's perfect."
+        }
+      ],
+      "isEnding": true,
+      "endingId": "new-flame",
+      "chapter": 6
+    },
+    "ow6_end_boss": {
+      "id": "ow6_end_boss",
+      "background": "ceremony_night_carpark",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "You and Chioma catch the ice sculpture van at the gate, negotiate the bill down by thirty per cent, and then sit on the kerb laughing until you cry."
+        },
+        {
+          "id": "b2",
+          "type": "dialogue",
+          "speakerId": "chioma",
+          "expression": "happy",
+          "text": "Ada. We did the wedding of the year."
+        },
+        {
+          "id": "b3",
+          "type": "dialogue",
+          "speakerId": "ada",
+          "expression": "happy",
+          "text": "We did the wedding of the year."
+        },
+        {
+          "id": "b4",
+          "type": "narration",
+          "text": "Your phone is already buzzing. Three new enquiries. One of them is from a senator's daughter. One from a footballer in Manchester. Owambe season has only just started."
+        }
+      ],
+      "isEnding": true,
+      "endingId": "boss-moves",
+      "chapter": 6
     }
   }
 }

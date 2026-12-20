@@ -88,6 +88,16 @@ export interface Scene {
   id: string;
   background: string;
   beats: Beat[];
+  /** Filled in by defineStory: which chapter this scene belongs to. */
+  chapter?: number;
+  /**
+   * The character the reader plays in this scene. Leave out to keep the
+   * previous scene's viewpoint. When it changes, the app shows a
+   * "Now playing as …" screen before the scene starts.
+   */
+  pov?: string;
+  /** Last scene of a chapter: after its last beat the chapter summary shows, then nextSceneId starts the next chapter. */
+  chapterEnd?: boolean;
   choices?: Choice[];
   /** Checked before nextSceneId when the scene has no choices. */
   branches?: SceneBranch[];
@@ -129,6 +139,10 @@ export interface StatDef {
 export interface CharacterDef {
   id: string;
   name: string;
+  /** The reader can play as this character. */
+  playable?: boolean;
+  /** Shown on the "You are playing as …" screen, in second person. */
+  intro?: string;
   /** One line about who they are (used in docs and prompts). */
   role?: string;
   /**
@@ -165,6 +179,14 @@ export interface StoryTransition {
   subtitle?: string;
 }
 
+export interface ChapterDef {
+  number: number;
+  title: string;
+  startSceneId: string;
+  /** One or two lines shown on the chapter summary as "Next: …". */
+  teaser?: string;
+}
+
 export interface Story {
   id: string;
   title: string;
@@ -173,10 +195,11 @@ export interface Story {
   genre: string[];
   /** Background key used as the cover in lists. */
   coverImage: string;
-  chapter: { number: number; title: string };
+  chapters: ChapterDef[];
+  /** The character the reader plays at the start. */
+  protagonist: string;
   estimatedPlayTime: number;
   matureContent?: boolean;
-  startSceneId: string;
   stats: StatDef[];
   characters: Record<string, CharacterDef>;
   scenes: Record<string, Scene>;
@@ -195,6 +218,7 @@ export interface ChoiceRecord {
   sceneId: string;
   choiceId: string;
   choiceText: string;
+  chapter?: number;
 }
 
 export interface ChoicePoint {
@@ -212,7 +236,7 @@ export interface GemChoiceTransaction {
 }
 
 export interface SaveState {
-  version: 3;
+  version: 4;
   storyId: string;
   currentSceneId: string;
   beatIndex: number;
@@ -222,7 +246,21 @@ export interface SaveState {
   choicePoints: ChoicePoint[];
   choicesMade: ChoiceRecord[];
   gemChoices: GemChoiceTransaction[];
+  /** Who the reader is playing right now. */
+  pov: string;
+  /** The viewpoint the reader has already been shown the "playing as" screen for. */
+  povAnnounced: string | null;
+  /** Set when a chapter has just finished and the summary is showing. */
+  chapterBreak: { chapter: number; nextSceneId: string } | null;
   updatedAt?: string;
+}
+
+export interface ChapterSummary {
+  chapter: ChapterDef;
+  next: ChapterDef | null;
+  stats: { def: StatDef; value: number }[];
+  choicesMade: ChoiceRecord[];
+  unlocked: UnlockDef[];
 }
 
 export interface EndingSummary {

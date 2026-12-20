@@ -1,7 +1,7 @@
 {
   "id": "the-bronze-job",
   "title": "The Bronze Job",
-  "tagline": "Chapter 1: Seventy-Two Hours",
+  "tagline": "One stolen queen. Three swaps. Thirty years of lies.",
   "synopsis": "Osaro restores art in the basement of a London auction house. Then a crate arrives holding a bronze Queen Mother taken from Benin City in 1897, the one from her great-grandmother's stories. It will be sold to an anonymous buyer in 72 hours. The courts will take 18 months. She has three days, a forger, a security expert with debts, and an auntie from Peckham who knows everybody.",
   "genre": [
     "Heist",
@@ -9,13 +9,46 @@
     "Adventure"
   ],
   "coverImage": "cover",
-  "chapter": {
-    "number": 1,
-    "title": "Seventy-Two Hours"
-  },
-  "estimatedPlayTime": 25,
+  "estimatedPlayTime": 20,
   "matureContent": false,
-  "startSceneId": "bj_title",
+  "protagonist": "osaro",
+  "chapters": [
+    {
+      "number": 1,
+      "title": "Seventy-Two Hours",
+      "startSceneId": "bj_title",
+      "teaser": "A leopard with three dots, scratched inside the neck."
+    },
+    {
+      "number": 2,
+      "title": "The Twin",
+      "startSceneId": "bj2_title",
+      "teaser": "Vault 7-C, Geneva Freeport. Do you own a winter coat?"
+    },
+    {
+      "number": 3,
+      "title": "Geneva",
+      "startSceneId": "bj3_title",
+      "teaser": "Dinner at eight. Come alone. Bring your appetite."
+    },
+    {
+      "number": 4,
+      "title": "Rennick",
+      "startSceneId": "bj4_title",
+      "teaser": "The vault is open for exactly forty minutes."
+    },
+    {
+      "number": 5,
+      "title": "Freeport",
+      "startSceneId": "bj5_title",
+      "teaser": "The vault door is closing."
+    },
+    {
+      "number": 6,
+      "title": "Homecoming",
+      "startSceneId": "bj6_title"
+    }
+  ],
   "transition": {
     "type": "fade",
     "duration": 2400,
@@ -24,8 +57,7 @@
       "secondary": "#3E2723",
       "accent": "#FFD180"
     },
-    "title": "The Bronze Job",
-    "subtitle": "Chapter 1: Seventy-Two Hours"
+    "title": "The Bronze Job"
   },
   "stats": [
     {
@@ -104,18 +136,121 @@
       "icon": "mask",
       "hidden": true,
       "description": "1 kept, 2 cut loose, 3 paid his debt"
+    },
+    {
+      "id": "exit",
+      "label": "How Osaro got out of Belgravia",
+      "color": "#888",
+      "icon": "mask",
+      "hidden": true,
+      "description": "1 walked out, 2 ran, 3 Voss let her go"
+    },
+    {
+      "id": "askedMum",
+      "label": "Called her mother about 1994",
+      "color": "#888",
+      "icon": "mask",
+      "hidden": true
+    },
+    {
+      "id": "policeKnow",
+      "label": "Told the police half the truth",
+      "color": "#888",
+      "icon": "mask",
+      "hidden": true
+    },
+    {
+      "id": "marcusIn",
+      "label": "Marcus came to Geneva",
+      "color": "#888",
+      "icon": "mask",
+      "hidden": true
+    },
+    {
+      "id": "vossAlly",
+      "label": "Partnered with Clara Voss",
+      "color": "#888",
+      "icon": "mask",
+      "hidden": true
+    },
+    {
+      "id": "testedVoss",
+      "label": "Tested Voss",
+      "color": "#888",
+      "icon": "mask",
+      "hidden": true
+    },
+    {
+      "id": "playedAlong",
+      "label": "Played along with Rennick",
+      "color": "#888",
+      "icon": "mask",
+      "hidden": true
+    },
+    {
+      "id": "recorded",
+      "label": "Recorded Rennick",
+      "color": "#888",
+      "icon": "mask",
+      "hidden": true
+    },
+    {
+      "id": "tracedHacker",
+      "label": "Bisi traced Rennick's hacker",
+      "color": "#888",
+      "icon": "mask",
+      "hidden": true
+    },
+    {
+      "id": "fakePlan",
+      "label": "Bisi fed him a fake plan",
+      "color": "#888",
+      "icon": "mask",
+      "hidden": true
+    },
+    {
+      "id": "vossCalled",
+      "label": "Called Voss into the vault",
+      "color": "#888",
+      "icon": "mask",
+      "hidden": true
+    },
+    {
+      "id": "efeSpoke",
+      "label": "Auntie Efe faced Rennick",
+      "color": "#888",
+      "icon": "mask",
+      "hidden": true
+    },
+    {
+      "id": "doorOpen",
+      "label": "Bisi opened the vault",
+      "color": "#888",
+      "icon": "mask",
+      "hidden": true
+    },
+    {
+      "id": "streamed",
+      "label": "Bisi streamed the vault live",
+      "color": "#888",
+      "icon": "mask",
+      "hidden": true
     }
   ],
   "characters": {
     "osaro": {
       "id": "osaro",
       "name": "Osaro",
-      "role": "Osaro Igbinedion, 30. Art conservator from Benin City, working in London. Patient hands, impatient heart."
+      "playable": true,
+      "role": "Osaro Igbinedion, 30. Art conservator from Benin City, working in London. Patient hands, impatient heart.",
+      "intro": "You are Osaro Igbinedion, 30, senior conservator at a Mayfair auction house. You grew up in Benin City, where your grandfather taught you to cast bronze on Igun Street. You have a rule: never get attached to anything that comes down to the basement."
     },
     "bisi": {
       "id": "bisi",
       "name": "Bisi",
-      "role": "Bisi \"Ghost\" Akande, 27. Forger and hacker from Peckham. Can copy anything except good manners."
+      "playable": true,
+      "role": "Bisi \"Ghost\" Akande, 27. Forger and hacker from Peckham. Can copy anything except good manners.",
+      "intro": "You are Bisi \"Ghost\" Akande, 27: forger, hacker, terrible singer, and the best in London at all three. You live in Peckham with four screens and two cats. Nobody hacks Ghost."
     },
     "marcus": {
       "id": "marcus",
@@ -132,6 +267,11 @@
       "name": "Ms. Voss",
       "role": "Clara Voss, 45. Head of security for the collector. Former Interpol. Never blinks first."
     },
+    "rennick": {
+      "id": "rennick",
+      "name": "Rennick",
+      "role": "Edward Rennick, 62. Art dealer. Soft voice, soft hands, thirty years of laundered history in a Geneva vault."
+    },
     "ashcombe": {
       "id": "ashcombe",
       "name": "Sir Julian",
@@ -139,20 +279,20 @@
     }
   },
   "endings": {
-    "clean-getaway": {
-      "id": "clean-getaway",
-      "title": "Clean Getaway",
-      "description": "You walked out the front door with a Queen Mother in a catering crate, and nobody looked twice. Then Bisi scanned it in the van."
+    "homecoming": {
+      "id": "homecoming",
+      "title": "Homecoming",
+      "description": "You carried her the last ten metres into the Oba's palace yourself. Your mother said your grandfather would have danced."
     },
-    "the-chase": {
-      "id": "the-chase",
-      "title": "The Chase",
-      "description": "You ran. Through the kitchens, over a wall, across three gardens in Belgravia. You made it. Barely. Then Bisi scanned it in the van."
+    "the-ghost": {
+      "id": "the-ghost",
+      "title": "The Ghost",
+      "description": "Rennick sold your grandfather's copy for twenty-eight million francs. A month later, a queen arrived in Benin City with no sender and no note. Nobody will ever know."
     },
-    "inside-woman": {
-      "id": "inside-woman",
-      "title": "The Inside Woman",
-      "description": "Clara Voss read the card, looked at the bronze in your arms, and stepped aside. \"I was never here,\" she said. Then Bisi scanned it in the van."
+    "the-long-way": {
+      "id": "the-long-way",
+      "title": "The Long Way",
+      "description": "Eighteen months, two courts and fourteen more stolen pieces later, she went home the legal way. The truth turned out to be a very good weapon."
     }
   },
   "unlocks": [
@@ -232,7 +372,9 @@
           "text": "SEVENTY-TWO HOURS"
         }
       ],
-      "nextSceneId": "bj_intro"
+      "pov": "osaro",
+      "nextSceneId": "bj_intro",
+      "chapter": 1
     },
     "bj_intro": {
       "id": "bj_intro",
@@ -251,7 +393,7 @@
         {
           "id": "b3",
           "type": "narration",
-          "text": "You are Osaro Igbinedion, senior conservator. You have soft brushes, steady hands, and a rule: you don't get attached to anything that comes down here."
+          "text": "You are the senior conservator. You have soft brushes, steady hands, and a rule: you don't get attached to anything that comes down here."
         },
         {
           "id": "b4",
@@ -308,7 +450,8 @@
             "cover": 1
           }
         }
-      ]
+      ],
+      "chapter": 1
     },
     "bj_lawyer": {
       "id": "bj_lawyer",
@@ -391,7 +534,8 @@
             "planQuality": 2
           }
         }
-      ]
+      ],
+      "chapter": 1
     },
     "bj_efe": {
       "id": "bj_efe",
@@ -456,7 +600,8 @@
             "efeSecret": 1
           }
         }
-      ]
+      ],
+      "chapter": 1
     },
     "bj_efe_secret": {
       "id": "bj_efe_secret",
@@ -496,7 +641,8 @@
           "text": "So, yes. I will help you. And I will cook for your crew. And if you are caught, I have never seen you in my life."
         }
       ],
-      "nextSceneId": "bj_crew"
+      "nextSceneId": "bj_crew",
+      "chapter": 1
     },
     "bj_crew": {
       "id": "bj_crew",
@@ -594,7 +740,8 @@
             "risk": 1
           }
         }
-      ]
+      ],
+      "chapter": 1
     },
     "bj_replica": {
       "id": "bj_replica",
@@ -669,7 +816,8 @@
             "lostWax": 1
           }
         }
-      ]
+      ],
+      "chapter": 1
     },
     "bj_lost_wax": {
       "id": "bj_lost_wax",
@@ -704,7 +852,8 @@
           "text": "Osaro. I can't tell which one is which in the photos. I made the photos."
         }
       ],
-      "nextSceneId": "bj_ashcombe"
+      "nextSceneId": "bj_ashcombe",
+      "chapter": 1
     },
     "bj_ashcombe": {
       "id": "bj_ashcombe",
@@ -773,7 +922,8 @@
             "planQuality": 1
           }
         }
-      ]
+      ],
+      "chapter": 1
     },
     "bj_voss": {
       "id": "bj_voss",
@@ -843,7 +993,8 @@
             "minValue": 3
           }
         }
-      ]
+      ],
+      "chapter": 1
     },
     "bj_marcus": {
       "id": "bj_marcus",
@@ -930,7 +1081,8 @@
             "marcusFate": 3
           }
         }
-      ]
+      ],
+      "chapter": 1
     },
     "bj_go": {
       "id": "bj_go",
@@ -979,7 +1131,8 @@
           "nextSceneId": "bj_sewer"
         }
       ],
-      "nextSceneId": "bj_gala"
+      "nextSceneId": "bj_gala",
+      "chapter": 1
     },
     "bj_gala": {
       "id": "bj_gala",
@@ -1036,7 +1189,8 @@
             "cover": 1
           }
         }
-      ]
+      ],
+      "chapter": 1
     },
     "bj_van": {
       "id": "bj_van",
@@ -1087,7 +1241,8 @@
             "planQuality": 1
           }
         }
-      ]
+      ],
+      "chapter": 1
     },
     "bj_sewer": {
       "id": "bj_sewer",
@@ -1128,7 +1283,8 @@
             "planQuality": 1
           }
         }
-      ]
+      ],
+      "chapter": 1
     },
     "bj_swap": {
       "id": "bj_swap",
@@ -1194,12 +1350,18 @@
           "condition": {
             "stat": "cover",
             "min": 2
+          },
+          "set": {
+            "exit": 1
           }
         },
         {
           "id": "run",
           "text": "Run.",
-          "nextSceneId": "bj_end_chase"
+          "nextSceneId": "bj_end_chase",
+          "set": {
+            "exit": 2
+          }
         },
         {
           "id": "hand_card",
@@ -1216,9 +1378,13 @@
                 "min": 4
               }
             ]
+          },
+          "set": {
+            "exit": 3
           }
         }
-      ]
+      ],
+      "chapter": 1
     },
     "bj_end_clean": {
       "id": "bj_end_clean",
@@ -1278,8 +1444,9 @@
           "text": "You've held a copy, babe. Someone got here first. Thirty years ago."
         }
       ],
-      "isEnding": true,
-      "endingId": "clean-getaway"
+      "chapterEnd": true,
+      "nextSceneId": "bj2_title",
+      "chapter": 1
     },
     "bj_end_chase": {
       "id": "bj_end_chase",
@@ -1330,8 +1497,9 @@
           "text": "Someone got here first. Thirty years ago."
         }
       ],
-      "isEnding": true,
-      "endingId": "the-chase"
+      "chapterEnd": true,
+      "nextSceneId": "bj2_title",
+      "chapter": 1
     },
     "bj_end_turn": {
       "id": "bj_end_turn",
@@ -1381,8 +1549,1437 @@
           "effect": "glitch"
         }
       ],
+      "chapterEnd": true,
+      "nextSceneId": "bj2_title",
+      "chapter": 1
+    },
+    "bj2_title": {
+      "id": "bj2_title",
+      "background": "replica_workshop",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "CHAPTER 2",
+          "effect": "fade"
+        },
+        {
+          "id": "b2",
+          "type": "narration",
+          "text": "THE TWIN"
+        }
+      ],
+      "pov": "osaro",
+      "nextSceneId": "bj2_mark",
+      "chapter": 2
+    },
+    "bj2_mark": {
+      "id": "bj2_mark",
+      "background": "replica_workshop",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "Saturday, 3 a.m. The railway arch. The bronze you risked everything for sits on the workbench under a lamp, and it is a lie."
+        },
+        {
+          "id": "b2",
+          "type": "narration",
+          "text": "A beautiful lie. Better than yours. Whoever made it knew bronze the way you know your own handwriting."
+        },
+        {
+          "id": "b3",
+          "type": "narration",
+          "text": "You turn it over. Inside the neck, where nobody would ever look, there's a mark scratched in the metal. A small leopard. Three dots under it.",
+          "effect": "pulse",
+          "background": "bronze_closeup"
+        },
+        {
+          "id": "b4",
+          "type": "narration",
+          "text": "You have seen that mark ten thousand times. On the bottom of every pot and plaque in your grandfather's workshop on Igun Street.",
+          "background": "bronze_closeup"
+        },
+        {
+          "id": "b5",
+          "type": "dialogue",
+          "speakerId": "osaro",
+          "expression": "shocked",
+          "text": "Papa Nosa made this."
+        }
+      ],
+      "choices": [
+        {
+          "id": "efe_now",
+          "text": "Go to Auntie Efe. Now. In the middle of the night.",
+          "nextSceneId": "bj2_efe",
+          "effects": {
+            "crew": 1
+          }
+        },
+        {
+          "id": "call_benin",
+          "text": "Call your mother in Benin City. Wake her up. Ask about 1994.",
+          "nextSceneId": "bj2_efe",
+          "set": {
+            "askedMum": 1
+          },
+          "effects": {
+            "planQuality": 1
+          }
+        }
+      ],
+      "chapter": 2
+    },
+    "bj2_efe": {
+      "id": "bj2_efe",
+      "background": "efe_kitchen",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "Auntie Efe opens the restaurant door in a nightdress and a headtie, takes one look at your face, and puts the kettle on."
+        },
+        {
+          "id": "b2",
+          "type": "narration",
+          "text": "Your mother cried on the phone. \"Your grandfather never spoke about London. Ask Efe. Efe was there.\"",
+          "condition": {
+            "stat": "askedMum",
+            "equals": 1
+          }
+        },
+        {
+          "id": "b3",
+          "type": "dialogue",
+          "speakerId": "efe",
+          "expression": "sad",
+          "text": "Your grandfather came to London in 1994. A man paid for the ticket. An English dealer. Young. Very polite. Said he wanted a copy of the iyoba for a museum shop."
+        },
+        {
+          "id": "b4",
+          "type": "dialogue",
+          "speakerId": "efe",
+          "expression": "sad",
+          "text": "Nosa made it in six weeks in a garage in Lewisham. The best work of his life. He was so proud."
+        },
+        {
+          "id": "b5",
+          "type": "dialogue",
+          "speakerId": "efe",
+          "expression": "angry",
+          "text": "The week of the Bond Street sale, the copy went into Ashcombe's case and the real one went out the back door, in the chaos my husband made. The polite young man was called Rennick."
+        },
+        {
+          "id": "b6",
+          "type": "dialogue",
+          "speakerId": "efe",
+          "expression": "sad",
+          "text": "Nosa found out a year later. He never cast a single piece again. He made me swear not to tell you. He was ashamed."
+        }
+      ],
+      "choices": [
+        {
+          "id": "forgive_efe",
+          "text": "Take her hand. \"You kept his promise. Now help me keep mine.\"",
+          "nextSceneId": "bj2_police",
+          "effects": {
+            "crew": 2
+          }
+        },
+        {
+          "id": "angry_efe",
+          "text": "\"You let me risk prison for a copy, Auntie.\"",
+          "nextSceneId": "bj2_police",
+          "effects": {
+            "planQuality": 1,
+            "crew": -1
+          }
+        }
+      ],
+      "chapter": 2
+    },
+    "bj2_police": {
+      "id": "bj2_police",
+      "background": "police_interview",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "Monday. Harrowgate & Finch has called the Metropolitan Police. Sir Julian Ashcombe's \"priceless Benin bronze\" has been \"tampered with.\""
+        },
+        {
+          "id": "b2",
+          "type": "narration",
+          "text": "Nobody has said \"stolen\" yet. Because the thing in his case is still a bronze head. It's just not the same bronze head. And it never was."
+        },
+        {
+          "id": "b3",
+          "type": "narration",
+          "text": "DS Harriet Okafor-Lee, Art and Antiques Unit, slides a photo across the table. Your replica."
+        },
+        {
+          "id": "b4",
+          "type": "narration",
+          "text": "\"Ms. Igbinedion. Somebody switched a forgery for a forgery. That's a first for me. You were the conservator. Help me understand.\""
+        },
+        {
+          "id": "b5",
+          "type": "narration",
+          "text": "She has already spoken to Clara Voss. Voss told her nothing, and then texted you: \"Say nothing. Rennick is the story.\"",
+          "condition": {
+            "stat": "exit",
+            "equals": 3
+          }
+        }
+      ],
+      "choices": [
+        {
+          "id": "nothing",
+          "text": "Say nothing useful. Ask for a lawyer.",
+          "nextSceneId": "bj2_bisi",
+          "effects": {
+            "cover": 1
+          }
+        },
+        {
+          "id": "truth_half",
+          "text": "Tell her half the truth: the original was a copy long before Friday.",
+          "nextSceneId": "bj2_bisi",
+          "effects": {
+            "planQuality": 1,
+            "risk": 1
+          },
+          "set": {
+            "policeKnow": 1
+          }
+        },
+        {
+          "id": "perform",
+          "text": "Perform a flawless, outraged professional. \"This is a disaster for the house!\"",
+          "nextSceneId": "bj2_bisi",
+          "premium": true,
+          "gemCost": 10,
+          "effects": {
+            "cover": 3
+          }
+        }
+      ],
+      "chapter": 2
+    },
+    "bj2_bisi": {
+      "id": "bj2_bisi",
+      "background": "bisi_den",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "Peckham. Your flat. Four screens, two cats, and a fridge that's just energy drinks and one sad lemon."
+        },
+        {
+          "id": "b2",
+          "type": "narration",
+          "text": "You've been inside Rennick's world for nineteen hours. Shell companies inside shell companies, like Russian dolls with offshore bank accounts."
+        },
+        {
+          "id": "b3",
+          "type": "narration",
+          "text": "He wasn't buying Ashcombe's bronze to own it. He was buying it to bury it. A clean private sale in 2026. Fresh paperwork. Then the real iyoba, the one he's hidden since 1994, comes out of the dark with the new papers attached, worth thirty million."
+        },
+        {
+          "id": "b4",
+          "type": "narration",
+          "text": "Osaro's swap broke his sale. Which means Rennick is very, very annoyed. And looking."
+        }
+      ],
+      "pov": "bisi",
+      "choices": [
+        {
+          "id": "dig_deeper",
+          "text": "Keep digging. Find where the real one is.",
+          "nextSceneId": "bj2_found",
+          "effects": {
+            "planQuality": 2
+          }
+        },
+        {
+          "id": "cover_tracks",
+          "text": "First, cover the crew's tracks. Every camera, every card payment, every phone.",
+          "nextSceneId": "bj2_found",
+          "effects": {
+            "risk": -2,
+            "cover": 1
+          }
+        }
+      ],
+      "chapter": 2
+    },
+    "bj2_found": {
+      "id": "bj2_found",
+      "background": "bisi_den",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "4:12 a.m. A customs declaration. A crate. \"Bronze sculpture, West African, 19th century, private collection.\" Stored since 1995 in Vault 7-C."
+        },
+        {
+          "id": "b2",
+          "type": "narration",
+          "text": "Geneva Freeport. The most secure building in Switzerland, where rich people keep art they never look at, tax-free, forever."
+        },
+        {
+          "id": "b3",
+          "type": "narration",
+          "text": "And a new booking: a private viewing in Vault 7-C, three weeks from Thursday. For buyers."
+        },
+        {
+          "id": "b4",
+          "type": "narration",
+          "text": "You ring Osaro. She answers on the first ring. She wasn't sleeping either."
+        },
+        {
+          "id": "b5",
+          "type": "dialogue",
+          "speakerId": "bisi",
+          "expression": "happy",
+          "text": "Babe. I found your queen. Do you own a winter coat?"
+        }
+      ],
+      "chapterEnd": true,
+      "nextSceneId": "bj3_title",
+      "chapter": 2
+    },
+    "bj3_title": {
+      "id": "bj3_title",
+      "background": "geneva_lake",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "CHAPTER 3",
+          "effect": "fade"
+        },
+        {
+          "id": "b2",
+          "type": "narration",
+          "text": "GENEVA"
+        }
+      ],
+      "pov": "osaro",
+      "nextSceneId": "bj3_arrive",
+      "chapter": 3
+    },
+    "bj3_arrive": {
+      "id": "bj3_arrive",
+      "background": "geneva_lake",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "Geneva in November. Grey lake, white mountains, a fountain shooting a hundred and forty metres into the cold just to show it can."
+        },
+        {
+          "id": "b2",
+          "type": "narration",
+          "text": "Everything is clean. Everything is quiet. Everything costs nine francs."
+        },
+        {
+          "id": "b3",
+          "type": "narration",
+          "text": "You took a week's leave from Harrowgate & Finch. Nobody argued. Since the \"incident\", people look at you like you're either a suspect or a saint."
+        },
+        {
+          "id": "b4",
+          "type": "dialogue",
+          "speakerId": "bisi",
+          "expression": "normal",
+          "text": "I've booked us as two art-handling consultants from Lagos. Very fancy. You're called Dr. Adesuwa Okoro. I'm your assistant, Precious."
+        },
+        {
+          "id": "b5",
+          "type": "dialogue",
+          "speakerId": "bisi",
+          "expression": "happy",
+          "text": "I wanted to be the doctor but you have the face for it."
+        }
+      ],
+      "choices": [
+        {
+          "id": "recon",
+          "text": "Start with the Freeport. Walk the outside. Learn it.",
+          "nextSceneId": "bj3_freeport",
+          "effects": {
+            "planQuality": 1
+          }
+        },
+        {
+          "id": "marcus_call",
+          "text": "Call Marcus. Whatever happened, he knows Swiss security better than anyone.",
+          "nextSceneId": "bj3_marcus",
+          "effects": {
+            "crew": 1
+          }
+        }
+      ],
+      "chapter": 3
+    },
+    "bj3_marcus": {
+      "id": "bj3_marcus",
+      "background": "geneva_lake",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "Marcus picks up on the first ring. He sounds like he's been waiting by the phone."
+        },
+        {
+          "id": "b2",
+          "type": "dialogue",
+          "speakerId": "marcus",
+          "expression": "sad",
+          "text": "I wondered when you'd call.",
+          "condition": {
+            "stat": "marcusFate",
+            "equals": 2
+          }
+        },
+        {
+          "id": "b3",
+          "type": "dialogue",
+          "speakerId": "marcus",
+          "expression": "happy",
+          "text": "Geneva? I installed half the cameras in that Freeport in 2014. I'll be on the next flight.",
+          "condition": {
+            "any": [
+              {
+                "stat": "marcusFate",
+                "equals": 1
+              },
+              {
+                "stat": "marcusFate",
+                "equals": 3
+              }
+            ]
+          }
+        },
+        {
+          "id": "b4",
+          "type": "dialogue",
+          "speakerId": "marcus",
+          "expression": "normal",
+          "text": "Osaro, you cut me loose and you were right to. Rennick called me the day after. He wants to know who did the swap.",
+          "condition": {
+            "stat": "marcusFate",
+            "equals": 2
+          }
+        },
+        {
+          "id": "b5",
+          "type": "dialogue",
+          "speakerId": "marcus",
+          "expression": "normal",
+          "text": "I didn't tell him. I want you to know that. Let me come. Let me fix it.",
+          "condition": {
+            "stat": "marcusFate",
+            "equals": 2
+          }
+        }
+      ],
+      "choices": [
+        {
+          "id": "marcus_yes",
+          "text": "\"Get on the plane.\"",
+          "nextSceneId": "bj3_freeport",
+          "effects": {
+            "crew": 2,
+            "planQuality": 2
+          },
+          "set": {
+            "marcusIn": 1
+          }
+        },
+        {
+          "id": "marcus_no",
+          "text": "\"Not this time, Marcus. Stay safe.\"",
+          "nextSceneId": "bj3_freeport",
+          "effects": {
+            "risk": -1
+          }
+        }
+      ],
+      "chapter": 3
+    },
+    "bj3_freeport": {
+      "id": "bj3_freeport",
+      "background": "geneva_freeport",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "The Geneva Freeport looks like a warehouse in an industrial park. That's the trick. Inside, there's more art than in the Louvre."
+        },
+        {
+          "id": "b2",
+          "type": "narration",
+          "text": "Biometric gates. Customs officers. Cameras every four metres. A lift that only goes to the floor your fingerprint is allowed to see."
+        },
+        {
+          "id": "b3",
+          "type": "narration",
+          "text": "Marcus points out what nobody else would: the cameras on the loading dock are his old model. He knows their blind spot. Ninety seconds every twelve minutes.",
+          "condition": {
+            "stat": "marcusIn",
+            "equals": 1
+          }
+        },
+        {
+          "id": "b4",
+          "type": "narration",
+          "text": "At the gate, a woman in a grey coat is arguing politely with a customs officer in French.",
+          "effect": "pulse"
+        },
+        {
+          "id": "b5",
+          "type": "narration",
+          "text": "Clara Voss."
+        }
+      ],
+      "choices": [
+        {
+          "id": "approach_voss",
+          "text": "Walk straight up to her.",
+          "nextSceneId": "bj3_voss",
+          "effects": {
+            "risk": 1
+          }
+        },
+        {
+          "id": "follow_voss",
+          "text": "Follow her. See where she goes.",
+          "nextSceneId": "bj3_voss",
+          "effects": {
+            "planQuality": 1
+          }
+        }
+      ],
+      "chapter": 3
+    },
+    "bj3_voss": {
+      "id": "bj3_voss",
+      "background": "geneva_cafe",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "A café by the Rhône. Voss orders black coffee and doesn't drink it."
+        },
+        {
+          "id": "b2",
+          "type": "dialogue",
+          "speakerId": "voss",
+          "expression": "normal",
+          "text": "I resigned the morning after you walked past me. Sir Julian guarded a fake for thirty years and called it heritage. I couldn't look at him.",
+          "condition": {
+            "stat": "exit",
+            "equals": 3
+          }
+        },
+        {
+          "id": "b3",
+          "type": "dialogue",
+          "speakerId": "voss",
+          "expression": "normal",
+          "text": "Sir Julian fired me the morning after. He needed someone to blame. I don't mind. I needed something to do.",
+          "condition": {
+            "any": [
+              {
+                "stat": "exit",
+                "equals": 1
+              },
+              {
+                "stat": "exit",
+                "equals": 2
+              }
+            ]
+          }
+        },
+        {
+          "id": "b4",
+          "type": "dialogue",
+          "speakerId": "voss",
+          "expression": "normal",
+          "text": "Rennick has been laundering looted art through Geneva for thirty years. Interpol has a file on him as thick as a Bible. Nobody can touch him, because nobody can prove what's in Vault 7-C."
+        },
+        {
+          "id": "b5",
+          "type": "dialogue",
+          "speakerId": "voss",
+          "expression": "normal",
+          "text": "You want the bronze. I want Rennick. Our interests overlap, Ms. Igbinedion. For now."
+        }
+      ],
+      "choices": [
+        {
+          "id": "partner_voss",
+          "text": "Shake her hand.",
+          "nextSceneId": "bj3_end",
+          "effects": {
+            "planQuality": 2
+          },
+          "set": {
+            "vossAlly": 1
+          }
+        },
+        {
+          "id": "wary_voss",
+          "text": "\"You were holding a gun on me a month ago.\" Keep her at arm's length.",
+          "nextSceneId": "bj3_end",
+          "effects": {
+            "cover": 1
+          }
+        },
+        {
+          "id": "test_voss",
+          "text": "Give her a fake vault number and see if Rennick's people show up there.",
+          "nextSceneId": "bj3_end",
+          "premium": true,
+          "gemCost": 12,
+          "effects": {
+            "planQuality": 1,
+            "risk": -1
+          },
+          "set": {
+            "vossAlly": 1,
+            "testedVoss": 1
+          }
+        }
+      ],
+      "chapter": 3
+    },
+    "bj3_end": {
+      "id": "bj3_end",
+      "background": "geneva_hotel",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "Your hotel room. 11 p.m. On the desk, an envelope that wasn't there when you left. Cream paper. Beautiful handwriting."
+        },
+        {
+          "id": "b2",
+          "type": "narration",
+          "text": "\"Dr. Okoro — or should I say Ms. Igbinedion? I believe you've met my bronze. Twice. Dinner tomorrow, eight o'clock, the Beau-Rivage. Come alone. Do bring your appetite. — E. Rennick\"",
+          "effect": "pulse"
+        },
+        {
+          "id": "b3",
+          "type": "narration",
+          "text": "Voss's test came back clean: nobody went to the fake vault. Whoever told Rennick, it wasn't her.",
+          "condition": {
+            "stat": "testedVoss",
+            "equals": 1
+          }
+        },
+        {
+          "id": "b4",
+          "type": "dialogue",
+          "speakerId": "bisi",
+          "expression": "shocked",
+          "text": "How does he know where we're staying? I booked this with a card that doesn't exist."
+        }
+      ],
+      "chapterEnd": true,
+      "nextSceneId": "bj4_title",
+      "chapter": 3
+    },
+    "bj4_title": {
+      "id": "bj4_title",
+      "background": "rennick_dinner",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "CHAPTER 4",
+          "effect": "fade"
+        },
+        {
+          "id": "b2",
+          "type": "narration",
+          "text": "RENNICK"
+        }
+      ],
+      "pov": "osaro",
+      "nextSceneId": "bj4_dinner",
+      "chapter": 4
+    },
+    "bj4_dinner": {
+      "id": "bj4_dinner",
+      "background": "rennick_dinner",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "The Beau-Rivage. A private dining room looking over the black lake. Silver. Candles. One other guest."
+        },
+        {
+          "id": "b2",
+          "type": "narration",
+          "text": "Edward Rennick is sixty-two, slim, with a soft voice and soft hands. He stands when you come in. Of course he does."
+        },
+        {
+          "id": "b3",
+          "type": "dialogue",
+          "speakerId": "rennick",
+          "expression": "happy",
+          "text": "Ms. Igbinedion. Your grandfather was the finest bronze caster I ever met. I was so sorry to hear he stopped working."
+        },
+        {
+          "id": "b4",
+          "type": "dialogue",
+          "speakerId": "rennick",
+          "expression": "normal",
+          "text": "Let me save us both some time. You took my copy. I'd like it back. In return, I will offer you a job. Head of conservation, my private collection. Three hundred thousand a year."
+        },
+        {
+          "id": "b5",
+          "type": "dialogue",
+          "speakerId": "rennick",
+          "expression": "normal",
+          "text": "Or I tell Detective Okafor-Lee about a foundry in Deptford, and a restaurant in Peckham that serves pepper soup to criminals."
+        }
+      ],
+      "choices": [
+        {
+          "id": "play_along",
+          "text": "Smile. \"Tell me more about the job.\"",
+          "nextSceneId": "bj4_bisi",
+          "effects": {
+            "cover": 2
+          },
+          "set": {
+            "playedAlong": 1
+          }
+        },
+        {
+          "id": "refuse",
+          "text": "\"My grandfather's hands built your fortune. I'd rather starve.\"",
+          "nextSceneId": "bj4_bisi",
+          "effects": {
+            "crew": 1,
+            "risk": 1
+          }
+        },
+        {
+          "id": "record",
+          "text": "Keep him talking. Bisi's microphone is in your earring.",
+          "nextSceneId": "bj4_bisi",
+          "premium": true,
+          "gemCost": 15,
+          "effects": {
+            "planQuality": 2
+          },
+          "set": {
+            "recorded": 1
+          }
+        }
+      ],
+      "chapter": 4
+    },
+    "bj4_bisi": {
+      "id": "bj4_bisi",
+      "background": "geneva_hotel",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "You are in the hotel room with your headphones on, listening to Osaro have dinner with the devil.",
+          "variants": [
+            {
+              "condition": {
+                "stat": "recorded",
+                "equals": 1
+              },
+              "text": "You are in the hotel room recording every word Rennick says through a microphone the size of a lentil in Osaro's earring. He just confessed to 1994, very politely, over the soup."
+            }
+          ]
+        },
+        {
+          "id": "b2",
+          "type": "narration",
+          "text": "Then your laptop chimes. Someone is inside your network. Someone good.",
+          "effect": "glitch"
+        },
+        {
+          "id": "b3",
+          "type": "narration",
+          "text": "That's how Rennick found the hotel. Not Voss. Not Marcus. He hacked you. You. Ghost."
+        }
+      ],
+      "pov": "bisi",
+      "choices": [
+        {
+          "id": "trace_back",
+          "text": "Trace them back. Two can play.",
+          "nextSceneId": "bj4_traced",
+          "effects": {
+            "planQuality": 2
+          },
+          "set": {
+            "tracedHacker": 1
+          }
+        },
+        {
+          "id": "feed_lies",
+          "text": "Leave the door open. Feed them a fake plan.",
+          "nextSceneId": "bj4_traced",
+          "effects": {
+            "risk": -2
+          },
+          "set": {
+            "fakePlan": 1
+          }
+        }
+      ],
+      "chapter": 4
+    },
+    "bj4_traced": {
+      "id": "bj4_traced",
+      "background": "bisi_den",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "Rennick's hacker is sitting in a Freeport office on the third floor. Which means, for eleven glorious minutes, you're sitting in it too.",
+          "condition": {
+            "stat": "tracedHacker",
+            "equals": 1
+          }
+        },
+        {
+          "id": "b2",
+          "type": "narration",
+          "text": "You copy the floor plan, the viewing schedule, and the guard rota for Thursday. You leave a tiny smiley face in his log files. You can't help it.",
+          "condition": {
+            "stat": "tracedHacker",
+            "equals": 1
+          }
+        },
+        {
+          "id": "b3",
+          "type": "narration",
+          "text": "You write a beautiful fake plan, full of rope, a helicopter and a sewer. Rennick's hacker downloads it in nine seconds. Bless him.",
+          "condition": {
+            "stat": "fakePlan",
+            "equals": 1
+          }
+        },
+        {
+          "id": "b4",
+          "type": "dialogue",
+          "speakerId": "bisi",
+          "expression": "happy",
+          "text": "Nobody hacks Ghost. Nobody. I'm putting that on a T-shirt."
+        }
+      ],
+      "nextSceneId": "bj4_end",
+      "chapter": 4
+    },
+    "bj4_end": {
+      "id": "bj4_end",
+      "background": "geneva_lake",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "Midnight. The jetty by the lake. All of you. Even Auntie Efe, who flew in on the evening EasyJet because \"nobody tells me anything.\""
+        },
+        {
+          "id": "b2",
+          "type": "dialogue",
+          "speakerId": "efe",
+          "expression": "normal",
+          "text": "Rennick threatened my restaurant? Let him come. I have fed three generations of Peckham. They will stand at the door with ladles."
+        },
+        {
+          "id": "b3",
+          "type": "dialogue",
+          "speakerId": "voss",
+          "expression": "normal",
+          "text": "Thursday. Private viewing, Vault 7-C. Four buyers. Rennick himself. The only time the vault door is open with the head inside it.",
+          "condition": {
+            "stat": "vossAlly",
+            "equals": 1
+          }
+        },
+        {
+          "id": "b4",
+          "type": "narration",
+          "text": "Thursday, then. The private viewing. The vault will be open for exactly forty minutes."
+        },
+        {
+          "id": "b5",
+          "type": "dialogue",
+          "speakerId": "osaro",
+          "expression": "normal",
+          "text": "We don't steal her this time. We swap her. Papa Nosa's copy goes back in. The real one comes home."
+        },
+        {
+          "id": "b6",
+          "type": "dialogue",
+          "speakerId": "bisi",
+          "expression": "happy",
+          "text": "A swap of a swap of a swap. I love this family."
+        }
+      ],
+      "chapterEnd": true,
+      "nextSceneId": "bj5_title",
+      "chapter": 4
+    },
+    "bj5_title": {
+      "id": "bj5_title",
+      "background": "geneva_freeport",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "CHAPTER 5",
+          "effect": "fade"
+        },
+        {
+          "id": "b2",
+          "type": "narration",
+          "text": "FREEPORT"
+        }
+      ],
+      "pov": "bisi",
+      "nextSceneId": "bj5_van",
+      "chapter": 5
+    },
+    "bj5_van": {
+      "id": "bj5_van",
+      "background": "getaway_van_night",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "Thursday, 6:40 p.m. A catering van in the Freeport car park. Four screens, a flask of Auntie Efe's pepper soup, and a sandwich you're too nervous to eat."
+        },
+        {
+          "id": "b2",
+          "type": "narration",
+          "text": "Your job: be the Freeport for forty minutes. Every camera, every door, every lift."
+        },
+        {
+          "id": "b3",
+          "type": "narration",
+          "text": "Osaro walks in through the front as Dr. Adesuwa Okoro, art consultant, invited by one of the buyers, who doesn't know she's not who she says she is."
+        },
+        {
+          "id": "b4",
+          "type": "narration",
+          "text": "Papa Nosa's copy is in a catering crate under a tray of tiny Swiss cakes. Auntie Efe is pushing the trolley in a white jacket."
+        }
+      ],
+      "choices": [
+        {
+          "id": "loop",
+          "text": "Loop the cameras the old way. Slow. Safe.",
+          "nextSceneId": "bj5_inside",
+          "effects": {
+            "risk": -1
+          }
+        },
+        {
+          "id": "marcus_blind",
+          "text": "Use Marcus's blind spot. Ninety seconds every twelve minutes.",
+          "nextSceneId": "bj5_inside",
+          "condition": {
+            "stat": "marcusIn",
+            "equals": 1
+          },
+          "effects": {
+            "planQuality": 2
+          }
+        },
+        {
+          "id": "own_it",
+          "text": "Take over the whole building. Every screen. Show off.",
+          "nextSceneId": "bj5_inside",
+          "premium": true,
+          "gemCost": 15,
+          "effects": {
+            "planQuality": 3,
+            "risk": 1
+          }
+        }
+      ],
+      "chapter": 5
+    },
+    "bj5_inside": {
+      "id": "bj5_inside",
+      "background": "freeport_vault",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "Vault 7-C. Concrete. Climate control humming. Four buyers in good coats sipping champagne."
+        },
+        {
+          "id": "b2",
+          "type": "narration",
+          "text": "And on a black plinth, under one spotlight: her. The real iyoba. Your great-grandmother's great-grandmother's queen. The chip on the left of the crown."
+        },
+        {
+          "id": "b3",
+          "type": "narration",
+          "text": "You know it's her before you're close enough to see. You can feel it, the way you feel when someone you love walks into a room.",
+          "effect": "pulse"
+        },
+        {
+          "id": "b4",
+          "type": "dialogue",
+          "speakerId": "rennick",
+          "expression": "happy",
+          "text": "Ladies and gentlemen. Benin City, circa 1550. Thirty years in my care. And tonight, at last, with impeccable paperwork."
+        },
+        {
+          "id": "b5",
+          "type": "narration",
+          "text": "He looks straight at you as he says it. He knows. He's been waiting.",
+          "condition": {
+            "stat": "risk",
+            "min": 4
+          }
+        }
+      ],
+      "pov": "osaro",
+      "choices": [
+        {
+          "id": "distract",
+          "text": "Signal Auntie Efe. Time for the cakes.",
+          "nextSceneId": "bj5_swap",
+          "effects": {
+            "crew": 1
+          }
+        },
+        {
+          "id": "question",
+          "text": "Ask Rennick a long, expert question about the patina. Keep every eye on him.",
+          "nextSceneId": "bj5_swap",
+          "effects": {
+            "cover": 1
+          }
+        }
+      ],
+      "chapter": 5
+    },
+    "bj5_swap": {
+      "id": "bj5_swap",
+      "background": "freeport_vault",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "Auntie Efe trips. Beautifully. Forty tiny cakes across the floor and a scream that could raise the dead in three languages."
+        },
+        {
+          "id": "b2",
+          "type": "narration",
+          "text": "In the four seconds every head turns, your hands do what they've done ten thousand times. Lift. Turn. Set down. Papa Nosa's bronze on the plinth. The queen in the crate under the cakes."
+        },
+        {
+          "id": "b3",
+          "type": "narration",
+          "text": "Your heart is so loud you're sure the buyers can hear it."
+        },
+        {
+          "id": "b4",
+          "type": "narration",
+          "text": "In your earpiece, Bisi: \"Cameras still mine. Walk. Walk. Don't run, babe.\""
+        },
+        {
+          "id": "b5",
+          "type": "narration",
+          "text": "Then Rennick bends to help Auntie Efe up, and sees the crate.",
+          "effect": "shake"
+        },
+        {
+          "id": "b6",
+          "type": "dialogue",
+          "speakerId": "rennick",
+          "expression": "normal",
+          "text": "Mrs. Osagie. How lovely. I haven't seen you since your husband's little speech in 1994."
+        }
+      ],
+      "choices": [
+        {
+          "id": "bluff",
+          "text": "Step between them. \"Mr. Rennick, your guests are waiting.\"",
+          "nextSceneId": "bj5_end",
+          "effects": {
+            "cover": 1
+          }
+        },
+        {
+          "id": "voss_signal",
+          "text": "Tap your earring twice. Voss's signal.",
+          "nextSceneId": "bj5_end",
+          "condition": {
+            "stat": "vossAlly",
+            "equals": 1
+          },
+          "set": {
+            "vossCalled": 1
+          }
+        },
+        {
+          "id": "efe_lead",
+          "text": "Let Auntie Efe handle it. She's been waiting thirty years for this.",
+          "nextSceneId": "bj5_end",
+          "effects": {
+            "crew": 2
+          },
+          "set": {
+            "efeSpoke": 1
+          }
+        }
+      ],
+      "chapter": 5
+    },
+    "bj5_end": {
+      "id": "bj5_end",
+      "background": "freeport_vault",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "dialogue",
+          "speakerId": "efe",
+          "expression": "angry",
+          "text": "My husband died ashamed, Mr. Rennick. You stole his voice and our grandfather's hands and you put them in a box in a fridge in Switzerland.",
+          "condition": {
+            "stat": "efeSpoke",
+            "equals": 1
+          }
+        },
+        {
+          "id": "b2",
+          "type": "narration",
+          "text": "The vault door begins to close.",
+          "effect": "shake"
+        },
+        {
+          "id": "b3",
+          "type": "narration",
+          "text": "Rennick has a remote in his hand. He hasn't pressed anything that a guest would notice. But the vault is closing, the buyers are being ushered out of a side door, and the three of you, and two very large men, are staying."
+        },
+        {
+          "id": "b4",
+          "type": "dialogue",
+          "speakerId": "rennick",
+          "expression": "happy",
+          "text": "Let's talk, shall we? Somewhere quiet. Bring the cakes."
+        },
+        {
+          "id": "b5",
+          "type": "narration",
+          "text": "In your earpiece, Bisi, very quietly: \"Osaro. I've lost the cameras. Someone just took them back.\""
+        }
+      ],
+      "chapterEnd": true,
+      "nextSceneId": "bj6_title",
+      "chapter": 5
+    },
+    "bj6_title": {
+      "id": "bj6_title",
+      "background": "freeport_vault",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "CHAPTER 6",
+          "effect": "fade"
+        },
+        {
+          "id": "b2",
+          "type": "narration",
+          "text": "HOMECOMING"
+        }
+      ],
+      "pov": "bisi",
+      "nextSceneId": "bj6_ghost",
+      "chapter": 6
+    },
+    "bj6_ghost": {
+      "id": "bj6_ghost",
+      "background": "getaway_van_night",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "Rennick's hacker has your cameras. He's good. He's been good all week."
+        },
+        {
+          "id": "b2",
+          "type": "narration",
+          "text": "But he's been reading your fake plan for four days, and he's watching the sewer, the roof and a helicopter pad that doesn't exist.",
+          "condition": {
+            "stat": "fakePlan",
+            "equals": 1
+          }
+        },
+        {
+          "id": "b3",
+          "type": "narration",
+          "text": "But you've had his guard rota since Monday. You know there's a shift change at 7:15. That's two minutes from now.",
+          "condition": {
+            "stat": "tracedHacker",
+            "equals": 1
+          }
+        },
+        {
+          "id": "b4",
+          "type": "narration",
+          "text": "You crack your knuckles. Auntie Efe would tell you to pray. You pray, and type."
+        }
+      ],
+      "choices": [
+        {
+          "id": "take_back",
+          "text": "Take the cameras back. All of them.",
+          "nextSceneId": "bj6_vault",
+          "effects": {
+            "planQuality": 1
+          }
+        },
+        {
+          "id": "door",
+          "text": "Forget the cameras. Open the vault door.",
+          "nextSceneId": "bj6_vault",
+          "effects": {
+            "risk": 1
+          },
+          "set": {
+            "doorOpen": 1
+          }
+        },
+        {
+          "id": "broadcast",
+          "text": "Stream the vault, live, to every buyer's phone, and to Interpol.",
+          "nextSceneId": "bj6_vault",
+          "premium": true,
+          "gemCost": 20,
+          "set": {
+            "streamed": 1
+          },
+          "effects": {
+            "planQuality": 2
+          }
+        }
+      ],
+      "chapter": 6
+    },
+    "bj6_vault": {
+      "id": "bj6_vault",
+      "background": "freeport_vault",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "Rennick sits on the edge of the plinth, next to your grandfather's copy, as if it's a sofa in his living room."
+        },
+        {
+          "id": "b2",
+          "type": "dialogue",
+          "speakerId": "rennick",
+          "expression": "normal",
+          "text": "Here's what happens. You put the queen back. Mrs. Osagie goes home to her soup. You come and work for me. And everyone forgets this happened."
+        },
+        {
+          "id": "b3",
+          "type": "narration",
+          "text": "Then the vault door hisses open on its own. Bisi.",
+          "condition": {
+            "stat": "doorOpen",
+            "equals": 1
+          },
+          "effect": "flash"
+        },
+        {
+          "id": "b4",
+          "type": "narration",
+          "text": "Then every phone in the vault buzzes at once. Rennick looks at his and, for the first time, his soft face goes hard. He's watching himself. Live.",
+          "condition": {
+            "stat": "streamed",
+            "equals": 1
+          },
+          "effect": "flash"
+        },
+        {
+          "id": "b5",
+          "type": "narration",
+          "text": "Footsteps in the corridor. Clara Voss, and four Swiss police officers, and Detective Okafor-Lee in a borrowed coat.",
+          "condition": {
+            "stat": "vossCalled",
+            "equals": 1
+          }
+        }
+      ],
+      "pov": "osaro",
+      "nextSceneId": "bj6_choice",
+      "chapter": 6
+    },
+    "bj6_choice": {
+      "id": "bj6_choice",
+      "background": "freeport_vault",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "The queen is in your arms. She's heavier than the copy. She's warm."
+        },
+        {
+          "id": "b2",
+          "type": "narration",
+          "text": "Three ways out. They all start here."
+        }
+      ],
+      "choices": [
+        {
+          "id": "home",
+          "text": "Walk out with her. Straight to the airport, and on to Benin City.",
+          "nextSceneId": "bj6_end_home",
+          "condition": {
+            "all": [
+              {
+                "stat": "crew",
+                "min": 6
+              },
+              {
+                "any": [
+                  {
+                    "stat": "doorOpen",
+                    "equals": 1
+                  },
+                  {
+                    "stat": "streamed",
+                    "equals": 1
+                  },
+                  {
+                    "stat": "vossCalled",
+                    "equals": 1
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "ghost",
+          "text": "Leave Papa Nosa's copy on the plinth, and the real one in the cake crate. Let Rennick sell the copy. Nobody will ever know.",
+          "nextSceneId": "bj6_end_ghost",
+          "condition": {
+            "stat": "planQuality",
+            "min": 8
+          }
+        },
+        {
+          "id": "long_way",
+          "text": "Put her down. Hand her to the police. Do it the slow way, the legal way, and win.",
+          "nextSceneId": "bj6_end_long"
+        }
+      ],
+      "chapter": 6
+    },
+    "bj6_end_home": {
+      "id": "bj6_end_home",
+      "background": "benin_palace",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "Benin City. The Oba's palace. Drums, and white cloth, and a hundred chiefs in coral beads.",
+          "effect": "flash"
+        },
+        {
+          "id": "b2",
+          "type": "narration",
+          "text": "You carry her the last ten metres yourself. Your hands don't shake. They should be shaking."
+        },
+        {
+          "id": "b3",
+          "type": "narration",
+          "text": "Auntie Efe is crying. Bisi is crying, and pretending it's the heat. Your mother holds your face in both hands and says, \"Your grandfather would have danced.\""
+        },
+        {
+          "id": "b4",
+          "type": "narration",
+          "text": "The Oba lays a hand on the chip on her crown, and says the queen is home."
+        }
+      ],
       "isEnding": true,
-      "endingId": "inside-woman"
+      "endingId": "homecoming",
+      "chapter": 6
+    },
+    "bj6_end_ghost": {
+      "id": "bj6_end_ghost",
+      "background": "geneva_lake",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "Two weeks later, Edward Rennick sells your grandfather's copy for twenty-eight million francs, with impeccable paperwork, to a collector in Monaco."
+        },
+        {
+          "id": "b2",
+          "type": "narration",
+          "text": "Nobody ever knows. Nobody ever will."
+        },
+        {
+          "id": "b3",
+          "type": "narration",
+          "text": "A month after that, a crate arrives at the National Museum in Benin City. No sender. No note. Just a queen, and a small leopard with three dots scratched on the inside of the crate lid."
+        },
+        {
+          "id": "b4",
+          "type": "dialogue",
+          "speakerId": "bisi",
+          "expression": "happy",
+          "text": "The perfect crime. No victim. Well. One victim. And he deserved it."
+        }
+      ],
+      "isEnding": true,
+      "endingId": "the-ghost",
+      "chapter": 6
+    },
+    "bj6_end_long": {
+      "id": "bj6_end_long",
+      "background": "police_interview",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "Eighteen months. Exactly what the lawyer said."
+        },
+        {
+          "id": "b2",
+          "type": "narration",
+          "text": "Court in Geneva. Court in London. Rennick arrested at the Freeport, released, re-arrested when Interpol finally opens his vaults. Fourteen more stolen pieces, from Benin, Ife, Asante, Kush."
+        },
+        {
+          "id": "b3",
+          "type": "narration",
+          "text": "You give evidence at every hearing. You never once lie. It turns out the truth is a very good weapon, if you're patient enough to carry it."
+        },
+        {
+          "id": "b4",
+          "type": "narration",
+          "text": "On the day she's handed over, at the embassy in London, Detective Okafor-Lee shakes your hand. \"Next time, Ms. Igbinedion, just call me first.\""
+        }
+      ],
+      "isEnding": true,
+      "endingId": "the-long-way",
+      "chapter": 6
     }
   }
 }

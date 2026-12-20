@@ -84,7 +84,7 @@ export const VortexTransition: React.FC<Props> = ({
   const radius = Math.min(SCREEN_WIDTH, SCREEN_HEIGHT) * 0.7;
 
   useEffect(() => {
-    Animated.parallel([
+    const anim = Animated.parallel([
       Animated.timing(progress, {
         toValue: 1,
         duration: duration,
@@ -103,7 +103,12 @@ export const VortexTransition: React.FC<Props> = ({
         useNativeDriver: true,
         easing: Easing.inOut(Easing.ease),
       }),
-    ]).start(() => onComplete());
+    ]);
+    anim.start(({ finished }) => {
+      if (finished) onComplete();
+    });
+    // Stop cleanly if the screen closes mid-transition.
+    return () => anim.stop();
   }, [duration]);
 
   const rotation = rotateAnim.interpolate({

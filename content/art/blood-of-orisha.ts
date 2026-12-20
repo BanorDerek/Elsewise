@@ -57,6 +57,32 @@ export const art: ArtManifest = {
       'Arriving at a roadside suya spot in Lagos at dusk after rain: smoking grill, plastic chairs, string lights, wet street',
     suya_spot_night:
       'A roadside suya spot in Lagos at night: a grill full of skewers with smoke rising, plastic tables, warm bulbs, wet road reflecting light',
+    convoy_night:
+      'A convoy of black SUVs with flashing blue lights pulling through the gates of a walled Ikoyi mansion compound at night, armed security men at the gate, palm trees, wet tarmac reflecting the lights',
+    folake_house:
+      'The living room of a middle-aged Lagos woman\'s house at 3 a.m. turned into a war room: plastic-covered sofas, family photos on the wall, papers and photographs spread over the dining table, a standing fan, a single lamp',
+    freedom_park:
+      'Freedom Park on Lagos Island in daylight: old colonial prison walls turned into a garden memorial, stone archways, palm trees, a pond, scattered visitors, overcast sky',
+    freedom_park_bench:
+      'A lonely park bench in Freedom Park, Lagos at night, old prison wall behind it, a single lamp post, warm light on wet paving, a nearly full moon above the palms',
+    freedom_park_day:
+      'Freedom Park, Lagos in bright afternoon sun: green lawns, brick archways of the old colonial prison, people sitting under trees, a small outdoor stage',
+    ikoyi_mansion_day:
+      'A large white colonial-style mansion in Ikoyi, Lagos in daylight: manicured lawn, bougainvillea, a fountain, a long driveway with parked luxury cars, high walls with razor wire',
+    lagoon_shrine_eclipse:
+      'An ancient carved stone shrine at the edge of the Lagos lagoon during a lunar eclipse: the moon blood-red in a black sky, three carved hollows in the stone shaped like a crescent, a full circle and an empty circle, white cloth offerings, still water reflecting the red moon',
+    law_office:
+      'An empty detectives\' room in a Lagos police station at 2 a.m.: battered metal desks, stacked case files, a slow ceiling fan, a flickering tube light, a wall map of Lagos with pins',
+    mansion_hallway_night:
+      'A dark upstairs hallway in a wealthy Lagos mansion at night: polished marble floor, oil portraits of an elderly politician\'s ancestors, a locked heavy wooden office door at the end, moonlight through tall windows',
+    pawn_shop:
+      'A tiny cramped pawnshop in Ojo market, Lagos at night: shelves crammed with old radios, rice cookers, phones and a wedding dress in a plastic bag, a glass counter, a single bare bulb',
+    sacred_spring:
+      'A small sacred spring in a Yoruba forest grove: a clear still pool between grey rocks, ferns, a white cloth tied around a tree trunk, shafts of soft light through the canopy, quiet and holy',
+    senator_dining:
+      'A grand formal dining room in a Nigerian senator\'s mansion: a long polished table set for forty but with only three places laid at one end, crystal chandelier, silver, gold curtains, portraits on the walls',
+    warehouse_night:
+      'A padlocked shipping container warehouse behind Apapa port, Lagos at night: stacked containers, a fresh sign reading CRESCENT HOLDINGS, four security guards playing cards under a floodlight, puddles',
   },
   characters: {
     amaka: {
@@ -85,6 +111,38 @@ export const art: ArtManifest = {
     cousin: {
       look:
         'Amaka\'s cousin, a Nigerian woman in her early thirties with medium brown skin, a short natural haircut, wearing a white lace funeral outfit and a black head tie',
+    },
+    kunle: {
+      look:
+        'Kunle Ogunleye, a 29-year-old Nigerian Yoruba man with brown skin, a short neat beard, low-cut hair, a friendly face, wearing a faded denim shirt over a graphic T-shirt with a camera strap across his chest',
+    },
+    senator: {
+      look:
+        'Senator Olusegun Akinlade, a 58-year-old Nigerian Yoruba politician with dark brown skin, a broad confident face, a neatly trimmed grey moustache, wearing a rich wine-coloured agbada with gold embroidery and a matching fila cap, gold rings',
+    },
+    iya: {
+      look:
+        'Iya Osupa, Mother of the Moon, an ageless Yoruba woman spirit seen in a vision: very dark skin with white chalk dots along her cheekbones, silver-white braided hair crowned with a crescent of bronze, white flowing cloth, a soft silver glow around her, translucent edges',
+      expressionOverrides: {
+        normal: 'serene, still, eyes calm and knowing',
+        happy: 'a gentle, ancient smile, the silver glow brightening',
+        sad: 'sorrowful eyes, the glow dimming to blue',
+        angry: 'fierce stare, the glow turning hard white',
+        confused: 'head tilted, studying the viewer curiously',
+        shocked: 'eyes wide, light flaring around her',
+      },
+    },
+    hungry: {
+      look:
+        'Eni-Ebi, the Hungry One: a tall shadowy spirit made of dark smoke and red-black water, a long face with no clear features except two dim ember eyes and a too-wide mouth, the faint suggestion of beads and old cloth inside the smoke',
+      expressionOverrides: {
+        normal: 'smoke drifting slowly, ember eyes steady',
+        happy: 'mouth curling into a hungry smile, embers bright',
+        sad: 'smoke sinking low, eyes dim',
+        angry: 'smoke boiling outward, eyes blazing red',
+        confused: 'smoke rippling, eyes flickering',
+        shocked: 'smoke torn apart, eyes flaring white',
+      },
     },
   },
 };

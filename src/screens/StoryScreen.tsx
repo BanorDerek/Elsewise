@@ -15,6 +15,7 @@ import ChoiceList from '../components/ChoiceList';
 import EndingSummaryScreen from '../components/EndingSummaryScreen';
 import StatPopup, { StatPopupData } from '../components/StatPopup';
 import StatIcon from '../components/StatIcon';
+import PovCard from '../components/PovCard';
 import { FlashEffect, GlitchEffect, ShakeEffect, PulseEffect, FadeEffect } from '../components/ScreenEffects';
 import { VortexTransition, BloodTransition, DreamTransition, FadeTransition } from '../components/transitions';
 import StoryStorageService from '../services/StoryStorageService';
@@ -31,13 +32,13 @@ type Props = {
 
 type Effect = 'flash' | 'glitch' | 'shake' | 'pulse' | 'fade' | 'none';
 
-function Transition({ story, onDone }: { story: Story; onDone: () => void }) {
+function Transition({ story, subtitle, onDone }: { story: Story; subtitle: string; onDone: () => void }) {
   const config: TransitionConfig = story.transition ?? { type: 'vortex' };
   const common = {
     onComplete: onDone,
     colors: config.colors,
     title: config.title ?? story.title,
-    subtitle: config.subtitle ?? story.tagline,
+    subtitle,
   };
   switch (config.type) {
     case 'none':
@@ -147,7 +148,18 @@ export default function StoryScreen({ storyId, onExit, onGemPurchase }: Props) {
       return;
     }
     engine.advance();
+    if (engine.isChapterBreak()) {
+      // First time through each chapter earns a small reward on the server.
+      void UserDataService.claimChapterReward(storyId, `chapter-${scene.chapter ?? 1}`);
+      void ContinuePlayingService.refresh();
+    }
   }, [engine, storyId]);
+
+  const handleContinueChapter = useCallback(() => {
+    if (!engine) return;
+    engine.continueToNextChapter();
+    setShowTransition(true);
+  }, [engine]);
 
   const handleChoice = useCallback(
     async (choiceId: string) => {
@@ -219,13 +231,40 @@ export default function StoryScreen({ storyId, onExit, onGemPurchase }: Props) {
         <EndingSummaryScreen
           summary={summary}
           storyTitle={story.title}
-          chapterNumber={story.chapter.number}
+          chapterNumber={story.chapters.length}
           background={background.source}
           onRestart={handleRestart}
           onExit={onExit}
         />
       );
     }
+  }
+
+  const chapterSummary = engine.getChapterSummary();
+  if (chapterSummary) {
+    return (
+      <EndingSummaryScreen
+        mode="chapter"
+        summary={{
+          endingId: `chapter-${chapterSummary.chapter.number}`,
+          title: chapterSummary.chapter.title,
+          description: chapterSummary.next
+            ? `Next: Chapter ${chapterSummary.next.number}, "${chapterSummary.next.title}". ${chapterSummary.next.teaser ?? ''}`.trim()
+            : '',
+          stats: chapterSummary.stats,
+          unlocked: chapterSummary.unlocked,
+          choicesMade: chapterSummary.choicesMade,
+          gemsSpent: 0,
+        }}
+        storyTitle={story.title}
+        chapterNumber={chapterSummary.chapter.number}
+        background={background.source}
+        continueLabel={chapterSummary.next ? `Continue to Chapter ${chapterSummary.next.number}` : 'Continue'}
+        onContinue={handleContinueChapter}
+        onRestart={handleRestart}
+        onExit={onExit}
+      />
+    );
   }
 
   const scene = engine.getCurrentScene();
@@ -236,11 +275,28 @@ export default function StoryScreen({ storyId, onExit, onGemPurchase }: Props) {
   const missingArt = speaker && (!face || face.missing) ? face?.expectedPath ?? `assets/stories/${story.id}/characters/${speaker.artId ?? speaker.id}/${beat.expression ?? 'normal'}.png` : background.missing ? background.expectedPath : undefined;
   const showChoices = engine.shouldShowChoices();
   const canGoBack = engine.canGoBack();
+  const pov = engine.getPov();
+  const povFace = pov ? getFace(story.id, pov.artId ?? pov.id, 'normal') : null;
+  const showPovCard = !showTransition && engine.needsPovIntro() && !!pov;
+  const chapter = engine.getChapter();
+  const speakerLabel = speaker ? (speaker.id === pov?.id ? `${speaker.name} (you)` : speaker.name) : undefined;
 
   return (
     <ImageBackground source={background.source} style={[styles.background, { backgroundColor: theme.background }]} resizeMode="cover">
       {statPopup && <StatPopup data={statPopup} onComplete={() => setStatPopup(null)} />}
-      {showTransition && <Transition story={story} onDone={() => setShowTransition(false)} />}
+      {showTransition && (
+        <Transition story={story} subtitle={`Chapter ${chapter.number}: ${chapter.title}`} onDone={() => setShowTransition(false)} />
+      )}
+      {showPovCard && pov && (
+        <PovCard
+          name={pov.name}
+          intro={pov.intro ?? pov.role}
+          face={povFace?.source}
+          isSwitch={engine.isPovSwitch()}
+          chapterLabel={`CHAPTER ${chapter.number} · ${chapter.title.toUpperCase()}`}
+          onContinue={() => engine.acknowledgePov()}
+        />
+      )}
       {effect.type === 'flash' && <FlashEffect key={effect.key} active />}
       {effect.type === 'glitch' && <GlitchEffect key={effect.key} active />}
       {effect.type === 'shake' && <ShakeEffect key={effect.key} active />}
@@ -267,6 +323,10 @@ export default function StoryScreen({ storyId, onExit, onGemPurchase }: Props) {
             <View style={styles.headerCenter}>
               <Text style={[styles.storyTitle, { color: theme.textPrimary }]} numberOfLines={1}>
                 {story.title}
+              </Text>
+              <Text style={[styles.povChip, { color: theme.textMuted }]} numberOfLines={1}>
+                Ch. {chapter.number}
+                {pov ? ` · Playing as ${pov.name}` : ''}
               </Text>
             </View>
             <TouchableOpacity accessibilityLabel={`${gemBalance} gems. Get more`} onPress={onGemPurchase} style={styles.headerRight}>
@@ -296,7 +356,7 @@ export default function StoryScreen({ storyId, onExit, onGemPurchase }: Props) {
             key={beatKey}
             beat={beat}
             text={engine.getCurrentText()}
-            speakerName={speaker?.name}
+            speakerName={speakerLabel}
             faceImage={face?.source}
             missingArtPath={missingArt}
             onNext={showChoices ? () => {} : handleNext}
@@ -312,8 +372,11 @@ export default function StoryScreen({ storyId, onExit, onGemPurchase }: Props) {
               disabled={busy}
             />
           )}
+          {scene.chapterEnd && engine.isOnLastBeat() && (
+            <Text style={[styles.endHint, { color: theme.accent }]}>Tap to finish Chapter {chapter.number}</Text>
+          )}
           {scene.isEnding && engine.isOnLastBeat() && (
-            <Text style={[styles.endHint, { color: theme.accent }]}>Tap to see your chapter summary</Text>
+            <Text style={[styles.endHint, { color: theme.accent }]}>Tap to see how your story ended</Text>
           )}
         </View>
       </SafeAreaView>
@@ -322,6 +385,7 @@ export default function StoryScreen({ storyId, onExit, onGemPurchase }: Props) {
 }
 
 const styles = StyleSheet.create({
+  povChip: { fontSize: 11, marginTop: 2, letterSpacing: 0.3 },
   endHint: { textAlign: 'center', fontSize: 12, marginBottom: 12, letterSpacing: 0.5 },
   safe: { flex: 1 },
   loading: { textAlign: 'center', marginTop: 40, fontSize: 16 },

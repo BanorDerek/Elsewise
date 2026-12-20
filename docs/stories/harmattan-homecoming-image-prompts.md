@@ -7,6 +7,10 @@ After saving images, run `npm run assets`.
 
 ## Backgrounds
 
+- [ ] `assets/stories/harmattan-homecoming/backgrounds/atlanta_icu.png`
+
+  A busy American hospital intensive care unit at 4 a.m.: monitors glowing, a nurse in navy scrubs doing CPR at a bed, cold blue light, a clock on the wall. vertical 9:16 phone-screen composition, no text, no logos, no watermark, keep the bottom third darker and less busy so dialogue text stays readable. family drama visual novel illustration, semi-realistic digital painting, hazy harmattan dry-season light, dusty warm palette of ochre, rust and pale gold, soft diffused sun, nostalgic and tender
+
 - [ ] `assets/stories/harmattan-homecoming/backgrounds/burial_ground.png`
 
   A family burial behind a village house at midday: a casket being lowered, mourners in black and white, an umbrella shading the family, harmattan haze making the sun white. vertical 9:16 phone-screen composition, no text, no logos, no watermark, keep the bottom third darker and less busy so dialogue text stays readable. family drama visual novel illustration, semi-realistic digital painting, hazy harmattan dry-season light, dusty warm palette of ochre, rust and pale gold, soft diffused sun, nostalgic and tender
@@ -35,6 +39,10 @@ After saving images, run `npm run assets`.
 
   Outside the arrivals hall of a small Nigerian airport in Enugu during harmattan: thick dusty haze, the sun a pale disc, taxis and waiting families, travellers with suitcases. vertical 9:16 phone-screen composition, no text, no logos, no watermark, keep the bottom third darker and less busy so dialogue text stays readable. family drama visual novel illustration, semi-realistic digital painting, hazy harmattan dry-season light, dusty warm palette of ochre, rust and pale gold, soft diffused sun, nostalgic and tender
 
+- [ ] `assets/stories/harmattan-homecoming/backgrounds/enugu_courthouse.png`
+
+  Inside the Federal High Court in Enugu, Nigeria: wooden benches packed with villagers in their best clothes, lawyers in black gowns and white wigs, a judge's raised bench, ceiling fans, light through tall windows. vertical 9:16 phone-screen composition, no text, no logos, no watermark, keep the bottom third darker and less busy so dialogue text stays readable. family drama visual novel illustration, semi-realistic digital painting, hazy harmattan dry-season light, dusty warm palette of ochre, rust and pale gold, soft diffused sun, nostalgic and tender
+
 - [ ] `assets/stories/harmattan-homecoming/backgrounds/father_parlour.png`
 
   The parlour of a retired headmaster's house in an Igbo village: old armchair covered with a white cloth, framed photographs and certificates on the wall, lace curtains, a wooden cabinet, camphor-and-memory atmosphere. vertical 9:16 phone-screen composition, no text, no logos, no watermark, keep the bottom third darker and less busy so dialogue text stays readable. family drama visual novel illustration, semi-realistic digital painting, hazy harmattan dry-season light, dusty warm palette of ochre, rust and pale gold, soft diffused sun, nostalgic and tender
@@ -42,6 +50,10 @@ After saving images, run `npm run assets`.
 - [ ] `assets/stories/harmattan-homecoming/backgrounds/father_study_lamp.png`
 
   A small study at night lit by a single old reading lamp: wooden desk with an open letter in careful handwriting, a survey map, fountain pen, shelves of school books, intimate and quiet. vertical 9:16 phone-screen composition, no text, no logos, no watermark, keep the bottom third darker and less busy so dialogue text stays readable. family drama visual novel illustration, semi-realistic digital painting, hazy harmattan dry-season light, dusty warm palette of ochre, rust and pale gold, soft diffused sun, nostalgic and tender
+
+- [ ] `assets/stories/harmattan-homecoming/backgrounds/hospital_enugu.png`
+
+  A corridor in a government teaching hospital in Enugu: green painted walls, a laboratory window, plastic chairs, a hand-written sign for the DNA testing unit, harmattan haze outside. vertical 9:16 phone-screen composition, no text, no logos, no watermark, keep the bottom third darker and less busy so dialogue text stays readable. family drama visual novel illustration, semi-realistic digital painting, hazy harmattan dry-season light, dusty warm palette of ochre, rust and pale gold, soft diffused sun, nostalgic and tender
 
 - [ ] `assets/stories/harmattan-homecoming/backgrounds/mama_bedroom_night.png`
 
@@ -51,9 +63,29 @@ After saving images, run `npm run assets`.
 
   An old mango tree at the edge of a family compound at dusk, initials carved into a low branch and healed over with time, harmattan haze turning the sky pink and gold. vertical 9:16 phone-screen composition, no text, no logos, no watermark, keep the bottom third darker and less busy so dialogue text stays readable. family drama visual novel illustration, semi-realistic digital painting, hazy harmattan dry-season light, dusty warm palette of ochre, rust and pale gold, soft diffused sun, nostalgic and tender
 
+- [ ] `assets/stories/harmattan-homecoming/backgrounds/new_yam_festival.png`
+
+  The New Yam festival in an Igbo village square: masquerades in raffia and mirrors dancing, drummers, crowds in colourful wrappers, pyramids of yams on palm fronds, a traditional ruler in a beaded crown under a red canopy, dusty harmattan sunlight. vertical 9:16 phone-screen composition, no text, no logos, no watermark, keep the bottom third darker and less busy so dialogue text stays readable. family drama visual novel illustration, semi-realistic digital painting, hazy harmattan dry-season light, dusty warm palette of ochre, rust and pale gold, soft diffused sun, nostalgic and tender
+
+- [ ] `assets/stories/harmattan-homecoming/backgrounds/nike_lake_dinner.png`
+
+  A private dining room overlooking Nike Lake in Enugu at night: white tablecloth, candles, a gold pen resting on a contract, the black still lake through the window. vertical 9:16 phone-screen composition, no text, no logos, no watermark, keep the bottom third darker and less busy so dialogue text stays readable. family drama visual novel illustration, semi-realistic digital painting, hazy harmattan dry-season light, dusty warm palette of ochre, rust and pale gold, soft diffused sun, nostalgic and tender
+
+- [ ] `assets/stories/harmattan-homecoming/backgrounds/nsukka_room.png`
+
+  A small two-room flat behind the university in Nsukka: a single bed, a desk piled with geology books and rock samples, a crucifix, an old radio, harmattan dust on the window. vertical 9:16 phone-screen composition, no text, no logos, no watermark, keep the bottom third darker and less busy so dialogue text stays readable. family drama visual novel illustration, semi-realistic digital painting, hazy harmattan dry-season light, dusty warm palette of ochre, rust and pale gold, soft diffused sun, nostalgic and tender
+
 - [ ] `assets/stories/harmattan-homecoming/backgrounds/ube_tree_meeting.png`
 
   An outdoor family meeting under a large ube (African pear) tree in a village compound: a half circle of plastic chairs, elderly men in red caps and wrappers, kola nuts on a saucer, dappled hazy light. vertical 9:16 phone-screen composition, no text, no logos, no watermark, keep the bottom third darker and less busy so dialogue text stays readable. family drama visual novel illustration, semi-realistic digital painting, hazy harmattan dry-season light, dusty warm palette of ochre, rust and pale gold, soft diffused sun, nostalgic and tender
+
+- [ ] `assets/stories/harmattan-homecoming/backgrounds/ugwu_oma_hill.png`
+
+  A gentle hill in Enugu state at golden hour: cassava and yam farms climbing its slopes, a footpath to the top, a few small farmers working, the brown harmattan haze over the valley below. vertical 9:16 phone-screen composition, no text, no logos, no watermark, keep the bottom third darker and less busy so dialogue text stays readable. family drama visual novel illustration, semi-realistic digital painting, hazy harmattan dry-season light, dusty warm palette of ochre, rust and pale gold, soft diffused sun, nostalgic and tender
+
+- [ ] `assets/stories/harmattan-homecoming/backgrounds/ugwu_oma_night_fire.png`
+
+  A yam barn and farmland burning on a hillside in an Igbo village at 2 a.m.: orange flames against the night sky, villagers running with buckets, the silhouette of a truck driving away with its lights off. vertical 9:16 phone-screen composition, no text, no logos, no watermark, keep the bottom third darker and less busy so dialogue text stays readable. family drama visual novel illustration, semi-realistic digital painting, hazy harmattan dry-season light, dusty warm palette of ochre, rust and pale gold, soft diffused sun, nostalgic and tender
 
 - [ ] `assets/stories/harmattan-homecoming/backgrounds/wake_keeping_night.png`
 

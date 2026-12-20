@@ -58,8 +58,10 @@ for (const { story } of BUNDLED_STORIES) {
     .split(/\s+/).length;
   console.log(
     `\n${errors.length ? '✗' : '✓'} ${story.title} (${story.id}): ${scenes} scenes, ${beats} beats, ~${words} words, ` +
-      `${Object.keys(story.endings).length} endings`,
+      `${Object.keys(story.endings).length} endings, ${story.chapters.length} chapters`,
   );
+  const playable = Object.values(story.characters).filter((c) => c.playable).map((c) => c.name);
+  console.log(`  playable: ${playable.join(', ')}`);
   console.log(
     `  art: ${used.backgrounds.length - missingBg.length}/${used.backgrounds.length} backgrounds, ` +
       `${missingFaces.length} face cards still to make`,

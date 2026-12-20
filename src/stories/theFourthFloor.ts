@@ -12,28 +12,44 @@
 // play the long game), the leak (publish what you have).
 
 import { choice, defineStory, gemChoice, is, atLeast, any, n, say, scene, titleCard } from './dsl';
+import { chapter2 } from './theFourthFloor/ch2';
+import { chapter3 } from './theFourthFloor/ch3';
+import { chapter4 } from './theFourthFloor/ch4';
+import { chapter5 } from './theFourthFloor/ch5';
+import { chapter6 } from './theFourthFloor/ch6';
 
 export const theFourthFloor = defineStory(
   {
     id: 'the-fourth-floor',
     title: 'The Fourth Floor',
-    tagline: 'Chapter 1: Dormant Accounts',
+    tagline: 'Three hundred and twelve accounts. One governor. 3:14 a.m.',
     synopsis:
       'Zainab is a junior compliance analyst at PayVault, the fintech everybody in Lagos wants to work for. ' +
       'On Monday her mentor disappears, and her resignation email arrives at 2 a.m. Funmi\'s last voice note says: check the dormant pool. ' +
       'And never go to the fourth floor alone.',
     genre: ['Thriller', 'Mystery'],
     coverImage: 'cover',
-    chapter: { number: 1, title: 'Dormant Accounts' },
     estimatedPlayTime: 25,
     matureContent: false,
-    startSceneId: 'ff_title',
+    protagonist: 'zainab',
+    chapters: [
+      { number: 1, title: 'Dormant Accounts', startSceneId: 'ff_title',
+        teaser: 'Where Funmi went, and who owns a plot of sand in Lekki.' },
+      { number: 2, title: 'Lekki Horizon', startSceneId: 'ff2_title',
+        teaser: 'Epe fish market. Six a.m. Come alone.' },
+      { number: 3, title: 'Funmi', startSceneId: 'ff3_title',
+        teaser: 'Someone inside the Financial Crimes Unit is selling you out.' },
+      { number: 4, title: 'The Mole', startSceneId: 'ff4_title',
+        teaser: 'Forty billion naira. Fourteen minutes. The fourth floor.' },
+      { number: 5, title: 'The Final Pour', startSceneId: 'ff5_title',
+        teaser: 'You have the ledger. Now decide what it\'s for.' },
+      { number: 6, title: 'Daylight', startSceneId: 'ff6_title' },
+    ],
     transition: {
       type: 'vortex',
       duration: 2200,
       colors: { primary: '#0D47A1', secondary: '#00BCD4', accent: '#80DEEA' },
       title: 'The Fourth Floor',
-      subtitle: 'Chapter 1: Dormant Accounts',
     },
 
     stats: [
@@ -57,14 +73,37 @@ export const theFourthFloor = defineStory(
       { id: 'tobiConfessed', label: 'Tobi confessed', color: '#888', icon: 'mask', hidden: true },
       { id: 'night', label: 'Where she went that night', color: '#888', icon: 'mask', hidden: true,
         description: '1 fourth floor alone, 2 fourth floor with Tobi, 3 went home' },
+      { id: 'path', label: 'What Zainab did after the first night', color: '#888', icon: 'mask', hidden: true,
+        description: '1 went to Halima, 2 stayed inside, 3 leaked it' },
+      { id: 'contact', label: 'How Funmi reached Zainab', color: '#888', icon: 'mask', hidden: true },
+      { id: 'headOfRisk', label: 'Accepted Funmi\'s old job', color: '#888', icon: 'mask', hidden: true },
+      { id: 'testedTobi', label: 'Tested Tobi with a lie', color: '#888', icon: 'mask', hidden: true },
+      { id: 'funmiBond', label: 'Warm reunion with Funmi', color: '#888', icon: 'mask', hidden: true },
+      { id: 'plan', label: 'Whose plan', color: '#888', icon: 'mask', hidden: true, description: '1 Funmi\'s, 2 Halima\'s' },
+      { id: 'sawLanyard', label: 'Funmi spotted the mole\'s man', color: '#888', icon: 'mask', hidden: true },
+      { id: 'suleBoat', label: 'Baba Sule\'s boat', color: '#888', icon: 'mask', hidden: true },
+      { id: 'obianoDeal', label: 'Deal with Obiano', color: '#888', icon: 'mask', hidden: true },
+      { id: 'wired', label: 'Wore the wire to Obiano', color: '#888', icon: 'mask', hidden: true },
+      { id: 'funmiTold', label: 'Funmi told her sister', color: '#888', icon: 'mask', hidden: true },
+      { id: 'copying', label: 'Kept the drive copying', color: '#888', icon: 'mask', hidden: true },
+      { id: 'funmiIn', label: 'Funmi went in', color: '#888', icon: 'mask', hidden: true },
     ],
 
     characters: {
-      zainab: { id: 'zainab', name: 'Zainab', role: 'Zainab Bello, 26. Junior compliance analyst at PayVault. Quiet, precise, braver than she knows.' },
-      funmi: { id: 'funmi', name: 'Funmi', role: 'Funmi Alade, 41. Head of Risk and Zainab\'s mentor. Missing since Monday, 2 a.m.' },
+      zainab: {
+        id: 'zainab', name: 'Zainab', playable: true,
+        role: 'Zainab Bello, 26. Junior compliance analyst at PayVault. Quiet, precise, braver than she knows.',
+        intro: 'You are Zainab Bello, 26, a junior compliance analyst at PayVault, the fintech everyone in Lagos wants to work for. You notice numbers other people don\'t. Your mentor taught you that.',
+      },
+      funmi: {
+        id: 'funmi', name: 'Funmi', playable: true,
+        role: 'Funmi Alade, 41. Head of Risk and Zainab\'s mentor. Missing since Monday, 2 a.m.',
+        intro: 'You are Funmi Alade, 41, Head of Risk at PayVault, mother of nine-year-old twins, and for the last eight days, a woman who officially doesn\'t exist.',
+      },
       tobi: { id: 'tobi', name: 'Tobi', role: 'Tobi Lawal, 28. Infrastructure engineer. Funny, nervous, hiding something.' },
       obiano: { id: 'obiano', name: 'Mr. Obiano', role: 'Chukwuma Obiano, 50. PayVault founder and CEO. Charming on stage. Unreadable up close.' },
       halima: { id: 'halima', name: 'Agent Halima', role: 'Halima Musa, 38. Financial Crimes Unit investigator. Patient, blunt, always one step ahead.' },
+      martins: { id: 'martins', name: 'Dr. Martins', role: 'Kayode Martins, 55. Governorship candidate. Smiles at fundraisers, and at people he is about to ruin.' },
       sule: { id: 'sule', name: 'Baba Sule', role: 'Night security supervisor, 60s. Has seen everything in that building and said nothing. Until now.' },
     },
 
@@ -72,20 +111,17 @@ export const theFourthFloor = defineStory(
       'the-whistleblower': {
         id: 'the-whistleblower',
         title: 'The Whistleblower',
-        description: 'You walked into a Financial Crimes Unit office with everything you had. Agent Halima did not smile. She did close the door.',
+        description: 'A judge, three newspapers and a safe deposit box in Abuja. Kayode Martins will not be governor. You will be in court for three years, and you will eat lunch every single day.',
       },
       'the-insider': {
         id: 'the-insider',
         title: 'The Insider',
-        description: 'You badged in on Wednesday like nothing happened. Inside PayVault, smiling, watching. The most dangerous place to be, and the only place the answers are.',
-        variants: [
-          { condition: atLeast('suspicion', 5), text: 'You badged in on Wednesday like nothing happened. The guard at the gate looked at his screen a second too long. They are watching you as closely as you are watching them.' },
-        ],
+        description: 'Obiano testified. PayVault survived. And its new Head of Risk audits the dormant pool every night at 3:14, just because she can.',
       },
       'the-leak': {
         id: 'the-leak',
         title: 'The Leak',
-        description: 'At 3:14 a.m. you sent everything to three journalists and one anonymous account. By 7 a.m., PayVault\'s name was trending. By 8, somebody was knocking on your door.',
+        description: 'Four million readers by sunrise. Eleven servers in six countries. Some things can\'t be buried once they\'re in daylight.',
       },
     },
 
@@ -105,10 +141,20 @@ export const theFourthFloor = defineStory(
       { id: 'tobi_truth', name: "Tobi's Secret", icon: '📱',
         description: 'Someone has been asking Tobi where you are.',
         condition: is('tobiConfessed', 1) },
+      { id: 'funmi_alive', name: 'Funmi (Alive)', icon: '🐟',
+        description: 'Gutting catfish in Epe under a blue umbrella. Still telling you to eat lunch.',
+        condition: atLeast('funmiBond', 0) },
+      { id: 'the_mole', name: 'The Mole', icon: '🦫',
+        description: 'A Deputy Director with a white Hilux and a lanyard he forgot to hide.',
+        condition: is('sawLanyard', 1) },
+      { id: 'obiano_deal', name: 'The Deal', icon: '🤝',
+        description: 'A CEO who rented a governor, and wants out.',
+        condition: is('obianoDeal', 1) },
     ],
   },
-  [
-    titleCard('ff_title', 'cover', 'CHAPTER 1', 'DORMANT ACCOUNTS', 'ff_intro'),
+  {
+    1: [
+    titleCard('ff_title', 'cover', 'CHAPTER 1', 'DORMANT ACCOUNTS', 'ff_intro', { pov: 'zainab' }),
 
     scene('ff_intro', 'third_mainland_morning', [
       n('Monday, 7:12 a.m. Third Mainland Bridge. The lagoon is silver and the traffic has not moved in eleven minutes.'),
@@ -329,9 +375,9 @@ export const theFourthFloor = defineStory(
         ],
       }),
     ], [
-      choice('go_halima', 'Leave. Go straight to Agent Halima.', 'ff_end_whistle', { condition: any(is('halimaCard', 1), is('toldHalima', 1)) }),
-      choice('stay_inside', 'Sit down. Smile. Accept the lunch. Play the long game.', 'ff_end_inside'),
-      choice('leak', 'Send everything to the press. Tonight. At 3:14.', 'ff_end_leak', { condition: atLeast('evidence', 3) }),
+      choice('go_halima', 'Leave. Go straight to Agent Halima.', 'ff_end_whistle', { condition: any(is('halimaCard', 1), is('toldHalima', 1)), set: { path: 1 } }),
+      choice('stay_inside', 'Sit down. Smile. Accept the lunch. Play the long game.', 'ff_end_inside', { set: { path: 2 } }),
+      choice('leak', 'Send everything to the press. Tonight. At 3:14.', 'ff_end_leak', { condition: atLeast('evidence', 3), set: { path: 3 } }),
     ]),
 
     scene('ff_end_whistle', 'tower_lobby', [
@@ -340,7 +386,7 @@ export const theFourthFloor = defineStory(
       n('When you\'re done, Halima is quiet for a long time.'),
       say('halima', 'sad', 'The account at the end of all that money. Lekki Horizon. It belongs to a man who is going to be on a ballot next year.'),
       say('halima', 'normal', 'You understand what that means? This is not a fraud case anymore. Now you need protection.'),
-    ], { ending: 'the-whistleblower' }),
+    ], { chapterEnd: 'ff2_title' }),
 
     scene('ff_end_inside', 'payvault_open_office', [
       n('You reply to the CEO\'s office: "Thank you. I would be honoured."'),
@@ -348,13 +394,19 @@ export const theFourthFloor = defineStory(
       n('At 3:14 a.m., in your dark bedroom, your phone buzzes once.'),
       n('A message from a number with no name. "Good girl. Keep smiling. — F."', { effect: 'glitch' }),
       n('Funmi. Or someone who wants you to think so.'),
-    ], { ending: 'the-insider' }),
+    ], { chapterEnd: 'ff2_title' }),
 
     scene('ff_end_leak', 'yaba_flat_night', [
       n('3:14 a.m. You attach everything. Logs, photos, the contracts, a transcript of the voice note with Funmi\'s name taken out.'),
       n('Three journalists. One anonymous account with two million followers. You press send before you can think about it.'),
       n('By 7 a.m., #PayVault is the top trend in Nigeria.'),
       n('By 8 a.m., someone is knocking on your door. Polite. Patient. Not stopping.', { effect: 'shake' }),
-    ], { ending: 'the-leak' }),
+    ], { chapterEnd: 'ff2_title' }),
   ],
+    2: chapter2,
+    3: chapter3,
+    4: chapter4,
+    5: chapter5,
+    6: chapter6,
+  },
 );

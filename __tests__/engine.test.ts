@@ -24,14 +24,14 @@ const story = defineStory(
     synopsis: 's',
     genre: [],
     coverImage: 'bg',
-    chapter: { number: 1, title: 'One' },
     estimatedPlayTime: 1,
-    startSceneId: 'a',
+    protagonist: 'hero',
+    chapters: [{ number: 1, title: 'One', startSceneId: 'a' }],
     stats: [
       { id: 'trust', label: 'Trust', color: '#fff', icon: 'heart', hud: true },
       { id: 'path', label: 'Path', color: '#fff', icon: 'mask', hidden: true },
     ],
-    characters: { hero: { id: 'hero', name: 'Hero' } },
+    characters: { hero: { id: 'hero', name: 'Hero', playable: true, intro: 'You are the hero.' } },
     endings: {
       good: { id: 'good', title: 'Good', description: 'default', variants: [{ condition: is('path', 2), text: 'took the gem path' }] },
     },
@@ -132,5 +132,80 @@ describe('StoryEngine', () => {
     storage.data[SAVE_KEY_PREFIX + story.id] = JSON.stringify({ storyId: story.id, currentSceneId: 'deleted_scene', history: [] });
     const fresh = await StoryEngine.load(story, storage);
     expect(fresh.getCurrentSceneId()).toBe('a');
+  });
+});
+
+const twoChapters = defineStory(
+  {
+    id: 'two-chapters',
+    title: 'Two',
+    tagline: 't',
+    synopsis: 's',
+    genre: [],
+    coverImage: 'bg',
+    estimatedPlayTime: 1,
+    protagonist: 'hero',
+    chapters: [
+      { number: 1, title: 'One', startSceneId: 'a' },
+      { number: 2, title: 'Two', startSceneId: 'b' },
+    ],
+    stats: [{ id: 'trust', label: 'Trust', color: '#fff', icon: 'heart', hud: true }],
+    characters: {
+      hero: { id: 'hero', name: 'Hero', playable: true, intro: 'You are the hero.' },
+      sidekick: { id: 'sidekick', name: 'Sidekick', playable: true, intro: 'You are the sidekick.' },
+    },
+    endings: { done: { id: 'done', title: 'Done', description: 'd' } },
+    unlocks: [],
+  },
+  {
+    1: [
+      scene('a', 'bg', [n('chapter one')], [choice('go', 'Go', 'a2', { effects: { trust: 1 } })]),
+      scene('a2', 'bg', [n('end of one')], { chapterEnd: 'b' }),
+    ],
+    2: [
+      scene('b', 'bg', [n('chapter two, sidekick')], 'b2', { pov: 'sidekick' }),
+      scene('b2', 'bg', [n('hero again')], 'b3', { pov: 'hero' }),
+      scene('b3', 'bg', [n('fin')], { ending: 'done' }),
+    ],
+  },
+);
+
+describe('chapters and viewpoints', () => {
+  it('announces the protagonist first, then each switch', () => {
+    const e = new StoryEngine(twoChapters);
+    expect(e.needsPovIntro()).toBe(true);
+    expect(e.isPovSwitch()).toBe(false);
+    expect(e.getPov()?.id).toBe('hero');
+    e.acknowledgePov();
+    expect(e.needsPovIntro()).toBe(false);
+
+    e.choose('go');
+    e.advance();
+    expect(e.isChapterBreak()).toBe(true);
+    expect(e.needsPovIntro()).toBe(false);
+    const summary = e.getChapterSummary();
+    expect(summary?.chapter.number).toBe(1);
+    expect(summary?.next?.number).toBe(2);
+    expect(e.canGoBack()).toBe(false);
+
+    e.continueToNextChapter();
+    expect(e.isChapterBreak()).toBe(false);
+    expect(e.getChapter().number).toBe(2);
+    expect(e.getPov()?.id).toBe('sidekick');
+    expect(e.needsPovIntro()).toBe(true);
+    expect(e.isPovSwitch()).toBe(true);
+    e.acknowledgePov();
+    expect(e.canGoBack()).toBe(false);
+
+    e.advance();
+    expect(e.getPov()?.id).toBe('hero');
+    expect(e.needsPovIntro()).toBe(true);
+  });
+
+  it('stamps each scene with its chapter', () => {
+    expect(twoChapters.scenes.a2.chapter).toBe(1);
+    expect(twoChapters.scenes.b.chapter).toBe(2);
+    expect(twoChapters.scenes.a2.chapterEnd).toBe(true);
+    expect(twoChapters.scenes.a2.nextSceneId).toBe('b');
   });
 });

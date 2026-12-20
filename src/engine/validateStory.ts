@@ -28,7 +28,23 @@ export function validateStory(story: Story): ValidationResult {
   };
   const checkCondition = (where: string, c: Condition | undefined) => checkStats(where, statsInCondition(c));
 
-  if (!story.scenes[story.startSceneId]) err(`startSceneId "${story.startSceneId}" does not exist`);
+  // Chapters
+  if (!story.chapters?.length) err('story has no chapters');
+  story.chapters.forEach((c, i) => {
+    if (c.number !== i + 1) err(`chapter ${i + 1} is numbered ${c.number}`);
+    const start = story.scenes[c.startSceneId];
+    if (!start) err(`chapter ${c.number} start scene "${c.startSceneId}" does not exist`);
+    else if (start.chapter !== c.number) err(`chapter ${c.number} starts in a scene from chapter ${start.chapter}`);
+  });
+  const lastChapter = story.chapters.length;
+
+  // Viewpoint
+  const protagonist = story.characters[story.protagonist];
+  if (!protagonist) err(`protagonist "${story.protagonist}" is not a character`);
+  else if (!protagonist.playable) err(`protagonist "${story.protagonist}" is not marked playable`);
+  for (const c of Object.values(story.characters)) {
+    if (c.playable && !c.intro) warn(`playable character "${c.id}" has no intro text`);
+  }
   if (story.stats.filter((s) => s.hud).length > 4) warn('more than 4 stats marked hud; only 4 fit');
 
   const statIds = story.stats.map((s) => s.id);
@@ -51,9 +67,33 @@ export function validateStory(story: Story): ValidationResult {
       err(`${where} has branches but no nextSceneId fallback`);
     }
     if (scene.branches?.length && scene.choices?.length) err(`${where} has both branches and choices`);
+    if (!scene.chapter) err(`${where} has no chapter (build the story with defineStory)`);
+    if (scene.pov) {
+      const c = story.characters[scene.pov];
+      if (!c) err(`${where} pov "${scene.pov}" is not a character`);
+      else if (!c.playable) err(`${where} pov "${scene.pov}" is not marked playable`);
+    }
+    if (scene.chapterEnd) {
+      if (scene.choices?.length) err(`${where} ends a chapter but has choices`);
+      const nextChapter = story.chapters.find((c) => c.number === (scene.chapter ?? 0) + 1);
+      if (!nextChapter) err(`${where} ends chapter ${scene.chapter}, but there is no next chapter`);
+      const targets = [scene.nextSceneId, ...(scene.branches ?? []).map((b) => b.nextSceneId)];
+      for (const t of targets) {
+        if (t && story.scenes[t] && story.scenes[t].chapter !== (scene.chapter ?? 0) + 1) {
+          err(`${where} ends a chapter but leads to "${t}" in chapter ${story.scenes[t].chapter}`);
+        }
+      }
+    }
+    for (const next of [...(scene.choices ?? []).map((c) => c.nextSceneId), ...(scene.chapterEnd ? [] : [scene.nextSceneId, ...(scene.branches ?? []).map((b) => b.nextSceneId)])]) {
+      const target = next ? story.scenes[next] : undefined;
+      if (target && target.chapter !== scene.chapter) {
+        err(`${where} jumps to "${next}" in chapter ${target.chapter} without a chapter break`);
+      }
+    }
     if (scene.isEnding) {
       if (exits.length) err(`${where} is an ending but also has exits`);
       if (!scene.endingId || !story.endings[scene.endingId]) err(`${where} ending "${scene.endingId}" is not in endings`);
+      if (scene.chapter !== lastChapter) err(`${where} is a final ending but is in chapter ${scene.chapter} of ${lastChapter}`);
     } else if (exits.length === 0) {
       err(`${where} is a dead end (no choices, no nextSceneId, not an ending)`);
     }
@@ -109,7 +149,7 @@ export function validateStory(story: Story): ValidationResult {
 
   // Reachability and "can every scene reach an ending?"
   const reachable = new Set<string>();
-  const queue = [story.startSceneId];
+  const queue = [story.chapters[0]?.startSceneId].filter(Boolean) as string[];
   while (queue.length) {
     const id = queue.shift()!;
     if (reachable.has(id) || !story.scenes[id]) continue;

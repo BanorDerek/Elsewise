@@ -1,7 +1,7 @@
 {
   "id": "harmattan-homecoming",
   "title": "Harmattan Homecoming",
-  "tagline": "Chapter 1: The First Daughter",
+  "tagline": "She came home to bury her father. She found a sister, and a fight.",
   "synopsis": "Nneka has not been home to Enugu in six years. Now her father is dead, her uncle wants the family land, and her brother has already taken his money. Then a young woman arrives at the gate in mourning black and says Chief Okonkwo was her father too.",
   "genre": [
     "Drama",
@@ -9,13 +9,46 @@
     "Family"
   ],
   "coverImage": "cover",
-  "chapter": {
-    "number": 1,
-    "title": "The First Daughter"
-  },
   "estimatedPlayTime": 25,
   "matureContent": false,
-  "startSceneId": "hh_title",
+  "protagonist": "nneka",
+  "chapters": [
+    {
+      "number": 1,
+      "title": "The First Daughter",
+      "startSceneId": "hh_title",
+      "teaser": "A geology report from 1987, and a second letter from Papa."
+    },
+    {
+      "number": 2,
+      "title": "What Lies Under the Hill",
+      "startSceneId": "hh2_title",
+      "teaser": "Eleven old men under the ube tree, and one widow who refuses to sit down."
+    },
+    {
+      "number": 3,
+      "title": "Umunna",
+      "startSceneId": "hh3_title",
+      "teaser": "A cotton swab, a bribed lab, and a fire on the hill."
+    },
+    {
+      "number": 4,
+      "title": "Blood",
+      "startSceneId": "hh4_title",
+      "teaser": "Twelve billion naira on a white tablecloth."
+    },
+    {
+      "number": 5,
+      "title": "The Offer",
+      "startSceneId": "hh5_title",
+      "teaser": "The New Yam festival, when the village tells the truth."
+    },
+    {
+      "number": 6,
+      "title": "New Yam",
+      "startSceneId": "hh6_title"
+    }
+  ],
   "transition": {
     "type": "fade",
     "duration": 2400,
@@ -24,8 +57,7 @@
       "secondary": "#E0C097",
       "accent": "#FFF3E0"
     },
-    "title": "Harmattan Homecoming",
-    "subtitle": "Chapter 1: The First Daughter"
+    "title": "Harmattan Homecoming"
   },
   "stats": [
     {
@@ -115,13 +147,101 @@
       "color": "#888",
       "icon": "mask",
       "hidden": true
+    },
+    {
+      "id": "path",
+      "label": "What Nneka did when Uncle came to measure",
+      "color": "#888",
+      "icon": "mask",
+      "hidden": true,
+      "description": "1 stood with Adaku, 2 went to court, 3 flew back to Atlanta"
+    },
+    {
+      "id": "sisters",
+      "label": "How close the sisters are",
+      "color": "#888",
+      "icon": "mask",
+      "hidden": true
+    },
+    {
+      "id": "samples",
+      "label": "Adaku tested the rock",
+      "color": "#888",
+      "icon": "mask",
+      "hidden": true
+    },
+    {
+      "id": "stayHome",
+      "label": "Nneka is staying",
+      "color": "#888",
+      "icon": "mask",
+      "hidden": true
+    },
+    {
+      "id": "promisedFarms",
+      "label": "Promised Nne Ugo",
+      "color": "#888",
+      "icon": "mask",
+      "hidden": true
+    },
+    {
+      "id": "ikeWitness",
+      "label": "Ike will testify",
+      "color": "#888",
+      "icon": "mask",
+      "hidden": true
+    },
+    {
+      "id": "sawLawyer",
+      "label": "Spotted the lab bribe",
+      "color": "#888",
+      "icon": "mask",
+      "hidden": true
+    },
+    {
+      "id": "rallied",
+      "label": "Rallied the village at the fire",
+      "color": "#888",
+      "icon": "mask",
+      "hidden": true
+    },
+    {
+      "id": "fireEvidence",
+      "label": "Filmed the arson truck",
+      "color": "#888",
+      "icon": "mask",
+      "hidden": true
+    },
+    {
+      "id": "offer",
+      "label": "Answer to Greenrock",
+      "color": "#888",
+      "icon": "mask",
+      "hidden": true,
+      "description": "1 sell, 2 lease, 3 refuse"
+    },
+    {
+      "id": "coop",
+      "label": "Adaku's cooperative plan",
+      "color": "#888",
+      "icon": "mask",
+      "hidden": true
+    },
+    {
+      "id": "uncleTurned",
+      "label": "Uncle Obiora came back to the family",
+      "color": "#888",
+      "icon": "mask",
+      "hidden": true
     }
   ],
   "characters": {
     "nneka": {
       "id": "nneka",
       "name": "Nneka",
-      "role": "Nneka Okonkwo, 32. ICU nurse in Atlanta. First daughter. Home for the first time in six years."
+      "playable": true,
+      "role": "Nneka Okonkwo, 32. ICU nurse in Atlanta. First daughter. Home for the first time in six years.",
+      "intro": "You are Nneka Okonkwo, 32, an ICU nurse in Atlanta and the first daughter of Chief Emeka Okonkwo. You haven't been home to Enugu in six years. You came back to bury your father."
     },
     "ike": {
       "id": "ike",
@@ -146,33 +266,31 @@
     "adaku": {
       "id": "adaku",
       "name": "Adaku",
-      "role": "Adaku, 24. A stranger in mourning black who says Chief Okonkwo was her father."
+      "playable": true,
+      "role": "Adaku, 24. Final-year geology student in Nsukka. Chief Okonkwo's daughter nobody knew about.",
+      "intro": "You are Adaku, 24, a final-year geology student at the University of Nigeria, Nsukka. Your mother died in August. Your father died in November. For twenty-four years, his family didn't know you existed."
     }
   },
   "endings": {
     "two-daughters": {
       "id": "two-daughters",
       "title": "Two Daughters",
-      "description": "You stood beside Adaku at the gate when Uncle Obiora came with his men. Two daughters, one father, and a line he could not cross."
+      "description": "The hill belongs to the people who live on it, and the Okonkwo sisters run it together. On Sundays you walk to the top and count the stars, like your father did."
     },
     "the-case": {
       "id": "the-case",
       "title": "The Case",
-      "description": "Chidi filed the papers at the High Court in Enugu on Monday morning. Uncle Obiora laughed when he heard. He stopped laughing when he read them.",
-      "variants": [
-        {
-          "condition": {
-            "stat": "signedPaper",
-            "equals": 1
-          },
-          "text": "Chidi filed the papers at the High Court on Monday. \"Your signature on his paper is a problem,\" he said. \"Not the end of the world. But a problem.\""
-        }
-      ]
+      "description": "Okonkwo v. Greenrock Minerals. Forgery, arson, a bribed laboratory. The licence is revoked and the hill is yours, for good."
+    },
+    "home-for-good": {
+      "id": "home-for-good",
+      "title": "Home for Good",
+      "description": "You married Chidi under the mango tree. You run the clinic at Amaeze. You came home to bury your father, and stayed to bring something back to life."
     },
     "the-return-flight": {
       "id": "the-return-flight",
       "title": "The Return Flight",
-      "description": "You gave Uncle Obiora the land and boarded the flight to Atlanta. Somewhere over the Sahara, you finally cried."
+      "description": "Adaku runs the hill. You fly back to Atlanta, and come home every Christmas. For the first time, leaving doesn't feel like running."
     }
   },
   "unlocks": [
@@ -260,7 +378,9 @@
           "text": "THE FIRST DAUGHTER"
         }
       ],
-      "nextSceneId": "hh_airport"
+      "pov": "nneka",
+      "nextSceneId": "hh_airport",
+      "chapter": 1
     },
     "hh_airport": {
       "id": "hh_airport",
@@ -330,7 +450,8 @@
             "resolve": 1
           }
         }
-      ]
+      ],
+      "chapter": 1
     },
     "hh_drive": {
       "id": "hh_drive",
@@ -399,7 +520,8 @@
             "resolve": 1
           }
         }
-      ]
+      ],
+      "chapter": 1
     },
     "hh_compound": {
       "id": "hh_compound",
@@ -492,7 +614,8 @@
             "family": 1
           }
         }
-      ]
+      ],
+      "chapter": 1
     },
     "hh_letter": {
       "id": "hh_letter",
@@ -538,7 +661,8 @@
           "text": "Not today, Nneka. Today we bury him."
         }
       ],
-      "nextSceneId": "hh_umunna"
+      "nextSceneId": "hh_umunna",
+      "chapter": 1
     },
     "hh_mama_hint": {
       "id": "hh_mama_hint",
@@ -571,7 +695,8 @@
           "text": "She pats your hand twice, the way she used to when you passed an exam, and goes to see about the rice."
         }
       ],
-      "nextSceneId": "hh_umunna"
+      "nextSceneId": "hh_umunna",
+      "chapter": 1
     },
     "hh_umunna": {
       "id": "hh_umunna",
@@ -672,7 +797,8 @@
             "minValue": 2
           }
         }
-      ]
+      ],
+      "chapter": 1
     },
     "hh_chidi": {
       "id": "hh_chidi",
@@ -775,7 +901,8 @@
             "roots": 1
           }
         }
-      ]
+      ],
+      "chapter": 1
     },
     "hh_mango": {
       "id": "hh_mango",
@@ -814,7 +941,8 @@
           "effect": "pulse"
         }
       ],
-      "nextSceneId": "hh_adaku"
+      "nextSceneId": "hh_adaku",
+      "chapter": 1
     },
     "hh_adaku": {
       "id": "hh_adaku",
@@ -899,7 +1027,8 @@
             "resolve": 1
           }
         }
-      ]
+      ],
+      "chapter": 1
     },
     "hh_mama_truth": {
       "id": "hh_mama_truth",
@@ -974,7 +1103,8 @@
             "family": 1
           }
         }
-      ]
+      ],
+      "chapter": 1
     },
     "hh_atlanta": {
       "id": "hh_atlanta",
@@ -1042,7 +1172,8 @@
             "resolve": 1
           }
         }
-      ]
+      ],
+      "chapter": 1
     },
     "hh_wake": {
       "id": "hh_wake",
@@ -1116,7 +1247,8 @@
             "recordedUncle": 1
           }
         }
-      ]
+      ],
+      "chapter": 1
     },
     "hh_recording": {
       "id": "hh_recording",
@@ -1147,7 +1279,8 @@
           "text": "I don't know. I swear I don't know."
         }
       ],
-      "nextSceneId": "hh_burial"
+      "nextSceneId": "hh_burial",
+      "chapter": 1
     },
     "hh_burial": {
       "id": "hh_burial",
@@ -1212,7 +1345,8 @@
             "minValue": 3
           }
         }
-      ]
+      ],
+      "chapter": 1
     },
     "hh_after": {
       "id": "hh_after",
@@ -1306,6 +1440,9 @@
                 "min": 4
               }
             ]
+          },
+          "set": {
+            "path": 1
           }
         },
         {
@@ -1323,14 +1460,22 @@
                 "min": 3
               }
             ]
+          },
+          "set": {
+            "path": 2,
+            "chidiLawyer": 1
           }
         },
         {
           "id": "give_up",
           "text": "Let them measure. Book your flight back to Atlanta.",
-          "nextSceneId": "hh_end_leave"
+          "nextSceneId": "hh_end_leave",
+          "set": {
+            "path": 3
+          }
         }
-      ]
+      ],
+      "chapter": 1
     },
     "hh_end_sisters": {
       "id": "hh_end_sisters",
@@ -1369,8 +1514,9 @@
           "text": "He hears himself say it. He shuts his mouth too late."
         }
       ],
-      "isEnding": true,
-      "endingId": "two-daughters"
+      "chapterEnd": true,
+      "nextSceneId": "hh2_title",
+      "chapter": 1
     },
     "hh_end_court": {
       "id": "hh_end_court",
@@ -1412,8 +1558,9 @@
           }
         }
       ],
-      "isEnding": true,
-      "endingId": "the-case"
+      "chapterEnd": true,
+      "nextSceneId": "hh2_title",
+      "chapter": 1
     },
     "hh_end_leave": {
       "id": "hh_end_leave",
@@ -1457,8 +1604,1701 @@
           "effect": "pulse"
         }
       ],
+      "chapterEnd": true,
+      "nextSceneId": "hh2_title",
+      "chapter": 1
+    },
+    "hh2_title": {
+      "id": "hh2_title",
+      "background": "nsukka_room",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "CHAPTER 2",
+          "effect": "fade"
+        },
+        {
+          "id": "b2",
+          "type": "narration",
+          "text": "WHAT LIES UNDER THE HILL"
+        }
+      ],
+      "pov": "adaku",
+      "nextSceneId": "hh2_adaku",
+      "chapter": 2
+    },
+    "hh2_adaku": {
+      "id": "hh2_adaku",
+      "background": "nsukka_room",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "Nsukka. Your mother's two rooms behind the university, still smelling of her camphor and her Bibles."
+        },
+        {
+          "id": "b2",
+          "type": "narration",
+          "text": "You haven't packed anything since the burial. You've just sat here, on the edge of her bed, holding things."
+        },
+        {
+          "id": "b3",
+          "type": "narration",
+          "text": "Under the mattress, in a plastic folder, you find two things she never showed you."
+        },
+        {
+          "id": "b4",
+          "type": "narration",
+          "text": "The first: a letter in Papa's headmaster handwriting, sealed. \"For Nneka and Adaku. To be read together.\""
+        },
+        {
+          "id": "b5",
+          "type": "narration",
+          "text": "The second: a report, bound, yellowed, 1987. \"Preliminary Mineral Survey, Ugwu Ọma, Udi Highlands.\" You're a final-year geology student. You read the summary three times to be sure.",
+          "effect": "pulse"
+        },
+        {
+          "id": "b6",
+          "type": "narration",
+          "text": "\"Pegmatite intrusions with significant spodumene content.\" Lithium. The metal in every phone battery on earth. Under your father's hill."
+        }
+      ],
+      "choices": [
+        {
+          "id": "call_nneka",
+          "text": "Call Nneka right now.",
+          "nextSceneId": "hh2_nneka",
+          "effects": {
+            "family": 1
+          },
+          "set": {
+            "sisters": 1
+          }
+        },
+        {
+          "id": "samples",
+          "text": "Take your rock hammer to the hill first. Be sure before you say anything.",
+          "nextSceneId": "hh2_nneka",
+          "premium": true,
+          "gemCost": 12,
+          "effects": {
+            "resolve": 1
+          },
+          "set": {
+            "samples": 1
+          }
+        }
+      ],
+      "chapter": 2
+    },
+    "hh2_nneka": {
+      "id": "hh2_nneka",
+      "background": "compound_evening_veranda",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "That same night, your phone lights up with your sister's name."
+        }
+      ],
+      "pov": "nneka",
+      "branches": [
+        {
+          "condition": {
+            "stat": "path",
+            "equals": 3
+          },
+          "nextSceneId": "hh2_atlanta"
+        }
+      ],
+      "nextSceneId": "hh2_home",
+      "chapter": 2
+    },
+    "hh2_atlanta": {
+      "id": "hh2_atlanta",
+      "background": "atlanta_icu",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "Atlanta. Grady Memorial, 4 a.m. Bed 12 is crashing and you are doing compressions while a resident reads the protocol out loud too slowly."
+        },
+        {
+          "id": "b2",
+          "type": "narration",
+          "text": "Your phone buzzes in your scrub pocket. Eleven times. When bed 12 is stable, you look."
+        },
+        {
+          "id": "b3",
+          "type": "narration",
+          "text": "Photos from Adaku. A sealed letter in Papa's handwriting. A geology report. And a message: \"I'm not asking for anything. I just think you should know what Uncle knows.\""
+        },
+        {
+          "id": "b4",
+          "type": "narration",
+          "text": "You stand in the hospital stairwell and read \"lithium\" on a phone screen and think about the Lagos buyers and the surveyor's tripod at the gate."
+        }
+      ],
+      "choices": [
+        {
+          "id": "quit",
+          "text": "Walk into your manager's office and resign. You're going home.",
+          "nextSceneId": "hh2_letter",
+          "effects": {
+            "roots": 2,
+            "resolve": 1
+          },
+          "set": {
+            "stayHome": 1
+          }
+        },
+        {
+          "id": "leave_unpaid",
+          "text": "Ask for six weeks unpaid. Keep the door open.",
+          "nextSceneId": "hh2_letter",
+          "effects": {
+            "roots": 1
+          }
+        }
+      ],
+      "chapter": 2
+    },
+    "hh2_home": {
+      "id": "hh2_home",
+      "background": "compound_evening_veranda",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "Three days after Uncle's convoy at the gate. The surveyor's pegs are still in the ground on the hill. Nobody has pulled them out.",
+          "variants": [
+            {
+              "condition": {
+                "stat": "path",
+                "equals": 2
+              },
+              "text": "Three days after Chidi filed the papers. Uncle Obiora has stopped coming to the compound, which is worse than when he came every day."
+            }
+          ]
+        },
+        {
+          "id": "b2",
+          "type": "narration",
+          "text": "Adaku calls. Her voice is shaking."
+        },
+        {
+          "id": "b3",
+          "type": "dialogue",
+          "speakerId": "adaku",
+          "expression": "normal",
+          "text": "Nneka. I found something in my mother's room. I'm getting the bus. Don't tell Uncle."
+        }
+      ],
+      "nextSceneId": "hh2_letter",
+      "chapter": 2
+    },
+    "hh2_letter": {
+      "id": "hh2_letter",
+      "background": "father_study_lamp",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "Papa's study. Two daughters, one lamp, one letter. You open it together, one edge each."
+        },
+        {
+          "id": "b2",
+          "type": "narration",
+          "text": "\"My daughters. If you are reading this together, then something good has finally come from my mistakes.\""
+        },
+        {
+          "id": "b3",
+          "type": "narration",
+          "text": "\"In 1987 a company told me what is under Ugwu Ọma. They offered me more money than our village has seen in a hundred years. To dig, they needed the farms of Amaeze, Umuezi and Ogbu. Four hundred families. I said no. I have said no every year since.\""
+        },
+        {
+          "id": "b4",
+          "type": "narration",
+          "text": "\"I left the hill to Adaku because Obiora would never think to fight a girl he does not know exists. Forgive me for using you as a hiding place, my daughter. You were always more than that.\""
+        },
+        {
+          "id": "b5",
+          "type": "narration",
+          "text": "\"Protect the farms. Protect each other. — Papa.\""
+        }
+      ],
+      "choices": [
+        {
+          "id": "hug_adaku",
+          "text": "Put your arms around your sister.",
+          "nextSceneId": "hh2_hill",
+          "effects": {
+            "family": 2
+          },
+          "set": {
+            "sisters": 2
+          }
+        },
+        {
+          "id": "hard_question",
+          "text": "\"He used you. He used all of us. And we're supposed to clean it up?\"",
+          "nextSceneId": "hh2_hill",
+          "effects": {
+            "resolve": 2
+          }
+        }
+      ],
+      "chapter": 2
+    },
+    "hh2_hill": {
+      "id": "hh2_hill",
+      "background": "ugwu_oma_hill",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "Ugwu Ọma. Red earth, palm trees, cassava in neat rows, women bent over yam mounds in the pale harmattan sun. Pink survey pegs marching straight through all of it."
+        },
+        {
+          "id": "b2",
+          "type": "narration",
+          "text": "Adaku crouches by an outcrop and taps it with a hammer. Pale, glassy crystals as long as your finger."
+        },
+        {
+          "id": "b3",
+          "type": "dialogue",
+          "speakerId": "adaku",
+          "expression": "happy",
+          "text": "Spodumene. That's the lithium. Papa wasn't exaggerating; this whole ridge is a battery.",
+          "condition": {
+            "stat": "samples",
+            "equals": 1
+          }
+        },
+        {
+          "id": "b4",
+          "type": "dialogue",
+          "speakerId": "adaku",
+          "expression": "normal",
+          "text": "Spodumene. I think. I'd need a lab. But I think.",
+          "condition": {
+            "stat": "samples",
+            "equals": 0
+          }
+        },
+        {
+          "id": "b5",
+          "type": "narration",
+          "text": "An old woman straightens up from her yam mound and comes over, wiping her hands. Nne Ugo. She taught you to make abacha when you were six."
+        },
+        {
+          "id": "b6",
+          "type": "narration",
+          "text": "\"The surveyors say we will all be moved. To a nice new place, they say. Near the road. My mother is buried here, Nneka. My husband.\""
+        }
+      ],
+      "choices": [
+        {
+          "id": "promise",
+          "text": "\"Nobody is moving you, Nne. I promise you that.\"",
+          "nextSceneId": "hh2_chidi",
+          "effects": {
+            "roots": 2,
+            "family": 1
+          },
+          "set": {
+            "promisedFarms": 1
+          }
+        },
+        {
+          "id": "honest",
+          "text": "\"I don't know yet, Nne. But I won't lie to you.\"",
+          "nextSceneId": "hh2_chidi",
+          "effects": {
+            "resolve": 1,
+            "roots": 1
+          }
+        }
+      ],
+      "chapter": 2
+    },
+    "hh2_chidi": {
+      "id": "hh2_chidi",
+      "background": "compound_evening_veranda",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "Chidi arrives at dusk with a folder, as always, and a bag of oranges, as always."
+        },
+        {
+          "id": "b2",
+          "type": "dialogue",
+          "speakerId": "chidi",
+          "expression": "normal",
+          "text": "The Lagos buyers are a company called Greenrock Minerals. Registered in Lagos, money from abroad. Last month they filed a \"family consent\" with the State Ministry of Mines. Every Okonkwo adult agreeing to sell."
+        },
+        {
+          "id": "b3",
+          "type": "dialogue",
+          "speakerId": "chidi",
+          "expression": "sad",
+          "text": "Your signature is on it, Nneka. The paper you signed under the ube tree. He attached it.",
+          "condition": {
+            "stat": "signedPaper",
+            "equals": 1
+          }
+        },
+        {
+          "id": "b4",
+          "type": "dialogue",
+          "speakerId": "chidi",
+          "expression": "angry",
+          "text": "Your signature is on it, Nneka. Except you never signed anything. It's forged.",
+          "condition": {
+            "stat": "signedPaper",
+            "equals": 0
+          }
+        }
+      ],
+      "choices": [
+        {
+          "id": "fight",
+          "text": "\"Then we fight it. In court, in the umunna, everywhere.\"",
+          "nextSceneId": "hh2_end",
+          "effects": {
+            "resolve": 1,
+            "chidi": 1
+          },
+          "set": {
+            "chidiLawyer": 1
+          }
+        },
+        {
+          "id": "talk_uncle",
+          "text": "\"Let me talk to Uncle first. Family to family.\"",
+          "nextSceneId": "hh2_end",
+          "effects": {
+            "family": 1
+          }
+        }
+      ],
+      "chapter": 2
+    },
+    "hh2_end": {
+      "id": "hh2_end",
+      "background": "compound_evening_veranda",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "Near midnight, Ike calls. He's whispering."
+        },
+        {
+          "id": "b2",
+          "type": "dialogue",
+          "speakerId": "ike",
+          "expression": "sad",
+          "text": "Nneka. I'm at Uncle's house. I came to give him back his two million. I didn't have it all, but I came.",
+          "condition": {
+            "stat": "recordedUncle",
+            "equals": 1
+          }
+        },
+        {
+          "id": "b3",
+          "type": "dialogue",
+          "speakerId": "ike",
+          "expression": "sad",
+          "text": "Nneka. I'm at Uncle's house. I came to tell him I'm out. I don't want his money.",
+          "condition": {
+            "stat": "recordedUncle",
+            "equals": 0
+          }
+        },
+        {
+          "id": "b4",
+          "type": "dialogue",
+          "speakerId": "ike",
+          "expression": "shocked",
+          "text": "There's a man here from Greenrock. I heard them. He said if Adaku doesn't sign by Sunday, \"the company will handle the problem.\""
+        },
+        {
+          "id": "b5",
+          "type": "dialogue",
+          "speakerId": "ike",
+          "expression": "sad",
+          "text": "Uncle didn't say anything. He just poured him another drink."
+        }
+      ],
+      "chapterEnd": true,
+      "nextSceneId": "hh3_title",
+      "chapter": 2
+    },
+    "hh3_title": {
+      "id": "hh3_title",
+      "background": "ube_tree_meeting",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "CHAPTER 3",
+          "effect": "fade"
+        },
+        {
+          "id": "b2",
+          "type": "narration",
+          "text": "UMUNNA"
+        }
+      ],
+      "pov": "nneka",
+      "nextSceneId": "hh3_ike",
+      "chapter": 3
+    },
+    "hh3_ike": {
+      "id": "hh3_ike",
+      "background": "compound_gate_morning",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "Saturday morning. Ike is sitting on the bonnet of his dusty Camry outside the gate. He's been there since 5 a.m. The gateman told you."
+        },
+        {
+          "id": "b2",
+          "type": "dialogue",
+          "speakerId": "ike",
+          "expression": "sad",
+          "text": "I sold Papa's hill for two million naira and a promise. I'm his only son. I'm supposed to be the one who protects it."
+        },
+        {
+          "id": "b3",
+          "type": "dialogue",
+          "speakerId": "ike",
+          "expression": "normal",
+          "text": "Whatever you need from me, I'll say it. In front of the umunna, in front of a judge. All of it."
+        }
+      ],
+      "choices": [
+        {
+          "id": "forgive",
+          "text": "Sit on the bonnet beside him. \"You're my brother. That's the end of it.\"",
+          "nextSceneId": "hh3_meeting",
+          "effects": {
+            "family": 2
+          },
+          "set": {
+            "ikeWitness": 1
+          }
+        },
+        {
+          "id": "witness",
+          "text": "\"Then you'll stand up today and tell them what Uncle paid you.\"",
+          "nextSceneId": "hh3_meeting",
+          "effects": {
+            "resolve": 1
+          },
+          "set": {
+            "ikeWitness": 1
+          }
+        }
+      ],
+      "chapter": 3
+    },
+    "hh3_meeting": {
+      "id": "hh3_meeting",
+      "background": "ube_tree_meeting",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "The ube tree. The umunna again, all eleven, and today there are more chairs. People from Umuezi and Ogbu have come. The farmers. Nne Ugo, in the front row, with her walking stick across her knees."
+        },
+        {
+          "id": "b2",
+          "type": "dialogue",
+          "speakerId": "obiora",
+          "expression": "normal",
+          "text": "My people. We are here because a girl from Nsukka claims my brother's land. A girl nobody in this family has ever seen."
+        },
+        {
+          "id": "b3",
+          "type": "dialogue",
+          "speakerId": "obiora",
+          "expression": "angry",
+          "text": "In our tradition, land passes to sons. To brothers. Not to strangers with a sad story and a letter anyone could write."
+        },
+        {
+          "id": "b4",
+          "type": "narration",
+          "text": "Murmurs. Some of the old men nod. Adaku sits very straight beside you, the way you sit when you've decided not to cry in public."
+        }
+      ],
+      "choices": [
+        {
+          "id": "law",
+          "text": "Nod to Chidi. Let him tell them what the Supreme Court said in 2014: daughters inherit.",
+          "nextSceneId": "hh3_mama",
+          "effects": {
+            "resolve": 2,
+            "chidi": 1
+          },
+          "condition": {
+            "stat": "chidiLawyer",
+            "equals": 1
+          }
+        },
+        {
+          "id": "memory",
+          "text": "Stand up and speak about Papa. What he told these men, every year, under this tree.",
+          "nextSceneId": "hh3_mama",
+          "effects": {
+            "roots": 2
+          }
+        },
+        {
+          "id": "ike_speaks",
+          "text": "Look at Ike. \"Brother. Tell them.\"",
+          "nextSceneId": "hh3_mama",
+          "effects": {
+            "family": 1,
+            "resolve": 1
+          },
+          "condition": {
+            "stat": "ikeWitness",
+            "equals": 1
+          }
+        },
+        {
+          "id": "adaku_speaks",
+          "text": "Squeeze Adaku's hand. \"They should hear it from you.\"",
+          "nextSceneId": "hh3_mama",
+          "premium": true,
+          "gemCost": 12,
+          "effects": {
+            "family": 2
+          },
+          "set": {
+            "sisters": 3
+          }
+        }
+      ],
+      "chapter": 3
+    },
+    "hh3_mama": {
+      "id": "hh3_mama",
+      "background": "ube_tree_meeting",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "Then something happens that has not happened under this tree in living memory."
+        },
+        {
+          "id": "b2",
+          "type": "narration",
+          "text": "Mama Nkechi stands up. A widow. In her black mourning wrapper. In the men's circle.",
+          "effect": "pulse"
+        },
+        {
+          "id": "b3",
+          "type": "dialogue",
+          "speakerId": "mama",
+          "expression": "normal",
+          "text": "Obiora. You were nineteen when your brother paid your school fees. Twenty-six when he paid for your wedding. Forty when he paid your debts in Onitsha, the first time."
+        },
+        {
+          "id": "b4",
+          "type": "dialogue",
+          "speakerId": "mama",
+          "expression": "angry",
+          "text": "That girl is Emeka's daughter. I knew before any of you. I forgave him for her before any of you were brave enough to know."
+        },
+        {
+          "id": "b5",
+          "type": "dialogue",
+          "speakerId": "mama",
+          "expression": "sad",
+          "text": "If you want to call her a stranger, you will have to call me one too."
+        },
+        {
+          "id": "b6",
+          "type": "narration",
+          "text": "Nobody speaks. Nne Ugo bangs her stick on the ground, twice. Then the woman next to her does. Then the next."
+        }
+      ],
+      "nextSceneId": "hh3_adaku_night",
+      "chapter": 3
+    },
+    "hh3_adaku_night": {
+      "id": "hh3_adaku_night",
+      "background": "mama_bedroom_night",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "Night. You can't sleep in your dead father's guest room, so you're sitting on the back step in the dark, counting stars like your mother taught you."
+        },
+        {
+          "id": "b2",
+          "type": "narration",
+          "text": "You're twenty-four and you've never had a sister, and the one you have now walked into your life two weeks ago and fought for you in front of eleven old men."
+        },
+        {
+          "id": "b3",
+          "type": "narration",
+          "text": "The door creaks. Nneka, in a wrapper, with two cups of Lipton."
+        },
+        {
+          "id": "b4",
+          "type": "dialogue",
+          "speakerId": "nneka",
+          "expression": "normal",
+          "text": "You're counting stars. Papa did that. Did you know?"
+        }
+      ],
+      "pov": "adaku",
+      "choices": [
+        {
+          "id": "tell_fear",
+          "text": "\"I'm scared they'll be right. That I don't belong here.\"",
+          "nextSceneId": "hh3_chidi",
+          "effects": {
+            "family": 1
+          },
+          "set": {
+            "sisters": 3
+          }
+        },
+        {
+          "id": "joke",
+          "text": "\"I'm counting how many ways Uncle Obiora could fall in a well.\"",
+          "nextSceneId": "hh3_chidi",
+          "effects": {
+            "resolve": 1
+          }
+        }
+      ],
+      "chapter": 3
+    },
+    "hh3_chidi": {
+      "id": "hh3_chidi",
+      "background": "mango_tree_dusk",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "Sunday evening. The mango tree again. Chidi, again. You're starting to think the tree is a kind of appointment."
+        },
+        {
+          "id": "b2",
+          "type": "dialogue",
+          "speakerId": "chidi",
+          "expression": "normal",
+          "text": "Your mother stood up under the ube tree. Do you understand? My grandmother would have fainted. My grandmother would have cheered, then fainted."
+        },
+        {
+          "id": "b3",
+          "type": "dialogue",
+          "speakerId": "chidi",
+          "expression": "sad",
+          "text": "Nneka, I have to say this before I lose my nerve. I wrote you every month for a year when you left. You answered three letters."
+        },
+        {
+          "id": "b4",
+          "type": "dialogue",
+          "speakerId": "chidi",
+          "expression": "normal",
+          "text": "I'm not angry. I just need to know if you're going to leave again."
+        }
+      ],
+      "pov": "nneka",
+      "choices": [
+        {
+          "id": "kiss",
+          "text": "Kiss him under the mango tree.",
+          "nextSceneId": "hh3_end",
+          "effects": {
+            "chidi": 3
+          }
+        },
+        {
+          "id": "honest",
+          "text": "\"I don't know yet. But I'm not running this time. Whatever I decide, I'll tell you to your face.\"",
+          "nextSceneId": "hh3_end",
+          "effects": {
+            "chidi": 2,
+            "resolve": 1
+          }
+        },
+        {
+          "id": "friends",
+          "text": "\"I need my friend right now, Chidi. Just my friend.\"",
+          "nextSceneId": "hh3_end",
+          "effects": {
+            "chidi": 1,
+            "family": 1
+          }
+        }
+      ],
+      "chapter": 3
+    },
+    "hh3_end": {
+      "id": "hh3_end",
+      "background": "compound_gate_morning",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "Monday. A letter arrives from the Igwe's palace, delivered by a boy on a motorbike."
+        },
+        {
+          "id": "b2",
+          "type": "narration",
+          "text": "Uncle Obiora has formally challenged Adaku's paternity. The Igwe has ruled that a DNA test will settle it. Results in two weeks."
+        },
+        {
+          "id": "b3",
+          "type": "narration",
+          "text": "\"If the girl is Emeka's daughter, the land is hers and the matter is closed. If not, the land returns to the umunna, and the umunna will decide.\""
+        },
+        {
+          "id": "b4",
+          "type": "narration",
+          "text": "And the umunna, you know, has already been offered two hundred million naira each."
+        }
+      ],
+      "chapterEnd": true,
+      "nextSceneId": "hh4_title",
+      "chapter": 3
+    },
+    "hh4_title": {
+      "id": "hh4_title",
+      "background": "hospital_enugu",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "CHAPTER 4",
+          "effect": "fade"
+        },
+        {
+          "id": "b2",
+          "type": "narration",
+          "text": "BLOOD"
+        }
+      ],
+      "pov": "adaku",
+      "nextSceneId": "hh4_test",
+      "chapter": 4
+    },
+    "hh4_test": {
+      "id": "hh4_test",
+      "background": "hospital_enugu",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "University of Nigeria Teaching Hospital, Ituku-Ozalla. A lab technician runs a cotton swab around the inside of your cheek and tells you to stop looking so worried."
+        },
+        {
+          "id": "b2",
+          "type": "narration",
+          "text": "Your father is dead, so the test compares you with Nneka and Ike. Half-siblings share about a quarter of their DNA. You know that from second-year genetics. You never thought you'd need it."
+        },
+        {
+          "id": "b3",
+          "type": "narration",
+          "text": "Nneka holds your hand while they do hers. She doesn't need to. She does it anyway."
+        },
+        {
+          "id": "b4",
+          "type": "narration",
+          "text": "In the corridor, a man in a suit is talking to the lab manager, low and friendly. Greenrock's lawyer. You'd know that cufflink anywhere now."
+        }
+      ],
+      "choices": [
+        {
+          "id": "tell_nneka",
+          "text": "Tell Nneka what you saw.",
+          "nextSceneId": "hh4_job",
+          "effects": {
+            "family": 1
+          },
+          "set": {
+            "sawLawyer": 1
+          }
+        },
+        {
+          "id": "confront_lawyer",
+          "text": "Walk up to them. \"Is there a problem with my test?\"",
+          "nextSceneId": "hh4_job",
+          "effects": {
+            "resolve": 2
+          },
+          "set": {
+            "sawLawyer": 1
+          }
+        }
+      ],
+      "chapter": 4
+    },
+    "hh4_job": {
+      "id": "hh4_job",
+      "background": "atlanta_icu",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "That night, an email from Atlanta. Subject: \"Your position.\"",
+          "variants": [
+            {
+              "condition": {
+                "stat": "stayHome",
+                "equals": 1
+              },
+              "text": "That night, an email from Atlanta. Subject: \"Exit paperwork.\" You resigned three weeks ago. It still makes your stomach drop to read it."
+            }
+          ]
+        },
+        {
+          "id": "b2",
+          "type": "narration",
+          "text": "\"Nneka, we've held your line as long as we can. If you can't confirm a return date by Friday, we'll have to fill it. We'd hate to lose you. — Denise.\"",
+          "condition": {
+            "stat": "stayHome",
+            "equals": 0
+          }
+        },
+        {
+          "id": "b3",
+          "type": "narration",
+          "text": "Twelve years of nursing. A flat in Decatur with your name on the lease. A life you built from nothing, alone."
+        }
+      ],
+      "pov": "nneka",
+      "choices": [
+        {
+          "id": "resign",
+          "text": "Write back. \"Thank you for everything. I'm staying home.\"",
+          "nextSceneId": "hh4_fire",
+          "effects": {
+            "roots": 2
+          },
+          "set": {
+            "stayHome": 1
+          },
+          "condition": {
+            "stat": "stayHome",
+            "equals": 0
+          }
+        },
+        {
+          "id": "return_date",
+          "text": "Give them a date. Six weeks from now.",
+          "nextSceneId": "hh4_fire",
+          "effects": {
+            "resolve": 1
+          },
+          "condition": {
+            "stat": "stayHome",
+            "equals": 0
+          }
+        },
+        {
+          "id": "not_tonight",
+          "text": "Close the laptop. Not tonight.",
+          "nextSceneId": "hh4_fire",
+          "effects": {
+            "roots": 1
+          }
+        }
+      ],
+      "chapter": 4
+    },
+    "hh4_fire": {
+      "id": "hh4_fire",
+      "background": "ugwu_oma_night_fire",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "2 a.m. The church bell in Amaeze is ringing, and it isn't Sunday."
+        },
+        {
+          "id": "b2",
+          "type": "narration",
+          "text": "The yam barns on the eastern slope of Ugwu Ọma are burning. Six of them. A season of harvest, stacked and drying, going up in orange sheets against the dark.",
+          "effect": "shake"
+        },
+        {
+          "id": "b3",
+          "type": "narration",
+          "text": "Nobody is hurt. Everyone is there: farmers with buckets, Ike with a hose from the borehole, Chidi in pyjamas, Adaku passing water hand to hand in a line of strangers who are, she is finding out, her neighbours."
+        },
+        {
+          "id": "b4",
+          "type": "narration",
+          "text": "On the road below, a truck with its lights off is reversing fast. A green logo on the door. Greenrock."
+        }
+      ],
+      "choices": [
+        {
+          "id": "police",
+          "text": "Get the truck's number. Report it in Enugu tomorrow.",
+          "nextSceneId": "hh4_results",
+          "effects": {
+            "resolve": 1
+          }
+        },
+        {
+          "id": "rally",
+          "text": "Climb onto a water drum and speak to everyone. \"This is what they'll do to all of us.\"",
+          "nextSceneId": "hh4_results",
+          "effects": {
+            "roots": 2,
+            "family": 1
+          },
+          "set": {
+            "rallied": 1
+          }
+        },
+        {
+          "id": "film",
+          "text": "Film the truck, the logo, the plate, the barns, everything, and send it to Chidi.",
+          "nextSceneId": "hh4_results",
+          "premium": true,
+          "gemCost": 15,
+          "effects": {
+            "resolve": 2
+          },
+          "set": {
+            "fireEvidence": 1
+          }
+        }
+      ],
+      "chapter": 4
+    },
+    "hh4_results": {
+      "id": "hh4_results",
+      "background": "hospital_enugu",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "Two weeks later. The Igwe's palace. The envelope is opened in front of everyone.",
+          "background": "ube_tree_meeting"
+        },
+        {
+          "id": "b2",
+          "type": "narration",
+          "text": "Chidi stops the reading before it starts. He has a second envelope: the same lab, the same samples, re-tested at a private lab in Lagos at his own expense.",
+          "condition": {
+            "stat": "sawLawyer",
+            "equals": 1
+          }
+        },
+        {
+          "id": "b3",
+          "type": "dialogue",
+          "speakerId": "chidi",
+          "expression": "angry",
+          "text": "Your Highness. The palace copy says \"no relation.\" The independent test says 99.9 per cent half-siblings. One of these was paid for by Greenrock Minerals.",
+          "condition": {
+            "stat": "sawLawyer",
+            "equals": 1
+          }
+        },
+        {
+          "id": "b4",
+          "type": "narration",
+          "text": "The palace copy says Adaku is Emeka Okonkwo's daughter. 99.9 per cent. Somebody's bribe didn't work, or somebody didn't take it.",
+          "condition": {
+            "stat": "sawLawyer",
+            "equals": 0
+          }
+        },
+        {
+          "id": "b5",
+          "type": "narration",
+          "text": "The Igwe looks at Uncle Obiora for a very long time."
+        },
+        {
+          "id": "b6",
+          "type": "narration",
+          "text": "\"The matter of the girl is closed. She is Emeka's daughter. She is Amaeze's daughter. Let anyone who disagrees say so now, to my face.\""
+        },
+        {
+          "id": "b7",
+          "type": "narration",
+          "text": "Nobody does."
+        }
+      ],
+      "nextSceneId": "hh4_end",
+      "chapter": 4
+    },
+    "hh4_end": {
+      "id": "hh4_end",
+      "background": "compound_evening_veranda",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "That evening, an embossed card arrives. Heavy paper, gold edges."
+        },
+        {
+          "id": "b2",
+          "type": "narration",
+          "text": "\"Greenrock Minerals requests the pleasure of the company of Miss Nneka Okonkwo and Miss Adaku Okonkwo for dinner at Nike Lake Resort, Enugu. Friday, 7 p.m. A conversation about the future.\""
+        },
+        {
+          "id": "b3",
+          "type": "dialogue",
+          "speakerId": "adaku",
+          "expression": "normal",
+          "text": "Okonkwo. They wrote my name as Okonkwo."
+        },
+        {
+          "id": "b4",
+          "type": "narration",
+          "text": "She says it like she's trying it on. It fits."
+        }
+      ],
+      "chapterEnd": true,
+      "nextSceneId": "hh5_title",
+      "chapter": 4
+    },
+    "hh5_title": {
+      "id": "hh5_title",
+      "background": "nike_lake_dinner",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "CHAPTER 5",
+          "effect": "fade"
+        },
+        {
+          "id": "b2",
+          "type": "narration",
+          "text": "THE OFFER"
+        }
+      ],
+      "pov": "nneka",
+      "nextSceneId": "hh5_dinner",
+      "chapter": 5
+    },
+    "hh5_dinner": {
+      "id": "hh5_dinner",
+      "background": "nike_lake_dinner",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "Nike Lake Resort. A private dining room over the water, the lake black and still, a waiter for every guest."
+        },
+        {
+          "id": "b2",
+          "type": "narration",
+          "text": "Greenrock's managing director is a smooth Lagosian called Engineer Felix Okoro, with a voice like a radio presenter and a watch that costs more than Papa's house."
+        },
+        {
+          "id": "b3",
+          "type": "narration",
+          "text": "\"Ladies. I'll be direct. Twelve billion naira for the mineral rights to Ugwu Ọma. Six each. Generational wealth. You never have to work another night shift, Miss Okonkwo.\""
+        },
+        {
+          "id": "b4",
+          "type": "narration",
+          "text": "\"And the farmers will be resettled to brand-new houses by the expressway. Electricity. Running water. Better than they have now.\""
+        },
+        {
+          "id": "b5",
+          "type": "narration",
+          "text": "He slides a contract across the white tablecloth. A gold pen on top."
+        }
+      ],
+      "choices": [
+        {
+          "id": "sell",
+          "text": "Pick up the pen. Twelve billion naira is twelve billion naira.",
+          "nextSceneId": "hh5_adaku",
+          "set": {
+            "offer": 1
+          }
+        },
+        {
+          "id": "lease",
+          "text": "\"We'll talk about a lease. The community keeps the land and a share of every tonne.\"",
+          "nextSceneId": "hh5_adaku",
+          "set": {
+            "offer": 2
+          },
+          "effects": {
+            "resolve": 1,
+            "roots": 1
+          }
+        },
+        {
+          "id": "refuse",
+          "text": "Push the contract back across the table. \"Papa said no for thirty-seven years.\"",
+          "nextSceneId": "hh5_adaku",
+          "set": {
+            "offer": 3
+          },
+          "effects": {
+            "roots": 2
+          }
+        }
+      ],
+      "chapter": 5
+    },
+    "hh5_adaku": {
+      "id": "hh5_adaku",
+      "background": "nsukka_room",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "At the dinner, Nneka picked up the gold pen. She held it over the contract for a long time. Then she looked at you, and put it down. \"Not without my sister.\" Okoro smiled like a man who has heard \"not yet\" before.",
+          "condition": {
+            "stat": "offer",
+            "equals": 1
+          }
+        },
+        {
+          "id": "b2",
+          "type": "narration",
+          "text": "You lie awake in Nsukka after the dinner, doing maths on the ceiling."
+        },
+        {
+          "id": "b3",
+          "type": "narration",
+          "text": "You've read every paper on small-scale lithium mining in Africa. Zimbabwe. Ghana. Most of the time, the company takes the money and the village gets a road and a cough."
+        },
+        {
+          "id": "b4",
+          "type": "narration",
+          "text": "But not always. In two places, communities formed cooperatives and hired the miners, instead of the other way round. The farmers kept their land on the surface. The money stayed in the valley."
+        },
+        {
+          "id": "b5",
+          "type": "narration",
+          "text": "You get up and start writing. By sunrise you have eleven pages and a name: Ugwu Ọma Community Minerals Cooperative.",
+          "effect": "pulse"
+        }
+      ],
+      "pov": "adaku",
+      "choices": [
+        {
+          "id": "send_nneka",
+          "text": "Send it to Nneka and Chidi before you lose your nerve.",
+          "nextSceneId": "hh5_uncle",
+          "effects": {
+            "resolve": 1,
+            "family": 1
+          },
+          "set": {
+            "coop": 1
+          }
+        },
+        {
+          "id": "professor",
+          "text": "Take it to your geology professor first. Make it bulletproof.",
+          "nextSceneId": "hh5_uncle",
+          "premium": true,
+          "gemCost": 15,
+          "effects": {
+            "resolve": 2
+          },
+          "set": {
+            "coop": 2
+          }
+        }
+      ],
+      "chapter": 5
+    },
+    "hh5_uncle": {
+      "id": "hh5_uncle",
+      "background": "compound_evening_veranda",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "Wednesday. Uncle Obiora comes to the compound alone. No convoy. No agbada. A plain shirt, and his shoulders lower than you've ever seen them."
+        },
+        {
+          "id": "b2",
+          "type": "dialogue",
+          "speakerId": "obiora",
+          "expression": "sad",
+          "text": "Nneka. I owe Greenrock four hundred million naira. Advances. Loans. Onitsha again. If the land isn't signed by the end of the month, they take my house, and my children's school fees, and my name."
+        },
+        {
+          "id": "b3",
+          "type": "dialogue",
+          "speakerId": "obiora",
+          "expression": "sad",
+          "text": "Your father paid my debts three times. I hated him for it every time. I wanted, just once, to be the brother who had something."
+        },
+        {
+          "id": "b4",
+          "type": "dialogue",
+          "speakerId": "obiora",
+          "expression": "normal",
+          "text": "I'm not asking for anything. I came to say sorry to your mother. And to the girl."
+        }
+      ],
+      "pov": "nneka",
+      "choices": [
+        {
+          "id": "forgive_uncle",
+          "text": "Pour him a glass of water. Tell him he can still be that brother. Help you protect the farms.",
+          "nextSceneId": "hh5_chidi",
+          "effects": {
+            "family": 3
+          },
+          "set": {
+            "uncleTurned": 1
+          }
+        },
+        {
+          "id": "expose_uncle",
+          "text": "\"You burned Nne Ugo's yam barns, Uncle. Sorry isn't enough.\"",
+          "nextSceneId": "hh5_chidi",
+          "effects": {
+            "resolve": 2
+          }
+        }
+      ],
+      "chapter": 5
+    },
+    "hh5_chidi": {
+      "id": "hh5_chidi",
+      "background": "mango_tree_dusk",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "The mango tree. Of course."
+        },
+        {
+          "id": "b2",
+          "type": "narration",
+          "text": "Chidi has read Adaku's eleven pages three times. He's written forty more.",
+          "condition": {
+            "stat": "coop",
+            "min": 1
+          }
+        },
+        {
+          "id": "b3",
+          "type": "dialogue",
+          "speakerId": "chidi",
+          "expression": "normal",
+          "text": "It can work. Legally, it can work. It needs one more thing: someone the community trusts to run it. Someone who stays."
+        },
+        {
+          "id": "b4",
+          "type": "dialogue",
+          "speakerId": "chidi",
+          "expression": "sad",
+          "text": "And I need to know something for myself, not as your lawyer. Are you staying, Nneka?"
+        }
+      ],
+      "choices": [
+        {
+          "id": "stay",
+          "text": "\"I'm staying.\"",
+          "nextSceneId": "hh5_end",
+          "effects": {
+            "chidi": 2,
+            "roots": 2
+          },
+          "set": {
+            "stayHome": 1
+          }
+        },
+        {
+          "id": "undecided",
+          "text": "\"Ask me again after the New Yam festival. I'll have an answer.\"",
+          "nextSceneId": "hh5_end",
+          "effects": {
+            "chidi": 1
+          }
+        },
+        {
+          "id": "atlanta",
+          "text": "\"I have to go back. For a while. That doesn't mean I'm leaving.\"",
+          "nextSceneId": "hh5_end",
+          "effects": {
+            "resolve": 1
+          },
+          "set": {
+            "stayHome": 0
+          }
+        }
+      ],
+      "chapter": 5
+    },
+    "hh5_end": {
+      "id": "hh5_end",
+      "background": "compound_gate_morning",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "Friday. The Igwe's messenger again, on the same motorbike, grinning this time."
+        },
+        {
+          "id": "b2",
+          "type": "narration",
+          "text": "\"The Igwe will hear the matter of Ugwu Ọma at the New Yam festival. Before all of Amaeze, Umuezi and Ogbu. Greenrock may speak. The family may speak. The people will listen, and then he will decide.\""
+        },
+        {
+          "id": "b3",
+          "type": "narration",
+          "text": "Mama reads the message twice and laughs out loud for the first time since the burial."
+        },
+        {
+          "id": "b4",
+          "type": "dialogue",
+          "speakerId": "mama",
+          "expression": "happy",
+          "text": "Your father always said the New Yam was when this village told the truth. Too full of food to lie."
+        }
+      ],
+      "chapterEnd": true,
+      "nextSceneId": "hh6_title",
+      "chapter": 5
+    },
+    "hh6_title": {
+      "id": "hh6_title",
+      "background": "new_yam_festival",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "CHAPTER 6",
+          "effect": "fade"
+        },
+        {
+          "id": "b2",
+          "type": "narration",
+          "text": "NEW YAM"
+        }
+      ],
+      "pov": "nneka",
+      "nextSceneId": "hh6_festival",
+      "chapter": 6
+    },
+    "hh6_festival": {
+      "id": "hh6_festival",
+      "background": "new_yam_festival",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "The Iri Ji. The New Yam festival. The village square at Amaeze, packed from the church to the market."
+        },
+        {
+          "id": "b2",
+          "type": "narration",
+          "text": "Masquerades in raffia and mirrors dancing between the crowds. Drummers. Children on their fathers' shoulders. Pyramids of yams on palm fronds, the first of the harvest, which nobody may eat until the Igwe has blessed them."
+        },
+        {
+          "id": "b3",
+          "type": "narration",
+          "text": "The Igwe sits under a red canopy in a beaded crown. On his left, Engineer Okoro and three Greenrock men in suits, sweating. On his right, the Okonkwos. All of them. Mama. Ike. Adaku. You."
+        },
+        {
+          "id": "b4",
+          "type": "narration",
+          "text": "Uncle Obiora is sitting with your family, not with Greenrock.",
+          "condition": {
+            "stat": "uncleTurned",
+            "equals": 1
+          }
+        },
+        {
+          "id": "b5",
+          "type": "narration",
+          "text": "Okoro speaks first. Twelve billion naira. New houses. A clinic. A road. People murmur. It's a good speech. You'd probably vote for him."
+        },
+        {
+          "id": "b6",
+          "type": "narration",
+          "text": "Then the Igwe turns to you. \"Daughter of Emeka. Speak.\""
+        }
+      ],
+      "choices": [
+        {
+          "id": "papa",
+          "text": "Speak about Papa. Thirty-seven years of saying no, and why.",
+          "nextSceneId": "hh6_adaku",
+          "effects": {
+            "roots": 2
+          }
+        },
+        {
+          "id": "farms",
+          "text": "Speak about Nne Ugo, and the six yam barns, and the trucks with their lights off.",
+          "nextSceneId": "hh6_adaku",
+          "effects": {
+            "resolve": 2
+          },
+          "condition": {
+            "stat": "roots",
+            "min": 4
+          }
+        },
+        {
+          "id": "coop_speech",
+          "text": "Hold up Adaku's plan. \"The hill should belong to the people who live on it. All of them.\"",
+          "nextSceneId": "hh6_adaku",
+          "premium": true,
+          "gemCost": 20,
+          "effects": {
+            "roots": 2,
+            "family": 2
+          },
+          "condition": {
+            "stat": "coop",
+            "min": 1
+          }
+        }
+      ],
+      "chapter": 6
+    },
+    "hh6_adaku": {
+      "id": "hh6_adaku",
+      "background": "new_yam_festival",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "The Igwe raises his staff. Silence across the square."
+        },
+        {
+          "id": "b2",
+          "type": "narration",
+          "text": "\"In this village, the first yam of the harvest is broken by the eldest of the house. Emeka Okonkwo's house has a new member.\""
+        },
+        {
+          "id": "b3",
+          "type": "narration",
+          "text": "He is looking at you. You. The girl from Nsukka who was told for twenty-four years never to come here.",
+          "effect": "pulse"
+        },
+        {
+          "id": "b4",
+          "type": "narration",
+          "text": "Nneka's hand finds your back. Pushes, very gently."
+        }
+      ],
+      "pov": "adaku",
+      "choices": [
+        {
+          "id": "break_yam",
+          "text": "Step forward and break the yam.",
+          "nextSceneId": "hh6_decision",
+          "effects": {
+            "family": 2,
+            "roots": 1
+          },
+          "set": {
+            "sisters": 4
+          }
+        },
+        {
+          "id": "with_nneka",
+          "text": "Take Nneka's hand. Break it together.",
+          "nextSceneId": "hh6_decision",
+          "effects": {
+            "family": 3
+          },
+          "set": {
+            "sisters": 4
+          }
+        }
+      ],
+      "chapter": 6
+    },
+    "hh6_decision": {
+      "id": "hh6_decision",
+      "background": "new_yam_festival",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "The yam breaks clean. The square erupts. The masquerades go wild. Somewhere, a woman is ululating so loudly the drummers stop to laugh."
+        },
+        {
+          "id": "b2",
+          "type": "narration",
+          "text": "The Igwe holds up a hand. \"The hill is the Okonkwo daughters' to decide. Decide, and the village will stand with you.\""
+        },
+        {
+          "id": "b3",
+          "type": "narration",
+          "text": "Your sister looks at you. Chidi, in the crowd, looks at you. Mama looks at the sky, the way she does when she's talking to Papa."
+        }
+      ],
+      "pov": "nneka",
+      "choices": [
+        {
+          "id": "coop",
+          "text": "The cooperative. The hill belongs to the people who live on it, and you'll both run it.",
+          "nextSceneId": "hh6_end_sisters",
+          "condition": {
+            "stat": "family",
+            "min": 6
+          }
+        },
+        {
+          "id": "court",
+          "text": "Take Greenrock to court for the fire and the forgery, and win the hill for good.",
+          "nextSceneId": "hh6_end_case",
+          "condition": {
+            "stat": "resolve",
+            "min": 5
+          }
+        },
+        {
+          "id": "home",
+          "text": "Stay. All of it: the hill, the village, Chidi. Home for good.",
+          "nextSceneId": "hh6_end_home",
+          "condition": {
+            "all": [
+              {
+                "stat": "chidi",
+                "min": 5
+              },
+              {
+                "stat": "stayHome",
+                "equals": 1
+              }
+            ]
+          }
+        },
+        {
+          "id": "return",
+          "text": "Leave the hill in Adaku's hands and fly back to Atlanta. You'll come every Christmas.",
+          "nextSceneId": "hh6_end_return"
+        }
+      ],
+      "chapter": 6
+    },
+    "hh6_end_sisters": {
+      "id": "hh6_end_sisters",
+      "background": "ugwu_oma_hill",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "A year later. Ugwu Ọma Community Minerals Cooperative has four hundred and twelve members, one geologist, and two directors who argue about everything."
+        },
+        {
+          "id": "b2",
+          "type": "narration",
+          "text": "The cassava still grows on top of the hill. The money stays in the valley. Nne Ugo got a new yam barn with a tin roof and a plaque with her name on it, which she pretends to hate."
+        },
+        {
+          "id": "b3",
+          "type": "narration",
+          "text": "On Sundays, you and Adaku walk up the hill together and count the stars, like your father did."
+        }
+      ],
       "isEnding": true,
-      "endingId": "the-return-flight"
+      "endingId": "two-daughters",
+      "chapter": 6
+    },
+    "hh6_end_case": {
+      "id": "hh6_end_case",
+      "background": "enugu_courthouse",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "Eighteen months later. The Federal High Court, Enugu. Chidi stands up, adjusts his glasses, and says \"My Lord\" for the last time in Okonkwo v. Greenrock Minerals."
+        },
+        {
+          "id": "b2",
+          "type": "narration",
+          "text": "Forgery. Arson. Bribery of a medical laboratory. Greenrock's licence is revoked. Engineer Okoro's watch doesn't help him at all."
+        },
+        {
+          "id": "b3",
+          "type": "narration",
+          "text": "On the courthouse steps, Adaku hugs you so hard your gele falls off. Mama picks it up and puts it back on your head, crooked, and doesn't fix it."
+        }
+      ],
+      "isEnding": true,
+      "endingId": "the-case",
+      "chapter": 6
+    },
+    "hh6_end_home": {
+      "id": "hh6_end_home",
+      "background": "mango_tree_dusk",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "Harmattan again, a year later. The haze, the pale sun, the dust soft as smoke."
+        },
+        {
+          "id": "b2",
+          "type": "narration",
+          "text": "You married Chidi under the mango tree, because where else. N.O. and C.N., 2004, healed over in the bark above your heads."
+        },
+        {
+          "id": "b3",
+          "type": "narration",
+          "text": "You run the clinic at Amaeze now. Adaku runs the cooperative. Ike runs, mostly, from Mama, who has opinions about his girlfriend."
+        },
+        {
+          "id": "b4",
+          "type": "narration",
+          "text": "You came home to bury your father. You stayed to bring something back to life."
+        }
+      ],
+      "isEnding": true,
+      "endingId": "home-for-good",
+      "chapter": 6
+    },
+    "hh6_end_return": {
+      "id": "hh6_end_return",
+      "background": "enugu_airport_harmattan",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "Akanu Ibiam Airport. The harmattan is lifting again. Adaku drives you this time, in Papa's old Peugeot, which she has somehow made run."
+        },
+        {
+          "id": "b2",
+          "type": "dialogue",
+          "speakerId": "adaku",
+          "expression": "happy",
+          "text": "Christmas. You promised. And Easter. And every time I call you crying about the cooperative."
+        },
+        {
+          "id": "b3",
+          "type": "dialogue",
+          "speakerId": "nneka",
+          "expression": "happy",
+          "text": "Every time."
+        },
+        {
+          "id": "b4",
+          "type": "narration",
+          "text": "On the plane, you look down at the brown hills of Enugu and, for the first time in six years, leaving doesn't feel like running. It feels like going to work, and knowing where home is."
+        }
+      ],
+      "isEnding": true,
+      "endingId": "the-return-flight",
+      "chapter": 6
     }
   }
 }

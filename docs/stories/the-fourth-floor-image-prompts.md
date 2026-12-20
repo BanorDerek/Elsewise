@@ -23,6 +23,14 @@ After saving images, run `npm run assets`.
 
   Close-up of a computer screen showing a dark financial dashboard with transaction logs, a table of account numbers and a highlighted column of timestamps all reading 03:14, glowing in a dim office. vertical 9:16 phone-screen composition, no text, no logos, no watermark, keep the bottom third darker and less busy so dialogue text stays readable. corporate thriller visual novel illustration, semi-realistic digital painting, cool blue and teal palette with sharp highlights, glass and steel, tense cinematic lighting, slight film grain
 
+- [ ] `assets/stories/the-fourth-floor/backgrounds/epe_fish_market.png`
+
+  Epe fish market at dawn: wooden canoes pulled onto the mud of the lagoon shore, women carrying basins of silver fish on their heads, smoke from fish-smoking ovens, soft early light. vertical 9:16 phone-screen composition, no text, no logos, no watermark, keep the bottom third darker and less busy so dialogue text stays readable. corporate thriller visual novel illustration, semi-realistic digital painting, cool blue and teal palette with sharp highlights, glass and steel, tense cinematic lighting, slight film grain
+
+- [ ] `assets/stories/the-fourth-floor/backgrounds/fcu_office.png`
+
+  A Nigerian federal courthouse office in Lagos in the morning: plain desks, a court registrar stamping documents, case files tied with string, a portrait of the President on the wall, a fan turning. vertical 9:16 phone-screen composition, no text, no logos, no watermark, keep the bottom third darker and less busy so dialogue text stays readable. corporate thriller visual novel illustration, semi-realistic digital painting, cool blue and teal palette with sharp highlights, glass and steel, tense cinematic lighting, slight film grain
+
 - [ ] `assets/stories/the-fourth-floor/backgrounds/fourth_floor_server_room.png`
 
   A dim server floor at night: long rows of server racks with blinking blue lights, cold blue glow, at the far end a frosted-glass private office with a whiteboard visible inside. vertical 9:16 phone-screen composition, no text, no logos, no watermark, keep the bottom third darker and less busy so dialogue text stays readable. corporate thriller visual novel illustration, semi-realistic digital painting, cool blue and teal palette with sharp highlights, glass and steel, tense cinematic lighting, slight film grain
@@ -30,6 +38,18 @@ After saving images, run `npm run assets`.
 - [ ] `assets/stories/the-fourth-floor/backgrounds/funmi_empty_desk.png`
 
   An office desk that has been completely cleared: bare surface, a lone monitor turned off, a faint ring where a plant pot used to be, an empty chair pushed in, cold light, unsettling emptiness. vertical 9:16 phone-screen composition, no text, no logos, no watermark, keep the bottom third darker and less busy so dialogue text stays readable. corporate thriller visual novel illustration, semi-realistic digital painting, cool blue and teal palette with sharp highlights, glass and steel, tense cinematic lighting, slight film grain
+
+- [ ] `assets/stories/the-fourth-floor/backgrounds/ilashe_beach_night.png`
+
+  Ilashe beach across the lagoon from Lagos at 2 a.m.: dark sand, holiday houses behind high walls, a private wooden jetty with a speedboat, city lights far across the water. vertical 9:16 phone-screen composition, no text, no logos, no watermark, keep the bottom third darker and less busy so dialogue text stays readable. corporate thriller visual novel illustration, semi-realistic digital painting, cool blue and teal palette with sharp highlights, glass and steel, tense cinematic lighting, slight film grain
+
+- [ ] `assets/stories/the-fourth-floor/backgrounds/lekki_plot.png`
+
+  An empty overgrown plot of land on Admiralty Way, Lekki, Lagos: sand and weeds behind a rusty fence, a faded company signboard, glass office towers on either side, bright midday sun. vertical 9:16 phone-screen composition, no text, no logos, no watermark, keep the bottom third darker and less busy so dialogue text stays readable. corporate thriller visual novel illustration, semi-realistic digital painting, cool blue and teal palette with sharp highlights, glass and steel, tense cinematic lighting, slight film grain
+
+- [ ] `assets/stories/the-fourth-floor/backgrounds/obiano_office.png`
+
+  A powerful Nigerian politician's private office: dark wood panelling, a big empty desk, campaign posters, a window looking over the Lagos skyline, low evening light. vertical 9:16 phone-screen composition, no text, no logos, no watermark, keep the bottom third darker and less busy so dialogue text stays readable. corporate thriller visual novel illustration, semi-realistic digital painting, cool blue and teal palette with sharp highlights, glass and steel, tense cinematic lighting, slight film grain
 
 - [ ] `assets/stories/the-fourth-floor/backgrounds/office_bathroom.png`
 
@@ -46,6 +66,10 @@ After saving images, run `npm run assets`.
 - [ ] `assets/stories/the-fourth-floor/backgrounds/payvault_open_office.png`
 
   A modern open-plan fintech office in a Victoria Island tower: rows of desks with monitors, glass meeting rooms, plants, a big lobby screen with abstract charts, bright clean daylight. vertical 9:16 phone-screen composition, no text, no logos, no watermark, keep the bottom third darker and less busy so dialogue text stays readable. corporate thriller visual novel illustration, semi-realistic digital painting, cool blue and teal palette with sharp highlights, glass and steel, tense cinematic lighting, slight film grain
+
+- [ ] `assets/stories/the-fourth-floor/backgrounds/safehouse_ibadan.png`
+
+  A modest family flat in Bodija, Ibadan: worn sofa, children's toys, a TV, a window looking out over a sea of rust-coloured roofs to the horizon, warm afternoon light. vertical 9:16 phone-screen composition, no text, no logos, no watermark, keep the bottom third darker and less busy so dialogue text stays readable. corporate thriller visual novel illustration, semi-realistic digital painting, cool blue and teal palette with sharp highlights, glass and steel, tense cinematic lighting, slight film grain
 
 - [ ] `assets/stories/the-fourth-floor/backgrounds/third_mainland_morning.png`
 

@@ -13,27 +13,43 @@
 // Chidi), the return flight (give up the land and go back to Atlanta).
 
 import { choice, defineStory, gemChoice, is, atLeast, any, n, say, scene, titleCard } from './dsl';
+import { chapter2 } from './harmattanHomecoming/ch2';
+import { chapter3 } from './harmattanHomecoming/ch3';
+import { chapter4 } from './harmattanHomecoming/ch4';
+import { chapter5 } from './harmattanHomecoming/ch5';
+import { chapter6 } from './harmattanHomecoming/ch6';
 
 export const harmattanHomecoming = defineStory(
   {
     id: 'harmattan-homecoming',
     title: 'Harmattan Homecoming',
-    tagline: 'Chapter 1: The First Daughter',
+    tagline: 'She came home to bury her father. She found a sister, and a fight.',
     synopsis:
       'Nneka has not been home to Enugu in six years. Now her father is dead, her uncle wants the family land, and her brother has already taken his money. ' +
       'Then a young woman arrives at the gate in mourning black and says Chief Okonkwo was her father too.',
     genre: ['Drama', 'Romance', 'Family'],
     coverImage: 'cover',
-    chapter: { number: 1, title: 'The First Daughter' },
     estimatedPlayTime: 25,
     matureContent: false,
-    startSceneId: 'hh_title',
+    protagonist: 'nneka',
+    chapters: [
+      { number: 1, title: 'The First Daughter', startSceneId: 'hh_title',
+        teaser: 'A geology report from 1987, and a second letter from Papa.' },
+      { number: 2, title: 'What Lies Under the Hill', startSceneId: 'hh2_title',
+        teaser: 'Eleven old men under the ube tree, and one widow who refuses to sit down.' },
+      { number: 3, title: 'Umunna', startSceneId: 'hh3_title',
+        teaser: 'A cotton swab, a bribed lab, and a fire on the hill.' },
+      { number: 4, title: 'Blood', startSceneId: 'hh4_title',
+        teaser: 'Twelve billion naira on a white tablecloth.' },
+      { number: 5, title: 'The Offer', startSceneId: 'hh5_title',
+        teaser: 'The New Yam festival, when the village tells the truth.' },
+      { number: 6, title: 'New Yam', startSceneId: 'hh6_title' },
+    ],
     transition: {
       type: 'fade',
       duration: 2400,
       colors: { primary: '#BF8040', secondary: '#E0C097', accent: '#FFF3E0' },
       title: 'Harmattan Homecoming',
-      subtitle: 'Chapter 1: The First Daughter',
     },
 
     stats: [
@@ -53,35 +69,58 @@ export const harmattanHomecoming = defineStory(
       { id: 'recordedUncle', label: 'Recorded the uncle', color: '#888', icon: 'mask', hidden: true },
       { id: 'stoodWithAdaku', label: 'Stood with Adaku at the burial', color: '#888', icon: 'mask', hidden: true },
       { id: 'extendedLeave', label: 'Asked for more time off', color: '#888', icon: 'mask', hidden: true },
+      { id: 'path', label: 'What Nneka did when Uncle came to measure', color: '#888', icon: 'mask', hidden: true,
+        description: '1 stood with Adaku, 2 went to court, 3 flew back to Atlanta' },
+      { id: 'sisters', label: 'How close the sisters are', color: '#888', icon: 'mask', hidden: true },
+      { id: 'samples', label: 'Adaku tested the rock', color: '#888', icon: 'mask', hidden: true },
+      { id: 'stayHome', label: 'Nneka is staying', color: '#888', icon: 'mask', hidden: true },
+      { id: 'promisedFarms', label: 'Promised Nne Ugo', color: '#888', icon: 'mask', hidden: true },
+      { id: 'ikeWitness', label: 'Ike will testify', color: '#888', icon: 'mask', hidden: true },
+      { id: 'sawLawyer', label: 'Spotted the lab bribe', color: '#888', icon: 'mask', hidden: true },
+      { id: 'rallied', label: 'Rallied the village at the fire', color: '#888', icon: 'mask', hidden: true },
+      { id: 'fireEvidence', label: 'Filmed the arson truck', color: '#888', icon: 'mask', hidden: true },
+      { id: 'offer', label: 'Answer to Greenrock', color: '#888', icon: 'mask', hidden: true, description: '1 sell, 2 lease, 3 refuse' },
+      { id: 'coop', label: 'Adaku\'s cooperative plan', color: '#888', icon: 'mask', hidden: true },
+      { id: 'uncleTurned', label: 'Uncle Obiora came back to the family', color: '#888', icon: 'mask', hidden: true },
     ],
 
     characters: {
-      nneka: { id: 'nneka', name: 'Nneka', role: 'Nneka Okonkwo, 32. ICU nurse in Atlanta. First daughter. Home for the first time in six years.' },
+      nneka: {
+        id: 'nneka', name: 'Nneka', playable: true,
+        role: 'Nneka Okonkwo, 32. ICU nurse in Atlanta. First daughter. Home for the first time in six years.',
+        intro: 'You are Nneka Okonkwo, 32, an ICU nurse in Atlanta and the first daughter of Chief Emeka Okonkwo. You haven\'t been home to Enugu in six years. You came back to bury your father.',
+      },
       ike: { id: 'ike', name: 'Ike', role: 'Her younger brother, 27. Lagos hustler, generous, always broke, always late.' },
       mama: { id: 'mama', name: 'Mama', role: 'Mama Nkechi, 60s. Retired headmistress. Quiet grief, sharp tongue, a secret kept for 25 years.' },
       obiora: { id: 'obiora', name: 'Uncle Obiora', role: 'Her father\'s younger brother. Big laugh, big agbada, bigger plans for the land.' },
       chidi: { id: 'chidi', name: 'Chidi', role: 'Chidi Nwankwo, 33. Childhood friend, now a lawyer in Enugu. Wrote her letters for a year after she left.' },
-      adaku: { id: 'adaku', name: 'Adaku', role: 'Adaku, 24. A stranger in mourning black who says Chief Okonkwo was her father.' },
+      adaku: {
+        id: 'adaku', name: 'Adaku', playable: true,
+        role: 'Adaku, 24. Final-year geology student in Nsukka. Chief Okonkwo\'s daughter nobody knew about.',
+        intro: 'You are Adaku, 24, a final-year geology student at the University of Nigeria, Nsukka. Your mother died in August. Your father died in November. For twenty-four years, his family didn\'t know you existed.',
+      },
     },
 
     endings: {
       'two-daughters': {
         id: 'two-daughters',
         title: 'Two Daughters',
-        description: 'You stood beside Adaku at the gate when Uncle Obiora came with his men. Two daughters, one father, and a line he could not cross.',
+        description: 'The hill belongs to the people who live on it, and the Okonkwo sisters run it together. On Sundays you walk to the top and count the stars, like your father did.',
       },
       'the-case': {
         id: 'the-case',
         title: 'The Case',
-        description: 'Chidi filed the papers at the High Court in Enugu on Monday morning. Uncle Obiora laughed when he heard. He stopped laughing when he read them.',
-        variants: [
-          { condition: is('signedPaper', 1), text: 'Chidi filed the papers at the High Court on Monday. "Your signature on his paper is a problem," he said. "Not the end of the world. But a problem."' },
-        ],
+        description: 'Okonkwo v. Greenrock Minerals. Forgery, arson, a bribed laboratory. The licence is revoked and the hill is yours, for good.',
+      },
+      'home-for-good': {
+        id: 'home-for-good',
+        title: 'Home for Good',
+        description: 'You married Chidi under the mango tree. You run the clinic at Amaeze. You came home to bury your father, and stayed to bring something back to life.',
       },
       'the-return-flight': {
         id: 'the-return-flight',
         title: 'The Return Flight',
-        description: 'You gave Uncle Obiora the land and boarded the flight to Atlanta. Somewhere over the Sahara, you finally cried.',
+        description: 'Adaku runs the hill. You fly back to Atlanta, and come home every Christmas. For the first time, leaving doesn\'t feel like running.',
       },
     },
 
@@ -103,8 +142,9 @@ export const harmattanHomecoming = defineStory(
         condition: atLeast('resolve', 0) },
     ],
   },
-  [
-    titleCard('hh_title', 'cover', 'CHAPTER 1', 'THE FIRST DAUGHTER', 'hh_airport'),
+  {
+    1: [
+    titleCard('hh_title', 'cover', 'CHAPTER 1', 'THE FIRST DAUGHTER', 'hh_airport', { pov: 'nneka' }),
 
     scene('hh_airport', 'enugu_airport_harmattan', [
       n('Akanu Ibiam Airport, Enugu. The doors open and the harmattan hits you like a memory.'),
@@ -307,9 +347,9 @@ export const harmattanHomecoming = defineStory(
       say('obiora', 'normal', 'Good morning, my daughter. We are just going to measure the land. The people from Lagos need the size by Monday.', { background: 'compound_gate_morning' }),
       n('Chidi\'s car is pulling in right behind them. He has a folder under his arm.', { condition: any(is('chidiLawyer', 1), atLeast('chidi', 3)), background: 'compound_gate_morning' }),
     ], [
-      choice('stand_adaku', 'Wake Adaku. Walk to the gate together.', 'hh_end_sisters', { condition: any(is('welcomedAdaku', 1), atLeast('roots', 4)) }),
-      choice('go_court', 'Nod to Chidi. "Show him the folder."', 'hh_end_court', { condition: any(is('chidiLawyer', 1), atLeast('chidi', 3)) }),
-      choice('give_up', 'Let them measure. Book your flight back to Atlanta.', 'hh_end_leave'),
+      choice('stand_adaku', 'Wake Adaku. Walk to the gate together.', 'hh_end_sisters', { condition: any(is('welcomedAdaku', 1), atLeast('roots', 4)), set: { path: 1 } }),
+      choice('go_court', 'Nod to Chidi. "Show him the folder."', 'hh_end_court', { condition: any(is('chidiLawyer', 1), atLeast('chidi', 3)), set: { path: 2, chidiLawyer: 1 } }),
+      choice('give_up', 'Let them measure. Book your flight back to Atlanta.', 'hh_end_leave', { set: { path: 3 } }),
     ]),
 
     scene('hh_end_sisters', 'compound_gate_morning', [
@@ -318,7 +358,7 @@ export const harmattanHomecoming = defineStory(
       say('nneka', 'normal', 'And she is my sister. So you will have to go through both of us.'),
       say('obiora', 'angry', 'You people don\'t know what you are doing! Do you know what is under that hill?', { effect: 'shake' }),
       n('He hears himself say it. He shuts his mouth too late.'),
-    ], { ending: 'two-daughters' }),
+    ], { chapterEnd: 'hh2_title' }),
 
     scene('hh_end_court', 'compound_gate_morning', [
       say('chidi', 'normal', 'Good morning, sir. Chidi Nwankwo, counsel to the estate of Chief Emeka Okonkwo. This is a copy of his will, lodged at the probate registry in Enugu in October.'),
@@ -326,7 +366,7 @@ export const harmattanHomecoming = defineStory(
       n('Uncle Obiora\'s face goes from brown to grey.'),
       say('nneka', 'normal', 'Eight hundred million, Uncle. For a hill you said you wanted to "develop for the family."'),
       n('Chidi glances at you. Just once. It is the look of the boy in the mango tree: we are in trouble now, and we are in it together.', { condition: atLeast('chidi', 3) }),
-    ], { ending: 'the-case' }),
+    ], { chapterEnd: 'hh2_title' }),
 
     scene('hh_end_leave', 'enugu_airport_harmattan', [
       n('Three days later. Akanu Ibiam Airport. The harmattan is lifting.', {
@@ -336,6 +376,12 @@ export const harmattanHomecoming = defineStory(
       say('mama', 'sad', 'You can run to America, Nneka. The land will still be here. And so will that girl.'),
       n('As the plane climbs, your phone finds one last bar of network. A message from an unknown number.'),
       n('"This is Adaku. I found something in my mother\'s things. A second letter from Papa. It has your name on it."', { effect: 'pulse' }),
-    ], { ending: 'the-return-flight' }),
+    ], { chapterEnd: 'hh2_title' }),
   ],
+    2: chapter2,
+    3: chapter3,
+    4: chapter4,
+    5: chapter5,
+    6: chapter6,
+  },
 );

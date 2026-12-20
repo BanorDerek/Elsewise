@@ -33,6 +33,24 @@ export const art: ArtManifest = {
       'A private vault room in a wealthy collector\'s house: a single glass display case on a plinth under one spotlight, dark wood panelling, a heavy steel door ajar',
     getaway_van_night:
       'Inside the back of a dark van at night under a railway bridge in Vauxhall: foam padding, a wooden crate, a handheld scanner glowing, rain on the rear windows, street light flickering',
+    benin_palace:
+      'The courtyard of the Oba\'s palace in Benin City during a ceremony: red mud walls, chiefs in white cloth and coral bead regalia, drummers, crowds, bright sunlight',
+    bisi_den:
+      'A young hacker\'s cramped flat in Peckham, London at night: four glowing monitors, two cats on the desk, energy-drink cans, fairy lights, a window with rain and a London bus passing below',
+    freeport_vault:
+      'A high-security art storage vault: bare concrete walls, climate-control vents, a black plinth under a single spotlight, champagne glasses on a side table, a heavy steel vault door',
+    geneva_cafe:
+      'A café on the banks of the Rhone in Geneva in November: steamed windows, small marble tables, black coffee, grey river and old buildings outside',
+    geneva_freeport:
+      'The Geneva Freeport: a plain grey industrial warehouse building with biometric security gates, cameras, customs officers and a loading dock, overcast winter sky',
+    geneva_hotel:
+      'A tasteful hotel room in Geneva at night: a desk with a cream envelope on it, a laptop, a window with the lake and city lights, soft lamp light',
+    geneva_lake:
+      'Lake Geneva on a grey November day: the huge Jet d\'Eau fountain shooting into the cold air, white mountains in the distance, a wooden jetty, swans',
+    police_interview:
+      'A police interview room in London: grey walls, a metal table with photographs of a bronze head spread across it, a recording device, a two-way mirror, harsh strip lighting',
+    rennick_dinner:
+      'A private dining room in a grand old Geneva lakeside hotel at night: candles, silver, white tablecloth set for two, tall windows over the black lake',
   },
   characters: {
     osaro: {
@@ -58,6 +76,10 @@ export const art: ArtManifest = {
     ashcombe: {
       look:
         'Sir Julian Ashcombe, a 70-year-old white English aristocrat with silver hair swept back, a pink complexion, a velvet dinner jacket and bow tie, a self-satisfied smile',
+    },
+    rennick: {
+      look:
+        'Edward Rennick, a 62-year-old white British art dealer, slim, with neat silver hair, a soft pleasant face, pale grey eyes, wearing a perfectly cut charcoal suit with a pale blue shirt and no tie, soft manicured hands',
     },
   },
 };

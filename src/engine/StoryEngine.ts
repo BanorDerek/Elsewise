@@ -4,9 +4,19 @@
 // network: the screen decides whether a premium choice has been paid for and
 // tells the engine with `choose(id, { paid: true })`. Saving goes through an
 // injected storage adapter so the engine can be unit-tested without a device.
+//
+// Stories run over several chapters and stats carry across them. When a
+// chapter's last scene finishes, the engine pauses on a chapter break so the
+// app can show a summary; continueToNextChapter() starts the next chapter.
+//
+// The reader plays one character at a time: the story's protagonist, or the
+// `pov` of the current scene. Whenever that changes, needsPovIntro() is true
+// until the app has shown "Now playing as …" and called acknowledgePov().
 
 import {
   Beat,
+  ChapterDef,
+  ChapterSummary,
   CharacterDef,
   Choice,
   ChoicePoint,
@@ -47,17 +57,21 @@ export function isGemChoice(choice: Choice): boolean {
 }
 
 export function freshState(story: Story): SaveState {
+  const start = story.chapters[0]?.startSceneId;
   return {
-    version: 3,
+    version: 4,
     storyId: story.id,
-    currentSceneId: story.startSceneId,
+    currentSceneId: start,
     beatIndex: 0,
     stats: initialStatsFor(story),
-    history: [story.startSceneId],
+    history: [start],
     completed: false,
     choicePoints: [],
     choicesMade: [],
     gemChoices: [],
+    pov: story.scenes[start]?.pov ?? story.protagonist,
+    povAnnounced: null,
+    chapterBreak: null,
   };
 }
 
@@ -82,14 +96,18 @@ export class StoryEngine {
     this.storage = storage;
     if (isUsableSave(story, savedState)) {
       // Fill in anything older saves lack, and any stats added since.
+      const scene = story.scenes[savedState.currentSceneId];
       this.state = {
         ...freshState(story),
         ...savedState,
-        version: 3,
+        version: 4,
         stats: { ...initialStatsFor(story), ...savedState.stats },
         choicePoints: savedState.choicePoints ?? [],
         choicesMade: savedState.choicesMade ?? [],
         gemChoices: savedState.gemChoices ?? [],
+        pov: savedState.pov ?? scene.pov ?? story.protagonist,
+        povAnnounced: savedState.povAnnounced ?? null,
+        chapterBreak: savedState.chapterBreak ?? null,
       };
     } else {
       this.state = freshState(story);
@@ -212,6 +230,62 @@ export class StoryEngine {
     return this.state.completed;
   }
 
+  // ── chapters ──────────────────────────────────────────────────────────────
+
+  getChapter(): ChapterDef {
+    const n = this.getCurrentScene().chapter ?? 1;
+    return this.story.chapters.find((c) => c.number === n) ?? this.story.chapters[0];
+  }
+
+  /** True while the "Chapter N complete" summary should be showing. */
+  isChapterBreak(): boolean {
+    return this.state.chapterBreak !== null;
+  }
+
+  getChapterSummary(): ChapterSummary | null {
+    const brk = this.state.chapterBreak;
+    if (!brk) return null;
+    const chapter = this.story.chapters.find((c) => c.number === brk.chapter) ?? this.getChapter();
+    const next = this.story.chapters.find((c) => c.number === brk.chapter + 1) ?? null;
+    return {
+      chapter,
+      next,
+      stats: this.visibleStats(),
+      choicesMade: this.state.choicesMade.filter((c) => c.chapter === brk.chapter),
+      unlocked: this.getUnlocked(),
+    };
+  }
+
+  continueToNextChapter() {
+    const brk = this.state.chapterBreak;
+    if (!brk) return;
+    this.state.chapterBreak = null;
+    this.goToScene(brk.nextSceneId);
+  }
+
+  // ── viewpoint ─────────────────────────────────────────────────────────────
+
+  /** The character the reader is playing right now. */
+  getPov(): CharacterDef | undefined {
+    return this.story.characters[this.state.pov];
+  }
+
+  /** True when the app should show "You are playing as …" / "Now playing as …". */
+  needsPovIntro(): boolean {
+    return !this.state.chapterBreak && !this.state.completed && this.state.povAnnounced !== this.state.pov;
+  }
+
+  /** True if the reader has already played as someone else in this story. */
+  isPovSwitch(): boolean {
+    return this.state.povAnnounced !== null;
+  }
+
+  acknowledgePov() {
+    if (this.state.povAnnounced === this.state.pov) return;
+    this.state.povAnnounced = this.state.pov;
+    this.changed();
+  }
+
   // ── beats ─────────────────────────────────────────────────────────────────
 
   private beatPlays(beat: Beat): boolean {
@@ -259,7 +333,7 @@ export class StoryEngine {
   }
 
   shouldShowChoices(): boolean {
-    return this.isOnLastBeat() && this.getAvailableChoices().length > 0;
+    return !this.state.chapterBreak && this.isOnLastBeat() && this.getAvailableChoices().length > 0;
   }
 
   meetsRequirement(choice: Choice): boolean {
@@ -271,6 +345,7 @@ export class StoryEngine {
 
   /** Move to the next beat, or the next scene for linear scenes. */
   advance() {
+    if (this.state.chapterBreak || this.state.completed) return;
     const scene = this.getCurrentScene();
     const next = this.nextPlayableIndex(this.state.beatIndex + 1);
     if (next !== -1) {
@@ -281,7 +356,13 @@ export class StoryEngine {
     if (this.getAvailableChoices().length > 0) return; // waiting on a choice
     const branch = scene.branches?.find((b) => conditionPasses(b.condition, this.state.stats));
     const target = branch?.nextSceneId ?? scene.nextSceneId;
-    if (target) this.goToScene(target);
+    if (!target) return;
+    if (scene.chapterEnd) {
+      this.state.chapterBreak = { chapter: scene.chapter ?? this.getChapter().number, nextSceneId: target };
+      this.changed();
+      return;
+    }
+    this.goToScene(target);
   }
 
   choose(choiceId: string, opts: { paid?: boolean } = {}) {
@@ -302,7 +383,7 @@ export class StoryEngine {
     }
 
     this.state.choicePoints.push({ sceneId: scene.id, beatIndex: this.state.beatIndex, choiceId });
-    this.state.choicesMade.push({ sceneId: scene.id, choiceId, choiceText: choice.text });
+    this.state.choicesMade.push({ sceneId: scene.id, choiceId, choiceText: choice.text, chapter: scene.chapter });
 
     for (const [key, delta] of Object.entries(choice.effects ?? {})) {
       this.state.stats[key] = (this.state.stats[key] ?? 0) + delta;
@@ -315,24 +396,33 @@ export class StoryEngine {
   }
 
   private goToScene(sceneId: string) {
-    if (!this.story.scenes[sceneId]) throw new Error(`Scene "${sceneId}" not found in ${this.story.id}`);
+    const scene = this.story.scenes[sceneId];
+    if (!scene) throw new Error(`Scene "${sceneId}" not found in ${this.story.id}`);
     this.state.currentSceneId = sceneId;
     this.state.beatIndex = 0;
     this.state.history.push(sceneId);
+    if (scene.pov) this.state.pov = scene.pov;
     this.snapToValidBeat();
-    if (this.story.scenes[sceneId].isEnding) this.state.completed = true;
+    if (scene.isEnding) this.state.completed = true;
     this.changed();
   }
 
   /** Back is blocked across a choice: choices are final, like the genre expects. */
   canGoBack(): boolean {
-    if (this.state.completed) return false;
+    if (this.state.completed || this.state.chapterBreak) return false;
     if (!this.isOnFirstBeat()) return true;
     if (this.state.history.length < 2) return false;
     const previousSceneId = this.state.history[this.state.history.length - 2];
     const previous = this.story.scenes[previousSceneId];
-    // Only linear scenes can be re-entered from the next one.
-    return !!previous && !previous.choices?.length;
+    const current = this.getCurrentScene();
+    // Only linear scenes in the same chapter and viewpoint can be re-entered.
+    return (
+      !!previous &&
+      !previous.choices?.length &&
+      !previous.chapterEnd &&
+      !current.pov &&
+      previous.chapter === current.chapter
+    );
   }
 
   goBack() {
@@ -362,17 +452,26 @@ export class StoryEngine {
 
   // ── progress & endings ────────────────────────────────────────────────────
 
-  /** Rough percentage through the chapter, based on scenes visited. */
+  /** Rough percentage through the whole story, by chapter. */
   getProgressPercent(): number {
     if (this.state.completed) return 100;
-    const total = Object.keys(this.story.scenes).length;
-    const visited = new Set(this.state.history).size;
-    // A single path visits roughly half the scenes in a branching chapter.
-    return Math.min(95, Math.round((visited / Math.max(1, total * 0.5)) * 100));
+    const total = Math.max(1, this.story.chapters.length);
+    const chapter = this.getChapter().number;
+    const inChapter = Object.values(this.story.scenes).filter((s) => s.chapter === chapter).length || 1;
+    const visited = new Set(this.state.history.filter((id) => this.story.scenes[id]?.chapter === chapter)).size;
+    const within = Math.min(0.95, visited / Math.max(1, inChapter * 0.5));
+    const done = this.state.chapterBreak ? chapter : chapter - 1 + within;
+    return Math.min(99, Math.round((done / total) * 100));
   }
 
   getUnlocked(): UnlockDef[] {
     return (this.story.unlocks ?? []).filter((u) => conditionPasses(u.condition, this.state.stats));
+  }
+
+  private visibleStats() {
+    return this.story.stats
+      .filter((def) => !def.hidden)
+      .map((def) => ({ def, value: this.state.stats[def.id] ?? 0 }));
   }
 
   getEndingSummary(): EndingSummary | null {
@@ -380,16 +479,14 @@ export class StoryEngine {
     const scene = this.getCurrentScene();
     const endingId = scene.endingId ?? scene.id;
     const ending = this.story.endings[endingId];
-    const stats = this.story.stats
-      .filter((def) => !def.hidden)
-      .map((def) => ({ def, value: this.state.stats[def.id] ?? 0 }));
+    const stats = this.visibleStats();
 
     return {
       endingId,
-      title: ending?.title ?? 'To be continued…',
+      title: ending?.title ?? 'The End',
       description: ending
         ? resolveText(ending.description, ending.variants, this.state.stats)
-        : 'Your story continues in the next chapter.',
+        : '',
       stats,
       unlocked: this.getUnlocked(),
       choicesMade: this.getChoicesMade(),

@@ -35,6 +35,18 @@ export const art: ArtManifest = {
       'Driving across a Lagos bridge at midnight, seen from the driver\'s seat: dark lagoon on both sides, streetlights streaking past, the rear-view mirror showing the headlights of a black SUV following close',
     payvault_gate_morning:
       'The security gate and entrance of a glass office tower in the morning: a guard booth, turnstiles, staff with lanyards walking in, bright sunlight with long shadows',
+    epe_fish_market:
+      'Epe fish market at dawn: wooden canoes pulled onto the mud of the lagoon shore, women carrying basins of silver fish on their heads, smoke from fish-smoking ovens, soft early light',
+    fcu_office:
+      'A Nigerian federal courthouse office in Lagos in the morning: plain desks, a court registrar stamping documents, case files tied with string, a portrait of the President on the wall, a fan turning',
+    ilashe_beach_night:
+      'Ilashe beach across the lagoon from Lagos at 2 a.m.: dark sand, holiday houses behind high walls, a private wooden jetty with a speedboat, city lights far across the water',
+    lekki_plot:
+      'An empty overgrown plot of land on Admiralty Way, Lekki, Lagos: sand and weeds behind a rusty fence, a faded company signboard, glass office towers on either side, bright midday sun',
+    obiano_office:
+      'A powerful Nigerian politician\'s private office: dark wood panelling, a big empty desk, campaign posters, a window looking over the Lagos skyline, low evening light',
+    safehouse_ibadan:
+      'A modest family flat in Bodija, Ibadan: worn sofa, children\'s toys, a TV, a window looking out over a sea of rust-coloured roofs to the horizon, warm afternoon light',
   },
   characters: {
     zainab: {
