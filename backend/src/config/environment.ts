@@ -71,6 +71,25 @@ export const config = {
     devPurchases: process.env.IAP_DEV_PURCHASES === 'true' && nodeEnv !== 'production',
   },
 
+  ads: {
+    /** Gems for one finished rewarded ad. */
+    rewardGems: parseInt(process.env.ADS_REWARD_GEMS || '5', 10),
+    /** Rewarded ads a player can be paid for per UTC day. */
+    dailyLimit: parseInt(process.env.ADS_DAILY_LIMIT || '5', 10),
+    /**
+     * Your AdMob rewarded ad unit ids (comma separated). When set, callbacks
+     * for any other ad unit are refused. Leave empty while testing.
+     */
+    rewardedAdUnits: (process.env.ADMOB_REWARDED_AD_UNITS || '')
+      .split(',')
+      .map((s) => s.trim())
+      .filter(Boolean)
+      // AdMob's SSV callback sends just the numeric part after the slash.
+      .map((s) => s.split('/').pop() as string),
+    /** Fake "dev" rewards for test ads (which never send callbacks). Never in production. */
+    devRewards: process.env.ADS_DEV_REWARDS === 'true' && nodeEnv !== 'production',
+  },
+
   aws: {
     accessKeyId: process.env.AWS_ACCESS_KEY_ID || '',
     secretAccessKey: process.env.AWS_SECRET_ACCESS_KEY || '',

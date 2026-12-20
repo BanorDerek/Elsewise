@@ -52,3 +52,22 @@ jest.mock('react-native-linear-gradient', () => {
   const React = require('react');
   return { __esModule: true, default: (props) => React.createElement('LinearGradient', props, props.children) };
 });
+
+// Rewarded ads: native SDK, so tests get a stand-in.
+jest.mock('react-native-google-mobile-ads', () => {
+  const noop = () => {};
+  return {
+    __esModule: true,
+    default: () => ({ initialize: jest.fn(async () => []) }),
+    AdsConsent: {
+      gatherConsent: jest.fn(async () => ({ canRequestAds: true, privacyOptionsRequirementStatus: 'NOT_REQUIRED' })),
+      getConsentInfo: jest.fn(async () => ({ canRequestAds: true, privacyOptionsRequirementStatus: 'NOT_REQUIRED' })),
+      showPrivacyOptionsForm: jest.fn(async () => ({})),
+    },
+    AdsConsentPrivacyOptionsRequirementStatus: { REQUIRED: 'REQUIRED', NOT_REQUIRED: 'NOT_REQUIRED', UNKNOWN: 'UNKNOWN' },
+    RewardedAd: { createForAdRequest: jest.fn(() => ({ addAdEventListener: () => noop, load: noop, show: async () => {} })) },
+    RewardedAdEventType: { LOADED: 'rewarded_loaded', EARNED_REWARD: 'rewarded_earned_reward' },
+    AdEventType: { CLOSED: 'closed', ERROR: 'error' },
+    TestIds: { REWARDED: 'test-rewarded' },
+  };
+});

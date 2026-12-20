@@ -8,7 +8,7 @@ import { pool } from '../config/database';
 
 export type LedgerResult =
   | { ok: true; balance: number; duplicate: boolean }
-  | { ok: false; reason: 'insufficient_gems' | 'user_not_found' | 'already_claimed'; balance: number };
+  | { ok: false; reason: 'insufficient_gems' | 'user_not_found' | 'already_claimed' | 'daily_limit'; balance: number };
 
 async function withTransaction<T>(fn: (c: PoolClient) => Promise<T>): Promise<T> {
   const client = await pool.connect();
@@ -74,6 +74,45 @@ async function applyMovement(c: PoolClient, m: Movement): Promise<LedgerResult> 
 export const Ledger = {
   move(m: Movement): Promise<LedgerResult> {
     return withTransaction((c) => applyMovement(c, m));
+  },
+
+  /**
+   * Gems for a finished rewarded ad: once per AdMob transaction id, and at
+   * most `dailyLimit` paid ads per user per UTC day. The count and the credit
+   * happen in one transaction, with the user's row locked, so two callbacks
+   * arriving together can't both slip under the limit.
+   */
+  creditAdReward(args: { userId: string; transactionId: string; amount: number; dailyLimit: number; adUnit: string }): Promise<LedgerResult> {
+    return withTransaction(async (c) => {
+      const balance = await balanceOf(c, args.userId);
+      if (balance === null) return { ok: false, reason: 'user_not_found', balance: 0 };
+      const key = `admob:${args.transactionId}`;
+      const seen = await c.query('SELECT 1 FROM transactions WHERE user_id = $1 AND idempotency_key = $2', [args.userId, key]);
+      if (seen.rowCount) return { ok: true, balance, duplicate: true };
+      const today = await c.query(
+        `SELECT COUNT(*)::int AS n FROM transactions
+          WHERE user_id = $1 AND reason = 'ad_reward' AND created_at >= date_trunc('day', NOW() AT TIME ZONE 'UTC')`,
+        [args.userId],
+      );
+      if (today.rows[0].n >= args.dailyLimit) return { ok: false, reason: 'daily_limit', balance };
+      return applyMovement(c, {
+        userId: args.userId,
+        amount: args.amount,
+        reason: 'ad_reward',
+        idempotencyKey: key,
+        metadata: { adUnit: args.adUnit },
+      });
+    });
+  },
+
+  /** Rewarded ads already paid for today (UTC). */
+  async adRewardsToday(userId: string): Promise<number> {
+    const r = await pool.query(
+      `SELECT COUNT(*)::int AS n FROM transactions
+        WHERE user_id = $1 AND reason = 'ad_reward' AND created_at >= date_trunc('day', NOW() AT TIME ZONE 'UTC')`,
+      [userId],
+    );
+    return r.rows[0]?.n ?? 0;
   },
 
   /** Credit a verified store purchase exactly once per store transaction id. */

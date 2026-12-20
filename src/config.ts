@@ -23,3 +23,17 @@ export const GEM_PACKAGES = [
  * backend's IAP_DEV_PURCHASES mode. Ignored in release builds.
  */
 export const DEV_PURCHASES = __DEV__ && Config.DEV_PURCHASES === 'true';
+
+/**
+ * AdMob rewarded ad units (from your AdMob account). Development builds always
+ * use Google's test ads, so you never click your own real ads.
+ */
+export const ADMOB_REWARDED_IOS: string = Config.ADMOB_REWARDED_IOS || '';
+export const ADMOB_REWARDED_ANDROID: string = Config.ADMOB_REWARDED_ANDROID || '';
+
+/**
+ * Development builds only: test ads never send Google's reward callback, so
+ * ask the backend's dev endpoint for the gems instead (backend needs
+ * ADS_DEV_REWARDS=true). Ignored in release builds.
+ */
+export const DEV_AD_REWARDS = __DEV__ && Config.DEV_AD_REWARDS === 'true';
