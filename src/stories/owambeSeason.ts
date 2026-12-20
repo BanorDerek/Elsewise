@@ -183,7 +183,7 @@ export const owambeSeason = defineStory(
       n('On your desk: a final notice from the landlord. Twenty-one days to pay, or pack.'),
       n('You have planned forty-three weddings. You have never planned one you could afford to attend.'),
       n('The door bangs open.', { effect: 'shake' }),
-      say('chioma', 'shocked', 'Ada! Ada! Wake up, drop that tea, something has happened!'),
+      say('chioma', 'shocked', 'Ada! Sit down. No, stand up. Actually, sit down. You are not ready for this.'),
       say('ada', 'confused', 'Chioma, it is not even seven. Who died?'),
       say('chioma', 'happy', 'Nobody died. Somebody got FIRED. The Adebayo-Cokers sacked their wedding planner last night. Three weeks to the wedding!'),
       say('ada', 'shocked', 'The Adebayo-Cokers? Tolani Adebayo-Coker? The wedding with the guest list longer than the Third Mainland Bridge?'),
