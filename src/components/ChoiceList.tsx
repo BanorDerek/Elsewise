@@ -3,7 +3,9 @@
 // The choices for the current scene: big, chunky buttons in the story's own
 // colour, with a raised edge that presses down when tapped. They slide in one
 // after another. Premium choices are gold with their gem price on the right;
-// a choice you can't take yet is grey with a lock and says why.
+// a choice you can't take yet is grey with a lock and says why. Power moves
+// (choices that use up some of a stat) glow in that stat's colour and show
+// how much they use.
 // Each choice is its own component so its animations have their own hooks.
 
 import React, { useEffect, useRef } from 'react';
@@ -11,6 +13,7 @@ import { Animated, Easing, Pressable, StyleSheet, View } from 'react-native';
 import GradientView from './ui/GradientView';
 import { Gem, Lock } from 'lucide-react-native';
 import { Text } from './ui/Text';
+import StatIcon from './StatIcon';
 import { Choice, StatDef } from '../engine/types';
 import { useTheme } from '../context/ThemeContext';
 import { ChoicePalette, PREMIUM_CHOICE, choicePalette } from '../theme/storyColors';
@@ -30,6 +33,10 @@ interface ChoiceListProps {
 const EDGE = 5;
 
 function requirementStatus(choice: Choice, stats: Record<string, number>) {
+  if (choice.statCost) {
+    const current = stats[choice.statCost.stat] ?? 0;
+    return { met: current >= choice.statCost.amount, current, required: choice.statCost.amount };
+  }
   if (!choice.statRequirement) return { met: true, current: 0, required: 0 };
   const current = stats[choice.statRequirement.stat] ?? 0;
   return { met: current >= choice.statRequirement.minValue, current, required: choice.statRequirement.minValue };
@@ -42,6 +49,7 @@ function ChoiceItem({
   gemBalance,
   stats,
   statLabel,
+  statDef,
   onGemPurchasePress,
   disabled,
   palette,
@@ -52,6 +60,8 @@ function ChoiceItem({
   gemBalance: number;
   stats: Record<string, number>;
   statLabel?: string;
+  /** Power moves: the stat they use up (for its colour and icon). */
+  statDef?: StatDef;
   onGemPurchasePress?: () => void;
   disabled?: boolean;
   palette: ChoicePalette;
@@ -81,8 +91,10 @@ function ChoiceItem({
   const sink = press.interpolate({ inputRange: [0, 1], outputRange: [0, EDGE - 1] });
   const slide = enter.interpolate({ inputRange: [0, 1], outputRange: [40, 0] });
 
-  const fill = locked ? '#4B5563' : palette.fill;
-  const edge = locked ? '#1F2937' : palette.edge;
+  const power = choice.statCost;
+  const powerPalette = power ? choicePalette(statDef?.color) : null;
+  const fill = locked ? '#4B5563' : powerPalette?.fill ?? palette.fill;
+  const edge = locked ? '#1F2937' : powerPalette?.edge ?? palette.edge;
   const textColor = isPremium ? PREMIUM_CHOICE.text : '#FFFFFF';
 
   const face = (
@@ -95,6 +107,12 @@ function ChoiceItem({
           <Text style={styles.priceText}>{gemCost}</Text>
         </View>
       )}
+      {power && (
+        <View style={styles.price}>
+          {statDef && <StatIcon name={statDef.icon} size={15} color={statDef.color} />}
+          <Text style={styles.priceText}>{power.amount}</Text>
+        </View>
+      )}
     </View>
   );
 
@@ -103,7 +121,7 @@ function ChoiceItem({
       <Pressable
         accessibilityRole="button"
         accessibilityState={{ disabled: !canTake }}
-        accessibilityLabel={`${choice.text}${isPremium ? `. Costs ${gemCost} gems` : ''}${locked ? '. Locked' : ''}`}
+        accessibilityLabel={`${choice.text}${isPremium ? `. Costs ${gemCost} gems` : ''}${power ? `. Uses ${power.amount} ${statLabel ?? power.stat}` : ''}${locked ? '. Locked' : ''}`}
         onPress={() => canTake && onChoose(choice.id)}
         onPressIn={() => canTake && pressTo(1)}
         onPressOut={() => pressTo(0)}
@@ -118,7 +136,7 @@ function ChoiceItem({
               {face}
             </GradientView>
           ) : (
-            <View style={[styles.face, { backgroundColor: fill }]}>
+            <View style={[styles.face, { backgroundColor: fill }, power && !locked && statDef ? { borderWidth: 2, borderColor: statDef.color } : null]}>
               <View style={styles.highlight} />
               {face}
             </View>
@@ -126,7 +144,14 @@ function ChoiceItem({
         </Animated.View>
       </Pressable>
 
-      {choice.statRequirement && (
+      {power && (
+        <Text style={[styles.note, { color: req.met ? statDef?.color ?? theme.success : '#F3F5F7' }]}>
+          {req.met
+            ? `⚡ Uses ${power.amount} of your ${req.current} ${statLabel ?? power.stat}`
+            : `🔒 ${statLabel ?? power.stat} ${req.current}/${req.required} needed`}
+        </Text>
+      )}
+      {!power && choice.statRequirement && (
         <Text style={[styles.note, { color: req.met ? theme.success : '#F3F5F7' }]}>
           {req.met ? '✓ ' : '🔒 '}
           {statLabel ?? choice.statRequirement.stat} {req.current}/{req.required}
@@ -153,6 +178,7 @@ export default function ChoiceList({
   palette = choicePalette(),
 }: ChoiceListProps) {
   const labels = Object.fromEntries(statDefs.map((d) => [d.id, d.label]));
+  const defs = Object.fromEntries(statDefs.map((d) => [d.id, d]));
   return (
     <View style={styles.container}>
       {choices.map((choice, i) => (
@@ -163,7 +189,8 @@ export default function ChoiceList({
           onChoose={onChoose}
           gemBalance={gemBalance}
           stats={stats}
-          statLabel={choice.statRequirement ? labels[choice.statRequirement.stat] : undefined}
+          statLabel={choice.statCost ? labels[choice.statCost.stat] : choice.statRequirement ? labels[choice.statRequirement.stat] : undefined}
+          statDef={choice.statCost ? defs[choice.statCost.stat] : undefined}
           onGemPurchasePress={onGemPurchasePress}
           disabled={disabled}
           palette={palette}

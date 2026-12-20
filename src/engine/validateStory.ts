@@ -142,6 +142,13 @@ export function validateStory(story: Story): ValidationResult {
       checkStats(cw, Object.keys(choice.set ?? {}));
       checkCondition(cw, choice.condition);
       if (choice.statRequirement) checkStats(cw, [choice.statRequirement.stat]);
+      if (choice.statCost) {
+        checkStats(cw, [choice.statCost.stat]);
+        if (!(choice.statCost.amount > 0)) err(`${cw} power cost must be more than 0`);
+        if (choice.premium) err(`${cw} cannot cost both gems and a stat`);
+        const def = story.stats.find((d) => d.id === choice.statCost!.stat);
+        if (def?.hidden) err(`${cw} spends hidden stat "${def.id}"; readers can't see how much they have`);
+      }
       if (choice.premium) {
         const cost = choice.gemCost ?? 0;
         if (cost < MIN_GEM_COST || cost > MAX_GEM_COST) {
@@ -150,7 +157,7 @@ export function validateStory(story: Story): ValidationResult {
       }
     }
     if (scene.choices?.length) {
-      const free = scene.choices.filter((c) => !c.premium && !c.condition && !c.statRequirement);
+      const free = scene.choices.filter((c) => !c.premium && !c.condition && !c.statRequirement && !c.statCost);
       if (free.length === 0) err(`${where} has no always-available free choice`);
     }
     if (scene.nextSceneId && !story.scenes[scene.nextSceneId]) {

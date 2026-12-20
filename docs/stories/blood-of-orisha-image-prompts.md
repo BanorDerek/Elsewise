@@ -141,8 +141,8 @@ After saving images, run `npm run assets`.
   - Ch 5 · bo5_end: “9:02 p.m. A fishing boat on Lekki lagoon, engine off, drifting toward a small island of black rock with a s…”
   - Ch 6 · bo6_title: “CHAPTER 6”
   - Ch 6 · bo6_shrine: “The shrine stone is older than Lagos. Three hollows carved in its face: a crescent, a full circle, an empty…”
-  - Ch 6 · bo6_tunde: “You are flat on the wet rocks below the platform with a phone propped against a stone.”
-  - …and 7 more scenes
+  - Ch 6 · bo6_blast: “You don't decide to do it. You just open your hand.”
+  - …and 10 more scenes
 
 - [x] `assets/stories/blood-of-orisha/backgrounds/law_office.png`
 

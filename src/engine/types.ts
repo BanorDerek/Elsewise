@@ -61,6 +61,12 @@ export interface StatRequirement {
   minValue: number;
 }
 
+/** A power move: picking the choice uses up this much of a stat. */
+export interface StatCost {
+  stat: string;
+  amount: number;
+}
+
 export interface Choice {
   id: string;
   text: string;
@@ -76,6 +82,11 @@ export interface Choice {
   gemCost?: number;
   /** Shown but locked until the stat is high enough. */
   statRequirement?: StatRequirement;
+  /**
+   * A power move: costs this much of a stat (e.g. 3 Ancestral Bond), which
+   * goes down when picked. Locked while the reader has less than that.
+   */
+  statCost?: StatCost;
 }
 
 /** Automatic routing at the end of a linear scene: the first passing branch wins. */

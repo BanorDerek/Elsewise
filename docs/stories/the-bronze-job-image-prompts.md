@@ -95,7 +95,7 @@ After saving images, run `npm run assets`.
   - Ch 5 · bj5_swap: “Auntie Efe trips. Beautifully. Forty tiny cakes across the floor and a scream that could raise the dead in…”
   - Ch 5 · bj5_end: “The vault door begins to close.”
   - Ch 6 · bj6_title: “CHAPTER 6”
-  - …and 2 more scenes
+  - …and 5 more scenes
 
 - [ ] `assets/stories/the-bronze-job/backgrounds/gala_ballroom.png`
 
