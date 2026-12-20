@@ -57,7 +57,7 @@ export const art: ArtManifest = {
   characters: {
     zainab: {
       look:
-        'Zainab Bello, a 26-year-old Nigerian Hausa woman with medium brown skin, soft features, thin gold-rimmed glasses, wearing a navy hijab and a grey office blazer with a lanyard',
+        'Zainab Bello, a 26-year-old Nigerian Hausa woman with medium brown skin, soft features, thin gold-rimmed glasses, wearing a navy hijab and a grey blazer over a white blouse',
     },
     funmi: {
       look:
@@ -65,7 +65,7 @@ export const art: ArtManifest = {
     },
     tobi: {
       look:
-        'Tobi Lawal, a 28-year-old Nigerian man with dark brown skin, a high-top fade, light stubble, wearing a black hoodie over a collared shirt and a company lanyard, slightly nervous energy',
+        'Tobi Lawal, a 28-year-old Nigerian man with dark brown skin, a high-top fade, light stubble, wearing a black hoodie over a collared shirt, slightly nervous energy',
     },
     obiano: {
       look:
@@ -73,11 +73,11 @@ export const art: ArtManifest = {
     },
     halima: {
       look:
-        'Halima Musa, a 38-year-old Nigerian Hausa-Fulani investigator with light brown skin, sharp eyes, wearing a plain navy abaya and a dark headscarf, a calm unreadable expression',
+        'Halima Musa, a 38-year-old Nigerian Hausa-Fulani investigator with light brown skin, sharp eyes, wearing a plain navy abaya and a dark headscarf, a calm, watchful presence',
     },
     sule: {
       look:
-        'Baba Sule, a 62-year-old Nigerian night security supervisor with deep brown skin, a short grey beard, a kind lined face, wearing a navy security uniform and a cap, holding a torch',
+        'Baba Sule, a 62-year-old Nigerian night security supervisor with deep brown skin, a short grey beard, a kind lined face, wearing a navy security uniform and cap, a torch clipped to his belt',
     },
   },
 };

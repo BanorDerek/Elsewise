@@ -51,7 +51,7 @@ export const art: ArtManifest = {
     },
     chioma: {
       look:
-        'Chioma, a 27-year-old Nigerian woman with deep brown skin, round face, short curly natural hair dyed copper at the tips, big personality, wearing a bright yellow blouse and a headset clipped to her collar',
+        'Chioma, a 27-year-old Nigerian woman with deep brown skin, round face, short curly natural hair dyed copper at the tips, big personality, wearing a bright yellow blouse, small gold hoop earrings and a stack of colourful beaded bracelets on one wrist',
     },
     kelechi: {
       look:
@@ -67,15 +67,15 @@ export const art: ArtManifest = {
     },
     tolani: {
       look:
-        'Tolani Adebayo-Coker, a 27-year-old glamorous Nigerian bride-to-be with light brown skin, long sleek straight hair, flawless glam makeup, wearing a sequinned pink dress, bubbly',
+        'Tolani Adebayo-Coker, a 27-year-old glamorous Nigerian bride-to-be with light brown skin, long sleek straight hair, flawless glam makeup, wearing a chic blush-pink silk two-piece, bubbly',
     },
     bisola: {
       look:
-        'Aunty Bisola, a glamorous Nigerian Yoruba woman in her fifties with brown skin, a big gold gele headtie, a shimmering gold kaftan, oversized designer sunglasses worn indoors, heavy gold jewellery, an expression full of opinions',
+        'Aunty Bisola, a glamorous Nigerian Yoruba woman in her fifties with brown skin, a big gold gele headtie, a shimmering gold kaftan, oversized designer sunglasses worn indoors, heavy gold jewellery, an air full of opinions',
     },
     grace: {
       look:
-        'Grace Oyebanji, a 54-year-old Nigerian woman personal assistant with dark brown skin, short neat relaxed hair, reading glasses on a beaded chain, a modest navy skirt suit, a phone and a folder of invoices held to her chest',
+        'Grace Oyebanji, a 54-year-old Nigerian woman personal assistant with dark brown skin, short neat relaxed hair, reading glasses on a beaded chain, a modest navy skirt suit, a small gold brooch',
     },
   },
 };

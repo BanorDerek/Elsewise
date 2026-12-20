@@ -69,7 +69,7 @@ export const art: ArtManifest = {
     },
     seyi: {
       look:
-        'Seyi Danjuma, a 23-year-old Nigerian man with brown skin, a chrome cybernetic jaw implant along one side, a cocky grin, purple-dyed short hair, wearing a purple racing jacket',
+        'Seyi Danjuma, a 23-year-old Nigerian man with brown skin, a chrome cybernetic jaw implant along one side, a cocky air, purple-dyed short hair, wearing a purple racing jacket',
     },
     gbenga: {
       look:
@@ -77,7 +77,7 @@ export const art: ArtManifest = {
     },
     ronke: {
       look:
-        'Director Ronke Balogun, a 45-year-old Nigerian woman executive with light brown skin, a sleek silver-grey bob, a high-collared grey suit, cold eyes, a faint holographic badge',
+        'Director Ronke Balogun, a 45-year-old Nigerian woman executive with light brown skin, a sleek silver-grey bob, a high-collared grey suit, a cool, controlled presence, a faint holographic badge',
     },
   },
 };

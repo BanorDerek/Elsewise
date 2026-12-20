@@ -61,11 +61,11 @@ export const art: ArtManifest = {
   characters: {
     osaro: {
       look:
-        'Osaro Igbinedion, a 30-year-old Nigerian Edo woman with dark brown skin, a short tapered natural afro, high cheekbones, small coral bead earrings, wearing a charcoal wool coat over a black turtleneck',
+        'Osaro Igbinedion, a 30-year-old Nigerian Edo woman with dark brown skin, a short tapered natural afro, high cheekbones, small coral bead earrings, wearing a fitted black long-sleeve top and a slim gold chain',
     },
     bisi: {
       look:
-        'Bisi "Ghost" Akande, a 27-year-old British-Nigerian woman from Peckham with medium brown skin, long knotless braids in a high ponytail, a septum ring, an oversized puffer jacket, mischievous grin',
+        'Bisi "Ghost" Akande, a 27-year-old British-Nigerian woman from Peckham with medium brown skin, long knotless braids in a high ponytail, a septum ring, an oversized puffer jacket, a mischievous air',
     },
     marcus: {
       look:
@@ -73,15 +73,15 @@ export const art: ArtManifest = {
     },
     efe: {
       look:
-        'Auntie Efe Osagie, a 64-year-old Nigerian Edo woman with deep brown skin, a red coral bead necklace, a patterned head tie, wearing an apron over a bright wrapper, sharp warm eyes',
+        'Auntie Efe Osagie, a 64-year-old Nigerian Edo woman with deep brown skin, a red coral bead necklace, a patterned head tie, wearing a bright patterned wrapper and matching blouse, sharp warm eyes',
     },
     voss: {
       look:
-        'Clara Voss, a 45-year-old white European woman with ash-blonde hair in a tight low bun, grey eyes, a long grey wool coat, an earpiece, impossible to read',
+        'Clara Voss, a 45-year-old white European woman with ash-blonde hair in a tight low bun, grey eyes, a long grey wool coat over a black roll-neck, a composed, unreadable presence',
     },
     ashcombe: {
       look:
-        'Sir Julian Ashcombe, a 70-year-old white English aristocrat with silver hair swept back, a pink complexion, a velvet dinner jacket and bow tie, a self-satisfied smile',
+        'Sir Julian Ashcombe, a 70-year-old white English aristocrat with silver hair swept back, a pink complexion, a navy three-piece suit with a silk pocket square, a self-satisfied air',
     },
     rennick: {
       look:
