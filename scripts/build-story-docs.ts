@@ -140,22 +140,36 @@ function table(headers: string[] | null, rows: string[][], widths: number[]): Ta
 function sceneOrder(story: Story): Scene[] {
   const seen = new Set<string>();
   const order: Scene[] = [];
-  const queue = [story.startSceneId];
-  while (queue.length) {
-    const id = queue.shift()!;
-    if (seen.has(id) || !story.scenes[id]) continue;
-    seen.add(id);
-    const s = story.scenes[id];
-    order.push(s);
-    const next = [
-      ...(s.choices ?? []).map((c) => c.nextSceneId),
-      ...(s.branches ?? []).map((b) => b.nextSceneId),
-      s.nextSceneId,
-    ].filter(Boolean) as string[];
-    queue.push(...next);
+  // Chapter by chapter, each walked from its first scene.
+  for (const chapter of story.chapters) {
+    const inChapter = (id: string) => (story.scenes[id]?.chapter ?? 1) === chapter.number;
+    const queue = [chapter.startSceneId];
+    while (queue.length) {
+      const id = queue.shift()!;
+      if (seen.has(id) || !story.scenes[id] || !inChapter(id)) continue;
+      seen.add(id);
+      const s = story.scenes[id];
+      order.push(s);
+      const next = [
+        ...(s.choices ?? []).map((c) => c.nextSceneId),
+        ...(s.branches ?? []).map((b) => b.nextSceneId),
+        s.nextSceneId,
+      ].filter(Boolean) as string[];
+      queue.push(...next);
+    }
+    for (const s of Object.values(story.scenes)) if (!seen.has(s.id) && inChapter(s.id)) { seen.add(s.id); order.push(s); }
   }
   for (const s of Object.values(story.scenes)) if (!seen.has(s.id)) order.push(s);
   return order;
+}
+
+function chapterTitle(story: Story, n: number): string {
+  const c = story.chapters.find((x) => x.number === n);
+  return c ? `Chapter ${c.number}: ${c.title}` : `Chapter ${n}`;
+}
+
+function charName(story: Story, id: string): string {
+  return story.characters[id]?.name ?? id;
 }
 
 function sceneTitle(scene: Scene, index: number): string {
@@ -173,7 +187,7 @@ function titlePage(story: Story): Paragraph[] {
     new Paragraph({
       alignment: AlignmentType.CENTER,
       spacing: { after: 120 },
-      children: [new TextRun({ text: `Chapter ${story.chapter.number}: ${story.chapter.title}  ·  about ${story.estimatedPlayTime} minutes  ·  story id: ${story.id}`, size: 20, color: MUTED })],
+      children: [new TextRun({ text: `${story.chapters.length} chapters  ·  about ${story.estimatedPlayTime} minutes a playthrough  ·  story id: ${story.id}`, size: 20, color: MUTED })],
     }),
     pageBreak(),
   ];
@@ -194,15 +208,38 @@ function overview(story: Story): (Paragraph | Table)[] {
         ['Scenes', String(scenes.length)],
         ['Choice points', String(choicePoints)],
         ['Premium (gem) choices', premium.map((c) => `${c.gemCost} gems`).join(', ') || 'none'],
-        ['Endings this chapter', Object.values(story.endings).map((e) => e.title).join(', ')],
+        ['Chapters', String(story.chapters.length)],
+        ['Playable characters', Object.values(story.characters).filter((c) => c.playable).map((c) => c.name).join(', ')],
+        ['Endings', Object.values(story.endings).map((e) => e.title).join(', ')],
         ['Content rating', story.matureContent ? 'Mature' : 'General / 13+'],
       ],
       [3000, CONTENT - 3000],
     ),
+    h2('Chapters'),
+    table(
+      ['Chapter', 'Scenes', 'Teaser shown at the end of the chapter before'],
+      story.chapters.map((c) => [
+        `${c.number}. ${c.title}`,
+        String(scenes.filter((s) => (s.chapter ?? 1) === c.number).length),
+        c.teaser ?? '',
+      ]),
+      [3000, 1000, CONTENT - 4000],
+    ),
+    h2('Who the reader plays'),
+    p(
+      `The reader starts as ${charName(story, story.protagonist)}. Whenever the viewpoint changes, the app shows a full-screen card ` +
+        '("Now playing as …") before the scene starts, and the header shows "Playing as …" for the whole time.',
+      { color: MUTED },
+    ),
+    table(
+      ['Playable character', 'What the card tells the reader'],
+      Object.values(story.characters).filter((c) => c.playable).map((c) => [c.name + (c.id === story.protagonist ? ' (starts here)' : ''), c.intro ?? '']),
+      [2400, CONTENT - 2400],
+    ),
     h2('Characters'),
     table(
       ['Character', 'Who they are'],
-      Object.values(story.characters).map((c) => [c.name, c.role ?? '']),
+      Object.values(story.characters).map((c) => [c.name + (c.playable ? ' ▶' : ''), c.role ?? '']),
       [2400, CONTENT - 2400],
     ),
   ];
@@ -251,9 +288,10 @@ function overview(story: Story): (Paragraph | Table)[] {
 function storyMap(story: Story, order: Scene[]): (Paragraph | Table)[] {
   const index = new Map(order.map((s, i) => [s.id, i + 1]));
   const ref = (id: string) => `#${index.get(id)} ${id}`;
-  const rows = order.map((s) => {
+  const rowFor = (s: Scene) => {
     let exits = '';
     if (s.isEnding) exits = `ENDING: ${story.endings[s.endingId ?? '']?.title ?? s.endingId}`;
+    else if (s.chapterEnd) exits = `END OF CHAPTER → ${chapterTitle(story, (s.chapter ?? 1) + 1)}`;
     else if (s.choices?.length) {
       exits = s.choices
         .map((c) => `• ${c.text}${c.premium ? ` [${c.gemCost}💎]` : ''} → ${ref(c.nextSceneId)}`)
@@ -261,20 +299,38 @@ function storyMap(story: Story, order: Scene[]): (Paragraph | Table)[] {
     } else if (s.branches?.length) {
       exits = s.branches.map((b) => `if ${describeCondition(story, b.condition)} → ${ref(b.nextSceneId)}`).join('\n') + `\notherwise → ${ref(s.nextSceneId!)}`;
     } else if (s.nextSceneId) exits = `→ ${ref(s.nextSceneId)}`;
-    return [`#${index.get(s.id)} ${s.id}`, s.background, exits];
-  });
-  return [
+    const pov = s.pov ? `\n▶ playing as ${charName(story, s.pov)}` : '';
+    return [`#${index.get(s.id)} ${s.id}${pov}`, s.background, exits];
+  };
+  const out: (Paragraph | Table)[] = [
     h1('Story map'),
-    p('Every scene in reading order, with where each choice leads. Scene numbers match the script that follows.', { color: MUTED }),
-    table(['Scene', 'Background', 'Leads to'], rows, [2600, 2300, CONTENT - 4900]),
-    pageBreak(),
+    p('Every scene in reading order, chapter by chapter, with where each choice leads. Scene numbers match the script that follows. ▶ marks where the reader\'s character is set or changes.', { color: MUTED }),
   ];
+  for (const c of story.chapters) {
+    const rows = order.filter((s) => (s.chapter ?? 1) === c.number).map(rowFor);
+    out.push(h2(chapterTitle(story, c.number)), table(['Scene', 'Background', 'Leads to'], rows, [2600, 2300, CONTENT - 4900]));
+  }
+  out.push(pageBreak());
+  return out;
 }
 
 function script(story: Story, order: Scene[]): Paragraph[] {
   const out: Paragraph[] = [h1('Full script')];
+  let chapter = 0;
+  let pov = '';
   order.forEach((scene, i) => {
-    out.push(h2(sceneTitle(scene, i)));
+    const n = scene.chapter ?? 1;
+    if (n !== chapter) {
+      if (chapter) out.push(pageBreak());
+      chapter = n;
+      out.push(h2(chapterTitle(story, n)));
+    }
+    out.push(h3(sceneTitle(scene, i)));
+    if (scene.pov) {
+      const label = !pov ? 'YOU ARE PLAYING AS' : scene.pov === pov ? 'PLAYING AS' : 'NOW PLAYING AS';
+      pov = scene.pov;
+      out.push(runs([{ text: `▶ ${label} ${charName(story, scene.pov).toUpperCase()}`, bold: true, color: ACCENT }], 80));
+    }
     out.push(runs([{ text: `Background: ${scene.background}`, color: MUTED, size: 18 }], 120));
     for (const beat of scene.beats) {
       const prefix: { text: string; bold?: boolean; italic?: boolean; color?: string }[] = [];
@@ -312,7 +368,9 @@ function script(story: Story, order: Scene[]): Paragraph[] {
     } else if (scene.branches?.length) {
       out.push(runs([{ text: 'Continues automatically: ', bold: true, color: ACCENT }, { text: scene.branches.map((b) => `if ${describeCondition(story, b.condition)} → ${b.nextSceneId}`).join('; ') + `; otherwise → ${scene.nextSceneId}` }]));
     } else if (scene.isEnding) {
-      out.push(runs([{ text: `END OF CHAPTER: ${story.endings[scene.endingId ?? '']?.title ?? scene.endingId}`, bold: true, color: ACCENT }]));
+      out.push(runs([{ text: `THE END: ${story.endings[scene.endingId ?? '']?.title ?? scene.endingId}`, bold: true, color: ACCENT }]));
+    } else if (scene.chapterEnd) {
+      out.push(runs([{ text: `END OF ${chapterTitle(story, n).toUpperCase()}`, bold: true, color: ACCENT }, { text: `  → ${scene.nextSceneId}`, color: MUTED }]));
     } else if (scene.nextSceneId) {
       out.push(runs([{ text: `→ ${scene.nextSceneId}`, color: MUTED }]));
     }

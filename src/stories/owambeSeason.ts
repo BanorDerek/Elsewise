@@ -13,6 +13,11 @@
 // the dance, and the legendary band.
 
 import { choice, defineStory, gemChoice, is, atLeast, n, say, scene, titleCard } from './dsl';
+import { chapter2 } from './owambeSeason/ch2';
+import { chapter3 } from './owambeSeason/ch3';
+import { chapter4 } from './owambeSeason/ch4';
+import { chapter5 } from './owambeSeason/ch5';
+import { chapter6 } from './owambeSeason/ch6';
 
 const helpFrom = (v: number) => is('helpFrom', v);
 
@@ -20,23 +25,34 @@ export const owambeSeason = defineStory(
   {
     id: 'owambe-season',
     title: 'Owambe Season',
-    tagline: 'Chapter 1: The Wedding of the Year',
+    tagline: 'Three weeks. One wedding. Two men. Zero chill.',
     synopsis:
       "Ada's event business is three weeks from closing when Ikoyi's richest family hires her to rescue the wedding of the year. " +
       'Then the best man walks in: Kelechi, the ex who left for London with a text message. And the caterer, Damola, ' +
       'is about to make her life very difficult, and very interesting.',
     genre: ['Romance', 'Comedy', 'Drama'],
     coverImage: 'cover',
-    chapter: { number: 1, title: 'The Wedding of the Year' },
-    estimatedPlayTime: 25,
+    estimatedPlayTime: 30,
     matureContent: false,
-    startSceneId: 'ow_title',
+    protagonist: 'ada',
+    chapters: [
+      { number: 1, title: 'The Introduction', startSceneId: 'ow_title',
+        teaser: 'Nineteen days to go, someone in the family wants it ruined, and the lace is the wrong colour.' },
+      { number: 2, title: 'Aso-Ebi Wars', startSceneId: 'ow2_title',
+        teaser: 'Forty girls, one yacht, two men, and nowhere to run.' },
+      { number: 3, title: 'The Yacht', startSceneId: 'ow3_title',
+        teaser: 'Lagos Gist knows your business. Chioma goes undercover.' },
+      { number: 4, title: 'Lagos Gist', startSceneId: 'ow4_title',
+        teaser: 'Your office is padlocked, the clock is ticking, and the thief is closer than you think.' },
+      { number: 5, title: 'Six Days', startSceneId: 'ow5_title',
+        teaser: 'A storm is coming to the wedding of the year.' },
+      { number: 6, title: 'The Wedding of the Year', startSceneId: 'ow6_title' },
+    ],
     transition: {
       type: 'dream',
       duration: 2400,
       colors: { primary: '#C2185B', secondary: '#F9A825', accent: '#FFD54F' },
       title: 'Owambe Season',
-      subtitle: 'Chapter 1: The Wedding of the Year',
     },
 
     stats: [
@@ -58,50 +74,69 @@ export const owambeSeason = defineStory(
       { id: 'helpFrom', label: 'Who saved the ceremony', color: '#888', icon: 'mask', hidden: true,
         description: '1 favors, 2 Kelechi, 3 Damola, 4 the legendary band' },
       { id: 'allyMummy', label: 'Won over Mummy', color: '#888', icon: 'mask', hidden: true },
+      { id: 'route', label: 'Who Ada walked to after the introduction', color: '#888', icon: 'mask', hidden: true,
+        description: '1 Kelechi, 2 Damola, 3 her car' },
+      { id: 'bisolaSuspect', label: 'Suspects Aunt Bisola', color: '#888', icon: 'mask', hidden: true },
+      { id: 'graceWary', label: 'Wary of Grace', color: '#888', icon: 'mask', hidden: true },
+      { id: 'tolaniWish', label: 'Promised Tolani one thing of her own', color: '#888', icon: 'mask', hidden: true },
+      { id: 'danceWith', label: 'Danced with on the yacht', color: '#888', icon: 'mask', hidden: true,
+        description: '1 Kelechi, 2 Damola, 3 Tolani' },
+      { id: 'evidence', label: 'Evidence against Grace', color: '#888', icon: 'mask', hidden: true,
+        description: '1 photos of her phone, 2 the phone itself' },
+      { id: 'graceMethod', label: 'How Ada exposed Grace', color: '#888', icon: 'mask', hidden: true,
+        description: '1 confronted her, 2 told Mummy, 3 set a trap' },
+      { id: 'openedBy', label: 'Who got the office back', color: '#888', icon: 'mask', hidden: true,
+        description: '1 Kelechi, 2 Damola, 3 Chioma' },
+      { id: 'business', label: 'The future of Ada & Co.', color: '#888', icon: 'mask', hidden: true,
+        description: '1 Mummy invests, 2 stays independent, 3 Chioma made partner' },
+      { id: 'plan', label: 'Storm plan', color: '#888', icon: 'mask', hidden: true,
+        description: '1 indoors, 2 tents, 3 a wedding in the rain' },
     ],
 
     characters: {
-      ada: { id: 'ada', name: 'Ada', role: 'Ada Nwosu, 29. Owner of Ada & Co. Events in Yaba. Brilliant, broke, stubborn.' },
-      chioma: { id: 'chioma', name: 'Chioma', role: "Ada's assistant and best friend. Loud, loyal, speaks fluent Pidgin and gossip." },
+      ada: {
+        id: 'ada', name: 'Ada', playable: true,
+        role: 'Ada Nwosu, 29. Owner of Ada & Co. Events in Yaba. Brilliant, broke, stubborn.',
+        intro: 'You are Ada Nwosu, 29, owner of Ada & Co. Events: one room above a phone shop in Yaba. You have planned forty-three weddings. You have never planned one you could afford to attend.',
+      },
+      chioma: {
+        id: 'chioma', name: 'Chioma', playable: true,
+        role: "Ada's assistant and best friend. Loud, loyal, speaks fluent Pidgin and gossip.",
+        intro: 'You are Chioma, Ada\'s assistant, best friend and bodyguard. Five foot one. Fluent in Pidgin, gossip and getting into places you are not invited.',
+      },
       kelechi: { id: 'kelechi', name: 'Kelechi', role: 'Kelechi Okafor, 31. The best man. Ada\'s ex. Left for London four years ago.' },
       damola: { id: 'damola', name: 'Damola', role: 'Damola Bankole, 32. Chef-owner of Smoke & Pepper. Sharp tongue, soft heart, best jollof in Lagos.' },
       mummy: { id: 'mummy', name: 'Mrs. Adebayo-Coker', role: "The bride's mother. Ikoyi royalty. Has never heard the word 'no' and doesn't plan to." },
       tolani: { id: 'tolani', name: 'Tolani', role: 'The bride, 27. Bubbly, dramatic, secretly kinder than her mother.' },
+      bisola: { id: 'bisola', name: 'Aunty Bisola', role: 'Tolani\'s aunt. Gold kaftans, sunglasses indoors, opinions about everyone.' },
+      grace: { id: 'grace', name: 'Grace', role: 'Grace Oyebanji, 54. Mrs. Adebayo-Coker\'s personal assistant for twenty-two years. Handles all the invoices.' },
     },
 
     endings: {
       'second-chance': {
         id: 'second-chance',
         title: 'Second Chance',
-        description: 'You walked toward Kelechi. Four years of silence, and somehow the first thing you both did was laugh.',
-        variants: [
-          { condition: is('kelechiTruth', 1), text: 'You walked toward Kelechi, and the ring he never gave you sat between you like a question neither of you is ready to answer. Not yet.' },
-        ],
+        description: 'Kelechi stayed in Lagos. Four years late, right on time. The ring is still in his pocket, and for once neither of you is in a hurry.',
       },
       'new-flame': {
         id: 'new-flame',
         title: 'New Flame',
-        description: 'You walked toward Damola, who pretended he was only there to collect his chafing dishes. He was not.',
-        variants: [
-          { condition: is('danced', 1), text: 'You walked toward Damola. He hummed the Fela song from the suya shop under his breath, badly, and did not stop when you laughed.' },
-        ],
+        description: 'Smoke & Pepper reopened in Lekki with a queue round the block, and the planner sat at table one. Every Sunday, he cooks. Every Sunday, you argue about the pepper.',
       },
       'boss-moves': {
         id: 'boss-moves',
         title: 'Boss Moves',
-        description: 'You walked to your car alone. The wedding of the year is yours to save, and you are not done.',
+        description: 'The wedding of the year was yours. By January, Ada & Co. had a real office, a waiting list, and a partner called Chioma who refuses to stop shouting.',
         variants: [
-          { condition: is('allyMummy', 1), text: 'You walked to your car alone, with Mrs. Adebayo-Coker\'s private number saved in your phone. Whoever wants this wedding to fail is now up against both of you.' },
+          { condition: is('business', 1), text: 'The wedding of the year was yours. By January, Ada & Co. had an office in Ikoyi, nine staff, and Mrs. Adebayo-Coker on the board, terrifying everyone, including you.' },
+          { condition: is('business', 2), text: 'The wedding of the year was yours, and so is your company: still one room in Yaba, still yours, now with a waiting list until 2028.' },
         ],
       },
     },
 
     unlocks: [
-      { id: 'the_planner', name: 'Ada & Co. Events', icon: '💼',
-        description: 'Hired for the wedding of the year. Your business lives another month.',
-        condition: atLeast('reputation', 0) },
       { id: 'mummy_ally', name: 'Mrs. Adebayo-Coker (Ally)', icon: '👑',
-        description: 'The most frightening woman in Ikoyi is on your side. For now.',
+        description: 'The most frightening woman in Ikoyi is on your side.',
         condition: is('allyMummy', 1) },
       { id: 'kelechi_ring', name: 'The Ring', icon: '💍',
         description: 'Kelechi bought it four years ago. He still carries it.',
@@ -109,16 +144,23 @@ export const owambeSeason = defineStory(
       { id: 'damola_dance', name: 'Suya & Fela', icon: '🎶',
         description: 'One dance on a Surulere pavement that neither of you will admit meant anything.',
         condition: is('danced', 1) },
-      { id: 'the_saboteur', name: 'The Saboteur', icon: '🕵🏾‍♀️',
-        description: 'Someone has been cancelling vendors on purpose. The last planner was set up.',
-        condition: is('foundSabotage', 1) },
       { id: 'uncle_sunny', name: 'Uncle Sunny & His Golden Stars', icon: '🎺',
         description: 'The highlife legend who came out of retirement because you asked nicely.',
-        condition: helpFrom(4) },
+        condition: is('helpFrom', 4) },
+      { id: 'agent_chioma', name: 'Agent Chioma', icon: '🕶️',
+        description: 'Undercover at Eko Hotel with a nine-thousand-naira earpiece. Flawless.',
+        condition: atLeast('evidence', 1) },
+      { id: 'grace_exposed', name: 'The Invoice Thief', icon: '🧾',
+        description: 'Twenty-two years of loyalty, eighty million naira, one fake generator invoice.',
+        condition: atLeast('graceMethod', 1) },
+      { id: 'wedding_in_rain', name: 'Twelve Hundred Umbrellas', icon: '☔',
+        description: 'The most photographed wedding in Lagos history.',
+        condition: is('plan', 3) },
     ],
   },
-  [
-    titleCard('ow_title', 'cover', 'CHAPTER 1', 'THE WEDDING OF THE YEAR', 'ow_intro'),
+  {
+    1: [
+    titleCard('ow_title', 'cover', 'CHAPTER 1', 'THE INTRODUCTION', 'ow_intro', { pov: 'ada' }),
 
     // ── The call ──────────────────────────────────────────────────────────
     scene('ow_intro', 'yaba_office_morning', [
@@ -393,9 +435,9 @@ export const owambeSeason = defineStory(
       n('Damola is sitting on an upturned crate by the catering van, a plate of jollof on his knee. Two spoons.', { condition: atLeast('romanceDamola', 3) }),
       n('Your phone is heavy in your pocket. Three weeks to the wedding. Twenty-one days to pay your rent.'),
     ], [
-      choice('to_kelechi', 'Walk to Kelechi.', 'ow_end_kelechi', { condition: atLeast('romanceKelechi', 3) }),
-      choice('to_damola', 'Walk to Damola.', 'ow_end_damola', { condition: atLeast('romanceDamola', 3) }),
-      choice('to_car', 'Walk to your car. The wedding comes first.', 'ow_end_solo'),
+      choice('to_kelechi', 'Walk to Kelechi.', 'ow_end_kelechi', { condition: atLeast('romanceKelechi', 3), set: { route: 1 } }),
+      choice('to_damola', 'Walk to Damola.', 'ow_end_damola', { condition: atLeast('romanceDamola', 3), set: { route: 2 } }),
+      choice('to_car', 'Walk to your car. The wedding comes first.', 'ow_end_solo', { set: { route: 3 } }),
     ]),
 
     scene('ow_end_kelechi', 'ceremony_night_carpark', [
@@ -405,7 +447,7 @@ export const owambeSeason = defineStory(
       n('For the first time in four years, you laugh at the same time.'),
       n('Your phone buzzes. Unknown number. A photo: your office door in Yaba, taken tonight.', { effect: 'glitch' }),
       n('"Stay away from this wedding. Last warning."'),
-    ], { ending: 'second-chance' }),
+    ], { chapterEnd: 'ow2_title' }),
 
     scene('ow_end_damola', 'ceremony_night_carpark', [
       say('damola', 'normal', 'I made too much jollof. It\'s a professional problem. You would be helping me.'),
@@ -414,7 +456,7 @@ export const owambeSeason = defineStory(
       n('You sit on the crate beside him. Your shoulders touch. Neither of you moves.'),
       n('Your phone buzzes. Unknown number. A photo: your office door in Yaba, taken tonight.', { effect: 'glitch' }),
       n('"Stay away from this wedding. Last warning."'),
-    ], { ending: 'new-flame' }),
+    ], { chapterEnd: 'ow2_title' }),
 
     scene('ow_end_solo', 'ceremony_night_carpark', [
       n('You start the engine. The fuel light comes on. Of course it does.'),
@@ -422,6 +464,12 @@ export const owambeSeason = defineStory(
       n('Your phone buzzes. Unknown number. A photo: your office door in Yaba, taken tonight.', { effect: 'glitch' }),
       n('"Stay away from this wedding. Last warning."'),
       n('You save the photo. You screenshot the number. Then you text Chioma: "Wake up. We have a saboteur to catch."'),
-    ], { ending: 'boss-moves' }),
+    ], { chapterEnd: 'ow2_title' }),
   ],
+    2: chapter2,
+    3: chapter3,
+    4: chapter4,
+    5: chapter5,
+    6: chapter6,
+  },
 );

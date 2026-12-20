@@ -21,7 +21,7 @@ describe.each(BUNDLED_STORIES.map(({ story }) => [story.id, story] as const))('S
     await act(async () => {
       await new Promise<void>((res) => setTimeout(res, 50));
     });
-    const first = story.scenes[story.startSceneId].beats[0].text;
+    const first = story.scenes[story.chapters[0].startSceneId].beats[0].text;
     expect(allText(r)).toContain(first);
     expect(allText(r)).toContain(story.title);
     r.unmount();

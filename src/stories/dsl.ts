@@ -64,14 +64,21 @@ type SceneExit =
   | string
   | Choice[]
   | { ending: string }
+  | { chapterEnd: string }
   | { branches: SceneBranch[]; otherwise: string };
 
-export function scene(id: string, background: string, beats: BeatInput[], exit: SceneExit): Scene {
+type SceneOpts = {
+  /** The reader plays this character from this scene on. */
+  pov?: string;
+};
+
+export function scene(id: string, background: string, beats: BeatInput[], exit: SceneExit, opts: SceneOpts = {}): Scene {
   const withIds: Beat[] = beats.map((b, i) => ({ id: `b${i + 1}`, ...b }));
-  const base: Scene = { id, background, beats: withIds };
+  const base: Scene = { id, background, beats: withIds, ...(opts.pov ? { pov: opts.pov } : {}) };
   if (typeof exit === 'string') return { ...base, nextSceneId: exit };
   if (Array.isArray(exit)) return { ...base, choices: exit };
   if ('branches' in exit) return { ...base, branches: exit.branches, nextSceneId: exit.otherwise };
+  if ('chapterEnd' in exit) return { ...base, chapterEnd: true, nextSceneId: exit.chapterEnd };
   return { ...base, isEnding: true, endingId: exit.ending };
 }
 
@@ -81,15 +88,29 @@ export function branch(condition: Condition, nextSceneId: string): SceneBranch {
 }
 
 /** Chapter title card: two big lines, then on to the first scene. */
-export function titleCard(id: string, background: string, chapterLabel: string, chapterTitle: string, next: string): Scene {
-  return scene(id, background, [n(chapterLabel, { effect: 'fade' }), n(chapterTitle)], next);
+export function titleCard(
+  id: string,
+  background: string,
+  chapterLabel: string,
+  chapterTitle: string,
+  next: string,
+  opts: SceneOpts = {},
+): Scene {
+  return scene(id, background, [n(chapterLabel, { effect: 'fade' }), n(chapterTitle)], next, opts);
 }
 
-export function defineStory(meta: Omit<Story, 'scenes'>, scenes: Scene[]): Story {
+/**
+ * Build a story from its chapters: { 1: [...scenes], 2: [...scenes] }.
+ * Every scene is stamped with its chapter number.
+ */
+export function defineStory(meta: Omit<Story, 'scenes'>, chapters: Record<number, Scene[]> | Scene[]): Story {
+  const byChapter: Record<number, Scene[]> = Array.isArray(chapters) ? { 1: chapters } : chapters;
   const record: Record<string, Scene> = {};
-  for (const s of scenes) {
-    if (record[s.id]) throw new Error(`${meta.id}: duplicate scene id "${s.id}"`);
-    record[s.id] = s;
+  for (const [num, scenes] of Object.entries(byChapter)) {
+    for (const s of scenes) {
+      if (record[s.id]) throw new Error(`${meta.id}: duplicate scene id "${s.id}"`);
+      record[s.id] = { ...s, chapter: Number(num) };
+    }
   }
   return { ...meta, scenes: record };
 }

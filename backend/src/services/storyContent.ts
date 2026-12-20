@@ -18,6 +18,8 @@ interface StoryScene {
   choices?: StoryChoice[];
   isEnding?: boolean;
   endingId?: string;
+  chapter?: number;
+  chapterEnd?: boolean;
 }
 export interface StoryContent {
   id: string;
@@ -49,9 +51,18 @@ export function premiumChoiceCost(storyId: string, sceneId: string, choiceId: st
   return choice.gemCost;
 }
 
+/**
+ * True for a final ending id, or for "chapter-N" when chapter N really ends
+ * with a chapter break (each chapter completion earns its own reward).
+ */
 export function endingExists(storyId: string, endingId: string): boolean {
   const story = loadStory(storyId);
   if (!story) return false;
+  const chapter = /^chapter-(\d+)$/.exec(endingId);
+  if (chapter) {
+    const n = Number(chapter[1]);
+    return Object.values(story.scenes).some((s) => s.chapterEnd && s.chapter === n);
+  }
   return Object.values(story.scenes).some((s) => s.isEnding && (s.endingId ?? s.id) === endingId);
 }
 

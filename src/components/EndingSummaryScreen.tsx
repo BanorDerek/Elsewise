@@ -15,7 +15,7 @@ import {
 } from 'react-native';
 import { EndingSummary, UnlockDef } from '../engine/types';
 import { useTheme } from '../context/ThemeContext';
-import { Home, RotateCcw } from 'lucide-react-native';
+import { ChevronRight, Home, RotateCcw } from 'lucide-react-native';
 import StatIcon from './StatIcon';
 
 type Props = {
@@ -25,6 +25,11 @@ type Props = {
   storyTitle: string;
   chapterNumber: number;
   background: ImageSourcePropType;
+  /** 'chapter': a chapter just finished and the story goes on. 'ending': the story is over. */
+  mode?: 'chapter' | 'ending';
+  /** Chapter mode: what the main button says, e.g. "Continue to Chapter 3". */
+  continueLabel?: string;
+  onContinue?: () => void;
 };
 
 const StatBar: React.FC<{
@@ -63,7 +68,18 @@ const UnlockCard: React.FC<{ unlock: UnlockDef; theme: any }> = ({ unlock, theme
   </View>
 );
 
-export default function EndingSummaryScreen({ summary, onRestart, onExit, storyTitle, chapterNumber, background }: Props) {
+export default function EndingSummaryScreen({
+  summary,
+  onRestart,
+  onExit,
+  storyTitle,
+  chapterNumber,
+  background,
+  mode = 'ending',
+  continueLabel,
+  onContinue,
+}: Props) {
+  const isChapter = mode === 'chapter';
   const { theme } = useTheme();
   const fadeAnim = useRef(new Animated.Value(0)).current;
   const slideAnim = useRef(new Animated.Value(50)).current;
@@ -96,7 +112,9 @@ export default function EndingSummaryScreen({ summary, onRestart, onExit, storyT
         <Animated.View style={[styles.container, { opacity: fadeAnim, transform: [{ translateY: slideAnim }] }]}>
           <ScrollView contentContainerStyle={styles.scrollContent} showsVerticalScrollIndicator={false}>
             <View style={styles.header}>
-              <Text style={[styles.chapterTitle, { color: theme.textMuted }]}>CHAPTER {chapterNumber} COMPLETE</Text>
+              <Text style={[styles.chapterTitle, { color: theme.textMuted }]}>
+                {isChapter ? `CHAPTER ${chapterNumber} COMPLETE` : 'THE END'}
+              </Text>
               <Text style={[styles.storyTitle, { color: theme.textPrimary }]}>{storyTitle}</Text>
               <View style={[styles.divider, { backgroundColor: theme.accent + '4D' }]} />
             </View>
@@ -115,7 +133,7 @@ export default function EndingSummaryScreen({ summary, onRestart, onExit, storyT
 
             {summary.stats.length > 0 && (
               <Animated.View style={[styles.section, { opacity: statsFade }]}>
-                <Text style={[styles.sectionTitle, { color: theme.accent }]}>✦ STATS EARNED</Text>
+                <Text style={[styles.sectionTitle, { color: theme.accent }]}>{isChapter ? '✦ WHERE YOU STAND' : '✦ FINAL STATS'}</Text>
                 <View style={[styles.statsContainer, { backgroundColor: theme.surface, borderColor: theme.border }]}>
                   {summary.stats.map(({ def, value }) => (
                     <StatBar
@@ -149,7 +167,7 @@ export default function EndingSummaryScreen({ summary, onRestart, onExit, storyT
             </Animated.View>
 
             <Animated.View style={[styles.section, { opacity: charsFade }]}>
-              <Text style={[styles.sectionTitle, { color: theme.accent }]}>✦ CHOICES MADE</Text>
+              <Text style={[styles.sectionTitle, { color: theme.accent }]}>{isChapter ? '✦ CHOICES THIS CHAPTER' : '✦ EVERY CHOICE YOU MADE'}</Text>
               <View style={[styles.choicesContainer, { backgroundColor: theme.surface }]}>
                 {summary.choicesMade.map((c, index) => (
                   <View key={`${c.sceneId}-${c.choiceId}`} style={[styles.choiceRow, { borderBottomColor: theme.border }]}>
@@ -161,10 +179,17 @@ export default function EndingSummaryScreen({ summary, onRestart, onExit, storyT
             </Animated.View>
 
             <View style={styles.buttonContainer}>
-              <TouchableOpacity style={[styles.restartButton, { backgroundColor: theme.accent }]} onPress={onRestart} activeOpacity={0.7}>
-                <RotateCcw size={16} color={theme.background} strokeWidth={2.2} />
-                <Text style={[styles.restartButtonText, { color: theme.background }]}>Play Again</Text>
-              </TouchableOpacity>
+              {isChapter && onContinue ? (
+                <TouchableOpacity style={[styles.restartButton, { backgroundColor: theme.accent }]} onPress={onContinue} activeOpacity={0.7}>
+                  <Text style={[styles.restartButtonText, { color: theme.background }]}>{continueLabel ?? 'Continue'}</Text>
+                  <ChevronRight size={16} color={theme.background} strokeWidth={2.2} />
+                </TouchableOpacity>
+              ) : (
+                <TouchableOpacity style={[styles.restartButton, { backgroundColor: theme.accent }]} onPress={onRestart} activeOpacity={0.7}>
+                  <RotateCcw size={16} color={theme.background} strokeWidth={2.2} />
+                  <Text style={[styles.restartButtonText, { color: theme.background }]}>Play Again</Text>
+                </TouchableOpacity>
+              )}
               <TouchableOpacity
                 style={[styles.exitButton, { borderColor: theme.border, backgroundColor: theme.surface }]}
                 onPress={onExit}

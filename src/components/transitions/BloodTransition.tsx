@@ -64,7 +64,7 @@ export const BloodTransition: React.FC<Props> = ({
   const fadeAnim = useRef(new Animated.Value(0)).current;
 
   useEffect(() => {
-    Animated.parallel([
+    const anim = Animated.parallel([
       Animated.timing(progress, {
         toValue: 1,
         duration: duration,
@@ -76,7 +76,12 @@ export const BloodTransition: React.FC<Props> = ({
         duration: 500,
         useNativeDriver: true,
       }),
-    ]).start(() => onComplete());
+    ]);
+    anim.start(({ finished }) => {
+      if (finished) onComplete();
+    });
+    // Stop cleanly if the screen closes mid-transition.
+    return () => anim.stop();
   }, [duration]);
 
   const opacity = progress.interpolate({

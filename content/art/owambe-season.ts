@@ -31,6 +31,18 @@ export const art: ArtManifest = {
       'A joyful Nigerian traditional introduction ceremony in a mansion courtyard: hundreds of guests in coral and gold aso-ebi, women in tall gele headwraps, decorated canopies, a highlife band on a small stage, money being sprayed in the air, celebration and colour',
     ceremony_night_carpark:
       'The quiet driveway of an Ikoyi mansion at midnight after a party: empty canopies still strung with warm fairy lights, a few parked cars, a catering van, scattered confetti on the paving, soft romantic glow',
+    fabric_market:
+      'Balogun Market, Lagos, crowded with lace and aso-ebi fabric stalls from floor to roof in every colour, traders calling out, bright daylight, a man pushing a wheelbarrow of bread through the crowd',
+    party_hall:
+      'The Eko Hotel ballroom during a lavish Lagos party: three hundred guests in matching gold aso-ebi, chandeliers, a huge tiered cake, indoor sparklers, a live band on stage',
+    reception_night:
+      'A glamorous Nigerian wedding reception at night under a lit marquee: gold and white decor, fairy lights, guests dancing and spraying money, a couple at the centre of the dance floor',
+    wedding_ceremony:
+      'A Lagos lagoon-side wedding ceremony in sudden heavy rain: guests in colourful aso-ebi rushing under umbrellas, a flower arch, a pastor and a couple laughing in the downpour',
+    wedding_storm:
+      'A luxury lagoon-side wedding pavilion on Victoria Island under a dark bruised storm sky: white chairs in rows, florists racing to cover flowers, palm trees bending in the wind',
+    yacht_party:
+      'A white yacht leaving Lekki marina at pink sunset, forty young women in matching rhinestone robes dancing on deck, champagne, the Lagos skyline behind',
   },
   characters: {
     ada: {
@@ -56,6 +68,14 @@ export const art: ArtManifest = {
     tolani: {
       look:
         'Tolani Adebayo-Coker, a 27-year-old glamorous Nigerian bride-to-be with light brown skin, long sleek straight hair, flawless glam makeup, wearing a sequinned pink dress, bubbly',
+    },
+    bisola: {
+      look:
+        'Aunty Bisola, a glamorous Nigerian Yoruba woman in her fifties with brown skin, a big gold gele headtie, a shimmering gold kaftan, oversized designer sunglasses worn indoors, heavy gold jewellery, an expression full of opinions',
+    },
+    grace: {
+      look:
+        'Grace Oyebanji, a 54-year-old Nigerian woman personal assistant with dark brown skin, short neat relaxed hair, reading glasses on a beaded chain, a modest navy skirt suit, a phone and a folder of invoices held to her chest',
     },
   },
 };

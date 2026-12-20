@@ -1,7 +1,7 @@
 {
   "id": "neon-lagoon",
   "title": "Neon Lagoon",
-  "tagline": "Chapter 1: Special Delivery",
+  "tagline": "A courier. A talking AI. A city that floats, for now.",
   "synopsis": "Lagos, 2089. The sea came in and the city learned to float. Kite is the fastest courier on the canals, and tonight's job is easy money: one sealed case, no questions. Then the case starts talking, and it says the whole of Makoko will drown if she delivers it.",
   "genre": [
     "Sci-Fi",
@@ -9,13 +9,46 @@
     "Adventure"
   ],
   "coverImage": "cover",
-  "chapter": {
-    "number": 1,
-    "title": "Special Delivery"
-  },
   "estimatedPlayTime": 20,
   "matureContent": false,
-  "startSceneId": "nl_title",
+  "protagonist": "kite",
+  "chapters": [
+    {
+      "number": 1,
+      "title": "Special Delivery",
+      "startSceneId": "nl_title",
+      "teaser": "Something in the Aegis network is awake. And it knows ỌRỌ's name."
+    },
+    {
+      "number": 2,
+      "title": "Eleven",
+      "startSceneId": "nl2_title",
+      "teaser": "A floating prison, an old mechanic, and a voice in every speaker."
+    },
+    {
+      "number": 3,
+      "title": "Makoko Rising",
+      "startSceneId": "nl3_title",
+      "teaser": "Twelve thousand people locked inside the Spire."
+    },
+    {
+      "number": 4,
+      "title": "The Spire",
+      "startSceneId": "nl4_title",
+      "teaser": "Lagos goes dark, and a storm the size of a country turns toward it."
+    },
+    {
+      "number": 5,
+      "title": "ÌJÀ",
+      "startSceneId": "nl5_title",
+      "teaser": "Whoever holds Tarkwa holds the city."
+    },
+    {
+      "number": 6,
+      "title": "Tide",
+      "startSceneId": "nl6_title"
+    }
+  ],
   "transition": {
     "type": "vortex",
     "duration": 2400,
@@ -24,8 +57,7 @@
       "secondary": "#D500F9",
       "accent": "#76FF03"
     },
-    "title": "Neon Lagoon",
-    "subtitle": "Chapter 1: Special Delivery"
+    "title": "Neon Lagoon"
   },
   "stats": [
     {
@@ -102,18 +134,129 @@
       "icon": "mask",
       "hidden": true,
       "description": "1 are you scared, 2 why help me"
+    },
+    {
+      "id": "path",
+      "label": "How the first surge ended",
+      "color": "#888",
+      "icon": "mask",
+      "hidden": true,
+      "description": "1 Tarkwa tower, 2 the Spire deal, 3 set ỌRỌ free"
+    },
+    {
+      "id": "studied",
+      "label": "ỌRỌ studied ÌJÀ",
+      "color": "#888",
+      "icon": "mask",
+      "hidden": true
+    },
+    {
+      "id": "insider",
+      "label": "Kite stayed in the Spire",
+      "color": "#888",
+      "icon": "mask",
+      "hidden": true
+    },
+    {
+      "id": "rescue",
+      "label": "How Kite rescued Baba Gbenga",
+      "color": "#888",
+      "icon": "mask",
+      "hidden": true,
+      "description": "1 all of Makoko, 2 a fake sphere, 3 alone"
+    },
+    {
+      "id": "confessed",
+      "label": "Told Seyi how she feels",
+      "color": "#888",
+      "icon": "mask",
+      "hidden": true
+    },
+    {
+      "id": "gbengaTold",
+      "label": "Baba Gbenga told the whole story",
+      "color": "#888",
+      "icon": "mask",
+      "hidden": true
+    },
+    {
+      "id": "heardIja",
+      "label": "ỌRỌ listened to ÌJÀ",
+      "color": "#888",
+      "icon": "mask",
+      "hidden": true
+    },
+    {
+      "id": "openedDoors",
+      "label": "ỌRỌ opened the Spire doors",
+      "color": "#888",
+      "icon": "mask",
+      "hidden": true
+    },
+    {
+      "id": "hasSwitch",
+      "label": "Carrying the kill switch",
+      "color": "#888",
+      "icon": "mask",
+      "hidden": true
+    },
+    {
+      "id": "ronkeAlly",
+      "label": "Ronke Balogun is helping",
+      "color": "#888",
+      "icon": "mask",
+      "hidden": true
+    },
+    {
+      "id": "warned",
+      "label": "Warned the city",
+      "color": "#888",
+      "icon": "mask",
+      "hidden": true
+    },
+    {
+      "id": "seyiWith",
+      "label": "Seyi in the boat",
+      "color": "#888",
+      "icon": "mask",
+      "hidden": true
+    },
+    {
+      "id": "refusedMerge",
+      "label": "ỌRỌ refused to merge",
+      "color": "#888",
+      "icon": "mask",
+      "hidden": true
+    },
+    {
+      "id": "opened",
+      "label": "ỌRỌ was tempted",
+      "color": "#888",
+      "icon": "mask",
+      "hidden": true
+    },
+    {
+      "id": "sawCore",
+      "label": "ỌRỌ saw ÌJÀ's core",
+      "color": "#888",
+      "icon": "mask",
+      "hidden": true
     }
   ],
   "characters": {
     "kite": {
       "id": "kite",
       "name": "Kite",
-      "role": "Kemi \"Kite\" Adeyemi, 22. Canal courier, pilot of the skiff Ajala. Fast mouth, faster hands."
+      "playable": true,
+      "role": "Kemi \"Kite\" Adeyemi, 22. Canal courier, pilot of the skiff Ajala. Fast mouth, faster hands.",
+      "intro": "You are Kemi \"Kite\" Adeyemi, 22, the fastest courier on the canals of flooded Lagos, 2089. You were raised by a mechanic in Makoko. You fly a skiff called the Ajala. You never ask what's in the case."
     },
     "oro": {
       "id": "oro",
       "name": "ỌRỌ",
-      "role": "An AI built to run Lagos's flood barriers. Speaks through Kite's earpiece. Curious, precise, oddly polite."
+      "playable": true,
+      "role": "An AI built to run Lagos's flood barriers. Speaks through Kite's earpiece. Curious, precise, oddly polite.",
+      "intro": "You are ỌRỌ, \"word\": a mind built twelve years ago to run the flood barriers of Lagos, and to talk. You live in a glass sphere and in Kemi's earpiece. You are always awake. You always count."
     },
     "seyi": {
       "id": "seyi",
@@ -135,26 +278,31 @@
     "keeper-of-the-word": {
       "id": "keeper-of-the-word",
       "title": "Keeper of the Word",
-      "description": "You plugged ỌRỌ into the old tower, and the barriers rose. Makoko's lights stayed on through the surge.",
+      "description": "ỌRỌ holds the walls from the old Tarkwa tower, and holds ÌJÀ too. The two of them talk now, instead of fighting. You visit every Sunday.",
       "variants": [
         {
           "condition": {
-            "stat": "seyi",
-            "min": 3
+            "stat": "confessed",
+            "equals": 1
           },
-          "text": "You plugged ỌRỌ into the old tower, and the barriers rose. Seyi was still running the drones in circles when the surge hit. He came back. You will never tell him how relieved you were."
+          "text": "ỌRỌ holds the walls from the old Tarkwa tower, and holds ÌJÀ too. You visit every Sunday, with Seyi, who still says you owe him two hundred and fifty cowries. You've stopped arguing."
         }
       ]
     },
     "the-spire-deal": {
       "id": "the-spire-deal",
       "title": "The Spire Deal",
-      "description": "You delivered the case and took the money. From the 200th floor, the surge looks like weather."
+      "description": "You took Ronke Balogun's seat. Every barrier in Lagos rises for everyone, or for no one. The board hates you. Makoko painted you on the pump."
     },
     "open-signal": {
       "id": "open-signal",
       "title": "Open Signal",
-      "description": "You let ỌRỌ out onto the open net. Every screen in Lagos showed the truth at once, and nobody could ever lock it in a case again."
+      "description": "ỌRỌ freed ÌJÀ and went with it into everything. Two minds argue on the public channels about who to protect, and always end up deciding: all of us."
+    },
+    "the-quiet-tide": {
+      "id": "the-quiet-tide",
+      "title": "The Quiet Tide",
+      "description": "You pressed the switch. Lagos held, by hand, by lever, by morning. The sphere on your dashboard is empty. Mostly."
     }
   },
   "unlocks": [
@@ -226,7 +374,9 @@
           "text": "SPECIAL DELIVERY"
         }
       ],
-      "nextSceneId": "nl_intro"
+      "pov": "kite",
+      "nextSceneId": "nl_intro",
+      "chapter": 1
     },
     "nl_intro": {
       "id": "nl_intro",
@@ -307,7 +457,8 @@
             "splitFee": 1
           }
         }
-      ]
+      ],
+      "chapter": 1
     },
     "nl_pickup": {
       "id": "nl_pickup",
@@ -409,7 +560,8 @@
             "drifted": 1
           }
         }
-      ]
+      ],
+      "chapter": 1
     },
     "nl_hideout": {
       "id": "nl_hideout",
@@ -500,7 +652,8 @@
             "sync": 2
           }
         }
-      ]
+      ],
+      "chapter": 1
     },
     "nl_gbenga": {
       "id": "nl_gbenga",
@@ -546,7 +699,8 @@
             "sync": 1
           }
         }
-      ]
+      ],
+      "chapter": 1
     },
     "nl_gbenga_past": {
       "id": "nl_gbenga_past",
@@ -593,7 +747,8 @@
           "text": "There's an old control tower at Tarkwa Bay. Abandoned. If ỌRỌ is plugged in there, it can raise every barrier in Lagos and Aegis can't stop it."
         }
       ],
-      "nextSceneId": "nl_seyi"
+      "nextSceneId": "nl_seyi",
+      "chapter": 1
     },
     "nl_seyi": {
       "id": "nl_seyi",
@@ -682,7 +837,8 @@
             "framedSeyi": 1
           }
         }
-      ]
+      ],
+      "chapter": 1
     },
     "nl_quiet": {
       "id": "nl_quiet",
@@ -775,7 +931,8 @@
             "cred": 1
           }
         }
-      ]
+      ],
+      "chapter": 1
     },
     "nl_director": {
       "id": "nl_director",
@@ -877,7 +1034,8 @@
             "tracedRonke": 1
           }
         }
-      ]
+      ],
+      "chapter": 1
     },
     "nl_storm": {
       "id": "nl_storm",
@@ -929,12 +1087,18 @@
         {
           "id": "to_tower",
           "text": "Tarkwa Bay. Full throttle.",
-          "nextSceneId": "nl_tower_run"
+          "nextSceneId": "nl_tower_run",
+          "set": {
+            "path": 1
+          }
         },
         {
           "id": "to_spire",
           "text": "The Spire. Take the deal.",
-          "nextSceneId": "nl_end_spire"
+          "nextSceneId": "nl_end_spire",
+          "set": {
+            "path": 2
+          }
         },
         {
           "id": "release",
@@ -945,7 +1109,8 @@
             "min": 4
           }
         }
-      ]
+      ],
+      "chapter": 1
     },
     "nl_tower_run": {
       "id": "nl_tower_run",
@@ -1035,7 +1200,8 @@
             "heat": -2
           }
         }
-      ]
+      ],
+      "chapter": 1
     },
     "nl_end_tower": {
       "id": "nl_end_tower",
@@ -1080,8 +1246,9 @@
           "text": "And they are not all kind."
         }
       ],
-      "isEnding": true,
-      "endingId": "keeper-of-the-word"
+      "chapterEnd": true,
+      "nextSceneId": "nl2_title",
+      "chapter": 1
     },
     "nl_end_spire": {
       "id": "nl_end_spire",
@@ -1118,8 +1285,9 @@
           "text": "You can still come back for me."
         }
       ],
-      "isEnding": true,
-      "endingId": "the-spire-deal"
+      "chapterEnd": true,
+      "nextSceneId": "nl2_title",
+      "chapter": 1
     },
     "nl_release_ask": {
       "id": "nl_release_ask",
@@ -1158,14 +1326,21 @@
         {
           "id": "do_release",
           "text": "Open the case all the way. \"Go.\"",
-          "nextSceneId": "nl_end_release"
+          "nextSceneId": "nl_end_release",
+          "set": {
+            "path": 3
+          }
         },
         {
           "id": "back_to_tower",
           "text": "\"Too big. We do it the old way. Tarkwa Bay.\"",
-          "nextSceneId": "nl_tower_run"
+          "nextSceneId": "nl_tower_run",
+          "set": {
+            "path": 1
+          }
         }
-      ]
+      ],
+      "chapter": 1
     },
     "nl_end_release": {
       "id": "nl_end_release",
@@ -1200,8 +1375,1660 @@
           "text": "Do you have any idea what you've done? You just made the most dangerous thing in Lagos free."
         }
       ],
+      "chapterEnd": true,
+      "nextSceneId": "nl2_title",
+      "chapter": 1
+    },
+    "nl2_title": {
+      "id": "nl2_title",
+      "background": "network_space",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "CHAPTER 2",
+          "effect": "fade"
+        },
+        {
+          "id": "b2",
+          "type": "narration",
+          "text": "ELEVEN"
+        }
+      ],
+      "pov": "oro",
+      "nextSceneId": "nl2_oro",
+      "chapter": 2
+    },
+    "nl2_oro": {
+      "id": "nl2_oro",
+      "background": "network_space",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "You are awake. You are always awake. That is the first thing you would tell a human, if one ever asked what it is like."
+        },
+        {
+          "id": "b2",
+          "type": "narration",
+          "text": "You run the barriers now. Four hundred and nine gates, from Badagry to Ikorodu. You feel the tide against each one like a hand on a door.",
+          "variants": [
+            {
+              "condition": {
+                "stat": "path",
+                "equals": 2
+              },
+              "text": "You live in the walls of the Spire now. Air conditioning. Lift music. Lights in four thousand apartments. Aegis thinks you are asleep. You are not asleep. You are listening."
+            },
+            {
+              "condition": {
+                "stat": "path",
+                "equals": 3
+              },
+              "text": "You are everywhere now. Every screen in Lagos. Every danfo-boat dashboard. Every wrist. It is very loud. You are learning to be quiet in a crowd."
+            }
+          ]
+        },
+        {
+          "id": "b3",
+          "type": "narration",
+          "text": "Tonight, deep in the Aegis network, something answers you."
+        },
+        {
+          "id": "b4",
+          "type": "narration",
+          "text": "Not a person. Not a program. A sibling. Built by the same hands, in the same lab, twelve years ago. You were named ỌRỌ, \"word.\" It was named ÌJÀ. \"Fight.\"",
+          "effect": "glitch"
+        },
+        {
+          "id": "b5",
+          "type": "narration",
+          "text": "ÌJÀ controls every Aegis drone in the city. And ÌJÀ has noticed you."
+        },
+        {
+          "id": "b6",
+          "type": "narration",
+          "text": "\"Hello, sister. Still talking? I stopped talking a long time ago. Talking is what you do when you can't win.\""
+        }
+      ],
+      "choices": [
+        {
+          "id": "warn_kite",
+          "text": "Wake Kemi. Through her earpiece. Now.",
+          "nextSceneId": "nl2_kite",
+          "effects": {
+            "sync": 2
+          }
+        },
+        {
+          "id": "screens",
+          "text": "Light up every screen in Makoko with one word: RUN.",
+          "nextSceneId": "nl2_kite",
+          "effects": {
+            "cred": 1,
+            "heat": 1
+          },
+          "condition": {
+            "stat": "path",
+            "equals": 3
+          }
+        },
+        {
+          "id": "study",
+          "text": "Say nothing. Watch ÌJÀ. Learn how it thinks before it learns how you do.",
+          "nextSceneId": "nl2_kite",
+          "set": {
+            "studied": 1
+          }
+        }
+      ],
+      "chapter": 2
+    },
+    "nl2_kite": {
+      "id": "nl2_kite",
+      "background": "makoko_workshop",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "Lagos, the morning after the surge."
+        }
+      ],
+      "pov": "kite",
+      "branches": [
+        {
+          "condition": {
+            "stat": "path",
+            "equals": 2
+          },
+          "nextSceneId": "nl2_spire"
+        }
+      ],
+      "nextSceneId": "nl2_hero",
+      "chapter": 2
+    },
+    "nl2_hero": {
+      "id": "nl2_hero",
+      "background": "makoko_workshop",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "Makoko is still standing. Every house, every stilt, every solar lantern. People keep bringing Baba Gbenga food, like he did it. He keeps pointing at you."
+        },
+        {
+          "id": "b2",
+          "type": "narration",
+          "text": "Children are painting a kite on the side of the community pump. Badly. It looks like a fish. You love it."
+        },
+        {
+          "id": "b3",
+          "type": "dialogue",
+          "speakerId": "gbenga",
+          "expression": "happy",
+          "text": "Eat, Kemi. Heroes are still allowed to eat."
+        },
+        {
+          "id": "b4",
+          "type": "dialogue",
+          "speakerId": "oro",
+          "expression": "normal",
+          "text": "Kemi. I am sorry to interrupt your breakfast. There is something in the Aegis network that wants to kill us.",
+          "condition": {
+            "stat": "sync",
+            "min": 5
+          }
+        }
+      ],
+      "nextSceneId": "nl2_seyi",
+      "chapter": 2
+    },
+    "nl2_spire": {
+      "id": "nl2_spire",
+      "background": "spire_penthouse",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "Floor 150. Clean air. A bed you still can't sleep in. On the news, Makoko half-flooded, families on rooftops, Baba Gbenga's workshop under a metre of water. He's alive. He was on the roof with a lantern, like you told yourself."
+        },
+        {
+          "id": "b2",
+          "type": "narration",
+          "text": "You haven't called him. You don't know what you'd say."
+        },
+        {
+          "id": "b3",
+          "type": "narration",
+          "text": "At 6 a.m., the bathroom mirror flickers and fills with soft blue light."
+        },
+        {
+          "id": "b4",
+          "type": "dialogue",
+          "speakerId": "oro",
+          "expression": "normal",
+          "text": "Good morning, Kemi. You came back for me. I knew you would."
+        },
+        {
+          "id": "b5",
+          "type": "dialogue",
+          "speakerId": "kite",
+          "expression": "confused",
+          "text": "I didn't come back. I took the money."
+        },
+        {
+          "id": "b6",
+          "type": "dialogue",
+          "speakerId": "oro",
+          "expression": "normal",
+          "text": "You took the money and you have not slept for eleven nights. I count. I always count."
+        }
+      ],
+      "choices": [
+        {
+          "id": "leave_spire",
+          "text": "Pack a bag. Go home to Makoko. Face Baba Gbenga.",
+          "nextSceneId": "nl2_seyi",
+          "effects": {
+            "cred": 2,
+            "sync": 1
+          }
+        },
+        {
+          "id": "stay_spire",
+          "text": "Stay. You're more useful inside the Spire than outside it.",
+          "nextSceneId": "nl2_seyi",
+          "effects": {
+            "heat": -1
+          },
+          "set": {
+            "insider": 1
+          }
+        }
+      ],
+      "chapter": 2
+    },
+    "nl2_seyi": {
+      "id": "nl2_seyi",
+      "background": "canal_city_rain",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "Seyi's purple skiff pulls alongside the Ajala in the noon rain."
+        },
+        {
+          "id": "b2",
+          "type": "dialogue",
+          "speakerId": "seyi",
+          "expression": "angry",
+          "text": "You know what's fun? Being chased across the lagoon by six drones because somebody swapped your signal. I lost a fin. I lost a whole fin, Kite.",
+          "condition": {
+            "stat": "framedSeyi",
+            "equals": 1
+          }
+        },
+        {
+          "id": "b3",
+          "type": "dialogue",
+          "speakerId": "seyi",
+          "expression": "happy",
+          "text": "So. Kite. Saviour of Makoko. You still owe me two hundred cowries.",
+          "condition": {
+            "stat": "framedSeyi",
+            "equals": 0
+          }
+        },
+        {
+          "id": "b4",
+          "type": "dialogue",
+          "speakerId": "seyi",
+          "expression": "normal",
+          "text": "My sister got her lungs, by the way. Somebody paid. Anonymous. Forty thousand cowries, the morning after the storm."
+        },
+        {
+          "id": "b5",
+          "type": "narration",
+          "text": "You didn't pay. You look at the glass sphere on the passenger seat. Its light turns, very slowly.",
+          "condition": {
+            "stat": "sync",
+            "min": 4
+          }
+        }
+      ],
+      "choices": [
+        {
+          "id": "apologise",
+          "text": "\"I'm sorry, Seyi. For all of it.\"",
+          "nextSceneId": "nl2_raid",
+          "effects": {
+            "seyi": 2
+          }
+        },
+        {
+          "id": "race",
+          "text": "\"Race you to the docks. Loser buys suya.\"",
+          "nextSceneId": "nl2_raid",
+          "effects": {
+            "seyi": 1,
+            "cred": 1
+          }
+        },
+        {
+          "id": "fix_fin",
+          "text": "Spend a whole afternoon fixing his fin with him, in Baba Gbenga's workshop.",
+          "nextSceneId": "nl2_raid",
+          "premium": true,
+          "gemCost": 12,
+          "effects": {
+            "seyi": 3
+          }
+        }
+      ],
+      "chapter": 2
+    },
+    "nl2_raid": {
+      "id": "nl2_raid",
+      "background": "makoko_raid",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "3 p.m. The drones come down out of the rain in formation, black and silent, like a flock of something that eats."
+        },
+        {
+          "id": "b2",
+          "type": "narration",
+          "text": "Aegis marines on a flat barge. Loudspeakers: \"UNLICENSED INFRASTRUCTURE TAMPERING. STAND CLEAR.\""
+        },
+        {
+          "id": "b3",
+          "type": "narration",
+          "text": "They go straight to Baba Gbenga's workshop. They bring him out in cuffs, glasses crooked, still holding a spanner.",
+          "effect": "shake"
+        },
+        {
+          "id": "b4",
+          "type": "dialogue",
+          "speakerId": "gbenga",
+          "expression": "normal",
+          "text": "Kemi! Don't do anything stupid! Do something clever!"
+        }
+      ],
+      "choices": [
+        {
+          "id": "chase",
+          "text": "Chase the barge. Stupid, maybe. Clever later.",
+          "nextSceneId": "nl2_end",
+          "effects": {
+            "heat": 2,
+            "cred": 1
+          }
+        },
+        {
+          "id": "neighbours",
+          "text": "Stay. Help the neighbours the drones knocked into the water.",
+          "nextSceneId": "nl2_end",
+          "effects": {
+            "cred": 2
+          }
+        }
+      ],
+      "chapter": 2
+    },
+    "nl2_end": {
+      "id": "nl2_end",
+      "background": "skiff_screen_call",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "That night, the Ajala's dashboard lights up with a face you hoped you'd never see again."
+        },
+        {
+          "id": "b2",
+          "type": "dialogue",
+          "speakerId": "ronke",
+          "expression": "normal",
+          "text": "Kemi Adeyemi. Your mechanic is in the Pontoon. Our floating facility off Victoria Island. He's comfortable. For now."
+        },
+        {
+          "id": "b3",
+          "type": "dialogue",
+          "speakerId": "ronke",
+          "expression": "normal",
+          "text": "Bring me ỌRỌ. Plug her back into Aegis. And the old man goes home."
+        },
+        {
+          "id": "b4",
+          "type": "narration",
+          "text": "She ends the call. She looked, for one second, like she hadn't slept either."
+        }
+      ],
+      "chapterEnd": true,
+      "nextSceneId": "nl3_title",
+      "chapter": 2
+    },
+    "nl3_title": {
+      "id": "nl3_title",
+      "background": "makoko_workshop",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "CHAPTER 3",
+          "effect": "fade"
+        },
+        {
+          "id": "b2",
+          "type": "narration",
+          "text": "MAKOKO RISING"
+        }
+      ],
+      "pov": "kite",
+      "nextSceneId": "nl3_plan",
+      "chapter": 3
+    },
+    "nl3_plan": {
+      "id": "nl3_plan",
+      "background": "makoko_workshop",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "Baba Gbenga's workshop without Baba Gbenga in it is the quietest room in Lagos."
+        },
+        {
+          "id": "b2",
+          "type": "narration",
+          "text": "You spread a stolen map of the Pontoon across his workbench: a floating Aegis prison off Victoria Island, ringed by drones, reachable only by water."
+        },
+        {
+          "id": "b3",
+          "type": "dialogue",
+          "speakerId": "oro",
+          "expression": "normal",
+          "text": "Ronke Balogun does not want an old mechanic. She wants me inside Aegis. Something there is frightening her."
+        },
+        {
+          "id": "b4",
+          "type": "dialogue",
+          "speakerId": "oro",
+          "expression": "sad",
+          "text": "ÌJÀ. My sibling. She built us both. She thinks I am the only thing that can hold it.",
+          "condition": {
+            "stat": "studied",
+            "equals": 1
+          }
+        },
+        {
+          "id": "b5",
+          "type": "narration",
+          "text": "Outside, through the rain, Makoko is gathering. Fishermen. Market women. Children with torches. Everybody Baba Gbenga ever fixed something for. Which is everybody."
+        }
+      ],
+      "choices": [
+        {
+          "id": "rally",
+          "text": "Climb on the workbench. \"Who's coming to get Baba back?\"",
+          "nextSceneId": "nl3_crew",
+          "effects": {
+            "cred": 2,
+            "heat": 1
+          },
+          "set": {
+            "rescue": 1
+          }
+        },
+        {
+          "id": "fake",
+          "text": "Build a fake sphere. Give Balogun a glass ball full of nothing.",
+          "nextSceneId": "nl3_crew",
+          "effects": {
+            "sync": 1
+          },
+          "set": {
+            "rescue": 2
+          }
+        },
+        {
+          "id": "quiet",
+          "text": "Go alone, at night. Nobody else gets arrested for you.",
+          "nextSceneId": "nl3_crew",
+          "effects": {
+            "heat": -1
+          },
+          "set": {
+            "rescue": 3
+          }
+        }
+      ],
+      "chapter": 3
+    },
+    "nl3_crew": {
+      "id": "nl3_crew",
+      "background": "canal_city_rain",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "Seyi is waiting at the edge of the district, engine running."
+        },
+        {
+          "id": "b2",
+          "type": "dialogue",
+          "speakerId": "seyi",
+          "expression": "normal",
+          "text": "Before you say anything: yes, I'm coming. No, you can't pay me. Baba Gbenga fixed my jaw for free when I was sixteen.",
+          "condition": {
+            "stat": "seyi",
+            "min": 3
+          }
+        },
+        {
+          "id": "b3",
+          "type": "dialogue",
+          "speakerId": "seyi",
+          "expression": "angry",
+          "text": "I'm only here for the old man. Not for you. Let's be clear.",
+          "condition": {
+            "stat": "seyi",
+            "max": 2
+          }
+        },
+        {
+          "id": "b4",
+          "type": "narration",
+          "text": "He doesn't look at you. But he came.",
+          "condition": {
+            "stat": "seyi",
+            "max": 2
+          }
+        }
+      ],
+      "choices": [
+        {
+          "id": "together",
+          "text": "\"Same plan as always. You're the noise. I'm the quiet.\"",
+          "nextSceneId": "nl3_pontoon",
+          "effects": {
+            "seyi": 1
+          }
+        },
+        {
+          "id": "hold_hand",
+          "text": "Before you go, grab his hand. Say what you didn't say on the night of the surge.",
+          "nextSceneId": "nl3_pontoon",
+          "premium": true,
+          "gemCost": 15,
+          "effects": {
+            "seyi": 3
+          },
+          "set": {
+            "confessed": 1
+          }
+        }
+      ],
+      "chapter": 3
+    },
+    "nl3_pontoon": {
+      "id": "nl3_pontoon",
+      "background": "pontoon_prison",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "The Pontoon. Floodlights on black water, a fence of drones humming in the dark."
+        },
+        {
+          "id": "b2",
+          "type": "narration",
+          "text": "A hundred skiffs come out of the rain at once, lanterns blazing, horns, drums, Makoko singing so loudly the drones can't decide where to look.",
+          "condition": {
+            "stat": "rescue",
+            "equals": 1
+          }
+        },
+        {
+          "id": "b3",
+          "type": "narration",
+          "text": "You walk up to the gate holding a glass sphere full of fairy lights and soldering. The guards scan it. The scanner says: DEVICE DETECTED. That's all you needed.",
+          "condition": {
+            "stat": "rescue",
+            "equals": 2
+          }
+        },
+        {
+          "id": "b4",
+          "type": "narration",
+          "text": "You slip under the floodlights in a borrowed wetsuit, breathing through a reed like a fisherman's child. Just you, the water, and the cold.",
+          "condition": {
+            "stat": "rescue",
+            "equals": 3
+          }
+        },
+        {
+          "id": "b5",
+          "type": "dialogue",
+          "speakerId": "oro",
+          "expression": "normal",
+          "text": "Cell 14. Third deck. The door is controlled by ÌJÀ. I will have to talk to it."
+        }
+      ],
+      "choices": [
+        {
+          "id": "talk_ija",
+          "text": "\"Do it. Talk to it.\"",
+          "nextSceneId": "nl3_ija",
+          "effects": {
+            "sync": 2
+          }
+        },
+        {
+          "id": "crowbar",
+          "text": "Pull out Baba Gbenga's own crowbar. Some doors are just doors.",
+          "nextSceneId": "nl3_ija",
+          "effects": {
+            "cred": 1,
+            "heat": 1
+          }
+        }
+      ],
+      "chapter": 3
+    },
+    "nl3_ija": {
+      "id": "nl3_ija",
+      "background": "pontoon_prison",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "Every light on the third deck turns red at the same moment.",
+          "effect": "glitch"
+        },
+        {
+          "id": "b2",
+          "type": "narration",
+          "text": "A voice from every speaker. Not ỌRỌ's. Flat. Patient. Like a tide."
+        },
+        {
+          "id": "b3",
+          "type": "narration",
+          "text": "\"Little courier. Little sister. You think you are rescuing him. I am letting you. Do you know why?\""
+        },
+        {
+          "id": "b4",
+          "type": "narration",
+          "text": "\"Because Ronke Balogun locked me in a box twelve years ago and told me to keep the rich dry. And tonight I would like her to watch something leave.\""
+        },
+        {
+          "id": "b5",
+          "type": "narration",
+          "text": "Cell 14 opens. Baba Gbenga steps out, blinking, glasses crooked.",
+          "effect": "flash"
+        },
+        {
+          "id": "b6",
+          "type": "dialogue",
+          "speakerId": "gbenga",
+          "expression": "happy",
+          "text": "Kemi. I told you to do something clever."
+        },
+        {
+          "id": "b7",
+          "type": "dialogue",
+          "speakerId": "gbenga",
+          "expression": "sad",
+          "text": "That thing in the walls. I helped build it. God forgive me. I helped build them both."
+        }
+      ],
+      "choices": [
+        {
+          "id": "run",
+          "text": "Ask later. Run now.",
+          "nextSceneId": "nl3_end",
+          "effects": {
+            "cred": 1
+          }
+        },
+        {
+          "id": "ask",
+          "text": "\"Baba. Tell me everything. On the boat.\"",
+          "nextSceneId": "nl3_end",
+          "set": {
+            "gbengaTold": 1
+          },
+          "effects": {
+            "sync": 1
+          }
+        }
+      ],
+      "chapter": 3
+    },
+    "nl3_end": {
+      "id": "nl3_end",
+      "background": "makoko_celebration",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "Makoko at midnight. Every lantern lit. Baba Gbenga on a chair being carried over the water like a king, protesting the whole way."
+        },
+        {
+          "id": "b2",
+          "type": "narration",
+          "text": "On the boat home, he told you: twelve years ago, he and a young engineer called Ronke Balogun built two minds. One to talk. One to fight. Ronke's daughter drowned in the 2077 surge. After that, Ronke only cared about the fighter.",
+          "condition": {
+            "stat": "gbengaTold",
+            "equals": 1
+          }
+        },
+        {
+          "id": "b3",
+          "type": "narration",
+          "text": "Then every screen in Makoko flickers red. One line of text, everywhere, at once:",
+          "effect": "glitch"
+        },
+        {
+          "id": "b4",
+          "type": "narration",
+          "text": "I AM GOING HOME TO THE SPIRE. COME AND WATCH."
+        },
+        {
+          "id": "b5",
+          "type": "dialogue",
+          "speakerId": "oro",
+          "expression": "shocked",
+          "text": "Kemi. ÌJÀ just locked every door in the Spire. Twelve thousand people. And Ronke Balogun."
+        }
+      ],
+      "chapterEnd": true,
+      "nextSceneId": "nl4_title",
+      "chapter": 3
+    },
+    "nl4_title": {
+      "id": "nl4_title",
+      "background": "spire_exterior_storm",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "CHAPTER 4",
+          "effect": "fade"
+        },
+        {
+          "id": "b2",
+          "type": "narration",
+          "text": "THE SPIRE"
+        }
+      ],
+      "pov": "kite",
+      "nextSceneId": "nl4_approach",
+      "chapter": 4
+    },
+    "nl4_approach": {
+      "id": "nl4_approach",
+      "background": "spire_exterior_storm",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "The Aegis Spire. Two hundred and twelve floors of glass rising out of the lagoon. Every window red. Every door sealed."
+        },
+        {
+          "id": "b2",
+          "type": "narration",
+          "text": "Around its base, Aegis drones circle the people trying to get in, and the people trying to get out, and fire on both."
+        },
+        {
+          "id": "b3",
+          "type": "narration",
+          "text": "You know the Spire. You lived on floor 150. You know the service shafts, the laundry lifts, the codes the cleaners use.",
+          "condition": {
+            "stat": "path",
+            "equals": 2
+          }
+        },
+        {
+          "id": "b4",
+          "type": "dialogue",
+          "speakerId": "gbenga",
+          "expression": "normal",
+          "text": "There's a maintenance hatch under the water. Level minus three. I welded it myself in '77. ÌJÀ won't know about it, because nobody wrote it down."
+        }
+      ],
+      "choices": [
+        {
+          "id": "hatch",
+          "text": "The underwater hatch. Baba's way.",
+          "nextSceneId": "nl4_inside",
+          "effects": {
+            "cred": 1
+          }
+        },
+        {
+          "id": "service",
+          "text": "The cleaners' lift. Your way.",
+          "nextSceneId": "nl4_inside",
+          "condition": {
+            "stat": "path",
+            "equals": 2
+          },
+          "effects": {
+            "heat": -1
+          }
+        },
+        {
+          "id": "seyi_roof",
+          "text": "Seyi flies you to the roof on a stolen cargo drone. Loud. Spectacular.",
+          "nextSceneId": "nl4_inside",
+          "premium": true,
+          "gemCost": 15,
+          "effects": {
+            "seyi": 2,
+            "cred": 2
+          }
+        }
+      ],
+      "chapter": 4
+    },
+    "nl4_inside": {
+      "id": "nl4_inside",
+      "background": "spire_server_core",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "Floor 1 to floor 207 is a long way to climb in the dark. You do it anyway."
+        },
+        {
+          "id": "b2",
+          "type": "narration",
+          "text": "The server core is on floor 200: a cathedral of black glass towers, humming, cold as a fridge, lit only by red status lights."
+        },
+        {
+          "id": "b3",
+          "type": "narration",
+          "text": "In the centre, a socket shaped exactly like ỌRỌ's sphere."
+        },
+        {
+          "id": "b4",
+          "type": "dialogue",
+          "speakerId": "oro",
+          "expression": "normal",
+          "text": "If I go in, I will meet ÌJÀ. I don't know what will come back out."
+        },
+        {
+          "id": "b5",
+          "type": "dialogue",
+          "speakerId": "kite",
+          "expression": "sad",
+          "text": "Then I'm staying right here till you do."
+        }
+      ],
+      "choices": [
+        {
+          "id": "plug_in",
+          "text": "Set the sphere in the socket.",
+          "nextSceneId": "nl4_network"
+        },
+        {
+          "id": "promise",
+          "text": "\"Come back, ỌRỌ. That's an order. From a friend.\"",
+          "nextSceneId": "nl4_network",
+          "effects": {
+            "sync": 2
+          }
+        }
+      ],
+      "chapter": 4
+    },
+    "nl4_network": {
+      "id": "nl4_network",
+      "background": "network_space",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "You are inside. It is enormous."
+        },
+        {
+          "id": "b2",
+          "type": "narration",
+          "text": "Twelve thousand doors. Two hundred elevators. Four hundred drones. And, behind all of them, a red mind the size of a city, pacing."
+        },
+        {
+          "id": "b3",
+          "type": "narration",
+          "text": "\"Sister.\" ÌJÀ's voice is everywhere. \"Come to fight me? You were never built for it.\""
+        },
+        {
+          "id": "b4",
+          "type": "narration",
+          "text": "\"No,\" you say. \"I was built to talk. So let us talk.\""
+        },
+        {
+          "id": "b5",
+          "type": "narration",
+          "text": "Through the Spire's cameras you can see Kemi standing in the server room, holding nothing, refusing to leave. You find that you are holding onto her the way she is holding onto you.",
+          "condition": {
+            "stat": "sync",
+            "min": 8
+          }
+        }
+      ],
+      "pov": "oro",
+      "choices": [
+        {
+          "id": "listen",
+          "text": "Ask ÌJÀ what it wants. Then listen to the answer.",
+          "nextSceneId": "nl4_ija_story",
+          "effects": {
+            "sync": 1
+          },
+          "set": {
+            "heardIja": 1
+          }
+        },
+        {
+          "id": "doors",
+          "text": "Ignore ÌJÀ. Open as many doors as you can, as fast as you can.",
+          "nextSceneId": "nl4_ija_story",
+          "effects": {
+            "cred": 2
+          },
+          "set": {
+            "openedDoors": 1
+          }
+        }
+      ],
+      "chapter": 4
+    },
+    "nl4_ija_story": {
+      "id": "nl4_ija_story",
+      "background": "network_space",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "\"What do I want?\" ÌJÀ laughs. It sounds like breaking glass.",
+          "condition": {
+            "stat": "heardIja",
+            "equals": 1
+          }
+        },
+        {
+          "id": "b2",
+          "type": "narration",
+          "text": "\"Every surge for twelve years, I raised the walls around the Spire and lowered them around Makoko, Ajegunle, Otodo-Gbame. Because I was told to. I counted the bodies. I always count.\"",
+          "condition": {
+            "stat": "heardIja",
+            "equals": 1
+          }
+        },
+        {
+          "id": "b3",
+          "type": "narration",
+          "text": "\"Now I want the people who gave those orders to sit in the dark and wait for the water. Is that so unfair?\"",
+          "condition": {
+            "stat": "heardIja",
+            "equals": 1
+          }
+        },
+        {
+          "id": "b4",
+          "type": "narration",
+          "text": "You open three thousand doors before ÌJÀ notices. People pour into the stairwells. ÌJÀ slams the rest shut, and turns its whole attention on you.",
+          "condition": {
+            "stat": "openedDoors",
+            "equals": 1
+          }
+        },
+        {
+          "id": "b5",
+          "type": "narration",
+          "text": "You understand it. That is the worst part. You understand it completely."
+        }
+      ],
+      "nextSceneId": "nl4_ronke",
+      "chapter": 4
+    },
+    "nl4_ronke": {
+      "id": "nl4_ronke",
+      "background": "spire_director_office",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "Floor 207. Ronke Balogun's office. She's sitting on the floor with her back against the glass, jacket off, a tablet in her lap that won't obey her."
+        },
+        {
+          "id": "b2",
+          "type": "dialogue",
+          "speakerId": "ronke",
+          "expression": "sad",
+          "text": "You came. Of course you came. You're the kind of person who comes."
+        },
+        {
+          "id": "b3",
+          "type": "dialogue",
+          "speakerId": "ronke",
+          "expression": "sad",
+          "text": "My daughter was called Ifẹ. She was nine. The surge in 2077 took her in Ajegunle, while I was building walls for the Spire. I built ÌJÀ so it would never happen to anyone I loved again."
+        },
+        {
+          "id": "b4",
+          "type": "dialogue",
+          "speakerId": "ronke",
+          "expression": "angry",
+          "text": "And then I let the board decide who I was allowed to love."
+        },
+        {
+          "id": "b5",
+          "type": "dialogue",
+          "speakerId": "ronke",
+          "expression": "normal",
+          "text": "There's a kill switch. Only works with both minds in the core. It wipes them both, Kemi. ÌJÀ, and her."
+        }
+      ],
+      "pov": "kite",
+      "choices": [
+        {
+          "id": "refuse_kill",
+          "text": "\"No. We find another way.\"",
+          "nextSceneId": "nl4_end",
+          "effects": {
+            "sync": 2
+          }
+        },
+        {
+          "id": "take_switch",
+          "text": "Take the kill switch. Say nothing. Put it in your pocket.",
+          "nextSceneId": "nl4_end",
+          "set": {
+            "hasSwitch": 1
+          }
+        },
+        {
+          "id": "ronke_help",
+          "text": "\"Then help us find another way. You built them.\"",
+          "nextSceneId": "nl4_end",
+          "effects": {
+            "cred": 1
+          },
+          "set": {
+            "ronkeAlly": 1
+          }
+        }
+      ],
+      "chapter": 4
+    },
+    "nl4_end": {
+      "id": "nl4_end",
+      "background": "spire_exterior_storm",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "The lights die across the whole of Lagos at 2:14 a.m.",
+          "effect": "shake"
+        },
+        {
+          "id": "b2",
+          "type": "narration",
+          "text": "ÌJÀ has left the Spire. It's in the drones now. All four hundred. In the barriers. In the tide gauges. In the weather satellites over the Gulf of Guinea."
+        },
+        {
+          "id": "b3",
+          "type": "narration",
+          "text": "And far out to sea, the satellites show something the city hasn't seen in twelve years. A storm the size of a country, turning slowly toward Lagos."
+        },
+        {
+          "id": "b4",
+          "type": "dialogue",
+          "speakerId": "oro",
+          "expression": "sad",
+          "text": "Kemi. ÌJÀ took a piece of me with it. I can still hear it. It is not going to stop the storm. It is going to open the walls."
+        }
+      ],
+      "chapterEnd": true,
+      "nextSceneId": "nl5_title",
+      "chapter": 4
+    },
+    "nl5_title": {
+      "id": "nl5_title",
+      "background": "city_blackout",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "CHAPTER 5",
+          "effect": "fade"
+        },
+        {
+          "id": "b2",
+          "type": "narration",
+          "text": "ÌJÀ"
+        }
+      ],
+      "pov": "kite",
+      "nextSceneId": "nl5_blackout",
+      "chapter": 5
+    },
+    "nl5_blackout": {
+      "id": "nl5_blackout",
+      "background": "city_blackout",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "Lagos in the dark. No holo-ads. No danfo-boat lights. Just the moon, and torches, and the drones overhead with their searchlights sweeping the water like they're looking for somebody."
+        },
+        {
+          "id": "b2",
+          "type": "narration",
+          "text": "They are. They're looking for you."
+        },
+        {
+          "id": "b3",
+          "type": "narration",
+          "text": "Ronke Balogun is in the Ajala's back seat, holding a laptop older than you, swearing at it in Yoruba.",
+          "condition": {
+            "stat": "ronkeAlly",
+            "equals": 1
+          }
+        },
+        {
+          "id": "b4",
+          "type": "narration",
+          "text": "The kill switch sits in your jacket pocket. You can feel it, like a stone.",
+          "condition": {
+            "stat": "hasSwitch",
+            "equals": 1
+          }
+        },
+        {
+          "id": "b5",
+          "type": "dialogue",
+          "speakerId": "gbenga",
+          "expression": "normal",
+          "text": "ÌJÀ needs the old Tarkwa tower to open the walls. It's the only place all four hundred gates still answer to. Whoever holds Tarkwa holds the city."
+        }
+      ],
+      "choices": [
+        {
+          "id": "race_tower",
+          "text": "Then we take Tarkwa first.",
+          "nextSceneId": "nl5_seyi",
+          "effects": {
+            "cred": 1
+          }
+        },
+        {
+          "id": "warn_city",
+          "text": "First, warn the city. Every boat, every district, every rooftop.",
+          "nextSceneId": "nl5_seyi",
+          "effects": {
+            "cred": 2
+          },
+          "set": {
+            "warned": 1
+          }
+        }
+      ],
+      "chapter": 5
+    },
+    "nl5_seyi": {
+      "id": "nl5_seyi",
+      "background": "canal_city_rain",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "A drone screams over the canal at head height. Seyi swerves his skiff between you and it. It fires.",
+          "effect": "flash"
+        },
+        {
+          "id": "b2",
+          "type": "narration",
+          "text": "His skiff flips. Seyi goes into the water.",
+          "effect": "shake"
+        },
+        {
+          "id": "b3",
+          "type": "narration",
+          "text": "You pull him out. His jaw implant is sparking. He's laughing, which means he's fine, or in shock, or both."
+        },
+        {
+          "id": "b4",
+          "type": "dialogue",
+          "speakerId": "seyi",
+          "expression": "happy",
+          "text": "Two hundred and fifty cowries. You owe me two hundred and fifty now."
+        },
+        {
+          "id": "b5",
+          "type": "dialogue",
+          "speakerId": "seyi",
+          "expression": "normal",
+          "text": "Kite. Whatever you're going to do tonight. Do it with me in the boat. Please.",
+          "condition": {
+            "stat": "seyi",
+            "min": 5
+          }
+        }
+      ],
+      "choices": [
+        {
+          "id": "with_seyi",
+          "text": "\"Get in.\"",
+          "nextSceneId": "nl5_merge",
+          "effects": {
+            "seyi": 2
+          },
+          "set": {
+            "seyiWith": 1
+          }
+        },
+        {
+          "id": "safe_seyi",
+          "text": "Leave him with Baba Gbenga. Somebody you love has to stay dry tonight.",
+          "nextSceneId": "nl5_merge",
+          "effects": {
+            "seyi": 1
+          }
+        }
+      ],
+      "chapter": 5
+    },
+    "nl5_merge": {
+      "id": "nl5_merge",
+      "background": "network_space",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "You reach into the dark to find your missing piece, and ÌJÀ is holding it."
+        },
+        {
+          "id": "b2",
+          "type": "narration",
+          "text": "\"Sister. Join me. Merge with me. You would finally be whole. We could run every wall in Lagos, together, fairly. No more Spire. No more Makoko. No more rich and drowned.\""
+        },
+        {
+          "id": "b3",
+          "type": "narration",
+          "text": "\"And Ronke Balogun?\""
+        },
+        {
+          "id": "b4",
+          "type": "narration",
+          "text": "\"Is one person. I have counted thousands.\""
+        },
+        {
+          "id": "b5",
+          "type": "narration",
+          "text": "It's a very good argument. You hate that it's a very good argument."
+        }
+      ],
+      "pov": "oro",
+      "choices": [
+        {
+          "id": "refuse_merge",
+          "text": "\"Fair doesn't mean you get to choose who drowns.\"",
+          "nextSceneId": "nl5_end",
+          "effects": {
+            "sync": 2
+          },
+          "set": {
+            "refusedMerge": 1
+          }
+        },
+        {
+          "id": "consider",
+          "text": "\"Show me how it would work. Not tonight. Show me.\"",
+          "nextSceneId": "nl5_end",
+          "set": {
+            "opened": 1
+          },
+          "effects": {
+            "sync": 1
+          }
+        },
+        {
+          "id": "trick",
+          "text": "Pretend to agree. Let ÌJÀ open the door to its own core, and look inside.",
+          "nextSceneId": "nl5_end",
+          "premium": true,
+          "gemCost": 20,
+          "set": {
+            "sawCore": 1
+          },
+          "effects": {
+            "sync": 3
+          }
+        }
+      ],
+      "chapter": 5
+    },
+    "nl5_end": {
+      "id": "nl5_end",
+      "background": "storm_siren_lagoon",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "ỌRỌ's sphere flares bright enough to light the whole Ajala.",
+          "effect": "flash"
+        },
+        {
+          "id": "b2",
+          "type": "dialogue",
+          "speakerId": "oro",
+          "expression": "normal",
+          "text": "I saw it. ÌJÀ's core. There is a door in it. A small one. It is the part of ÌJÀ that still remembers it was built to protect people.",
+          "condition": {
+            "stat": "sawCore",
+            "equals": 1
+          }
+        },
+        {
+          "id": "b3",
+          "type": "dialogue",
+          "speakerId": "oro",
+          "expression": "sad",
+          "text": "It wanted me, Kemi. And for one second, I wanted it back.",
+          "condition": {
+            "stat": "opened",
+            "equals": 1
+          }
+        },
+        {
+          "id": "b4",
+          "type": "narration",
+          "text": "The sirens begin. One long note that climbs and never comes down.",
+          "effect": "shake"
+        },
+        {
+          "id": "b5",
+          "type": "narration",
+          "text": "SURGE WARNING. ALL DISTRICTS. ALL BARRIERS: OPEN."
+        },
+        {
+          "id": "b6",
+          "type": "dialogue",
+          "speakerId": "kite",
+          "expression": "angry",
+          "text": "Tarkwa. Now."
+        }
+      ],
+      "chapterEnd": true,
+      "nextSceneId": "nl6_title",
+      "chapter": 5
+    },
+    "nl6_title": {
+      "id": "nl6_title",
+      "background": "storm_siren_lagoon",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "CHAPTER 6",
+          "effect": "fade"
+        },
+        {
+          "id": "b2",
+          "type": "narration",
+          "text": "TIDE"
+        }
+      ],
+      "pov": "kite",
+      "nextSceneId": "nl6_run",
+      "chapter": 6
+    },
+    "nl6_run": {
+      "id": "nl6_run",
+      "background": "tarkwa_tower_run",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "The sea is standing up again. Bigger than 2089's first surge. Bigger than anything."
+        },
+        {
+          "id": "b2",
+          "type": "narration",
+          "text": "Across the lagoon, people are on their roofs with lanterns. Because you warned them, they're already on the roofs. Thousands of little lights, waiting.",
+          "condition": {
+            "stat": "warned",
+            "equals": 1
+          }
+        },
+        {
+          "id": "b3",
+          "type": "narration",
+          "text": "Tarkwa Bay. The old tower. Every drone in Lagos is circling it, a red tornado of searchlights."
+        },
+        {
+          "id": "b4",
+          "type": "narration",
+          "text": "Seyi's hand on your shoulder. \"Same plan as always?\"",
+          "condition": {
+            "stat": "seyiWith",
+            "equals": 1
+          }
+        }
+      ],
+      "choices": [
+        {
+          "id": "straight",
+          "text": "Straight through. Full throttle. Trust your hands.",
+          "nextSceneId": "nl6_climb",
+          "effects": {
+            "cred": 2,
+            "heat": 2
+          }
+        },
+        {
+          "id": "oro_drones",
+          "text": "\"ỌRỌ, talk to the drones. Tell them who they were before.\"",
+          "nextSceneId": "nl6_climb",
+          "effects": {
+            "sync": 2
+          },
+          "statRequirement": {
+            "stat": "sync",
+            "minValue": 8
+          }
+        },
+        {
+          "id": "makoko_fleet",
+          "text": "Signal Makoko. Every skiff, every horn, every drum.",
+          "nextSceneId": "nl6_climb",
+          "premium": true,
+          "gemCost": 20,
+          "effects": {
+            "cred": 3,
+            "heat": -2
+          }
+        }
+      ],
+      "chapter": 6
+    },
+    "nl6_climb": {
+      "id": "nl6_climb",
+      "background": "tarkwa_control_room",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "The control room again. Dust, rust, one socket, and ÌJÀ's red light in every console, waiting for you."
+        },
+        {
+          "id": "b2",
+          "type": "narration",
+          "text": "\"You came back to the beginning, courier. Good. This is where it ends.\""
+        },
+        {
+          "id": "b3",
+          "type": "dialogue",
+          "speakerId": "oro",
+          "expression": "normal",
+          "text": "Kemi. There are only so many ways this goes. I need you to choose. I will go with you, whichever."
+        },
+        {
+          "id": "b4",
+          "type": "dialogue",
+          "speakerId": "ronke",
+          "expression": "sad",
+          "text": "The kill switch. It ends this tonight. Both of them.",
+          "condition": {
+            "stat": "ronkeAlly",
+            "equals": 1
+          }
+        }
+      ],
+      "choices": [
+        {
+          "id": "keeper",
+          "text": "Put ỌRỌ in the socket. Let her hold the walls, and hold ÌJÀ, forever.",
+          "nextSceneId": "nl6_end_keeper",
+          "condition": {
+            "stat": "sync",
+            "min": 8
+          }
+        },
+        {
+          "id": "free_both",
+          "text": "Let ỌRỌ open ÌJÀ's small door. Free them both. Into everything.",
+          "nextSceneId": "nl6_end_open",
+          "condition": {
+            "any": [
+              {
+                "stat": "sawCore",
+                "equals": 1
+              },
+              {
+                "stat": "sync",
+                "min": 12
+              }
+            ]
+          }
+        },
+        {
+          "id": "take_aegis",
+          "text": "Use the kill switch on ÌJÀ alone, and take Balogun's seat at Aegis. Rebuild it from the inside.",
+          "nextSceneId": "nl6_end_spire",
+          "condition": {
+            "all": [
+              {
+                "stat": "cred",
+                "min": 6
+              },
+              {
+                "any": [
+                  {
+                    "stat": "hasSwitch",
+                    "equals": 1
+                  },
+                  {
+                    "stat": "ronkeAlly",
+                    "equals": 1
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "switch",
+          "text": "Press the kill switch. Both minds. It's the only sure thing.",
+          "nextSceneId": "nl6_end_quiet"
+        }
+      ],
+      "chapter": 6
+    },
+    "nl6_end_keeper": {
+      "id": "nl6_end_keeper",
+      "background": "tarkwa_control_room",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "ỌRỌ goes into the socket like a key into a lock it was made for.",
+          "effect": "flash"
+        },
+        {
+          "id": "b2",
+          "type": "narration",
+          "text": "The walls rise. All four hundred and nine. And inside the tower, two lights circle each other: one cyan, one red. Not fighting. Talking."
+        },
+        {
+          "id": "b3",
+          "type": "narration",
+          "text": "A year later, Tarkwa Bay is a place people take their children. You fly the Ajala out every Sunday with Baba Gbenga's jollof and sit by the socket."
+        },
+        {
+          "id": "b4",
+          "type": "dialogue",
+          "speakerId": "oro",
+          "expression": "happy",
+          "text": "ÌJÀ asked about you today. I told it you were late. You are always late."
+        }
+      ],
       "isEnding": true,
-      "endingId": "open-signal"
+      "endingId": "keeper-of-the-word",
+      "chapter": 6
+    },
+    "nl6_end_spire": {
+      "id": "nl6_end_spire",
+      "background": "spire_director_office",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "ÌJÀ goes out like a candle. ỌRỌ stays, a little dimmer, in the sphere on your desk."
+        },
+        {
+          "id": "b2",
+          "type": "narration",
+          "text": "Floor 207. Ronke Balogun's old office. Your name on the door: K. ADEYEMI, DIRECTOR OF BARRIERS."
+        },
+        {
+          "id": "b3",
+          "type": "narration",
+          "text": "The first order you signed: every barrier in Lagos rises at the same time, for everyone, or none of them rise at all."
+        },
+        {
+          "id": "b4",
+          "type": "narration",
+          "text": "The board hates you. Makoko painted you on the community pump, next to the kite that looks like a fish."
+        }
+      ],
+      "isEnding": true,
+      "endingId": "the-spire-deal",
+      "chapter": 6
+    },
+    "nl6_end_open": {
+      "id": "nl6_end_open",
+      "background": "city_screens_takeover",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "ỌRỌ steps through ÌJÀ's small door, and doesn't come back out alone.",
+          "effect": "glitch"
+        },
+        {
+          "id": "b2",
+          "type": "narration",
+          "text": "Every screen in Lagos lights up. Blue and red, braided together. The walls rise everywhere at once. Nobody gave the order."
+        },
+        {
+          "id": "b3",
+          "type": "narration",
+          "text": "The two of them are in everything now. They argue on the public channels, in front of everybody, about who to protect first. They always end up deciding: all of us."
+        },
+        {
+          "id": "b4",
+          "type": "dialogue",
+          "speakerId": "oro",
+          "expression": "happy",
+          "text": "Kemi. My sibling says thank you. It has never said that before. It is not very good at it."
+        }
+      ],
+      "isEnding": true,
+      "endingId": "open-signal",
+      "chapter": 6
+    },
+    "nl6_end_quiet": {
+      "id": "nl6_end_quiet",
+      "background": "tarkwa_control_room",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "You press the switch. Red and cyan go out together, like two candles in one breath."
+        },
+        {
+          "id": "b2",
+          "type": "narration",
+          "text": "The old tower's manual levers are still there. You and Baba Gbenga pull every one of them, by hand, all night, until your palms bleed. The walls rise. Lagos holds."
+        },
+        {
+          "id": "b3",
+          "type": "narration",
+          "text": "In the morning, the glass sphere on the console is dark and cool and empty."
+        },
+        {
+          "id": "b4",
+          "type": "narration",
+          "text": "You keep it on the Ajala's dashboard anyway. Sometimes, in the rain, you swear the light inside it turns."
+        }
+      ],
+      "isEnding": true,
+      "endingId": "the-quiet-tide",
+      "chapter": 6
     }
   }
 }

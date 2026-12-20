@@ -1,0 +1,106 @@
+// Owambe Season — Chapter 2: Aso-Ebi Wars
+import { Scene } from '../../engine/types';
+import { branch, choice, gemChoice, is, atLeast, n, say, scene, titleCard } from '../dsl';
+
+export const chapter2: Scene[] = [
+  titleCard('ow2_title', 'fabric_market', 'CHAPTER 2', 'ASO-EBI WARS', 'ow2_morning'),
+
+  scene('ow2_morning', 'yaba_office_morning', [
+    n('Monday. Nineteen days to the wedding. You slept four hours with the photo of your own office door on your phone screen.', {
+      variants: [
+        { condition: is('route', 1), text: 'Monday. Nineteen days to the wedding. Kelechi walked you to your car and texted "home safe?" at 1 a.m. You slept four hours with that text, and the photo of your office door, on the same screen.' },
+        { condition: is('route', 2), text: 'Monday. Nineteen days to the wedding. Damola sent you home with a cooler of jollof "for evidence purposes." You slept four hours. You ate the jollof for breakfast.' },
+      ],
+    }),
+    say('chioma', 'shocked', 'Ada, somebody snapped our door. OUR door. With our sign. This is a threat with a postcode!'),
+    say('ada', 'normal', 'Somebody wants this wedding to fail and they think we\'re the weak link. They\'re wrong.'),
+    say('chioma', 'normal', 'So what do we do? Police? Pastor? Both?'),
+  ], [
+    choice('camera', 'Install a camera on the stairs and keep working. Quietly.', 'ow2_market', { effects: { composure: 1 } }),
+    choice('tell_mummy', 'Tell Mrs. Adebayo-Coker. She should know her wedding has an enemy.', 'ow2_market', { effects: { reputation: 1 } }),
+    choice('tell_tolani', 'Tell Tolani. Quietly. She already suspects something.', 'ow2_market', { effects: { reputation: 1, composure: 1 } }),
+  ]),
+
+  scene('ow2_market', 'fabric_market', [
+    n('Balogun Market. Lace stalls from floor to roof, traders calling "fine sister, come and see," a man selling Agege bread from a wheelbarrow through the crowd.'),
+    n('Alhaja Kudi has supplied aso-ebi to half of Lagos society. Today she unrolls a bolt of 1,200 yards of lace with enormous pride.'),
+    n('It\'s salmon. Not coral. Salmon.', { effect: 'shake' }),
+    say('chioma', 'shocked', 'Alhaja, this one is salmon! Mrs. Adebayo-Coker will faint! Then she will wake up and kill us!'),
+    n('Alhaja shows you the order email. Changed last Thursday. "Coral" crossed out, "salmon" typed in. From an address one letter off the family\'s. Again.'),
+    n('Twelve hundred guests are collecting their fabric on Saturday.'),
+  ], [
+    choice('haggle', 'Haggle for a rush order. Promise Alhaja the next three weddings.', 'ow2_bisola', { effects: { reputation: 1, composure: -1 } }),
+    choice('pivot', 'Make salmon the theme. "Coral is so 2025, ma." Sell it to Mummy.', 'ow2_bisola', { effects: { composure: 2 } }),
+    gemChoice('damola_aunty', 'Call Damola\'s aunt in Cotonou. He said she sells lace to presidents.', 'ow2_bisola', 12, { effects: { reputation: 2, romanceDamola: 2 } }),
+  ]),
+
+  scene('ow2_bisola', 'ikoyi_mansion_parlour', [
+    n('The first fitting. Tolani in a cloud of tulle. Mummy on the sofa, reviewing swatches like a general reviewing troops.'),
+    n('And a new face. A tall woman in a gold kaftan, sunglasses indoors, already disappointed in everything.'),
+    say('bisola', 'normal', 'So this is the Yaba planner. Remi, darling, she\'s younger than your driver.'),
+    say('tolani', 'angry', 'Aunty Bisola, be nice.'),
+    say('bisola', 'happy', 'I\'m always nice. I hear you had trouble with Alhaja Kudi\'s lace. Such a shame. She used to be so reliable.'),
+    n('Nobody outside your office and Balogun Market knows about the lace. It happened three hours ago.', { effect: 'pulse' }),
+  ], [
+    choice('needle', '"Who told you about the lace, Aunty?" Sweetly.', 'ow2_route', { effects: { composure: 1 }, set: { bisolaSuspect: 1 } }),
+    choice('flatter', 'Compliment her kaftan. Make her think you\'re harmless.', 'ow2_route', { effects: { reputation: 1 } }),
+    choice('record', 'Excuse yourself to "check the steamer" and switch on your phone recorder.', 'ow2_route', { set: { bisolaSuspect: 1 } }),
+  ]),
+
+  scene('ow2_route', 'yaba_office_night', [
+    n('That evening, your phone buzzes twice in a row.'),
+  ], {
+    branches: [branch(is('route', 1), 'ow2_kelechi'), branch(is('route', 2), 'ow2_damola')],
+    otherwise: 'ow2_girls',
+  }),
+
+  scene('ow2_kelechi', 'hotel_rooftop_night', [
+    n('Kelechi takes you to dinner at the rooftop. Same table. He remembered.'),
+    say('kelechi', 'happy', 'I asked the waiter for "the table where I was an idiot four years ago." He knew exactly which one.'),
+    say('kelechi', 'normal', 'Tell me about the lace. Tell me everything. I\'m not just the best man. I\'m a contracts lawyer. If somebody is forging emails, that\'s fraud.'),
+    n('Your phone lights up on the table. Damola: "Tasting tomorrow at 10. Bring your tongue and your attitude."'),
+    n('Kelechi sees it. He doesn\'t say anything. He doesn\'t have to.'),
+  ], [
+    choice('k_lawyer', 'Let him help. Send him the fake emails.', 'ow2_landlord', { effects: { romanceKelechi: 2, reputation: 1 } }),
+    choice('k_slow', '"Kelechi, we\'re just having dinner. Slowly. Please."', 'ow2_landlord', { effects: { romanceKelechi: 1, composure: 1 } }),
+  ]),
+
+  scene('ow2_damola', 'suya_shop_night', [
+    n('Damola is waiting at the grill with two plates and a bottle of zobo.'),
+    say('damola', 'happy', 'I made a new pepper sauce. I named it after you. It\'s called "Difficult."'),
+    say('damola', 'normal', 'Seriously, though. Somebody changed my gas order last week. Same trick. Wrong address, one letter off. Whoever this is, they\'re after me too.'),
+    n('Your phone lights up on the counter. Kelechi: "Dinner Thursday? I\'ll behave."'),
+    n('Damola glances at it, then very carefully turns the suya.'),
+  ], [
+    choice('d_team', '"Then we catch them together. You and me."', 'ow2_landlord', { effects: { romanceDamola: 2, composure: 1 } }),
+    choice('d_honest', '"Kelechi and I have history. I won\'t lie to you about that."', 'ow2_landlord', { effects: { romanceDamola: 1, reputation: 1 } }),
+  ]),
+
+  scene('ow2_girls', 'yaba_office_night', [
+    n('You and Chioma on the office floor with shawarma and a spreadsheet of every vendor, every email, every date.'),
+    say('chioma', 'normal', 'Kelechi texted. Damola texted. You ignored both. I\'m proud of you and also I think you\'re mad.'),
+    say('chioma', 'happy', 'Look. Every fake email was sent between 11 p.m. and 1 a.m. Whoever this is, they have a day job.'),
+    n('A pattern. Small, but real.'),
+  ], [
+    choice('g_pattern', 'Map every fake email against the family\'s calendar.', 'ow2_landlord', { effects: { composure: 2 } }),
+    choice('g_reply', 'Reply to both of them. You\'re allowed a life.', 'ow2_landlord', { effects: { romanceKelechi: 1, romanceDamola: 1 } }),
+  ]),
+
+  scene('ow2_landlord', 'yaba_office_morning', [
+    n('Friday. Your landlord, Chief Adewale, arrives with two boys and a padlock.'),
+    n('"Madam Planner. Seven days\' notice expired. Rent or go."'),
+    n('Chioma stands in the doorway like a bouncer. She is five foot one.'),
+  ], [
+    choice('pay_deposit', 'Pay him from the wedding deposit. You\'ll make it back.', 'ow2_end', { effects: { composure: -1 }, condition: atLeast('reputation', 3) }),
+    choice('chioma_savings', 'Chioma pulls out her phone. "I have savings. Don\'t argue."', 'ow2_end', { effects: { composure: 1 } }),
+    choice('charm', 'Promise him front-row seats at the wedding of the year.', 'ow2_end', { effects: { reputation: 1 } }),
+  ]),
+
+  scene('ow2_end', 'yaba_office_night', [
+    n('Saturday, 1:14 a.m. Chioma wakes you with a phone call and a scream.'),
+    say('chioma', 'shocked', 'The camera, Ada! The camera caught someone!'),
+    n('Grainy night footage. A woman climbing your stairs at 12:51 a.m. Huge gele hiding her face. Red-soled heels. She tries your door handle, takes a photo, leaves.'),
+    n('You zoom in on her wrist. A coral-bead bracelet with a gold clasp shaped like a crown.'),
+    n('You\'ve seen that bracelet. The Adebayo-Coker family crest. Every woman in the family wore one at the introduction ceremony.', { effect: 'pulse' }),
+  ], { chapterEnd: 'ow3_title' }),
+];

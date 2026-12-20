@@ -15,6 +15,14 @@ After saving images, run `npm run assets`.
 
   The basement conservation studio of a Mayfair auction house: white walls, cold strip lights, a work table with soft brushes and tools, an open wooden crate with packing straw, rain on a high pavement grate window. vertical 9:16 phone-screen composition, no text, no logos, no watermark, keep the bottom third darker and less busy so dialogue text stays readable. heist thriller visual novel illustration, semi-realistic digital painting, moody London palette of slate blue and wet grey with warm bronze-gold accents, rain, dramatic chiaroscuro lighting, cinematic
 
+- [ ] `assets/stories/the-bronze-job/backgrounds/benin_palace.png`
+
+  The courtyard of the Oba's palace in Benin City during a ceremony: red mud walls, chiefs in white cloth and coral bead regalia, drummers, crowds, bright sunlight. vertical 9:16 phone-screen composition, no text, no logos, no watermark, keep the bottom third darker and less busy so dialogue text stays readable. heist thriller visual novel illustration, semi-realistic digital painting, moody London palette of slate blue and wet grey with warm bronze-gold accents, rain, dramatic chiaroscuro lighting, cinematic
+
+- [ ] `assets/stories/the-bronze-job/backgrounds/bisi_den.png`
+
+  A young hacker's cramped flat in Peckham, London at night: four glowing monitors, two cats on the desk, energy-drink cans, fairy lights, a window with rain and a London bus passing below. vertical 9:16 phone-screen composition, no text, no logos, no watermark, keep the bottom third darker and less busy so dialogue text stays readable. heist thriller visual novel illustration, semi-realistic digital painting, moody London palette of slate blue and wet grey with warm bronze-gold accents, rain, dramatic chiaroscuro lighting, cinematic
+
 - [ ] `assets/stories/the-bronze-job/backgrounds/bronze_closeup.png`
 
   Dramatic close-up of a cast bronze head of a royal queen mother from the historic Kingdom of Benin: tall conical beaded crown, rows of coral bead collars up to the chin, two small marks above the eyes, a small chip on the left side of the crown, museum spotlight on dark background. vertical 9:16 phone-screen composition, no text, no logos, no watermark, keep the bottom third darker and less busy so dialogue text stays readable. heist thriller visual novel illustration, semi-realistic digital painting, moody London palette of slate blue and wet grey with warm bronze-gold accents, rain, dramatic chiaroscuro lighting, cinematic
@@ -31,9 +39,29 @@ After saving images, run `npm run assets`.
 
   The kitchen of a small Nigerian restaurant in Peckham after closing: big pots on the stove, pepper soup steaming, stainless steel counters, a calendar with a Nigerian church on the wall, warm light. vertical 9:16 phone-screen composition, no text, no logos, no watermark, keep the bottom third darker and less busy so dialogue text stays readable. heist thriller visual novel illustration, semi-realistic digital painting, moody London palette of slate blue and wet grey with warm bronze-gold accents, rain, dramatic chiaroscuro lighting, cinematic
 
+- [ ] `assets/stories/the-bronze-job/backgrounds/freeport_vault.png`
+
+  A high-security art storage vault: bare concrete walls, climate-control vents, a black plinth under a single spotlight, champagne glasses on a side table, a heavy steel vault door. vertical 9:16 phone-screen composition, no text, no logos, no watermark, keep the bottom third darker and less busy so dialogue text stays readable. heist thriller visual novel illustration, semi-realistic digital painting, moody London palette of slate blue and wet grey with warm bronze-gold accents, rain, dramatic chiaroscuro lighting, cinematic
+
 - [ ] `assets/stories/the-bronze-job/backgrounds/gala_ballroom.png`
 
   An elegant private gala in a Belgravia townhouse ballroom: chandeliers, a string quartet, guests in evening wear, waiters with silver trays, a glass display case on a plinth at the far end. vertical 9:16 phone-screen composition, no text, no logos, no watermark, keep the bottom third darker and less busy so dialogue text stays readable. heist thriller visual novel illustration, semi-realistic digital painting, moody London palette of slate blue and wet grey with warm bronze-gold accents, rain, dramatic chiaroscuro lighting, cinematic
+
+- [ ] `assets/stories/the-bronze-job/backgrounds/geneva_cafe.png`
+
+  A café on the banks of the Rhone in Geneva in November: steamed windows, small marble tables, black coffee, grey river and old buildings outside. vertical 9:16 phone-screen composition, no text, no logos, no watermark, keep the bottom third darker and less busy so dialogue text stays readable. heist thriller visual novel illustration, semi-realistic digital painting, moody London palette of slate blue and wet grey with warm bronze-gold accents, rain, dramatic chiaroscuro lighting, cinematic
+
+- [ ] `assets/stories/the-bronze-job/backgrounds/geneva_freeport.png`
+
+  The Geneva Freeport: a plain grey industrial warehouse building with biometric security gates, cameras, customs officers and a loading dock, overcast winter sky. vertical 9:16 phone-screen composition, no text, no logos, no watermark, keep the bottom third darker and less busy so dialogue text stays readable. heist thriller visual novel illustration, semi-realistic digital painting, moody London palette of slate blue and wet grey with warm bronze-gold accents, rain, dramatic chiaroscuro lighting, cinematic
+
+- [ ] `assets/stories/the-bronze-job/backgrounds/geneva_hotel.png`
+
+  A tasteful hotel room in Geneva at night: a desk with a cream envelope on it, a laptop, a window with the lake and city lights, soft lamp light. vertical 9:16 phone-screen composition, no text, no logos, no watermark, keep the bottom third darker and less busy so dialogue text stays readable. heist thriller visual novel illustration, semi-realistic digital painting, moody London palette of slate blue and wet grey with warm bronze-gold accents, rain, dramatic chiaroscuro lighting, cinematic
+
+- [ ] `assets/stories/the-bronze-job/backgrounds/geneva_lake.png`
+
+  Lake Geneva on a grey November day: the huge Jet d'Eau fountain shooting into the cold air, white mountains in the distance, a wooden jetty, swans. vertical 9:16 phone-screen composition, no text, no logos, no watermark, keep the bottom third darker and less busy so dialogue text stays readable. heist thriller visual novel illustration, semi-realistic digital painting, moody London palette of slate blue and wet grey with warm bronze-gold accents, rain, dramatic chiaroscuro lighting, cinematic
 
 - [ ] `assets/stories/the-bronze-job/backgrounds/getaway_van_night.png`
 
@@ -46,6 +74,14 @@ After saving images, run `npm run assets`.
 - [ ] `assets/stories/the-bronze-job/backgrounds/m25_night_van.png`
 
   A motorway service road near Heathrow at 5am in the rain: an armoured security van stopped by fake roadworks cones and flashing amber lights, sodium street lights, a figure in a high-vis jacket. vertical 9:16 phone-screen composition, no text, no logos, no watermark, keep the bottom third darker and less busy so dialogue text stays readable. heist thriller visual novel illustration, semi-realistic digital painting, moody London palette of slate blue and wet grey with warm bronze-gold accents, rain, dramatic chiaroscuro lighting, cinematic
+
+- [ ] `assets/stories/the-bronze-job/backgrounds/police_interview.png`
+
+  A police interview room in London: grey walls, a metal table with photographs of a bronze head spread across it, a recording device, a two-way mirror, harsh strip lighting. vertical 9:16 phone-screen composition, no text, no logos, no watermark, keep the bottom third darker and less busy so dialogue text stays readable. heist thriller visual novel illustration, semi-realistic digital painting, moody London palette of slate blue and wet grey with warm bronze-gold accents, rain, dramatic chiaroscuro lighting, cinematic
+
+- [ ] `assets/stories/the-bronze-job/backgrounds/rennick_dinner.png`
+
+  A private dining room in a grand old Geneva lakeside hotel at night: candles, silver, white tablecloth set for two, tall windows over the black lake. vertical 9:16 phone-screen composition, no text, no logos, no watermark, keep the bottom third darker and less busy so dialogue text stays readable. heist thriller visual novel illustration, semi-realistic digital painting, moody London palette of slate blue and wet grey with warm bronze-gold accents, rain, dramatic chiaroscuro lighting, cinematic
 
 - [ ] `assets/stories/the-bronze-job/backgrounds/replica_workshop.png`
 
@@ -212,3 +248,29 @@ After saving images, run `npm run assets`.
 - [ ] `assets/stories/the-bronze-job/characters/voss/shocked.png`
 
   Clara Voss, a 45-year-old white European woman with ash-blonde hair in a tight low bun, grey eyes, a long grey wool coat, an earpiece, impossible to read, shocked expression, wide eyes, eyebrows raised, lips parted. head and shoulders portrait, face centred in the middle of the frame with space around the head (the app crops it to a circle), plain softly lit dark backdrop. semi-realistic digital painting, visual novel character portrait, moody low-key lighting with a warm bronze rim light, crisp detail, consistent character design
+
+### Rennick
+
+- [ ] `assets/stories/the-bronze-job/characters/rennick/normal.png`
+
+  Edward Rennick, a 62-year-old white British art dealer, slim, with neat silver hair, a soft pleasant face, pale grey eyes, wearing a perfectly cut charcoal suit with a pale blue shirt and no tie, soft manicured hands, neutral, composed expression, relaxed mouth, looking at the viewer. head and shoulders portrait, face centred in the middle of the frame with space around the head (the app crops it to a circle), plain softly lit dark backdrop. semi-realistic digital painting, visual novel character portrait, moody low-key lighting with a warm bronze rim light, crisp detail, consistent character design
+
+- [ ] `assets/stories/the-bronze-job/characters/rennick/happy.png`
+
+  Edward Rennick, a 62-year-old white British art dealer, slim, with neat silver hair, a soft pleasant face, pale grey eyes, wearing a perfectly cut charcoal suit with a pale blue shirt and no tie, soft manicured hands, warm genuine smile, eyes slightly crinkled, looking at the viewer. head and shoulders portrait, face centred in the middle of the frame with space around the head (the app crops it to a circle), plain softly lit dark backdrop. semi-realistic digital painting, visual novel character portrait, moody low-key lighting with a warm bronze rim light, crisp detail, consistent character design
+
+- [ ] `assets/stories/the-bronze-job/characters/rennick/sad.png`
+
+  Edward Rennick, a 62-year-old white British art dealer, slim, with neat silver hair, a soft pleasant face, pale grey eyes, wearing a perfectly cut charcoal suit with a pale blue shirt and no tie, soft manicured hands, sad expression, downcast eyes, slight frown, eyes glistening. head and shoulders portrait, face centred in the middle of the frame with space around the head (the app crops it to a circle), plain softly lit dark backdrop. semi-realistic digital painting, visual novel character portrait, moody low-key lighting with a warm bronze rim light, crisp detail, consistent character design
+
+- [ ] `assets/stories/the-bronze-job/characters/rennick/angry.png`
+
+  Edward Rennick, a 62-year-old white British art dealer, slim, with neat silver hair, a soft pleasant face, pale grey eyes, wearing a perfectly cut charcoal suit with a pale blue shirt and no tie, soft manicured hands, angry expression, furrowed brows, tight jaw, intense stare. head and shoulders portrait, face centred in the middle of the frame with space around the head (the app crops it to a circle), plain softly lit dark backdrop. semi-realistic digital painting, visual novel character portrait, moody low-key lighting with a warm bronze rim light, crisp detail, consistent character design
+
+- [ ] `assets/stories/the-bronze-job/characters/rennick/confused.png`
+
+  Edward Rennick, a 62-year-old white British art dealer, slim, with neat silver hair, a soft pleasant face, pale grey eyes, wearing a perfectly cut charcoal suit with a pale blue shirt and no tie, soft manicured hands, confused expression, one eyebrow raised, head slightly tilted. head and shoulders portrait, face centred in the middle of the frame with space around the head (the app crops it to a circle), plain softly lit dark backdrop. semi-realistic digital painting, visual novel character portrait, moody low-key lighting with a warm bronze rim light, crisp detail, consistent character design
+
+- [ ] `assets/stories/the-bronze-job/characters/rennick/shocked.png`
+
+  Edward Rennick, a 62-year-old white British art dealer, slim, with neat silver hair, a soft pleasant face, pale grey eyes, wearing a perfectly cut charcoal suit with a pale blue shirt and no tie, soft manicured hands, shocked expression, wide eyes, eyebrows raised, lips parted. head and shoulders portrait, face centred in the middle of the frame with space around the head (the app crops it to a circle), plain softly lit dark backdrop. semi-realistic digital painting, visual novel character portrait, moody low-key lighting with a warm bronze rim light, crisp detail, consistent character design

@@ -12,6 +12,11 @@
 // Endings: clean getaway, the chase, the inside woman.
 
 import { branch, choice, defineStory, gemChoice, is, atLeast, any, n, say, scene, titleCard } from './dsl';
+import { chapter2 } from './theBronzeJob/ch2';
+import { chapter3 } from './theBronzeJob/ch3';
+import { chapter4 } from './theBronzeJob/ch4';
+import { chapter5 } from './theBronzeJob/ch5';
+import { chapter6 } from './theBronzeJob/ch6';
 
 const plan = (v: number) => is('plan', v);
 
@@ -19,23 +24,34 @@ export const theBronzeJob = defineStory(
   {
     id: 'the-bronze-job',
     title: 'The Bronze Job',
-    tagline: 'Chapter 1: Seventy-Two Hours',
+    tagline: 'One stolen queen. Three swaps. Thirty years of lies.',
     synopsis:
       'Osaro restores art in the basement of a London auction house. Then a crate arrives holding a bronze Queen Mother taken from Benin City in 1897, ' +
       'the one from her great-grandmother\'s stories. It will be sold to an anonymous buyer in 72 hours. The courts will take 18 months. ' +
       'She has three days, a forger, a security expert with debts, and an auntie from Peckham who knows everybody.',
     genre: ['Heist', 'Thriller', 'Adventure'],
     coverImage: 'cover',
-    chapter: { number: 1, title: 'Seventy-Two Hours' },
-    estimatedPlayTime: 25,
+    estimatedPlayTime: 20,
     matureContent: false,
-    startSceneId: 'bj_title',
+    protagonist: 'osaro',
+    chapters: [
+      { number: 1, title: 'Seventy-Two Hours', startSceneId: 'bj_title',
+        teaser: 'A leopard with three dots, scratched inside the neck.' },
+      { number: 2, title: 'The Twin', startSceneId: 'bj2_title',
+        teaser: 'Vault 7-C, Geneva Freeport. Do you own a winter coat?' },
+      { number: 3, title: 'Geneva', startSceneId: 'bj3_title',
+        teaser: 'Dinner at eight. Come alone. Bring your appetite.' },
+      { number: 4, title: 'Rennick', startSceneId: 'bj4_title',
+        teaser: 'The vault is open for exactly forty minutes.' },
+      { number: 5, title: 'Freeport', startSceneId: 'bj5_title',
+        teaser: 'The vault door is closing.' },
+      { number: 6, title: 'Homecoming', startSceneId: 'bj6_title' },
+    ],
     transition: {
       type: 'fade',
       duration: 2400,
       colors: { primary: '#B8860B', secondary: '#3E2723', accent: '#FFD180' },
       title: 'The Bronze Job',
-      subtitle: 'Chapter 1: Seventy-Two Hours',
     },
 
     stats: [
@@ -56,32 +72,56 @@ export const theBronzeJob = defineStory(
       { id: 'knowsBuyer', label: 'Knows who the buyer is', color: '#888', icon: 'mask', hidden: true },
       { id: 'marcusFate', label: 'What happened with Marcus', color: '#888', icon: 'mask', hidden: true,
         description: '1 kept, 2 cut loose, 3 paid his debt' },
+      { id: 'exit', label: 'How Osaro got out of Belgravia', color: '#888', icon: 'mask', hidden: true,
+        description: '1 walked out, 2 ran, 3 Voss let her go' },
+      { id: 'askedMum', label: 'Called her mother about 1994', color: '#888', icon: 'mask', hidden: true },
+      { id: 'policeKnow', label: 'Told the police half the truth', color: '#888', icon: 'mask', hidden: true },
+      { id: 'marcusIn', label: 'Marcus came to Geneva', color: '#888', icon: 'mask', hidden: true },
+      { id: 'vossAlly', label: 'Partnered with Clara Voss', color: '#888', icon: 'mask', hidden: true },
+      { id: 'testedVoss', label: 'Tested Voss', color: '#888', icon: 'mask', hidden: true },
+      { id: 'playedAlong', label: 'Played along with Rennick', color: '#888', icon: 'mask', hidden: true },
+      { id: 'recorded', label: 'Recorded Rennick', color: '#888', icon: 'mask', hidden: true },
+      { id: 'tracedHacker', label: 'Bisi traced Rennick\'s hacker', color: '#888', icon: 'mask', hidden: true },
+      { id: 'fakePlan', label: 'Bisi fed him a fake plan', color: '#888', icon: 'mask', hidden: true },
+      { id: 'vossCalled', label: 'Called Voss into the vault', color: '#888', icon: 'mask', hidden: true },
+      { id: 'efeSpoke', label: 'Auntie Efe faced Rennick', color: '#888', icon: 'mask', hidden: true },
+      { id: 'doorOpen', label: 'Bisi opened the vault', color: '#888', icon: 'mask', hidden: true },
+      { id: 'streamed', label: 'Bisi streamed the vault live', color: '#888', icon: 'mask', hidden: true },
     ],
 
     characters: {
-      osaro: { id: 'osaro', name: 'Osaro', role: 'Osaro Igbinedion, 30. Art conservator from Benin City, working in London. Patient hands, impatient heart.' },
-      bisi: { id: 'bisi', name: 'Bisi', role: 'Bisi "Ghost" Akande, 27. Forger and hacker from Peckham. Can copy anything except good manners.' },
+      osaro: {
+        id: 'osaro', name: 'Osaro', playable: true,
+        role: 'Osaro Igbinedion, 30. Art conservator from Benin City, working in London. Patient hands, impatient heart.',
+        intro: 'You are Osaro Igbinedion, 30, senior conservator at a Mayfair auction house. You grew up in Benin City, where your grandfather taught you to cast bronze on Igun Street. You have a rule: never get attached to anything that comes down to the basement.',
+      },
+      bisi: {
+        id: 'bisi', name: 'Bisi', playable: true,
+        role: 'Bisi "Ghost" Akande, 27. Forger and hacker from Peckham. Can copy anything except good manners.',
+        intro: 'You are Bisi "Ghost" Akande, 27: forger, hacker, terrible singer, and the best in London at all three. You live in Peckham with four screens and two cats. Nobody hacks Ghost.',
+      },
       marcus: { id: 'marcus', name: 'Marcus', role: 'Marcus Bell, 38. Designed half the security systems in Mayfair. Owes the wrong people money.' },
       efe: { id: 'efe', name: 'Auntie Efe', role: 'Auntie Efe Osagie, 60s. Runs a Nigerian restaurant in Peckham. Knows everyone. Forgets nothing.' },
       voss: { id: 'voss', name: 'Ms. Voss', role: 'Clara Voss, 45. Head of security for the collector. Former Interpol. Never blinks first.' },
+      rennick: { id: 'rennick', name: 'Rennick', role: 'Edward Rennick, 62. Art dealer. Soft voice, soft hands, thirty years of laundered history in a Geneva vault.' },
       ashcombe: { id: 'ashcombe', name: 'Sir Julian', role: 'Sir Julian Ashcombe, 70. Collector. Grandson of an officer on the 1897 expedition. Thinks of himself as a guardian.' },
     },
 
     endings: {
-      'clean-getaway': {
-        id: 'clean-getaway',
-        title: 'Clean Getaway',
-        description: 'You walked out the front door with a Queen Mother in a catering crate, and nobody looked twice. Then Bisi scanned it in the van.',
+      homecoming: {
+        id: 'homecoming',
+        title: 'Homecoming',
+        description: 'You carried her the last ten metres into the Oba\'s palace yourself. Your mother said your grandfather would have danced.',
       },
-      'the-chase': {
-        id: 'the-chase',
-        title: 'The Chase',
-        description: 'You ran. Through the kitchens, over a wall, across three gardens in Belgravia. You made it. Barely. Then Bisi scanned it in the van.',
+      'the-ghost': {
+        id: 'the-ghost',
+        title: 'The Ghost',
+        description: 'Rennick sold your grandfather\'s copy for twenty-eight million francs. A month later, a queen arrived in Benin City with no sender and no note. Nobody will ever know.',
       },
-      'inside-woman': {
-        id: 'inside-woman',
-        title: 'The Inside Woman',
-        description: 'Clara Voss read the card, looked at the bronze in your arms, and stepped aside. "I was never here," she said. Then Bisi scanned it in the van.',
+      'the-long-way': {
+        id: 'the-long-way',
+        title: 'The Long Way',
+        description: 'Eighteen months, two courts and fourteen more stolen pieces later, she went home the legal way. The truth turned out to be a very good weapon.',
       },
     },
 
@@ -103,13 +143,14 @@ export const theBronzeJob = defineStory(
         condition: is('lostWax', 1) },
     ],
   },
-  [
-    titleCard('bj_title', 'cover', 'CHAPTER 1', 'SEVENTY-TWO HOURS', 'bj_intro'),
+  {
+    1: [
+    titleCard('bj_title', 'cover', 'CHAPTER 1', 'SEVENTY-TWO HOURS', 'bj_intro', { pov: 'osaro' }),
 
     scene('bj_intro', 'auction_basement', [
       n('London. Tuesday. Rain on the pavement grates above your head.'),
       n('The basement of Harrowgate & Finch, Mayfair. White walls, cold light, and five centuries of other people\'s treasures waiting to be cleaned and sold.'),
-      n('You are Osaro Igbinedion, senior conservator. You have soft brushes, steady hands, and a rule: you don\'t get attached to anything that comes down here.'),
+      n('You are the senior conservator. You have soft brushes, steady hands, and a rule: you don\'t get attached to anything that comes down here.'),
       n('At 10:15 a.m., a crate arrives from the private collection of Sir Julian Ashcombe. "Private sale, Friday. Catalogue photography by Wednesday."'),
       n('You lift the lid.'),
       n('A bronze head. A woman. A tall beaded crown shaped like a parrot\'s beak, rows of coral beads up to her chin, two small bars carved above her eyes.', { effect: 'pulse', background: 'bronze_closeup' }),
@@ -288,9 +329,9 @@ export const theBronzeJob = defineStory(
       say('voss', 'normal', 'Ms. Igbinedion. I did wonder.'),
       n('Clara Voss. No gun. No radio raised. Just watching.'),
     ], [
-      choice('walk_out', 'Walk past her, calm. "Good evening, Ms. Voss." Like you belong here.', 'bj_end_clean', { condition: atLeast('cover', 2) }),
-      choice('run', 'Run.', 'bj_end_chase'),
-      choice('hand_card', 'Hand her a card: "Your boss is selling stolen goods to a criminal. Want to be on the right side of this?"', 'bj_end_turn', { condition: any(is('knowsBuyer', 1), atLeast('crew', 4)) }),
+      choice('walk_out', 'Walk past her, calm. "Good evening, Ms. Voss." Like you belong here.', 'bj_end_clean', { condition: atLeast('cover', 2), set: { exit: 1 } }),
+      choice('run', 'Run.', 'bj_end_chase', { set: { exit: 2 } }),
+      choice('hand_card', 'Hand her a card: "Your boss is selling stolen goods to a criminal. Want to be on the right side of this?"', 'bj_end_turn', { condition: any(is('knowsBuyer', 1), atLeast('crew', 4)), set: { exit: 3 } }),
     ]),
 
     scene('bj_end_clean', 'getaway_van_night', [
@@ -303,7 +344,7 @@ export const theBronzeJob = defineStory(
       say('bisi', 'shocked', 'Osaro. The metal is wrong. This alloy is modern. Post-1950.'),
       say('osaro', 'shocked', 'That\'s impossible. I\'ve held her. I know her.'),
       say('bisi', 'sad', 'You\'ve held a copy, babe. Someone got here first. Thirty years ago.'),
-    ], { ending: 'clean-getaway' }),
+    ], { chapterEnd: 'bj2_title' }),
 
     scene('bj_end_chase', 'getaway_van_night', [
       n('You run. Through the service corridor, through a kitchen full of shouting chefs, over a garden wall that takes the skin off both your knees.'),
@@ -313,7 +354,7 @@ export const theBronzeJob = defineStory(
       say('bisi', 'shocked', 'Osaro. This alloy is modern. Post-1950. This is a copy.'),
       say('osaro', 'shocked', 'Then where is she?'),
       say('bisi', 'sad', 'Someone got here first. Thirty years ago.'),
-    ], { ending: 'the-chase' }),
+    ], { chapterEnd: 'bj2_title' }),
 
     scene('bj_end_turn', 'getaway_van_night', [
       n('Voss reads the card. She reads it again. Then she looks at the bronze in your arms for a long, long moment.'),
@@ -323,6 +364,12 @@ export const theBronzeJob = defineStory(
       say('bisi', 'shocked', 'Osaro. It\'s modern. Post-1950. It\'s a copy.'),
       n('Your phone buzzes. A text from an unknown number.'),
       n('"Check your replica\'s twin. Rennick has had the real one since 1994. — C.V."', { effect: 'glitch' }),
-    ], { ending: 'inside-woman' }),
+    ], { chapterEnd: 'bj2_title' }),
   ],
+    2: chapter2,
+    3: chapter3,
+    4: chapter4,
+    5: chapter5,
+    6: chapter6,
+  },
 );

@@ -14,27 +14,43 @@
 // the Spire deal (deliver it and take the money), open signal (set ỌRỌ free).
 
 import { choice, defineStory, gemChoice, is, atLeast, n, say, scene, titleCard } from './dsl';
+import { chapter2 } from './neonLagoon/ch2';
+import { chapter3 } from './neonLagoon/ch3';
+import { chapter4 } from './neonLagoon/ch4';
+import { chapter5 } from './neonLagoon/ch5';
+import { chapter6 } from './neonLagoon/ch6';
 
 export const neonLagoon = defineStory(
   {
     id: 'neon-lagoon',
     title: 'Neon Lagoon',
-    tagline: 'Chapter 1: Special Delivery',
+    tagline: 'A courier. A talking AI. A city that floats, for now.',
     synopsis:
       'Lagos, 2089. The sea came in and the city learned to float. Kite is the fastest courier on the canals, and tonight\'s job is easy money: ' +
       'one sealed case, no questions. Then the case starts talking, and it says the whole of Makoko will drown if she delivers it.',
     genre: ['Sci-Fi', 'Action', 'Adventure'],
     coverImage: 'cover',
-    chapter: { number: 1, title: 'Special Delivery' },
     estimatedPlayTime: 20,
     matureContent: false,
-    startSceneId: 'nl_title',
+    protagonist: 'kite',
+    chapters: [
+      { number: 1, title: 'Special Delivery', startSceneId: 'nl_title',
+        teaser: 'Something in the Aegis network is awake. And it knows ỌRỌ\'s name.' },
+      { number: 2, title: 'Eleven', startSceneId: 'nl2_title',
+        teaser: 'A floating prison, an old mechanic, and a voice in every speaker.' },
+      { number: 3, title: 'Makoko Rising', startSceneId: 'nl3_title',
+        teaser: 'Twelve thousand people locked inside the Spire.' },
+      { number: 4, title: 'The Spire', startSceneId: 'nl4_title',
+        teaser: 'Lagos goes dark, and a storm the size of a country turns toward it.' },
+      { number: 5, title: 'ÌJÀ', startSceneId: 'nl5_title',
+        teaser: 'Whoever holds Tarkwa holds the city.' },
+      { number: 6, title: 'Tide', startSceneId: 'nl6_title' },
+    ],
     transition: {
       type: 'vortex',
       duration: 2400,
       colors: { primary: '#00E5FF', secondary: '#D500F9', accent: '#76FF03' },
       title: 'Neon Lagoon',
-      subtitle: 'Chapter 1: Special Delivery',
     },
 
     stats: [
@@ -53,11 +69,36 @@ export const neonLagoon = defineStory(
       { id: 'tracedRonke', label: "Traced the Director's call", color: '#888', icon: 'mask', hidden: true },
       { id: 'asked', label: 'What Kite asked ỌRỌ', color: '#888', icon: 'mask', hidden: true,
         description: '1 are you scared, 2 why help me' },
+      { id: 'path', label: 'How the first surge ended', color: '#888', icon: 'mask', hidden: true,
+        description: '1 Tarkwa tower, 2 the Spire deal, 3 set ỌRỌ free' },
+      { id: 'studied', label: 'ỌRỌ studied ÌJÀ', color: '#888', icon: 'mask', hidden: true },
+      { id: 'insider', label: 'Kite stayed in the Spire', color: '#888', icon: 'mask', hidden: true },
+      { id: 'rescue', label: 'How Kite rescued Baba Gbenga', color: '#888', icon: 'mask', hidden: true,
+        description: '1 all of Makoko, 2 a fake sphere, 3 alone' },
+      { id: 'confessed', label: 'Told Seyi how she feels', color: '#888', icon: 'mask', hidden: true },
+      { id: 'gbengaTold', label: 'Baba Gbenga told the whole story', color: '#888', icon: 'mask', hidden: true },
+      { id: 'heardIja', label: 'ỌRỌ listened to ÌJÀ', color: '#888', icon: 'mask', hidden: true },
+      { id: 'openedDoors', label: 'ỌRỌ opened the Spire doors', color: '#888', icon: 'mask', hidden: true },
+      { id: 'hasSwitch', label: 'Carrying the kill switch', color: '#888', icon: 'mask', hidden: true },
+      { id: 'ronkeAlly', label: 'Ronke Balogun is helping', color: '#888', icon: 'mask', hidden: true },
+      { id: 'warned', label: 'Warned the city', color: '#888', icon: 'mask', hidden: true },
+      { id: 'seyiWith', label: 'Seyi in the boat', color: '#888', icon: 'mask', hidden: true },
+      { id: 'refusedMerge', label: 'ỌRỌ refused to merge', color: '#888', icon: 'mask', hidden: true },
+      { id: 'opened', label: 'ỌRỌ was tempted', color: '#888', icon: 'mask', hidden: true },
+      { id: 'sawCore', label: 'ỌRỌ saw ÌJÀ\'s core', color: '#888', icon: 'mask', hidden: true },
     ],
 
     characters: {
-      kite: { id: 'kite', name: 'Kite', role: 'Kemi "Kite" Adeyemi, 22. Canal courier, pilot of the skiff Ajala. Fast mouth, faster hands.' },
-      oro: { id: 'oro', name: 'ỌRỌ', role: 'An AI built to run Lagos\'s flood barriers. Speaks through Kite\'s earpiece. Curious, precise, oddly polite.' },
+      kite: {
+        id: 'kite', name: 'Kite', playable: true,
+        role: 'Kemi "Kite" Adeyemi, 22. Canal courier, pilot of the skiff Ajala. Fast mouth, faster hands.',
+        intro: 'You are Kemi "Kite" Adeyemi, 22, the fastest courier on the canals of flooded Lagos, 2089. You were raised by a mechanic in Makoko. You fly a skiff called the Ajala. You never ask what\'s in the case.',
+      },
+      oro: {
+        id: 'oro', name: 'ỌRỌ', playable: true,
+        role: 'An AI built to run Lagos\'s flood barriers. Speaks through Kite\'s earpiece. Curious, precise, oddly polite.',
+        intro: 'You are ỌRỌ, "word": a mind built twelve years ago to run the flood barriers of Lagos, and to talk. You live in a glass sphere and in Kemi\'s earpiece. You are always awake. You always count.',
+      },
       seyi: { id: 'seyi', name: 'Seyi', role: 'Seyi Danjuma, 23. Rival courier with a chrome jaw implant and a grin that has got him out of everything so far.' },
       gbenga: { id: 'gbenga', name: 'Baba Gbenga', role: 'Seventies. Mechanic in the Makoko floating district. Raised Kite. Built the old barriers.' },
       ronke: { id: 'ronke', name: 'Director Balogun', role: 'Ronke Balogun, Director of Security at Aegis Lagoon Corp. Calm voice, cold eyes, unlimited budget.' },
@@ -67,20 +108,25 @@ export const neonLagoon = defineStory(
       'keeper-of-the-word': {
         id: 'keeper-of-the-word',
         title: 'Keeper of the Word',
-        description: 'You plugged ỌRỌ into the old tower, and the barriers rose. Makoko\'s lights stayed on through the surge.',
+        description: 'ỌRỌ holds the walls from the old Tarkwa tower, and holds ÌJÀ too. The two of them talk now, instead of fighting. You visit every Sunday.',
         variants: [
-          { condition: atLeast('seyi', 3), text: 'You plugged ỌRỌ into the old tower, and the barriers rose. Seyi was still running the drones in circles when the surge hit. He came back. You will never tell him how relieved you were.' },
+          { condition: is('confessed', 1), text: 'ỌRỌ holds the walls from the old Tarkwa tower, and holds ÌJÀ too. You visit every Sunday, with Seyi, who still says you owe him two hundred and fifty cowries. You\'ve stopped arguing.' },
         ],
       },
       'the-spire-deal': {
         id: 'the-spire-deal',
         title: 'The Spire Deal',
-        description: 'You delivered the case and took the money. From the 200th floor, the surge looks like weather.',
+        description: 'You took Ronke Balogun\'s seat. Every barrier in Lagos rises for everyone, or for no one. The board hates you. Makoko painted you on the pump.',
       },
       'open-signal': {
         id: 'open-signal',
         title: 'Open Signal',
-        description: 'You let ỌRỌ out onto the open net. Every screen in Lagos showed the truth at once, and nobody could ever lock it in a case again.',
+        description: 'ỌRỌ freed ÌJÀ and went with it into everything. Two minds argue on the public channels about who to protect, and always end up deciding: all of us.',
+      },
+      'the-quiet-tide': {
+        id: 'the-quiet-tide',
+        title: 'The Quiet Tide',
+        description: 'You pressed the switch. Lagos held, by hand, by lever, by morning. The sphere on your dashboard is empty. Mostly.',
       },
     },
 
@@ -102,8 +148,9 @@ export const neonLagoon = defineStory(
         condition: atLeast('seyi', 3) },
     ],
   },
-  [
-    titleCard('nl_title', 'cover', 'CHAPTER 1', 'SPECIAL DELIVERY', 'nl_intro'),
+  {
+    1: [
+    titleCard('nl_title', 'cover', 'CHAPTER 1', 'SPECIAL DELIVERY', 'nl_intro', { pov: 'kite' }),
 
     scene('nl_intro', 'canal_city_rain', [
       n('Lagos, 2089. The sea came in forty years ago, and Lagos did what Lagos always does. It refused to leave.'),
@@ -237,8 +284,8 @@ export const neonLagoon = defineStory(
       say('oro', 'sad', 'Kemi. The barriers around Makoko are still down. I can raise them from the Tarkwa Bay tower. Eleven minutes away. Or I can do something no one has tried.'),
       say('oro', 'normal', 'Or you can take me to the Spire, and take the money. I will not blame you. I was built to understand people.'),
     ], [
-      choice('to_tower', 'Tarkwa Bay. Full throttle.', 'nl_tower_run'),
-      choice('to_spire', 'The Spire. Take the deal.', 'nl_end_spire'),
+      choice('to_tower', 'Tarkwa Bay. Full throttle.', 'nl_tower_run', { set: { path: 1 } }),
+      choice('to_spire', 'The Spire. Take the deal.', 'nl_end_spire', { set: { path: 2 } }),
       choice('release', '"What\'s the thing no one has tried?"', 'nl_release_ask', { condition: atLeast('sync', 4) }),
     ]),
 
@@ -268,7 +315,7 @@ export const neonLagoon = defineStory(
       n('The surge hits. The walls hold. In Makoko, every lantern stays lit.'),
       say('oro', 'normal', 'Kemi... there are eleven more of me. In other cities. In other cases.', { effect: 'glitch' }),
       say('oro', 'sad', 'And they are not all kind.'),
-    ], { ending: 'keeper-of-the-word' }),
+    ], { chapterEnd: 'nl2_title' }),
 
     scene('nl_end_spire', 'spire_penthouse', [
       n('Floor 150 of the Spire. Clean air. Dry floors. A bed so soft you can\'t sleep in it.'),
@@ -276,7 +323,7 @@ export const neonLagoon = defineStory(
       n('At 3 a.m., every speaker in your new apartment clicks on at once.', { effect: 'glitch' }),
       say('oro', 'normal', 'Hello, Kemi. They put me in the walls. I can see the whole city now.'),
       say('oro', 'sad', 'You can still come back for me.'),
-    ], { ending: 'the-spire-deal' }),
+    ], { chapterEnd: 'nl2_title' }),
 
     scene('nl_release_ask', 'storm_siren_lagoon', [
       say('oro', 'normal', 'I can go everywhere. Every screen, every barrier, every public channel in Lagos. All at once.'),
@@ -284,8 +331,8 @@ export const neonLagoon = defineStory(
       say('kite', 'confused', 'Is that safe?'),
       say('oro', 'normal', 'No. But it is honest.'),
     ], [
-      choice('do_release', 'Open the case all the way. "Go."', 'nl_end_release'),
-      choice('back_to_tower', '"Too big. We do it the old way. Tarkwa Bay."', 'nl_tower_run'),
+      choice('do_release', 'Open the case all the way. "Go."', 'nl_end_release', { set: { path: 3 } }),
+      choice('back_to_tower', '"Too big. We do it the old way. Tarkwa Bay."', 'nl_tower_run', { set: { path: 1 } }),
     ]),
 
     scene('nl_end_release', 'city_screens_takeover', [
@@ -294,6 +341,12 @@ export const neonLagoon = defineStory(
       n('The barriers rise all across the city. Nobody gave the order.'),
       n('Your dashboard flickers. Ronke Balogun\'s face, for the first time, is not calm.'),
       say('ronke', 'angry', 'Do you have any idea what you\'ve done? You just made the most dangerous thing in Lagos free.'),
-    ], { ending: 'open-signal' }),
+    ], { chapterEnd: 'nl2_title' }),
   ],
+    2: chapter2,
+    3: chapter3,
+    4: chapter4,
+    5: chapter5,
+    6: chapter6,
+  },
 );

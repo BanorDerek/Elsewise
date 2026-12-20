@@ -31,6 +31,22 @@ export const art: ArtManifest = {
       'A luxurious apartment on the 150th floor of a gleaming corporate arcology tower, floor-to-ceiling windows looking down on a flooded neon city in a storm, cold and lonely luxury',
     city_screens_takeover:
       'Every holographic billboard and screen in a flooded future Lagos showing the same glowing blue data at once, people on boats looking up in awe, barriers rising out of the canals',
+    city_blackout:
+      'Flooded future Lagos in total blackout at night: stilt towers dark, no adverts, only moonlight and people\'s torches on the water, red-eyed drones sweeping searchlights over the canals',
+    makoko_celebration:
+      'The future Makoko floating community at midnight celebrating: every solar lantern lit, boats crowded together, people cheering, an old man carried on a chair over the water, neon reflections',
+    makoko_raid:
+      'Black security drones descending in formation through rain over the future Makoko water community, a flat corporate barge with armed marines, people scattering in boats, harsh white searchlights',
+    network_space:
+      'An abstract digital mindscape inside a city\'s computer network: endless dark space filled with glowing cyan data streams like rivers, thousands of tiny doors of light, a vast red presence pulsing in the distance',
+    pontoon_prison:
+      'A floating corporate prison off Victoria Island in 2089 at night: steel decks on pontoons, floodlights on black water, a fence of hovering drones, rain',
+    spire_director_office:
+      'A corporate director\'s office on the 207th floor of a glass arcology tower: sleek minimalist furniture, a wall of dead red screens, floor-to-ceiling windows over a stormy flooded city at night',
+    spire_exterior_storm:
+      'A colossal glass arcology tower rising from a flooded future Lagos in a storm: every window glowing red, drones circling its base, boats crowding the water around it, lightning',
+    spire_server_core:
+      'A cathedral-like server room inside a tower: tall black glass server stacks in rows, red status lights, cold mist, a single glowing socket in the centre shaped for a sphere',
   },
   characters: {
     kite: {

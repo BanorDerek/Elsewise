@@ -57,7 +57,7 @@ export function metadataFor({ story, listing }: BundledStory): StoryMetadata {
     version: CATALOG_VERSION,
     lastUpdated: CATALOG_DATE,
     updateType: 'optional',
-    chapters: story.chapter.number,
+    chapters: story.chapters.length,
     estimatedPlayTime: story.estimatedPlayTime,
     genre: story.genre,
     matureContent: story.matureContent ?? false,

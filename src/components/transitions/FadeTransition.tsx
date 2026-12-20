@@ -30,8 +30,10 @@ export const FadeTransition: React.FC<Props> = ({
   const glowAnim = useRef(new Animated.Value(0)).current;
 
   useEffect(() => {
+    let cancelled = false;
+    let fadeOut: Animated.CompositeAnimation | null = null;
     // Run the fade in sequence
-    Animated.sequence([
+    const fadeIn = Animated.sequence([
       // Fade in the background
       Animated.timing(fadeAnim, {
         toValue: 1,
@@ -63,17 +65,26 @@ export const FadeTransition: React.FC<Props> = ({
       }),
       // Hold for a moment
       Animated.delay(500),
-    ]).start(() => {
+    ]);
+    fadeIn.start(({ finished }) => {
+      if (cancelled || !finished) return;
       // Fade out and complete
-      Animated.timing(fadeAnim, {
+      fadeOut = Animated.timing(fadeAnim, {
         toValue: 0,
         duration: 600,
         useNativeDriver: true,
         easing: Easing.ease,
-      }).start(() => {
-        onComplete();
+      });
+      fadeOut.start(({ finished: done }) => {
+        if (!cancelled && done) onComplete();
       });
     });
+    // Stop cleanly if the screen closes mid-transition.
+    return () => {
+      cancelled = true;
+      fadeIn.stop();
+      fadeOut?.stop();
+    };
   }, [duration, onComplete]);
 
   // Glow effect interpolation
