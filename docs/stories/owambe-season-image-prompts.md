@@ -97,6 +97,13 @@ After saving images, run `npm run assets`.
   Used in:
   - Ch 1 · ow_after: “Later, in the car park, Chioma fans you with a seating chart.”
 
+- [ ] `assets/stories/owambe-season/backgrounds/reception_drone_sky.png`
+
+  A Nigerian wedding reception by the Lagos lagoon at night seen from the lawn: a thousand glowing drones forming a huge heart and two linked wedding rings in gold light across the dark sky, wooden canoes with glowing lanterns gliding on the water below, guests in coral and gold aso-ebi looking up, fairy-lit marquee at the edge, reflections shimmering on the lagoon. vertical 9:16 phone-screen composition, no text, no logos, no watermark, keep the bottom third darker and less busy so dialogue text stays readable. warm romantic-comedy visual novel illustration, semi-realistic digital painting, golden-hour and festive lighting, rich Lagos colours (coral, gold, emerald), soft depth of field, cinematic
+
+  Used in:
+  - Ch 6 · ow6_reception: “A thousand drones rise off the lagoon and draw TOLANI & FEMI across the sky in gold. Below them, forty cano…”
+
 - [ ] `assets/stories/owambe-season/backgrounds/reception_night.png`
 
   A glamorous Nigerian wedding reception at night under a lit marquee: gold and white decor, fairy lights, guests dancing and spraying money, a couple at the centre of the dance floor. vertical 9:16 phone-screen composition, no text, no logos, no watermark, keep the bottom third darker and less busy so dialogue text stays readable. warm romantic-comedy visual novel illustration, semi-realistic digital painting, golden-hour and festive lighting, rich Lagos colours (coral, gold, emerald), soft depth of field, cinematic
