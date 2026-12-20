@@ -2,8 +2,9 @@
 import React, { useState, useEffect } from 'react';
 import { View, StyleSheet, SafeAreaView, ScrollView, TouchableOpacity, Switch, ActivityIndicator } from 'react-native';
 import { Text } from '../components/ui/Text';
-import { X, Moon, Bell, Download, Shield, HelpCircle, Sun } from 'lucide-react-native';
+import { X, Moon, Bell, Download, Shield, HelpCircle, Sun, SlidersHorizontal } from 'lucide-react-native';
 import { useTheme } from '../context/ThemeContext';
+import RewardedAdService from '../services/RewardedAdService';
 
 type Props = {
   onClose: () => void;
@@ -44,6 +45,11 @@ export default function SettingsScreen({ onClose }: Props) {
   const [notifications, setNotifications] = useState(true);
   const [autoDownload, setAutoDownload] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
+  const [adPrivacy, setAdPrivacy] = useState(false);
+
+  useEffect(() => {
+    RewardedAdService.privacyOptionsRequired().then(setAdPrivacy).catch(() => {});
+  }, []);
 
   // Load saved settings
   useEffect(() => {
@@ -166,6 +172,19 @@ export default function SettingsScreen({ onClose }: Props) {
         <View style={[styles.section, { backgroundColor: theme.surface, borderColor: theme.border }]}>
           <Text style={[styles.sectionTitle, { color: theme.textMuted }]}>Account</Text>
 
+          {adPrivacy && (
+            <TouchableOpacity
+              accessibilityRole="button"
+              onPress={() => RewardedAdService.showPrivacyOptions()}
+              style={[styles.menuItem, { borderTopColor: theme.border }]}
+            >
+              <View style={styles.menuLeft}>
+                <SlidersHorizontal size={18} color={theme.textSecondary} strokeWidth={2} />
+                <Text style={[styles.menuText, { color: theme.textPrimary }]}>Ad privacy choices</Text>
+              </View>
+              <Text style={{ color: theme.textMuted }}>›</Text>
+            </TouchableOpacity>
+          )}
           <TouchableOpacity style={[styles.menuItem, { borderTopColor: theme.border }]}>
             <View style={styles.menuLeft}>
               <Shield size={18} color={theme.textSecondary} strokeWidth={2} />

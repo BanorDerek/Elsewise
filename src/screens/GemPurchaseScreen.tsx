@@ -9,6 +9,7 @@ import { useTheme } from '../context/ThemeContext';
 import PurchaseService, { GemPack } from '../services/PurchaseService';
 import UserDataService from '../services/UserDataService';
 import { radius } from '../theme/tokens';
+import WatchAdCard from '../components/WatchAdCard';
 
 type Props = {
   onClose: () => void;
@@ -77,6 +78,10 @@ export default function GemPurchaseScreen({ onClose }: Props) {
           <Text style={[styles.balanceHint, { color: theme.textSecondary }]}>Use gems for premium choices in any story.</Text>
         </View>
 
+        <Text style={[styles.sectionLabel, { color: theme.textMuted }]}>FREE GEMS</Text>
+        <WatchAdCard />
+
+        <Text style={[styles.sectionLabel, { color: theme.textMuted }]}>GEM PACKS</Text>
         {!packs ? (
           <ActivityIndicator color={theme.premium} style={styles.loading} />
         ) : (
@@ -146,6 +151,7 @@ const styles = StyleSheet.create({
   balanceRow: { flexDirection: 'row', alignItems: 'center', gap: 10 },
   balanceValue: { fontSize: 40, fontWeight: '800', fontVariant: ['tabular-nums'] },
   balanceHint: { fontSize: 13, textAlign: 'center' },
+  sectionLabel: { fontSize: 12, fontWeight: '800', letterSpacing: 1.2, marginBottom: 10 },
   loading: { marginTop: 24 },
   packs: { gap: 12 },
   pack: { flexDirection: 'row', alignItems: 'center', gap: 14, padding: 14, borderRadius: radius.lg, borderWidth: 1.5 },
