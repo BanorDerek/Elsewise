@@ -22,20 +22,79 @@ const OUT = path.join(ROOT, 'src', 'assets', 'registry.generated.ts');
 const IMAGE = /\.(png|jpe?g|webp)$/i;
 const MIN_BYTES = 200; // anything smaller is a 1x1 placeholder, not real art
 
+const unreadable = [];
+
 function listImages(dir) {
   if (!fs.existsSync(dir)) return [];
   return fs
     .readdirSync(dir)
     .filter((f) => IMAGE.test(f))
     .filter((f) => {
-      const size = fs.statSync(path.join(dir, f)).size;
+      const file = path.join(dir, f);
+      const size = fs.statSync(file).size;
       if (size < MIN_BYTES) {
-        console.warn(`  skipped placeholder ${path.relative(ROOT, path.join(dir, f))}`);
+        console.warn(`  skipped placeholder ${path.relative(ROOT, file)}`);
+        return false;
+      }
+      // The app's bundler (Metro) can't read some files image tools produce
+      // ("Invalid JPG, no size found") and the whole app fails to load. Leave
+      // those out; repairImages() fixes them before this runs.
+      if (!readableByBundler(file)) {
+        unreadable.push(path.relative(ROOT, file));
         return false;
       }
       return true;
     })
     .sort();
+}
+
+/** Same check Metro does when it bundles an image. */
+function readableByBundler(file) {
+  try {
+    const { imageSize } = require('image-size');
+    const dims = imageSize(fs.readFileSync(file));
+    return !!(dims && dims.width && dims.height);
+  } catch {
+    return false;
+  }
+}
+
+function allImages(dir, out = []) {
+  if (!fs.existsSync(dir)) return out;
+  for (const name of fs.readdirSync(dir)) {
+    const p = path.join(dir, name);
+    if (fs.statSync(p).isDirectory()) allImages(p, out);
+    else if (IMAGE.test(name) && fs.statSync(p).size >= MIN_BYTES) out.push(p);
+  }
+  return out;
+}
+
+/**
+ * Re-saves any image the bundler can't read, in the same format and with the
+ * same name, so it just works. Needs sharp (a dev dependency); without it,
+ * broken files are only reported.
+ */
+async function repairImages() {
+  const broken = allImages(STORIES_DIR).filter((f) => !readableByBundler(f));
+  if (!broken.length) return;
+  let sharp;
+  try {
+    sharp = require('sharp');
+  } catch {
+    return;
+  }
+  for (const file of broken) {
+    try {
+      const ext = path.extname(file).toLowerCase();
+      const img = sharp(fs.readFileSync(file), { failOn: 'none' }).rotate();
+      const buf =
+        ext === '.png' ? await img.png().toBuffer() : ext === '.webp' ? await img.webp({ quality: 90 }).toBuffer() : await img.jpeg({ quality: 92, mozjpeg: true }).toBuffer();
+      fs.writeFileSync(file, buf);
+      console.log(`  repaired ${path.relative(ROOT, file)} (re-saved so the app can read it)`);
+    } catch (e) {
+      console.warn(`  could not repair ${path.relative(ROOT, file)}: ${e.message}`);
+    }
+  }
 }
 
 /**
@@ -145,6 +204,13 @@ ${lines.join('\n')}
     `asset registry: ${stories.length} stories, ${backgroundCount} backgrounds, ${faceCount} face cards` +
       (previous === out ? ' (unchanged)' : ' (updated)'),
   );
+  if (unreadable.length) {
+    console.warn('\nThese images could not be read and were left out (the app uses a placeholder):');
+    for (const f of unreadable) console.warn(`  ${f}`);
+    console.warn('Open each in Preview and export it again as PNG or JPEG, or make it again.\n');
+  }
 }
 
-build();
+repairImages()
+  .catch(() => {})
+  .then(build);
