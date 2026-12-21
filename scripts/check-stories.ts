@@ -11,6 +11,7 @@ import { BUNDLED_STORIES } from '../src/stories';
 import { artUsedBy, validateStory } from '../src/engine/validateStory';
 import { ART } from '../content/art';
 import { STANDARD_EXPRESSIONS } from '../content/art/types';
+import { SHARED_ART } from '../src/assets/shared';
 
 const ROOT = path.resolve(__dirname, '..');
 const IMAGE_EXT = ['.png', '.jpg', '.jpeg', '.webp'];
@@ -40,19 +41,22 @@ for (const { story } of BUNDLED_STORIES) {
     }
   }
 
-  const dir = path.join(ROOT, 'assets', 'stories', story.id);
-  const missingBg = used.backgrounds.filter((bg) => !hasImage(path.join(dir, 'backgrounds', bg)));
+  const ownDir = path.join(ROOT, 'assets', 'stories', story.id);
+  const sharedDir = SHARED_ART[story.id] ? path.join(ROOT, 'assets', 'stories', SHARED_ART[story.id]) : null;
+  // A sequel can use the earlier story's picture of the same thing.
+  const exists = (rel: string) => hasImage(path.join(ownDir, rel)) || (!!sharedDir && hasImage(path.join(sharedDir, rel)));
+  const missingBg = used.backgrounds.filter((bg) => !exists(path.join('backgrounds', bg)));
   const missingFaces: string[] = [];
   for (const [charId, exprs] of Object.entries(used.faces)) {
     const extras = Object.keys(art?.characters[charId]?.extraExpressions ?? {});
     for (const e of new Set([...STANDARD_EXPRESSIONS, ...exprs, ...extras])) {
-      if (!hasImage(path.join(dir, 'characters', charId, e))) missingFaces.push(`${charId}/${e}`);
+      if (!exists(path.join('characters', charId, e))) missingFaces.push(`${charId}/${e}`);
     }
   }  // Each outfit needs the full set of standard expressions.
   for (const [charId, outfits] of Object.entries(used.outfits)) {
     for (const o of outfits) {
       for (const e of STANDARD_EXPRESSIONS) {
-        if (!hasImage(path.join(dir, 'characters', charId, o, e))) missingFaces.push(`${charId}/${o}/${e}`);
+        if (!exists(path.join('characters', charId, o, e))) missingFaces.push(`${charId}/${o}/${e}`);
       }
     }
   }
@@ -60,7 +64,7 @@ for (const { story } of BUNDLED_STORIES) {
   for (const [charId, outfits] of Object.entries(used.wardrobeLooks)) {
     for (const o of outfits) {
       const rel = o === 'default' ? path.join('characters', charId, 'full') : path.join('characters', charId, o, 'full');
-      if (!hasImage(path.join(dir, rel))) missingFaces.push(o === 'default' ? `${charId}/full` : `${charId}/${o}/full`);
+      if (!exists(path.join(rel))) missingFaces.push(o === 'default' ? `${charId}/full` : `${charId}/${o}/full`);
     }
   }
 

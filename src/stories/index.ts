@@ -9,6 +9,7 @@
 import { Story, StoryMetadata } from '../engine/types';
 import { bloodOfOrisha } from './bloodOfOrisha';
 import { owambeSeason } from './owambeSeason';
+import { owambeSeason2 } from './owambeSeason2';
 import { theFourthFloor } from './theFourthFloor';
 import { harmattanHomecoming } from './harmattanHomecoming';
 import { neonLagoon } from './neonLagoon';
@@ -24,6 +25,7 @@ interface BundledStory {
 export const BUNDLED_STORIES: BundledStory[] = [
   { story: bloodOfOrisha, listing: { accessType: 'base', price: 0, featured: true } },
   { story: owambeSeason, listing: { accessType: 'base', price: 0 } },
+  { story: owambeSeason2, listing: { accessType: 'base', price: 0 } },
   { story: theFourthFloor, listing: { accessType: 'base', price: 0 } },
   { story: harmattanHomecoming, listing: { accessType: 'base', price: 0 } },
   { story: neonLagoon, listing: { accessType: 'base', price: 0 } },

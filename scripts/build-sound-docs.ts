@@ -6,6 +6,7 @@ import fs from 'fs';
 import path from 'path';
 import { BUNDLED_STORIES } from '../src/stories';
 import { STORY_SOUND, StorySound } from '../src/sound';
+import { SHARED_ART } from '../src/assets/shared';
 
 const OUT = path.join(__dirname, '..', 'docs', 'stories');
 
@@ -79,6 +80,8 @@ function sheet(storyId: string, title: string, sound: StorySound): string {
 
 fs.mkdirSync(OUT, { recursive: true });
 for (const [storyId, sound] of Object.entries(STORY_SOUND)) {
+  // A sequel that reuses the earlier story's music has nothing new to make.
+  if (SHARED_ART[storyId] && STORY_SOUND[SHARED_ART[storyId]]?.music === sound.music) continue;
   const title =
     BUNDLED_STORIES.find(s => s.story.id === storyId)?.story.title ?? storyId;
   fs.writeFileSync(

@@ -76,14 +76,15 @@ function snapshotOf(state: SaveState): ChapterStart {
   return JSON.parse(JSON.stringify({ ...rest, povAnnounced: null, chapterBreak: null, completed: false }));
 }
 
-export function freshState(story: Story): SaveState {
+export function freshState(story: Story, carried?: Stats): SaveState {
   const start = story.chapters[0]?.startSceneId;
   const state: SaveState = {
     version: 4,
     storyId: story.id,
     currentSceneId: start,
     beatIndex: 0,
-    stats: initialStatsFor(story),
+    stats: { ...initialStatsFor(story), ...(carried ?? {}) },
+    ...(carried ? { carriedStats: carried } : {}),
     history: [start],
     completed: false,
     choicePoints: [],
@@ -98,6 +99,24 @@ export function freshState(story: Story): SaveState {
   const first = story.chapters[0]?.number ?? 1;
   state.chapterStarts = { [first]: snapshotOf(state) };
   return state;
+}
+
+/**
+ * For a sequel: reads the reader's finished save of the earlier story and
+ * turns it into starting stats (see Story.continues). Null if they never
+ * finished it, so the sequel asks them instead.
+ */
+async function carriedFromEarlierStory(story: Story, storage?: SaveStorage): Promise<Stats | null> {
+  if (!story.continues || !storage) return null;
+  try {
+    const raw = await storage.getItem(SAVE_KEY_PREFIX + story.continues.storyId);
+    if (!raw) return null;
+    const earlier = JSON.parse(raw) as Partial<SaveState>;
+    if (!earlier.completed || !earlier.currentSceneId) return null;
+    return { ...story.continues.carry({ stats: earlier.stats ?? {}, endingScene: earlier.currentSceneId }), carried: 1 };
+  } catch {
+    return null;
+  }
 }
 
 function isUsableSave(story: Story, saved: Partial<SaveState> | null | undefined): saved is SaveState {
@@ -151,7 +170,10 @@ export class StoryEngine {
         console.warn('[StoryEngine] could not load save, starting fresh', e);
       }
     }
-    return new StoryEngine(story, null, storage);
+    const engine = new StoryEngine(story, null, storage);
+    const carried = await carriedFromEarlierStory(story, storage);
+    if (carried) engine.state = freshState(story, carried);
+    return engine;
   }
 
   // ── subscriptions ─────────────────────────────────────────────────────────
@@ -596,7 +618,8 @@ export class StoryEngine {
   }
 
   restart() {
-    this.state = freshState(this.story);
+    // A sequel keeps what it carried over from the earlier story.
+    this.state = freshState(this.story, this.state.carriedStats);
     this.snapToValidBeat();
     this.changed();
   }
