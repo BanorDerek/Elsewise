@@ -123,6 +123,12 @@ export const chapter3: Scene[] = [
         'sad',
         "She checks his family's bank statements. She asked his mother for his school reports. From primary school.",
       ),
+      n('She looks out at the black water sliding past the yacht.'),
+      say(
+        'tolani',
+        'normal',
+        "When I was six, my grandmother took me to a wedding on the beach at Badagry. The bride got married barefoot, by the water, under the sky. Everybody was crying. I decided right there. That's the one thing I've ever asked Mummy for.",
+      ),
       say(
         'tolani',
         'normal',
