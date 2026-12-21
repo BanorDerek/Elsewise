@@ -6,13 +6,14 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { View, Pressable, StyleSheet, SafeAreaView, ImageBackground, Alert } from 'react-native';
 import { Text } from '../components/ui/Text';
-import { Gem, ArrowLeft, X, ListOrdered } from 'lucide-react-native';
+import { Gem, ArrowLeft, X, ListOrdered, Volume2, VolumeX } from 'lucide-react-native';
 import LinearGradient from 'react-native-linear-gradient';
 import { OutfitNotPaidError, PremiumChoiceNotPaidError, StoryEngine, isGemChoice } from '../engine/StoryEngine';
 import { asyncSaveStorage } from '../engine/storage';
 import { Story, StatDef, StoryTransition as TransitionConfig } from '../engine/types';
 import { getBackground, getFace, useArtVersion } from '../assets';
 import RemoteArtService from '../services/RemoteArtService';
+import SoundService from '../services/SoundService';
 import DialogueBox from '../components/DialogueBox';
 import ChoiceList from '../components/ChoiceList';
 import EndingSummaryScreen from '../components/EndingSummaryScreen';
@@ -89,11 +90,23 @@ export default function StoryScreen({ storyId, onExit, onGemPurchase }: Props) {
   const [statPopup, setStatPopup] = useState<StatPopupData | null>(null);
   const [showChapters, setShowChapters] = useState(false);
   const [effect, setEffect] = useState<{ type: Effect; key: number }>({ type: 'none', key: 0 });
-  useArtVersion();
+  const artVersion = useArtVersion();
 
-  // Save this story's pictures on the phone so it plays offline next time.
+  // Save this story's pictures and sounds on the phone so it plays offline next time.
   useEffect(() => {
     void RemoteArtService.downloadStory(storyId).catch(() => {});
+  }, [storyId]);
+
+  // ── sound ─────────────────────────────────────────────────────────────────
+  const [muted, setMuted] = useState(false);
+  useEffect(() => {
+    void SoundService.enterStory(storyId);
+    void SoundService.getSettings().then((s) => setMuted(s.muted));
+    const unsubscribe = SoundService.subscribe((s) => setMuted(s.muted));
+    return () => {
+      unsubscribe();
+      SoundService.leaveStory();
+    };
   }, [storyId]);
   const effectKey = useRef(0);
 
@@ -156,6 +169,13 @@ export default function StoryScreen({ storyId, onExit, onGemPurchase }: Props) {
   }, [engine, beatKey]);
 
   const palette = useMemo(() => choicePalette(story?.transition?.colors?.primary), [story]);
+
+  // Music and ambience follow the scene and its background.
+  const soundScene = engine?.getCurrentSceneId();
+  const soundBackground = engine?.getCurrentBackground();
+  useEffect(() => {
+    if (soundScene && soundBackground) SoundService.update(storyId, soundScene, soundBackground);
+  }, [storyId, soundScene, soundBackground, artVersion]);
 
   const hudStats: StatDef[] = useMemo(
     () => (story ? story.stats.filter((s) => s.hud && !s.hidden).slice(0, 4) : []),
@@ -452,6 +472,13 @@ export default function StoryScreen({ storyId, onExit, onGemPurchase }: Props) {
             </Pressable>
 
             <View style={[styles.headerSide, styles.headerRight]}>
+              <IconButton label={muted ? 'Turn sound on' : 'Mute sound'} onPress={() => void SoundService.updateSettings({ muted: !muted })}>
+                {muted ? (
+                  <VolumeX size={18} color={onArt.title} strokeWidth={2.4} />
+                ) : (
+                  <Volume2 size={18} color={onArt.title} strokeWidth={2.4} />
+                )}
+              </IconButton>
               <Pressable
                 accessibilityRole="button"
                 accessibilityLabel={`${gemBalance} gems. Get more`}

@@ -13,7 +13,10 @@
 //   assets/stories/<storyId>/backgrounds/<key>.png|jpg|webp
 //   assets/stories/<storyId>/characters/<id>/<expression>.png
 //   assets/stories/<storyId>/characters/<id>/<outfit>/<expression>.png
-// (or another folder with --from <dir>).
+//   assets/stories/<storyId>/music/<key>.mp3        (looping music)
+//   assets/stories/<storyId>/ambience/<key>.mp3     (looping background sound)
+// (or another folder with --from <dir>). Sound files are uploaded as they
+// are; MP3 is best (small, and plays on every phone).
 //
 // Each image is turned into WebP (transparent cut-outs stay transparent) and
 // uploaded under a name that includes a short fingerprint of its content:
@@ -43,6 +46,8 @@ import { S3Client, PutObjectCommand, GetObjectCommand, ListObjectsV2Command, Del
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const IMAGE = /\.(png|jpe?g|webp)$/i;
+const AUDIO = /\.(mp3|wav|flac|ogg)$/i;
+const AUDIO_TYPES = { mp3: 'audio/mpeg', wav: 'audio/wav', flac: 'audio/flac', ogg: 'audio/ogg' };
 const MIN_BYTES = 200; // smaller files are 1x1 placeholders, not art
 const MANIFEST_KEY = 'manifest.json';
 
@@ -70,14 +75,14 @@ const listDirs = (dir) =>
  * Image files in a folder, one per name. If both normal.png and normal.jpg
  * exist, the one saved most recently wins.
  */
-function listImages(dir) {
+function listImages(dir, pattern = IMAGE) {
   if (!fs.existsSync(dir)) return [];
   const byKey = new Map();
   for (const f of fs.readdirSync(dir).sort()) {
-    if (!IMAGE.test(f)) continue;
+    if (!pattern.test(f)) continue;
     const stat = fs.statSync(path.join(dir, f));
     if (stat.size < MIN_BYTES) continue;
-    const key = f.replace(IMAGE, '');
+    const key = f.replace(pattern, '');
     const prev = byKey.get(key);
     if (prev) {
       const keep = stat.mtimeMs > prev.mtime ? f : prev.file;
@@ -108,7 +113,24 @@ function collect(storyId) {
       }
     }
   }
+  for (const kind of ['music', 'ambience']) {
+    for (const f of listImages(path.join(dir, kind), AUDIO)) {
+      const key = f.replace(AUDIO, '');
+      jobs.push({ kind, key, file: path.join(dir, kind, f), remoteBase: `stories/${storyId}/${kind}/${key}` });
+    }
+  }
   return jobs;
+}
+
+/** Sound files go up as they are, named by a fingerprint of their bytes. */
+function asIs(job) {
+  const buffer = fs.readFileSync(job.file);
+  const ext = path.extname(job.file).slice(1).toLowerCase();
+  const hash = crypto.createHash('sha256').update(buffer).digest('hex').slice(0, 10);
+  if (ext === 'wav' && buffer.length > 8 * 1024 * 1024) {
+    console.warn(`  ! ${path.relative(ROOT, job.file)} is ${mb(buffer.length)} of WAV. Export it as MP3 to make it about 10 times smaller.`);
+  }
+  return { buffer, cutout: false, path: `${job.remoteBase}.${hash}.${ext}`, originalBytes: buffer.length, contentType: AUDIO_TYPES[ext] };
 }
 
 async function toWebp(job) {
@@ -238,20 +260,23 @@ async function main() {
   for (const storyId of stories) {
     const jobs = collect(storyId);
     if (!jobs.length) {
-      console.log(`${storyId}: no images, skipped`);
+      console.log(`${storyId}: no art or sound, skipped`);
       continue;
     }
-    console.log(`${storyId}: ${jobs.length} images`);
+    const sounds = jobs.filter((j) => j.kind === 'music' || j.kind === 'ambience').length;
+    console.log(`${storyId}: ${jobs.length - sounds} images${sounds ? `, ${sounds} sound files` : ''}`);
     const have = s3 ? await existingKeys(s3, bucketName, `stories/${storyId}/`) : new Set();
     const entry = { updatedAt: new Date().toISOString(), totalBytes: 0, backgrounds: {}, faces: {} };
 
     await pool(jobs, 4, async (job) => {
-      const out = await toWebp(job);
+      const audio = job.kind === 'music' || job.kind === 'ambience';
+      const out = audio ? asIs(job) : await toWebp(job);
       before += out.originalBytes;
       after += out.buffer.length;
       entry.totalBytes += out.buffer.length;
       const item = { path: out.path, bytes: out.buffer.length };
       if (job.kind === 'background') entry.backgrounds[job.key] = item;
+      else if (audio) (entry[job.kind] ??= {})[job.key] = item;
       else (entry.faces[job.setId] ??= {})[job.expr] = out.cutout ? { ...item, cutout: true } : item;
 
       if (!s3) return;
@@ -264,7 +289,7 @@ async function main() {
           Bucket: bucketName,
           Key: out.path,
           Body: out.buffer,
-          ContentType: 'image/webp',
+          ContentType: out.contentType ?? 'image/webp',
           // The name changes whenever the picture does, so this copy never goes stale.
           CacheControl: 'public, max-age=31536000, immutable',
         }),
@@ -295,7 +320,7 @@ async function main() {
   }
 
   console.log(
-    `\n${dryRun ? 'Dry run: ' : ''}${mb(before)} of images → ${mb(after)} as WebP.` +
+    `\n${dryRun ? 'Dry run: ' : ''}${mb(before)} of files → ${mb(after)} after converting images to WebP.` +
       (s3 ? ` Uploaded ${uploaded}, already there ${skipped}. manifest.json updated.` : ' Nothing uploaded.'),
   );
   console.log('A copy of the manifest is in build/art-manifest.json.');

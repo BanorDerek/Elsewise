@@ -96,3 +96,8 @@ jest.mock('react-native-file-access', () => {
   };
   return { __esModule: true, FileSystem, Dirs: { CacheDir: '/cache', DocumentDir: '/docs' } };
 });
+
+// The library's own mock; its package exports hide the CommonJS build, so load it by path.
+jest.mock('react-native-audio-api', () =>
+  require(require('path').join(__dirname, 'node_modules/react-native-audio-api/lib/commonjs/mock/index.js')),
+);

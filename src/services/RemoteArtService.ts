@@ -149,6 +149,15 @@ class RemoteArtServiceImpl {
     return this.resolve(this.manifest?.stories[storyId]?.faces[setId]?.[expression]);
   }
 
+  /**
+   * A music or ambience file: the saved copy if there is one, else the web
+   * address while online (and it starts saving), else null (silence).
+   */
+  sound(storyId: string, kind: 'music' | 'ambience', key: string): string | null {
+    const file = this.manifest?.stories[storyId]?.[kind]?.[key];
+    return this.resolve(file)?.uri ?? null;
+  }
+
   hasStory(storyId: string): boolean {
     return storyFiles(this.manifest?.stories[storyId]).length > 0;
   }

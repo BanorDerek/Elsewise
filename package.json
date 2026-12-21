@@ -12,8 +12,9 @@
     "test": "jest",
     "stories:check": "tsx scripts/check-stories.ts",
     "stories:export": "tsx scripts/export-stories.ts",
-    "stories:docs": "tsx scripts/build-story-docs.ts",
-    "art:upload": "node scripts/upload-art.mjs"
+    "stories:docs": "tsx scripts/build-story-docs.ts && tsx scripts/build-sound-docs.ts",
+    "art:upload": "node scripts/upload-art.mjs",
+    "sound:docs": "tsx scripts/build-sound-docs.ts"
   },
   "dependencies": {
     "@react-native-async-storage/async-storage": "^3.1.1",
@@ -22,6 +23,7 @@
     "lucide-react-native": "^1.25.0",
     "react": "19.2.3",
     "react-native": "0.86.0",
+    "react-native-audio-api": "^1.0.2",
     "react-native-config": "^1.6.1",
     "react-native-file-access": "^4.0.4",
     "react-native-google-mobile-ads": "^17.6.1",

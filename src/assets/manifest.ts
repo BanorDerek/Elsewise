@@ -17,6 +17,10 @@ export interface StoryArtManifest {
   backgrounds: Record<string, ArtFile>;
   /** faces["<characterId>"] or faces["<characterId>/<outfit>"][expression] */
   faces: Record<string, Record<string, ArtFile>>;
+  /** Looping music by key (MP3). */
+  music?: Record<string, ArtFile>;
+  /** Looping ambience by key (MP3). */
+  ambience?: Record<string, ArtFile>;
 }
 
 export interface ArtManifest {
@@ -28,7 +32,12 @@ export interface ArtManifest {
 export function storyFiles(story: StoryArtManifest | undefined): ArtFile[] {
   if (!story) return [];
   const faces = Object.values(story.faces).flatMap((set) => Object.values(set));
-  return [...Object.values(story.backgrounds), ...faces];
+  return [
+    ...Object.values(story.backgrounds),
+    ...faces,
+    ...Object.values(story.music ?? {}),
+    ...Object.values(story.ambience ?? {}),
+  ];
 }
 
 export function isArtManifest(value: unknown): value is ArtManifest {

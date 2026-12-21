@@ -2,10 +2,11 @@
 import React, { useState, useEffect } from 'react';
 import { View, StyleSheet, SafeAreaView, ScrollView, TouchableOpacity, Switch, ActivityIndicator } from 'react-native';
 import { Text } from '../components/ui/Text';
-import { X, Moon, Bell, Download, Shield, HelpCircle, Sun, SlidersHorizontal, HardDrive } from 'lucide-react-native';
+import { X, Moon, Bell, Download, Shield, HelpCircle, Sun, SlidersHorizontal, HardDrive, Music, Waves } from 'lucide-react-native';
 import { useTheme } from '../context/ThemeContext';
 import RewardedAdService from '../services/RewardedAdService';
 import RemoteArtService from '../services/RemoteArtService';
+import SoundService, { SoundSettings } from '../services/SoundService';
 
 type Props = {
   onClose: () => void;
@@ -40,6 +41,30 @@ const SettingItem = ({
   );
 };
 
+/** Five tappable bars: off, 25%, 50%, 75%, 100%. */
+const LEVELS = [0, 0.25, 0.5, 0.75, 1];
+const VolumeBars = ({ value, onChange, theme, label }: { value: number; onChange: (v: number) => void; theme: any; label: string }) => (
+  <View style={styles.bars} accessibilityRole="adjustable" accessibilityLabel={`${label} volume`} accessibilityValue={{ text: `${Math.round(value * 100)} per cent` }}
+    accessibilityActions={[{ name: 'increment' }, { name: 'decrement' }]}
+    onAccessibilityAction={(e) => {
+      const i = LEVELS.findIndex((l) => l >= value - 0.01);
+      const next = e.nativeEvent.actionName === 'increment' ? Math.min(4, i + 1) : Math.max(0, i - 1);
+      onChange(LEVELS[next]);
+    }}
+  >
+    {LEVELS.slice(1).map((level, i) => (
+      <TouchableOpacity
+        key={level}
+        accessibilityElementsHidden
+        importantForAccessibility="no"
+        onPress={() => onChange(value >= level - 0.01 && value < level + 0.01 ? LEVELS[i] : level)}
+        hitSlop={{ top: 10, bottom: 10, left: 2, right: 2 }}
+        style={[styles.bar, { height: 10 + i * 5, backgroundColor: value >= level - 0.01 ? theme.accent : theme.border }]}
+      />
+    ))}
+  </View>
+);
+
 export default function SettingsScreen({ onClose }: Props) {
   const { theme, isDarkMode, setDarkMode } = useTheme();
   
@@ -48,6 +73,12 @@ export default function SettingsScreen({ onClose }: Props) {
   const [isLoading, setIsLoading] = useState(true);
   const [adPrivacy, setAdPrivacy] = useState(false);
   const [artBytes, setArtBytes] = useState<number | null>(null);
+  const [sound, setSound] = useState<SoundSettings | null>(null);
+
+  useEffect(() => {
+    SoundService.getSettings().then(setSound).catch(() => {});
+    return SoundService.subscribe(setSound);
+  }, []);
 
   useEffect(() => {
     RemoteArtService.savedBytes().then(setArtBytes).catch(() => setArtBytes(0));
@@ -131,6 +162,24 @@ export default function SettingsScreen({ onClose }: Props) {
       </View>
 
       <ScrollView contentContainerStyle={styles.content}>
+        <View style={[styles.section, { backgroundColor: theme.surface, borderColor: theme.border }]}>
+          <Text style={[styles.sectionTitle, { color: theme.textMuted }]}>Sound</Text>
+          <SettingItem
+            icon={Music}
+            title="Music"
+            subtitle={sound?.muted ? 'Muted in the story screen' : 'Story soundtrack'}
+            rightElement={<VolumeBars label="Music" value={sound?.music ?? 0.7} onChange={(v) => void SoundService.updateSettings({ music: v, muted: false })} theme={theme} />}
+            theme={theme}
+          />
+          <SettingItem
+            icon={Waves}
+            title="Ambience"
+            subtitle="Rain, streets, crowds and the lagoon"
+            rightElement={<VolumeBars label="Ambience" value={sound?.ambience ?? 0.7} onChange={(v) => void SoundService.updateSettings({ ambience: v, muted: false })} theme={theme} />}
+            theme={theme}
+          />
+        </View>
+
         <View style={[styles.section, { backgroundColor: theme.surface, borderColor: theme.border }]}>
           <Text style={[styles.sectionTitle, { color: theme.textMuted }]}>Preferences</Text>
 
@@ -262,6 +311,8 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
+  bars: { flexDirection: 'row', alignItems: 'flex-end', gap: 5, height: 30 },
+  bar: { width: 9, borderRadius: 3 },
   clearButton: {
     borderWidth: 1,
     borderRadius: 999,
