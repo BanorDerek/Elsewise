@@ -393,6 +393,11 @@ export class StoryEngine {
     return this.nextPlayableIndex(this.state.beatIndex + 1) === -1;
   }
 
+  /** True on the first line of a scene (before the reader has tapped on). */
+  isAtSceneStart(): boolean {
+    return this.isOnFirstBeat();
+  }
+
   private isOnFirstBeat(): boolean {
     return this.previousPlayableIndex(this.state.beatIndex - 1) === -1;
   }

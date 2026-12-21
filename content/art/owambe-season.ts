@@ -98,7 +98,7 @@ export const art: ArtManifest = {
         'Tolani Adebayo-Coker, a 27-year-old glamorous Nigerian bride-to-be with light brown skin, long sleek straight hair, flawless glam makeup, wearing a chic blush-pink silk two-piece, bubbly',
       outfits: {
         bride:
-          'Tolani Adebayo-Coker, a 27-year-old glamorous Nigerian woman with light brown skin, long sleek straight hair, flawless glam makeup, wearing an ivory lace wedding gown with a long sheer veil',
+          'Tolani Adebayo-Coker, a 27-year-old glamorous Nigerian woman with light brown skin, long sleek straight hair, flawless glam makeup, wearing an ivory lace wedding gown with a long sheer veil and a dramatic cathedral-length train spreading across the floor behind her',
         reception:
           'Tolani Adebayo-Coker, a 27-year-old glamorous Nigerian bride with light brown skin, flawless glam makeup, her hair tucked under a tall emerald green gele headtie, wearing an emerald green and gold embroidered brocade mermaid gown with layered ruffled cap sleeves and a sweetheart neckline, gold drop earrings and a delicate gold necklace',
       },

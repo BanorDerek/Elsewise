@@ -111,6 +111,8 @@ type SceneOpts = {
   change?: Record<string, string>;
   /** A different background after certain choices: [{ condition, background }]. */
   backgroundVariants?: { condition: Condition; background: string }[];
+  /** Full-screen, head-to-toe look at a character before the scene starts. */
+  reveal?: { character: string; outfit?: string; caption: string };
 };
 
 export function scene(
@@ -129,6 +131,7 @@ export function scene(
     ...(opts.wear ? { wear: opts.wear } : {}),
     ...(opts.change ? { change: opts.change } : {}),
     ...(opts.backgroundVariants ? { backgroundVariants: opts.backgroundVariants } : {}),
+    ...(opts.reveal ? { reveal: opts.reveal } : {}),
   };
   if (typeof exit === 'string') return { ...base, nextSceneId: exit };
   if (Array.isArray(exit)) return { ...base, choices: exit };

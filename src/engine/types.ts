@@ -104,6 +104,12 @@ export interface Scene {
    * `background` is used. A beat's own background still wins over these.
    */
   backgroundVariants?: { condition: Condition; background: string }[];
+  /**
+   * Show a character head to toe, full screen, before this scene's first line,
+   * e.g. the bride in her gown before the wedding chapter. Uses
+   * characters/<artId>/<outfit>/full.png; skipped if there's no art yet.
+   */
+  reveal?: { character: string; outfit?: string; caption: string };
   beats: Beat[];
   /** Filled in by defineStory: which chapter this scene belongs to. */
   chapter?: number;
