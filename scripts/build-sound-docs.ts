@@ -39,7 +39,7 @@ function sheet(storyId: string, title: string, sound: StorySound): string {
     '',
     '## Music',
     '',
-    'Paste each prompt into an AI music tool (for example Suno) with **instrumental** turned on. Trim any fade at the start or end so it loops cleanly.',
+    'Paste each prompt into the main prompt box of an AI music tool (for example Eleven Music). Turn **Instrumental** on and leave the lyrics box empty. Set the length to about 1:30–2:00. If a track pulls your attention away from reading, generate it again.',
     '',
   ];
   for (const [key, track] of Object.entries(sound.music)) {
@@ -54,6 +54,8 @@ function sheet(storyId: string, title: string, sound: StorySound): string {
       '',
     );
   }
+  if (!sound.ambience || !Object.keys(sound.ambience).length)
+    return lines.join('\n');
   lines.push(
     '## Ambience',
     '',

@@ -2,7 +2,7 @@
 import React, { useState, useEffect } from 'react';
 import { View, StyleSheet, SafeAreaView, ScrollView, TouchableOpacity, Switch, ActivityIndicator } from 'react-native';
 import { Text } from '../components/ui/Text';
-import { X, Moon, Bell, Download, Shield, HelpCircle, Sun, SlidersHorizontal, HardDrive, Music, Waves } from 'lucide-react-native';
+import { X, Moon, Bell, Download, Shield, HelpCircle, Sun, SlidersHorizontal, HardDrive, Music } from 'lucide-react-native';
 import { useTheme } from '../context/ThemeContext';
 import RewardedAdService from '../services/RewardedAdService';
 import RemoteArtService from '../services/RemoteArtService';
@@ -169,13 +169,6 @@ export default function SettingsScreen({ onClose }: Props) {
             title="Music"
             subtitle={sound?.muted ? 'Muted in the story screen' : 'Story soundtrack'}
             rightElement={<VolumeBars label="Music" value={sound?.music ?? 0.7} onChange={(v) => void SoundService.updateSettings({ music: v, muted: false })} theme={theme} />}
-            theme={theme}
-          />
-          <SettingItem
-            icon={Waves}
-            title="Ambience"
-            subtitle="Rain, streets, crowds and the lagoon"
-            rightElement={<VolumeBars label="Ambience" value={sound?.ambience ?? 0.7} onChange={(v) => void SoundService.updateSettings({ ambience: v, muted: false })} theme={theme} />}
             theme={theme}
           />
         </View>

@@ -90,18 +90,17 @@ need to be online the first time each story is opened.
 | App `.env` | `ASSETS_URL` | `https://assets.banorinc.com` (empty = bundled art only) |
 | `.env.r2` (Mac only) | `R2_ACCOUNT_ID`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`, `R2_BUCKET` | from the R2 API token |
 
-## Music and ambience
+## Music
 
-Sound goes up the same way as the art.
+Music goes up the same way as the art.
 
-1. Open `docs/stories/<story-id>-sound-prompts.md`. It lists every file to make, the prompt to paste, and where it plays.
-2. Save each file as **MP3** with the exact name shown, for example:
-   - `assets/stories/owambe-season/music/romance.mp3`
-   - `assets/stories/owambe-season/ambience/street_night.mp3`
-3. Run `npm run art:upload` (or `npm run art:upload owambe-season`). Sound files are uploaded as they are, never re-uploaded unless they change, and added to `manifest.json` next to the art.
+1. Open `docs/stories/<story-id>-sound-prompts.md`. It lists every track to make, the prompt to paste, and where it plays.
+2. In Eleven Music, paste the prompt into the main prompt box, turn **Instrumental** on, leave the lyrics box empty, and set the length to about 1:30–2:00.
+3. Save each file as **MP3** with the exact name shown, for example `assets/stories/owambe-season/music/romance.mp3`.
+4. Run `npm run art:upload` (or `npm run art:upload owambe-season`). Music files are uploaded as they are, never re-uploaded unless they change, and added to `manifest.json` next to the art.
 
-The app plays music and ambience as loops and crossfades when the scene's mood changes. Files are saved on the phone after the first play, so they work offline. A file that does not exist yet is silent; nothing breaks.
+The app loops the music and crossfades when the scene's mood changes. Files are saved on the phone after the first play, so they work offline. A track that does not exist yet is silent; nothing breaks.
 
-Players set the music and ambience volume in Settings → Sound, and can mute everything from the speaker button at the top of the story screen.
+Players set the music volume in Settings → Sound and can mute from the speaker button at the top of the story screen.
 
-Size: a 2-minute MP3 is about 2–3 MB and a 45-second ambience about 1 MB. All six stories together come to roughly 150 MB, well inside R2's free 10 GB, and R2 does not charge for downloads.
+Size: a 2-minute MP3 is about 2–3 MB. Six tracks per story across six stories is under 100 MB, well inside R2's free 10 GB, and R2 does not charge for downloads.
