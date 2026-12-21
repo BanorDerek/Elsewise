@@ -268,6 +268,16 @@ export interface Story {
   scenes: Record<string, Scene>;
   endings: Record<string, EndingDef>;
   unlocks?: UnlockDef[];
+  /**
+   * A sequel. When the reader has finished the earlier story, carry() turns
+   * their last stats and the scene they ended on into starting stats here
+   * (and sets 'carried' to 1). Otherwise the sequel asks them, usually in a
+   * recap scene.
+   */
+  continues?: {
+    storyId: string;
+    carry: (earlier: { stats: Stats; endingScene: string }) => Stats;
+  };
   transition?: StoryTransition;
 }
 
@@ -317,6 +327,8 @@ export interface SaveState {
   chapterBreak: { chapter: number; nextSceneId: string } | null;
   /** Outfits picked in a wardrobe moment. They last until the chapter ends. */
   outfits?: Record<string, string>;
+  /** A sequel's starting stats carried over from the earlier story (kept for restarts). */
+  carriedStats?: Stats;
   /**
    * Outfits and viewpoint as they were before each scene was entered, one per
    * scene change, so going Back puts the old clothes back on. Older saves

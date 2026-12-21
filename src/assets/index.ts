@@ -11,6 +11,7 @@
 import type { ImageSourcePropType } from 'react-native';
 import { useSyncExternalStore } from 'react';
 import { ASSETS, UI_ASSETS } from './registry.generated';
+import { SHARED_ART } from './shared';
 import RemoteArt from '../services/RemoteArtService';
 
 export const PLACEHOLDER_BACKGROUND: ImageSourcePropType = require('../../assets/app/placeholder_background.png');
@@ -30,6 +31,11 @@ export function getBackground(storyId: string, key: string): ResolvedImage {
   const remote = RemoteArt.background(storyId, key);
   if (remote) return { source: { uri: remote.uri }, missing: false, expectedPath };
   const source = ASSETS[storyId]?.backgrounds[key];
+  if (!source && SHARED_ART[storyId]) {
+    // A sequel borrows the earlier story's picture of the same place.
+    const shared = getBackground(SHARED_ART[storyId], key);
+    if (!shared.missing) return { ...shared, expectedPath };
+  }
   return {
     source: source ?? PLACEHOLDER_BACKGROUND,
     missing: !source,
@@ -42,7 +48,7 @@ function exactFace(storyId: string, setId: string, expression: string): { source
   const remote = RemoteArt.face(storyId, setId, expression);
   if (remote) return { source: { uri: remote.uri }, cutout: remote.cutout };
   const bundled = ASSETS[storyId]?.faces?.[setId]?.[expression];
-  if (!bundled) return null;
+  if (!bundled) return SHARED_ART[storyId] ? exactFace(SHARED_ART[storyId], setId, expression) : null;
   return { source: bundled, cutout: (ASSETS[storyId]?.cutouts ?? []).includes(`${setId}/${expression}`) };
 }
 
@@ -86,6 +92,7 @@ export function getCover(storyId: string, coverImage: string | undefined): Resol
 
 export function hasStoryArt(storyId: string): boolean {
   if (RemoteArt.hasStory(storyId)) return true;
+  if (SHARED_ART[storyId] && hasStoryArt(SHARED_ART[storyId])) return true;
   const a = ASSETS[storyId];
   return !!a && (Object.keys(a.backgrounds).length > 0 || Object.keys(a.faces).length > 0);
 }

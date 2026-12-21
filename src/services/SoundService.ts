@@ -21,6 +21,7 @@ import {
   AudioManager,
   GainNode,
 } from 'react-native-audio-api';
+import { SHARED_ART } from '../assets/shared';
 import RemoteArtService from './RemoteArtService';
 import { STORY_SOUND, SoundCue, resolveSound } from '../sound';
 
@@ -367,7 +368,8 @@ class SoundServiceImpl {
     const cacheKey = `${storyId}/${layer}/${key}`;
     const cached = this.buffers.get(cacheKey);
     if (cached) return cached;
-    const uri = RemoteArtService.sound(storyId, layer, key);
+    const uri = (RemoteArtService.sound(storyId, layer, key) ??
+      (SHARED_ART[storyId] ? RemoteArtService.sound(SHARED_ART[storyId], layer, key) : null));
     const ctx = this.context();
     if (!uri || !ctx) return null;
     try {

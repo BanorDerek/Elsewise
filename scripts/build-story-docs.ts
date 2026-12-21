@@ -34,6 +34,7 @@ import { BUNDLED_STORIES } from '../src/stories';
 import { artUsedBy } from '../src/engine/validateStory';
 import { Choice, Condition, Scene, Story } from '../src/engine/types';
 import { ART } from '../content/art';
+import { SHARED_ART } from '../src/assets/shared';
 import {
   ArtManifest,
   BACKGROUND_FRAMING,
@@ -403,10 +404,12 @@ function script(story: Story, order: Scene[]): Paragraph[] {
 }
 
 function imageExists(storyId: string, rel: string): boolean {
-  return ['.png', '.jpg', '.jpeg', '.webp'].some((ext) => {
+  const found = ['.png', '.jpg', '.jpeg', '.webp'].some((ext) => {
     const f = path.join(ROOT, 'assets', 'stories', storyId, rel + ext);
     return fs.existsSync(f) && fs.statSync(f).size >= 200;
   });
+  // A sequel counts the earlier story's picture of the same thing as done.
+  return found || (!!SHARED_ART[storyId] && imageExists(SHARED_ART[storyId], rel));
 }
 
 function faceList(story: Story, art: ArtManifest): { charId: string; expressions: string[] }[] {
@@ -442,9 +445,11 @@ function artGuide(story: Story, art: ArtManifest): (Paragraph | Table)[] {
     bullet([{ text: 'Keep the same seed for one character\'s set if your tool allows it.' }]),
     bullet([{ text: 'Only the expression wording changes between prompts. Don\'t edit the description, or the character will drift.' }]),
     bullet([{ text: 'After adding images, run ' }, { text: 'npm run assets', bold: true }, { text: ' (or just npm start). ' }, { text: 'npm run stories:check -- --missing', bold: true }, { text: ' lists anything still missing.' }]),
+    ...(SEQUEL_NOTE(story) ? [p(SEQUEL_NOTE(story), { color: MUTED })] : []),
     h2('Backgrounds'),
   ];
   for (const key of used.backgrounds) {
+    if (inheritedBg(story, art, key)) continue;
     const done = imageExists(story.id, `backgrounds/${key}`);
     out.push(
       h3(`${done ? '✓ ' : ''}${key}`),
@@ -455,6 +460,7 @@ function artGuide(story: Story, art: ArtManifest): (Paragraph | Table)[] {
   }
   out.push(h2('Characters'));
   for (const { charId, expressions } of faceList(story, art)) {
+    if (inheritedChar(story, art, charId)) continue;
     const c = story.characters[charId] ?? Object.values(story.characters).find((x) => x.artId === charId);
     out.push(h3(c?.name && c.name !== '???' ? `${c.name} (${charId})` : charId));
     out.push(runs([{ text: 'Look: ', bold: true }, { text: art.characters[charId]?.look ?? '' }]));
@@ -475,6 +481,7 @@ function artGuide(story: Story, art: ArtManifest): (Paragraph | Table)[] {
     for (const [charId, outfits] of outfitSets) {
       const c = story.characters[charId] ?? Object.values(story.characters).find((x) => x.artId === charId);
       for (const o of outfits) {
+        if (inheritedOutfit(story, art, charId, o)) continue;
         const def = c?.outfits?.[o];
         out.push(h3(`${c?.name ?? charId}: ${def?.name ?? o}`));
         if (def?.description) out.push(p(def.description, { color: MUTED }));
@@ -510,6 +517,26 @@ function artGuide(story: Story, art: ArtManifest): (Paragraph | Table)[] {
   return out;
 }
 
+/**
+ * A sequel reuses the earlier story's pictures (src/assets/shared.ts). An
+ * entry whose prompt is identical to the earlier story's is already made,
+ * so the sheets leave it out and list only what is new.
+ */
+function fromEarlierStory(storyId: string, test: (earlier: ArtManifest) => boolean): boolean {
+  const earlier = SHARED_ART[storyId] ? ART[SHARED_ART[storyId]] : undefined;
+  return !!earlier && test(earlier);
+}
+const inheritedBg = (story: Story, art: ArtManifest, key: string) =>
+  fromEarlierStory(story.id, (e) => e.backgrounds[key] === art.backgrounds[key]);
+const inheritedChar = (story: Story, art: ArtManifest, charId: string) =>
+  fromEarlierStory(story.id, (e) => !!e.characters[charId] && e.characters[charId].look === art.characters[charId]?.look);
+const inheritedOutfit = (story: Story, art: ArtManifest, charId: string, o: string) =>
+  fromEarlierStory(story.id, (e) => !!e.characters[charId]?.outfits?.[o] && e.characters[charId]?.outfits?.[o] === art.characters[charId]?.outfits?.[o]);
+const SEQUEL_NOTE = (story: Story) =>
+  SHARED_ART[story.id]
+    ? `Characters, outfits and places from the earlier story reuse their existing pictures, so only new ones are listed here. A picture saved under assets/stories/${story.id}/ replaces the old one.`
+    : '';
+
 /** Where a background appears, so the art can be matched to the moment. */
 function whereUsed(story: Story, key: string, max = 4): string[] {
   const out: string[] = [];
@@ -535,11 +562,13 @@ function promptSheet(story: Story, art: ArtManifest): string {
     `Negative prompt: ${art.negative}`,
     'Make each character\'s `normal` face first and use it as the reference image for their other expressions.',
     'After saving images, run `npm run assets`.',
+    ...(SEQUEL_NOTE(story) ? ['', SEQUEL_NOTE(story)] : []),
     '',
     '## Backgrounds',
     '',
   ];
   for (const key of used.backgrounds) {
+    if (inheritedBg(story, art, key)) continue;
     const done = imageExists(story.id, `backgrounds/${key}`);
     lines.push(`- [${done ? 'x' : ' '}] \`assets/stories/${story.id}/backgrounds/${key}.png\``, '', `  ${backgroundPrompt(art, key)}`, '');
     const uses = whereUsed(story, key);
@@ -547,6 +576,7 @@ function promptSheet(story: Story, art: ArtManifest): string {
   }
   lines.push('## Characters', '');
   for (const { charId, expressions } of faceList(story, art)) {
+    if (inheritedChar(story, art, charId)) continue;
     lines.push(`### ${story.characters[charId]?.name ?? charId}`, '');
     for (const expr of expressions) {
       const done = imageExists(story.id, `characters/${charId}/${expr}`);
@@ -559,6 +589,7 @@ function promptSheet(story: Story, art: ArtManifest): string {
     for (const [charId, outfits] of outfitSets) {
       const c = story.characters[charId] ?? Object.values(story.characters).find((x) => x.artId === charId);
       for (const o of outfits) {
+        if (inheritedOutfit(story, art, charId, o)) continue;
         const def = c?.outfits?.[o];
         lines.push(`### ${c?.name ?? charId}: ${def?.name ?? o}`, '');
         if (def?.description) lines.push(`_${def.description}_`, '');

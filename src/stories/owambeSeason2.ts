@@ -1,0 +1,1377 @@
+// src/stories/owambeSeason2.ts
+//
+// "Owambe Season 2: Detty December". Romantic comedy, Lagos and Enugu.
+//
+// Ada & Co. is the most wanted planner in Lagos after the wedding of the
+// year. Afrobeats star JJ Kalu is marrying Nollywood actress Ifeoma Daniels:
+// a white wedding in Lagos, a traditional wedding in Enugu, and a rival
+// planner, Simi Lawson of Ivory Events, who wants Ada finished.
+//
+// Twists: clause 14 (Mummy's 51%, or the landlord's sale); Simi is Grace's
+// daughter; Lagos Gist was always Simi's; Dapo is her man inside; the unknown
+// number signing off "Regards." is Grace, trying to stop her own daughter.
+// Romance: Ada with Kelechi or Damola (carried over from Part 1); Chioma and
+// Tunde, JJ's head of security, who never laughs.
+
+import {
+  choice,
+  defineStory,
+  gemChoice,
+  is,
+  atLeast,
+  n,
+  outfit,
+  say,
+  scene,
+  titleCard,
+  wardrobe,
+  branch,
+} from './dsl';
+import { chapter2 } from './owambeSeason2/ch2';
+import { chapter3 } from './owambeSeason2/ch3';
+import { chapter4 } from './owambeSeason2/ch4';
+import { chapter5 } from './owambeSeason2/ch5';
+import { chapter6 } from './owambeSeason2/ch6';
+
+const office = (v: number) => is('office', v);
+const heart = (v: number) => is('heart', v);
+
+export const owambeSeason2 = defineStory(
+  {
+    id: 'owambe-season-2',
+    title: 'Owambe Season 2: Detty December',
+    tagline: 'New money. New rival. Same Ada.',
+    synopsis:
+      'After the wedding of the year, everybody in Lagos wants Ada & Co. Afrobeats star JJ Kalu is marrying Nollywood actress Ifeoma Daniels, ' +
+      'with a white wedding in Lagos and a traditional wedding in Enugu. But a rival planner wants the job, the company and Ada herself out of the way. ' +
+      'And somebody keeps texting Ada warnings, always signed "Regards."',
+    genre: ['Romance', 'Comedy', 'Drama'],
+    coverImage: 'cover',
+    estimatedPlayTime: 35,
+    matureContent: false,
+    protagonist: 'ada',
+    chapters: [
+      {
+        number: 1,
+        title: 'New Money',
+        startSceneId: 'dd1_title',
+        teaser: 'A new office, a celebrity wedding, and a rival in white.',
+      },
+      {
+        number: 2,
+        title: 'The Two Mothers',
+        startSceneId: 'dd2_title',
+        teaser:
+          'Enugu wants tradition. Lagos wants content. Somebody wants your venue.',
+      },
+      {
+        number: 3,
+        title: 'Content',
+        startSceneId: 'dd3_title',
+        teaser: 'A leaked video, clause 14, and a photo of Femi at 1 a.m.',
+      },
+      {
+        number: 4,
+        title: 'Godmother',
+        startSceneId: 'dd4_title',
+        teaser: 'Who is Simi Lawson? Not who she says she is.',
+      },
+      {
+        number: 5,
+        title: 'Enugu',
+        startSceneId: 'dd5_title',
+        teaser:
+          'Eight hours on the road, a black Prado, and the truth about Femi.',
+      },
+      {
+        number: 6,
+        title: 'Igba Nkwu',
+        startSceneId: 'dd6_title',
+      },
+    ],
+    transition: {
+      type: 'dream',
+      duration: 2400,
+      colors: { primary: '#B71C3A', secondary: '#F9A825', accent: '#FFD54F' },
+      title: 'Owambe Season 2',
+    },
+    // Reads the reader's Part 1 ending, if they finished it.
+    continues: {
+      storyId: 'owambe-season',
+      carry: ({ stats, endingScene }) => ({
+        office: stats.business === 1 ? 1 : 2,
+        partner: 1, // Chioma is a partner in Part 2 either way
+        heart:
+          endingScene === 'ow6_end_kelechi'
+            ? 1
+            : endingScene === 'ow6_end_damola'
+            ? 2
+            : 3,
+        romanceKelechi: Math.min(stats.romanceKelechi ?? 0, 6),
+        romanceDamola: Math.min(stats.romanceDamola ?? 0, 6),
+        reputation: Math.min(stats.reputation ?? 0, 6),
+        composure: Math.min(stats.composure ?? 0, 4),
+      }),
+    },
+
+    stats: [
+      {
+        id: 'romanceKelechi',
+        label: 'Kelechi',
+        color: '#E57373',
+        icon: 'heart',
+        hud: true,
+        description: 'Ada and Kelechi.',
+      },
+      {
+        id: 'romanceDamola',
+        label: 'Damola',
+        color: '#FF8A65',
+        icon: 'flame',
+        hud: true,
+        description: 'Ada and Damola.',
+      },
+      {
+        id: 'romanceTunde',
+        label: 'Tunde',
+        color: '#64B5F6',
+        icon: 'heart',
+        hud: true,
+        description: 'Chioma and Tunde, the man who never laughs.',
+      },
+      {
+        id: 'reputation',
+        label: 'Reputation',
+        color: '#FFD54F',
+        icon: 'star',
+        hud: true,
+        description: "Ada & Co.'s name in Lagos.",
+      },
+      {
+        id: 'composure',
+        label: 'Composure',
+        color: '#81D4FA',
+        icon: 'shield',
+        hud: true,
+        initial: 2,
+        description: 'How well Ada keeps her head when everything is on fire.',
+      },
+      {
+        id: 'carried',
+        label: 'Finished Part 1',
+        color: '#888',
+        icon: 'mask',
+        hidden: true,
+      },
+      {
+        id: 'office',
+        label: 'The office',
+        color: '#888',
+        icon: 'mask',
+        hidden: true,
+        description:
+          "1 Victoria Island (Mummy's money), 2 above the bank in Yaba",
+      },
+      {
+        id: 'partner',
+        label: 'Chioma is a partner',
+        color: '#888',
+        icon: 'mask',
+        hidden: true,
+      },
+      {
+        id: 'heart',
+        label: "Ada's heart",
+        color: '#888',
+        icon: 'mask',
+        hidden: true,
+        description: '1 Kelechi, 2 Damola, 3 her work',
+      },
+      {
+        id: 'signedDapo',
+        label: "Dapo's papers",
+        color: '#888',
+        icon: 'mask',
+        hidden: true,
+        description:
+          '0 kept them unsigned, 1 signed, 2 Chioma read them and he took them back',
+      },
+      {
+        id: 'trustGrace',
+        label: 'Listened to the unknown number',
+        color: '#888',
+        icon: 'mask',
+        hidden: true,
+      },
+      {
+        id: 'pitchLook',
+        label: 'What Ada wore to the pitch',
+        color: '#888',
+        icon: 'mask',
+        hidden: true,
+        description: '1 white suit, 2 ankara jumpsuit',
+      },
+      {
+        id: 'pitch',
+        label: 'How Ada won the pitch',
+        color: '#888',
+        icon: 'mask',
+        hidden: true,
+        description: '1 Ifeoma, 2 the fans, 3 called out Simi, 4 Uncle Sunny',
+      },
+      {
+        id: 'mrsDaniels',
+        label: 'Won over Mrs. Daniels',
+        color: '#888',
+        icon: 'mask',
+        hidden: true,
+      },
+      {
+        id: 'venue',
+        label: 'The new venue',
+        color: '#888',
+        icon: 'mask',
+        hidden: true,
+        description: '1 Mummy, 2 Kelechi, 3 Damola, 4 Chioma',
+      },
+      {
+        id: 'passwords',
+        label: 'Changed the passwords',
+        color: '#888',
+        icon: 'mask',
+        hidden: true,
+      },
+      {
+        id: 'leak',
+        label: 'How Ada handled the leak',
+        color: '#888',
+        icon: 'mask',
+        hidden: true,
+        description: '1 Ifeoma spoke, 2 statement, 3 take-down',
+      },
+      {
+        id: 'calledNumber',
+        label: 'Called the unknown number',
+        color: '#888',
+        icon: 'mask',
+        hidden: true,
+      },
+      {
+        id: 'warnedTunde',
+        label: 'Warned Tunde about the Prado',
+        color: '#888',
+        icon: 'mask',
+        hidden: true,
+      },
+      {
+        id: 'chiomaKiss',
+        label: 'Chioma kissed Tunde',
+        color: '#888',
+        icon: 'mask',
+        hidden: true,
+      },
+      {
+        id: 'chiomaLook',
+        label: 'What Chioma wore to dinner',
+        color: '#888',
+        icon: 'mask',
+        hidden: true,
+        description: '1 coral wrap, 2 gold two-piece',
+      },
+      {
+        id: 'emptyChair',
+        label: "Promised Mr. Daniels' chair",
+        color: '#888',
+        icon: 'mask',
+        hidden: true,
+      },
+      {
+        id: 'unfilmed',
+        label: 'Gave Ifeoma her unfilmed moment',
+        color: '#888',
+        icon: 'mask',
+        hidden: true,
+        description: '1 Tunde, 2 JJ, 3 umbrellas',
+      },
+      {
+        id: 'showdown',
+        label: 'How Simi was stopped',
+        color: '#888',
+        icon: 'mask',
+        hidden: true,
+        description: '1 Ada took the mic, 2 Mummy, 3 pulled the plug',
+      },
+      {
+        id: 'femi',
+        label: 'What Tolani did about Femi',
+        color: '#888',
+        icon: 'mask',
+        hidden: true,
+        description: '1 forgave him, 2 made him tell Mummy',
+      },
+      {
+        id: 'look',
+        label: 'What Ada wore to the Igba Nkwu',
+        color: '#888',
+        icon: 'mask',
+        hidden: true,
+      },
+      {
+        id: 'proposal',
+        label: 'Kelechi proposed',
+        color: '#888',
+        icon: 'mask',
+        hidden: true,
+      },
+      {
+        id: 'stake',
+        label: 'The 51%',
+        color: '#888',
+        icon: 'mask',
+        hidden: true,
+        description: '1 back to Ada, 2 Mummy kept it',
+      },
+    ],
+
+    characters: {
+      ada: {
+        id: 'ada',
+        name: 'Ada',
+        playable: true,
+        role: 'Ada Nwosu, 29. Owner of Ada & Co. Events. The most wanted planner in Lagos, as of six weeks ago.',
+        intro:
+          'You are Ada Nwosu. Six weeks ago you planned the wedding of the year. Now every bride in Lagos wants you, and you have never been this busy, or this scared.',
+        outfits: {
+          white_suit: {
+            id: 'white_suit',
+            name: 'White power suit',
+            description:
+              'A sharp white trouser suit with gold buttons. You mean business, and so does the tailoring.',
+          },
+          ankara_jumpsuit: {
+            id: 'ankara_jumpsuit',
+            name: 'Ankara jumpsuit',
+            description:
+              'A wide-leg ankara jumpsuit in red and gold. Yaba made, Yaba proud.',
+          },
+          george_blouse: {
+            id: 'george_blouse',
+            name: 'George and lace',
+            description:
+              'A wine-red george wrapper, a white lace blouse and a short coral necklace. Respectful. Igbo. Correct.',
+          },
+          ankara_gown: {
+            id: 'ankara_gown',
+            name: 'Ankara ball gown',
+            description:
+              'A full-skirted ankara gown in emerald and gold. Every camera will find you.',
+          },
+          coral_queen: {
+            id: 'coral_queen',
+            name: 'Coral queen',
+            description:
+              "Ivory lace, a tall wine ichafu headtie and layers of real coral beads. You look like the bride's favourite aunty. The rich one.",
+          },
+        },
+      },
+      chioma: {
+        id: 'chioma',
+        name: 'Chioma',
+        playable: true,
+        role: "Chioma, Ada's best friend and, now, partner. Loud, loyal, fluent in Pidgin and gossip.",
+        intro:
+          'You are Chioma. Partner at Ada & Co., officially. Best friend, bodyguard and head of gossip, unofficially. Five foot one, and not afraid of anybody.',
+        outfits: {
+          coral_wrap: {
+            id: 'coral_wrap',
+            name: 'Coral wrap dress',
+            description:
+              'A coral wrap dress and gold hoops. Cute. Easy. Says "I did not try too hard." You tried very hard.',
+          },
+          gold_two_piece: {
+            id: 'gold_two_piece',
+            name: 'Gold two-piece',
+            description:
+              'A gold sequin crop top and matching skirt. Subtle as a generator at 2 a.m.',
+          },
+        },
+      },
+      mummy: {
+        id: 'mummy',
+        name: 'Mrs. Adebayo-Coker',
+        role: 'Mrs. Remi Adebayo-Coker. Ikoyi royalty, investor, and the most frightening woman in Lagos.',
+      },
+      tolani: {
+        id: 'tolani',
+        name: 'Tolani',
+        role: 'Tolani Adebayo-Coker, 27. The bride from Part 1. Three months married to Femi.',
+      },
+      kelechi: {
+        id: 'kelechi',
+        name: 'Kelechi',
+        role: 'Kelechi Okafor, 31. Back from London for good. His family is from Enugu.',
+      },
+      damola: {
+        id: 'damola',
+        name: 'Damola',
+        role: 'Damola Bankole, 32. Chef-owner of Smoke & Pepper, now in Lekki.',
+      },
+      bisola: {
+        id: 'bisola',
+        name: 'Aunty Bisola',
+        role: "Tolani's aunt. Gold kaftans, sunglasses indoors, and newly fond of Ada. Allegedly.",
+      },
+      grace: {
+        id: 'grace',
+        name: 'Grace',
+        role: "Grace Oyebanji. Mrs. Adebayo-Coker's PA for twenty-two years, until Ada exposed her.",
+      },
+      jj: {
+        id: 'jj',
+        name: 'JJ',
+        role: 'Jaiye "JJ" Kalu, 30. Afrobeats star. Forty million followers, zero patience.',
+      },
+      ifeoma: {
+        id: 'ifeoma',
+        name: 'Ifeoma',
+        role: 'Ifeoma Daniels, 28. Nollywood actress. The calmest person in any room, and the sharpest.',
+        outfits: {
+          igba_nkwu: {
+            id: 'igba_nkwu',
+            name: 'Igba Nkwu attire',
+            description:
+              'A wine-red velvet george wrapper and blouse, rows of coral beads and a coral crown.',
+          },
+        },
+      },
+      simi: {
+        id: 'simi',
+        name: 'Simi Lawson',
+        role: 'Simi Lawson, 33. Founder of Ivory Events, Lekki. Always in white. Always smiling.',
+      },
+      tunde: {
+        id: 'tunde',
+        name: 'Tunde',
+        role: "Tunde Bakare, 34. JJ's head of security. Ex-army. Has never been seen to laugh.",
+      },
+      dapo: {
+        id: 'dapo',
+        name: 'Dapo',
+        role: "Dapo Adebayo, 35. Mrs. Adebayo-Coker's nephew. A lawyer. Very helpful. Very, very helpful.",
+      },
+      mrsdaniels: {
+        id: 'mrsdaniels',
+        name: 'Mrs. Daniels',
+        role: "Mrs. Ngozi Daniels, Ifeoma's mother. A retired headmistress from Enugu. Has never lost an argument.",
+      },
+      femi: {
+        id: 'femi',
+        name: 'Femi',
+        role: "Femi Adeyemi, 30. Tolani's husband. Quiet, kind, and hiding something.",
+      },
+    },
+
+    endings: {
+      'the-proposal': {
+        id: 'the-proposal',
+        title: 'The Proposal',
+        description:
+          'Under the Enugu stars, with his whole family pretending not to watch, Kelechi finally took the ring out of his pocket. Four years late. Exactly on time.',
+      },
+      'table-one': {
+        id: 'table-one',
+        title: 'Table One',
+        description:
+          'Eight hundred plates, eight hours of road and one argument about pepper later, you and Damola sat down at table one together. Detty December had only just begun.',
+      },
+      'queen-of-december': {
+        id: 'queen-of-december',
+        title: 'Queen of December',
+        description:
+          "JJ and Ifeoma's wedding was the most watched in Nigerian history, and every credit said Ada & Co. Lagos, consider yourself planned.",
+        variants: [
+          {
+            condition: is('stake', 1),
+            text: "JJ and Ifeoma's wedding was the most watched in Nigerian history. And Ada & Co. belongs to Ada again: all of it, every last percent.",
+          },
+        ],
+      },
+    },
+
+    unlocks: [
+      {
+        id: 'regards',
+        name: 'Regards.',
+        icon: '✉️',
+        description:
+          'You listened to the unknown number. It was right every time.',
+        condition: atLeast('trustGrace', 3),
+      },
+      {
+        id: 'tunde_laughed',
+        name: 'He Laughed',
+        icon: '😂',
+        description: 'Chioma made Tunde Bakare laugh. In public. On camera.',
+        condition: atLeast('romanceTunde', 5),
+      },
+      {
+        id: 'mrs_daniels',
+        name: 'Nne Approves',
+        icon: '👑',
+        description: 'Mrs. Ngozi Daniels called you "my daughter". Once.',
+        condition: is('mrsDaniels', 1),
+      },
+      {
+        id: 'the_ring',
+        name: 'The Ring, Finally',
+        icon: '💍',
+        description: 'Four years in his pocket. One question under the stars.',
+        condition: is('proposal', 1),
+      },
+      {
+        id: 'all_yours',
+        name: 'One Hundred Percent',
+        icon: '🏢',
+        description: 'Ada & Co. belongs to Ada again.',
+        condition: is('stake', 1),
+      },
+    ],
+  },
+  {
+    1: [
+      titleCard('dd1_title', 'cover', 'CHAPTER 1', 'NEW MONEY', 'dd1_route', {
+        pov: 'ada',
+      }),
+
+      // ── Did they play Part 1? ───────────────────────────────────────────────
+      scene(
+        'dd1_route',
+        'cover',
+        [n('Lagos. December. The city is already dressed for the party.')],
+        {
+          branches: [branch(is('carried', 1), 'dd1_open')],
+          otherwise: 'dd1_recap1',
+        },
+      ),
+
+      scene(
+        'dd1_recap1',
+        'cover',
+        [
+          n('Previously, on Owambe Season...'),
+          n(
+            "Ada Nwosu saved the wedding of the year. She caught the thief: Grace, Mrs. Adebayo-Coker's PA for twenty-two years. And Mrs. Adebayo-Coker offered to invest fifty million naira in Ada & Co.",
+          ),
+        ],
+        [
+          choice(
+            'took_money',
+            'Ada took the money. Hello, Victoria Island.',
+            'dd1_recap2',
+            {
+              set: { office: 1, partner: 1 },
+            },
+          ),
+          choice(
+            'built_it',
+            'Ada said no. She is building it herself.',
+            'dd1_recap2',
+            {
+              set: { office: 2, partner: 1 },
+            },
+          ),
+        ],
+      ),
+
+      scene(
+        'dd1_recap2',
+        'cover',
+        [
+          n(
+            'And somewhere in all that, two men were waiting for an answer: Kelechi, the ex who came back from London, and Damola, the chef with the best jollof in Lagos.',
+          ),
+        ],
+        [
+          choice('kelechi', 'Ada chose Kelechi.', 'dd1_open', {
+            set: { heart: 1 },
+            effects: { romanceKelechi: 3 },
+          }),
+          choice('damola', 'Ada chose Damola.', 'dd1_open', {
+            set: { heart: 2 },
+            effects: { romanceDamola: 3 },
+          }),
+          choice(
+            'nobody',
+            'Ada chose her company. The men can wait.',
+            'dd1_open',
+            { set: { heart: 3 } },
+          ),
+        ],
+      ),
+
+      // ── The new office ─────────────────────────────────────────────────────
+      scene(
+        'dd1_open',
+        'vi_office_morning',
+        [
+          n(
+            'Victoria Island. Eleventh floor. Glass from the floor to the ceiling, the lagoon shining below like a promise.',
+            {
+              variants: [
+                {
+                  condition: office(2),
+                  text: 'Yaba. Second floor, above First Bank. Two rooms, a real door with a real lock, and a generator that belongs to someone else for once.',
+                },
+              ],
+            },
+          ),
+          n(
+            "The sign on the door says ADA & CO. EVENTS. This time there is a Co.: four new staff, a receptionist, and a coffee machine Chioma doesn't trust.",
+          ),
+          n(
+            'Six weeks since the wedding of the year. Your phone has not stopped ringing since.',
+          ),
+          n('The door bangs open. Some things never change.', {
+            effect: 'shake',
+          }),
+          say(
+            'chioma',
+            'shocked',
+            'Ada. Ada! Put down that coffee. Are you sitting? Sit down.',
+          ),
+          say(
+            'ada',
+            'confused',
+            'Chioma, it is eight in the morning. Who is getting married?',
+          ),
+          say('chioma', 'happy', 'JJ.'),
+          say(
+            'ada',
+            'shocked',
+            'JJ? "Gbemisoke" JJ? Forty-million-followers JJ?',
+          ),
+          say(
+            'chioma',
+            'happy',
+            "The same. He is marrying Ifeoma Daniels. The actress! White wedding in Lagos, traditional wedding in Enugu, and his manager wants to meet us. Today. Four o'clock. Banana Island.",
+          ),
+          say(
+            'chioma',
+            'normal',
+            'One small thing. They are also meeting Ivory Events.',
+          ),
+          say('ada', 'normal', 'Ivory Events?'),
+          say(
+            'chioma',
+            'angry',
+            "Simi Lawson. Lekki's favourite planner. Always in white, always smiling, and she has stolen two of our brides this month with prices that do not make sense.",
+          ),
+          n('Somebody knocks politely on the open door.'),
+          n(
+            'A tall man in a navy suit, glasses, a leather folder held like a hymn book. Mrs. Adebayo-Coker\'s nephew, Dapo. He manages the books for "Aunty Remi\'s investment".',
+            {
+              variants: [
+                {
+                  condition: office(2),
+                  text: "A tall man in a navy suit, glasses, a leather folder held like a hymn book. Dapo, Mrs. Adebayo-Coker's nephew. Aunty Remi insisted her lawyer nephew draft your new lease. Free of charge, she said. Family, she said.",
+                },
+              ],
+            },
+          ),
+          say(
+            'dapo',
+            'happy',
+            'Good morning, ladies. Small paperwork. Very routine. Sign here, here and here, and I will be out of your way.',
+          ),
+          n('Your phone buzzes on the desk. Unknown number.', {
+            effect: 'pulse',
+          }),
+          n('"Don\'t sign anything Dapo gives you. Regards."'),
+          n('You look up. Dapo is smiling at you, pen held out.'),
+        ],
+        [
+          choice(
+            'read_first',
+            'Smile, take the folder, and say you will read it tonight.',
+            'dd1_heart_route',
+            {
+              then: [
+                say(
+                  'ada',
+                  'happy',
+                  'Thank you, Dapo. Leave it with me. I will read it properly tonight.',
+                ),
+                say(
+                  'dapo',
+                  'normal',
+                  'Of course. Of course. Only, Aunty Remi wanted it today...',
+                ),
+                say('ada', 'normal', 'Then Aunty Remi can call me.'),
+                n('He leaves the folder. He does not leave the smile.'),
+                say(
+                  'chioma',
+                  'normal',
+                  'Who sends a warning and signs it "Regards"? Which kind of villain has manners?',
+                ),
+              ],
+              effects: { trustGrace: 1, composure: 1 },
+            },
+          ),
+          choice(
+            'sign',
+            "It's from Mummy's family. Sign it and get on with the day.",
+            'dd1_heart_route',
+            {
+              then: [
+                n(
+                  'You sign here, here and here. Dapo blows on the ink like it is hot food.',
+                ),
+                say(
+                  'dapo',
+                  'happy',
+                  'Perfect. Aunty Remi will be very pleased.',
+                ),
+                n(
+                  'He leaves. You look at the text again. "Regards." Probably a prank. Probably.',
+                ),
+                say(
+                  'chioma',
+                  'normal',
+                  'Ada, who sends a warning and signs it "Regards"?',
+                ),
+              ],
+              set: { signedDapo: 1 },
+              effects: { reputation: 1 },
+            },
+          ),
+          choice(
+            'chioma_reads',
+            'Hand it to Chioma. She reads contracts like gossip: every word.',
+            'dd1_heart_route',
+            {
+              then: [
+                n(
+                  'Chioma reads the first page with her lips moving. Then the second page. Then she looks at Dapo over the top of it.',
+                ),
+                say(
+                  'chioma',
+                  'normal',
+                  'Mr. Dapo. Why is this one long English hiding inside small letters at the bottom?',
+                ),
+                say(
+                  'dapo',
+                  'happy',
+                  'Standard clauses! Standard. I will come back another day.',
+                ),
+                n('He takes the folder with him. Interesting.'),
+              ],
+              set: { signedDapo: 2 },
+              effects: { trustGrace: 1 },
+            },
+          ),
+        ],
+      ),
+
+      // ── Ada's heart ───────────────────────────────────────────────────────
+      scene(
+        'dd1_heart_route',
+        'vi_office_morning',
+        [
+          n(
+            'By noon, the pitch is on your laptop and Dapo is out of your hair. You need one hour of peace.',
+          ),
+        ],
+        {
+          branches: [
+            branch(heart(1), 'dd1_kelechi'),
+            branch(heart(2), 'dd1_damola'),
+          ],
+          otherwise: 'dd1_single',
+        },
+        {
+          backgroundVariants: [
+            { condition: office(2), background: 'yaba_bank_office' },
+          ],
+        },
+      ),
+
+      scene(
+        'dd1_kelechi',
+        'kelechi_flat',
+        [
+          n(
+            "Kelechi's new flat in Ikoyi. Lunch, he said. He has burnt the plantain. He is pretending he meant to.",
+          ),
+          say(
+            'kelechi',
+            'happy',
+            'It is called "caramelised". It is very popular in London.',
+          ),
+          say('ada', 'happy', 'It is called "black", Kelechi.'),
+          n(
+            'He laughs and pushes the plate away. His jacket is on the chair. In the pocket, the shape of a small square box. The same box he has carried for four years.',
+          ),
+          say(
+            'kelechi',
+            'normal',
+            'My mother keeps asking when she will meet you properly. She is in Enugu for Christmas. The whole family is.',
+          ),
+          say(
+            'ada',
+            'shocked',
+            "Enugu? Kelechi, JJ's traditional wedding is in Enugu.",
+          ),
+          say(
+            'kelechi',
+            'happy',
+            'Then my mother will finally see you at work. God help us all.',
+          ),
+        ],
+        [
+          choice(
+            'ask_ring',
+            'Glance at the jacket. "Is that what I think it is?"',
+            'dd1_dress',
+            {
+              then: [
+                say('ada', 'normal', 'Kelechi. Your jacket pocket.'),
+                say('kelechi', 'confused', 'What about it?'),
+                say(
+                  'ada',
+                  'happy',
+                  'Nothing. Only that it has been the same shape for four years.',
+                ),
+                n('He goes very still. Then he smiles, the slow one.'),
+                say(
+                  'kelechi',
+                  'happy',
+                  'When I ask, you will know. You will not need to look at any pocket.',
+                ),
+              ],
+              effects: { romanceKelechi: 1 },
+            },
+          ),
+          choice(
+            'tease',
+            'Steal his plate and eat the burnt plantain anyway.',
+            'dd1_dress',
+            {
+              then: [
+                n(
+                  'You pull the plate back and eat every black piece, looking him in the eye.',
+                ),
+                say(
+                  'kelechi',
+                  'happy',
+                  'This is why I came back from London. This exact nonsense.',
+                ),
+              ],
+              effects: { romanceKelechi: 1, composure: 1 },
+            },
+          ),
+          gemChoice(
+            'balcony',
+            'Put on his old highlife playlist and dance with him on the balcony.',
+            'dd1_dress',
+            15,
+            {
+              then: [
+                n(
+                  'Victor Olaiya on his phone. Lagos traffic below. He is still a terrible dancer. You do not care at all.',
+                ),
+                say(
+                  'kelechi',
+                  'happy',
+                  'Ada Nwosu. Every December, this. Promise me.',
+                ),
+                say('ada', 'happy', 'Every December.'),
+              ],
+              effects: { romanceKelechi: 2 },
+            },
+          ),
+        ],
+      ),
+
+      scene(
+        'dd1_damola',
+        'smoke_pepper_lekki',
+        [
+          n(
+            'Smoke & Pepper, Lekki. Lunch rush. Damola is shouting at a pot of ofada stew like it owes him money.',
+          ),
+          say(
+            'damola',
+            'angry',
+            'Too much salt! Who salted this? Was it you, Ada? You are a spy.',
+          ),
+          say('ada', 'happy', 'I have been here for twenty seconds.'),
+          say('damola', 'happy', 'Twenty seconds is enough for a good spy.'),
+          n(
+            'He pulls you into the cold room, the only quiet place in the building, and kisses your forehead like it is the most normal thing in the world.',
+          ),
+          say(
+            'damola',
+            'normal',
+            'Strange thing this morning. A woman came in, all in white. Says she invests in restaurants. Ivory something. She wants to put money into Smoke & Pepper.',
+          ),
+          say('ada', 'shocked', 'Ivory Events? Simi Lawson?'),
+          say('damola', 'confused', 'That was the name. You know her?'),
+          say('ada', 'normal', "I am pitching against her at four o'clock."),
+        ],
+        [
+          choice(
+            'warn',
+            '"Don\'t take her money until I find out who she is."',
+            'dd1_dress',
+            {
+              then: [
+                say(
+                  'ada',
+                  'normal',
+                  'Damola. Please. Do not take her money until I know who she is.',
+                ),
+                say(
+                  'damola',
+                  'normal',
+                  'I have not said yes to anybody. Except you.',
+                ),
+              ],
+              effects: { romanceDamola: 1 },
+            },
+          ),
+          choice(
+            'trust_him',
+            '"It\'s your restaurant. Do what is right for it."',
+            'dd1_dress',
+            {
+              then: [
+                say(
+                  'ada',
+                  'normal',
+                  'It is your restaurant. Do what is right for Smoke & Pepper.',
+                ),
+                say(
+                  'damola',
+                  'happy',
+                  'See? This is why I keep you. You do not try to cook in my kitchen.',
+                ),
+              ],
+              effects: { romanceDamola: 1, composure: 1 },
+            },
+          ),
+          gemChoice(
+            'feed_me',
+            'Make him sit down and let YOU cook him lunch for once.',
+            'dd1_dress',
+            15,
+            {
+              then: [
+                n(
+                  'You make him eggs. Just eggs. He watches you crack them like you are defusing a bomb.',
+                ),
+                say(
+                  'damola',
+                  'happy',
+                  'Too much pepper. Perfect. Marry me. I am joking. I am not joking.',
+                ),
+              ],
+              effects: { romanceDamola: 2 },
+            },
+          ),
+        ],
+      ),
+
+      scene(
+        'dd1_single',
+        'vi_office_morning',
+        [
+          n('Your phone buzzes twice in one minute.'),
+          n(
+            'Kelechi: "Back in Lagos for good. Lunch? I will burn the plantain, like old times."',
+          ),
+          n(
+            'Damola: "New menu tasting tonight. I need an honest mouth. Yours is the most honest in Lagos."',
+          ),
+          say(
+            'chioma',
+            'happy',
+            'Two men. One December. Ada, choose wisely, or choose both and run.',
+          ),
+        ],
+        [
+          choice('kelechi', 'Reply to Kelechi.', 'dd1_dress', {
+            then: [
+              n(
+                '"Lunch. Burn whatever you like." Three dots appear immediately. He was waiting.',
+              ),
+            ],
+            set: { heart: 1 },
+            effects: { romanceKelechi: 1 },
+          }),
+          choice('damola', 'Reply to Damola.', 'dd1_dress', {
+            then: [
+              n(
+                '"Tonight. Be warned: I am very honest." He sends back a single chilli pepper.',
+              ),
+            ],
+            set: { heart: 2 },
+            effects: { romanceDamola: 1 },
+          }),
+          choice('neither', 'Reply to nobody. JJ first.', 'dd1_dress', {
+            then: [
+              say(
+                'chioma',
+                'happy',
+                'Boss moves. I respect it. I also do not respect it. But I respect it.',
+              ),
+            ],
+            effects: { reputation: 1 },
+          }),
+        ],
+        {
+          backgroundVariants: [
+            { condition: office(2), background: 'yaba_bank_office' },
+          ],
+        },
+      ),
+
+      // ── What to wear ────────────────────────────────────────────────────────
+      wardrobe(
+        'dd1_dress',
+        'vi_office_morning',
+        [
+          n(
+            'Three-thirty. Two outfits on the back of the door, both bought with money you actually had.',
+          ),
+          say(
+            'chioma',
+            'normal',
+            'Simi Lawson will be in white. She is always in white. So what are we doing?',
+          ),
+        ],
+        {
+          character: 'ada',
+          prompt: 'What will Ada wear to pitch to JJ and Ifeoma?',
+          options: [
+            outfit('white_suit', 0, {
+              effects: { composure: 1 },
+              set: { pitchLook: 1 },
+            }),
+            outfit('ankara_jumpsuit', 0, {
+              effects: { reputation: 1 },
+              set: { pitchLook: 2 },
+            }),
+          ],
+        },
+        'dd1_gate',
+        {
+          backgroundVariants: [
+            { condition: office(2), background: 'yaba_bank_office' },
+          ],
+        },
+      ),
+
+      // ── The gate (Chioma) ───────────────────────────────────────────────────
+      scene(
+        'dd1_gate',
+        'banana_island_gate',
+        [
+          n(
+            'Banana Island. A gate the height of a church. Behind it, somewhere, JJ.',
+          ),
+          n(
+            'In front of it, a wall. A wall in a black suit, with an earpiece and arms like two bags of rice.',
+          ),
+          say('tunde', 'normal', 'Names.'),
+          say(
+            'chioma',
+            'happy',
+            'Ada Nwosu and Chioma. Ada & Co. Events. We are expected.',
+          ),
+          n('He checks his tablet. He checks it again. He does not move.'),
+          say(
+            'tunde',
+            'normal',
+            'I have Ada Nwosu. I have "Chiamaka". I do not have Chioma.',
+          ),
+          say('chioma', 'angry', 'Chiamaka? Do I look like a Chiamaka to you?'),
+          n(
+            'He looks at you for a very long time. His face does absolutely nothing.',
+          ),
+          say('tunde', 'normal', 'Yes.'),
+        ],
+        [
+          choice(
+            'tease',
+            '"Oga, smile small. Your face will not break."',
+            'dd1_pitch',
+            {
+              then: [
+                say(
+                  'chioma',
+                  'happy',
+                  'Oga, smile small. I promise your face will not break.',
+                ),
+                say('tunde', 'normal', 'I am at work.'),
+                say('chioma', 'happy', 'And when you are not at work?'),
+                say('tunde', 'normal', 'I am preparing for work.'),
+                n(
+                  'But he opens the gate. And for one second, one, the corner of his mouth moves.',
+                ),
+              ],
+              effects: { romanceTunde: 1 },
+            },
+          ),
+          choice(
+            'proof',
+            "Show him the manager's WhatsApp invitation, with your name spelt right.",
+            'dd1_pitch',
+            {
+              then: [
+                n(
+                  'You hold your phone up to his face. He reads every word. Then he corrects his tablet, letter by letter.',
+                ),
+                say(
+                  'tunde',
+                  'normal',
+                  'C-H-I-O-M-A. Noted. It will not happen again.',
+                ),
+                say('chioma', 'happy', 'See? Was that so hard?'),
+                say('tunde', 'normal', 'Yes.'),
+              ],
+              effects: { reputation: 1 },
+            },
+          ),
+          gemChoice(
+            'pidgin',
+            'Talk to him in Pidgin until he cracks.',
+            'dd1_pitch',
+            12,
+            {
+              then: [
+                say(
+                  'chioma',
+                  'happy',
+                  'Oga Tunde. Na so you dey always vex? Abeg, which village you come from wey dem no dey laugh? Dem ban am for there?',
+                ),
+                n(
+                  'Silence. A long one. Then he turns his head away, very quickly, and coughs.',
+                ),
+                say('ada', 'shocked', 'Chioma. Did he just...?'),
+                say(
+                  'chioma',
+                  'happy',
+                  'He laughed. Inside. I heard it inside.',
+                ),
+              ],
+              effects: { romanceTunde: 2 },
+            },
+          ),
+        ],
+        { pov: 'chioma' },
+      ),
+
+      // ── The pitch ───────────────────────────────────────────────────────────
+      scene(
+        'dd1_pitch',
+        'jj_living_room',
+        [
+          n(
+            'A living room the size of a football pitch. Platinum plaques on the walls. A grand piano nobody plays.',
+          ),
+          n(
+            'JJ is on the sofa in a tracksuit that costs more than your car, one leg bouncing. Beside him, perfectly still, Ifeoma Daniels.',
+          ),
+          say(
+            'jj',
+            'happy',
+            'Ada! The wedding-of-the-year lady! My guy, that drone show? I watched it like four hundred times.',
+          ),
+          say(
+            'ifeoma',
+            'normal',
+            'Seven times. He watched it seven times. Hello, Ada. Thank you for coming.',
+          ),
+          n(
+            'The door opens behind you. A breeze of expensive perfume. White silk, white heels, a white smile.',
+          ),
+          say(
+            'simi',
+            'happy',
+            "Sorry I'm late, darlings. Lagos traffic. Hello, you must be Ada. I have heard SO much about you.",
+          ),
+          n('She says it like she has been reading your diary.'),
+          say(
+            'simi',
+            'happy',
+            'My pitch is simple. A content wedding. Sixty cameras. Drones. A live stream to forty million fans. Every moment filmed, every tear sponsored. The wedding becomes the biggest show in Africa.',
+          ),
+          say('jj', 'happy', 'Forty million! You hear that, babe?'),
+          n('Ifeoma says nothing. She looks at you. Your turn.'),
+        ],
+        [
+          choice(
+            'ifeoma',
+            'Turn to Ifeoma. "Tell me about your mother. And Enugu."',
+            'dd1_win',
+            {
+              then: [
+                say(
+                  'ada',
+                  'normal',
+                  'Ifeoma, before cameras. Tell me about your mother. And about Enugu.',
+                ),
+                n(
+                  'Ifeoma blinks. Nobody has asked her a question since she walked into this house.',
+                ),
+                say(
+                  'ifeoma',
+                  'sad',
+                  'My father died two years ago. He wanted to carry the wine with me in our compound, in Enugu. My mother has been planning that day since I was born.',
+                ),
+                say(
+                  'ada',
+                  'normal',
+                  "Then the Igba Nkwu is the wedding. Everything else is the party. We build it around your mother's compound, and we film only what she allows.",
+                ),
+                n("Simi's smile stays exactly where it is. Her eyes do not."),
+              ],
+              set: { pitch: 1 },
+              effects: { reputation: 1 },
+            },
+          ),
+          choice(
+            'fans',
+            'Out-pitch her: a concert-wedding with JJ performing his first dance live.',
+            'dd1_win',
+            {
+              then: [
+                say(
+                  'ada',
+                  'happy',
+                  'Sixty cameras is nice. But JJ is not a show. JJ is the show. He sings Ifeoma down the aisle, live, a song nobody has heard. Then he releases it at midnight.',
+                ),
+                say('jj', 'shocked', 'Wait. Wait wait wait. A WEDDING SINGLE?'),
+                n(
+                  'JJ is already humming. Ifeoma looks at him, then at you, with a small, careful smile.',
+                ),
+              ],
+              set: { pitch: 2 },
+              effects: { composure: 1 },
+            },
+          ),
+          choice(
+            'call_out',
+            'Point out, nicely, that her "sixty cameras" was your idea at the Ojo-Martins wedding.',
+            'dd1_win',
+            {
+              then: [
+                say(
+                  'ada',
+                  'happy',
+                  'Sixty cameras. Lanterns on the water. I love it. I loved it at the Ojo-Martins wedding too, when I did it last year.',
+                ),
+                n("Silence. JJ's leg stops bouncing."),
+                say('simi', 'happy', 'Great minds, darling.'),
+                say('ifeoma', 'normal', 'Or one mind and a photocopier.'),
+              ],
+              statRequirement: { stat: 'composure', minValue: 3 },
+              set: { pitch: 3 },
+              effects: { reputation: 2 },
+            },
+          ),
+          gemChoice(
+            'sunny',
+            'Video-call Uncle Sunny. Let the highlife legend sing to Ifeoma himself.',
+            'dd1_win',
+            20,
+            {
+              then: [
+                n(
+                  'Uncle Sunny of the Golden Stars appears on your phone, trumpet in hand, in his pyjamas.',
+                ),
+                say(
+                  'ada',
+                  'happy',
+                  'Uncle, this is Ifeoma. She is getting married.',
+                ),
+                n(
+                  'He plays her four bars of "Sweet Mother". Ifeoma puts her hand over her mouth. JJ stands up and starts dancing alone.',
+                ),
+              ],
+              set: { pitch: 4 },
+              effects: { reputation: 2 },
+            },
+          ),
+        ],
+        { pov: 'ada' },
+      ),
+
+      scene(
+        'dd1_win',
+        'jj_living_room',
+        [
+          n(
+            'JJ and Ifeoma go into the kitchen to talk. You can hear him say "forty million" twice and her say "no" once. The "no" wins.',
+          ),
+          say(
+            'ifeoma',
+            'normal',
+            "Ada. It's you. Simi, thank you. Your pitch was for his followers. Ada's was for my mother.",
+          ),
+          say('jj', 'happy', "And for me! I'm not sure how yet, but for me!"),
+          say(
+            'simi',
+            'happy',
+            'Of course. Congratulations, Ada. You deserve it. Truly.',
+          ),
+          n(
+            'She shakes your hand. Her hand is cold, though it is thirty-four degrees outside.',
+          ),
+          say('simi', 'normal', 'Give my regards to Mrs. Adebayo-Coker.'),
+          n(
+            'Regards. Of course, people say "regards". Everybody says "regards".',
+          ),
+          n("Don't they?"),
+        ],
+        'dd1_end',
+      ),
+
+      scene(
+        'dd1_end',
+        'banana_island_gate',
+        [
+          n('At the gate, the wall in the black suit is still on duty.'),
+          say(
+            'chioma',
+            'happy',
+            'We got the job, Oga Tunde. You will be seeing a lot more of Chiamaka.',
+          ),
+          n('Tunde looks at Chioma. Then, very slightly, he nods.', {
+            variants: [
+              {
+                condition: atLeast('romanceTunde', 2),
+                text: 'Tunde looks at Chioma. Then he says, very quietly: "Chioma. With an O." And he nods.',
+              },
+            ],
+          }),
+          say('chioma', 'shocked', 'Ada. Did that wall just nod at me?'),
+          n(
+            'In the car, you let Chioma scream for one full minute. You have the biggest wedding in Nigeria.',
+          ),
+          n('At midnight, your phone buzzes. Same unknown number.', {
+            effect: 'pulse',
+          }),
+          n('"Well done today. She will not stop. Regards."'),
+        ],
+        { chapterEnd: 'dd2_title' },
+        { pov: 'ada' },
+      ),
+    ],
+    2: chapter2,
+    3: chapter3,
+    4: chapter4,
+    5: chapter5,
+    6: chapter6,
+  },
+);
