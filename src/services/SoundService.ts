@@ -3,6 +3,8 @@
 // Plays a story's music and ambience. Two looping layers:
 //   music    – one track per mood (romance, tension, party…)
 //   ambience – the sound of the place (rain, traffic, market…), quieter
+// Each track loops without a seam: the fade-in and fade-out the AI put on the
+// song are trimmed off and every pass crossfades into the next.
 // When a scene changes mood or place, the old loop fades out and the new one
 // fades in. Files come from the art server via RemoteArtService and are saved
 // on the phone; a missing file just means silence.
@@ -27,6 +29,40 @@ const FADE_SECONDS = 1.6;
 /** Ambience sits under the music. */
 const AMBIENCE_BASE = 0.55;
 const MAX_CACHED_BUFFERS = 6;
+/** Each time a track goes round, its end and its start overlap by this much. */
+const LOOP_CROSSFADE = 4;
+
+/**
+ * AI-made songs usually build in and fade out like a real song, so a plain
+ * loop sounds like "the song ended and started again". This finds the part to
+ * loop: from where the sound really starts to just before the fade-out, by
+ * measuring loudness in quarter-second steps. Times in seconds.
+ */
+export function findLoopRegion(
+  samples: Float32Array,
+  sampleRate: number,
+): { start: number; end: number } {
+  const duration = samples.length / sampleRate;
+  const win = Math.max(1, Math.floor(sampleRate * 0.25));
+  const rms: number[] = [];
+  for (let i = 0; i < samples.length; i += win) {
+    let sum = 0;
+    const stop = Math.min(samples.length, i + win);
+    for (let j = i; j < stop; j++) sum += samples[j] * samples[j];
+    rms.push(Math.sqrt(sum / (stop - i)));
+  }
+  const heard = rms.filter(v => v > 1e-4).sort((a, b) => a - b);
+  if (heard.length < 8) return { start: 0, end: duration };
+  const median = heard[Math.floor(heard.length / 2)];
+  const first = rms.findIndex(v => v >= median * 0.08);
+  let last = rms.length - 1;
+  while (last > first && rms[last] < median * 0.3) last--;
+  const start = Math.max(0, first) * 0.25;
+  const end = Math.min(duration, (last + 1) * 0.25);
+  // Something odd (very short, or mostly quiet): just loop the whole file.
+  if (end - start < Math.min(10, duration * 0.5)) return { start: 0, end: duration };
+  return { start, end };
+}
 
 export interface SoundSettings {
   /** 0–1 */
@@ -42,9 +78,16 @@ type Layer = 'music' | 'ambience';
 
 interface Playing {
   key: string;
-  source: AudioBufferSourceNode;
+  layer: Layer;
+  buffer: AudioBuffer;
+  region: { start: number; end: number };
+  /** The layer's volume and fade in/out. Each pass of the loop feeds into it. */
   gain: GainNode;
   level: number;
+  /** The passes still sounding (at most two while they overlap). */
+  sources: AudioBufferSourceNode[];
+  timer: ReturnType<typeof setTimeout> | null;
+  stopped: boolean;
 }
 
 type Listener = (s: SoundSettings) => void;
@@ -63,6 +106,7 @@ class SoundServiceImpl {
   };
   private storyId: string | null = null;
   private buffers = new Map<string, AudioBuffer>();
+  private regions = new WeakMap<AudioBuffer, { start: number; end: number }>();
   private loading = new Set<Layer>();
   private listeners = new Set<Listener>();
   private appStateHooked = false;
@@ -234,23 +278,84 @@ class SoundServiceImpl {
       ctx.currentTime + FADE_SECONDS,
     );
     gain.connect(ctx.destination);
+    let region = this.regions.get(buffer);
+    if (!region) {
+      try {
+        region = findLoopRegion(buffer.getChannelData(0), buffer.sampleRate);
+      } catch {
+        region = { start: 0, end: buffer.duration };
+      }
+      this.regions.set(buffer, region);
+    }
+    const p: Playing = {
+      key,
+      layer,
+      buffer,
+      region,
+      gain,
+      level,
+      sources: [],
+      timer: null,
+      stopped: false,
+    };
+    this.playPass(ctx, p, ctx.currentTime, true);
+    return p;
+  }
+
+  /**
+   * Plays the loop region once. Shortly before it ends, the next pass starts
+   * and the two crossfade, so the music never stops and restarts.
+   */
+  private playPass(ctx: AudioContext, p: Playing, when: number, first: boolean) {
+    if (p.stopped) return;
+    const { start, end } = p.region;
+    const length = end - start;
+    const xf = Math.min(LOOP_CROSSFADE, length / 4);
+    const passGain = ctx.createGain();
+    const g = passGain.gain;
+    if (first) {
+      g.setValueAtTime(1, when);
+    } else {
+      g.setValueAtTime(0, when);
+      g.linearRampToValueAtTime(1, when + xf);
+    }
+    g.setValueAtTime(1, when + length - xf);
+    g.linearRampToValueAtTime(0, when + length);
+    passGain.connect(p.gain);
     const source = ctx.createBufferSource();
-    source.buffer = buffer;
-    source.loop = true;
-    source.connect(gain);
-    source.start(ctx.currentTime);
-    return { key, source, gain, level };
+    source.buffer = p.buffer;
+    source.connect(passGain);
+    source.start(when, start, length);
+    p.sources = [...p.sources.slice(-1), source];
+
+    const next = when + length - xf;
+    const arm = () => {
+      if (p.stopped || this.playing[p.layer] !== p) return;
+      const wait = next - ctx.currentTime - 1.5;
+      // Timers can fire early or late (the app was in the background):
+      // wait again if early, start straight away if late.
+      if (wait > 0.5) {
+        p.timer = setTimeout(arm, wait * 1000);
+        return;
+      }
+      this.playPass(ctx, p, Math.max(next, ctx.currentTime + 0.05), false);
+    };
+    p.timer = setTimeout(arm, Math.max(0, (next - ctx.currentTime - 1.5) * 1000));
   }
 
   private fadeOut(ctx: AudioContext, p: Playing) {
+    p.stopped = true;
+    if (p.timer) clearTimeout(p.timer);
     const g = p.gain.gain;
     g.cancelScheduledValues(ctx.currentTime);
     g.setValueAtTime(g.value, ctx.currentTime);
     g.linearRampToValueAtTime(0, ctx.currentTime + FADE_SECONDS);
-    try {
-      p.source.stop(ctx.currentTime + FADE_SECONDS + 0.05);
-    } catch {
-      // already stopped
+    for (const source of p.sources) {
+      try {
+        source.stop(ctx.currentTime + FADE_SECONDS + 0.05);
+      } catch {
+        // already ended
+      }
     }
   }
 

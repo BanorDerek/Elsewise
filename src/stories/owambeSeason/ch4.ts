@@ -148,15 +148,15 @@ export const chapter4: Scene[] = [
       ),
       say('chioma', 'happy', 'Same thing.'),
       n(
-        'By midnight, the plan is on a sheet of A4 taped to the wall. A black waitress uniform borrowed from the caterer. A straight bob wig from Yaba market. Glasses with no lenses. A name tag that says BLESSING.',
+        "By midnight, the plan is on a sheet of A4 taped to the wall. Tolani has already put 'Blessing Okafor' on the caterer's staff list for tomorrow. The caterer's black uniform. A straight bob wig from Yaba market. Glasses with no lenses. A name tag that says BLESSING.",
       ),
       n(
-        'And an earpiece from Computer Village, nine thousand naira, so you can hear everything from the car park.',
+        "And no spy gadgets. Chioma's phone stays on a call with yours, in her apron pocket, with one small earbud hidden under the wig. You'll be in the car park, listening.",
       ),
       say(
         'ada',
         'normal',
-        "Rules. You look. You take photos. You do not catch anybody. Red-soled heels and that bracelet on the same woman: that's who we want.",
+        "Rules. You look. You take photos. You do not catch anybody. Red-soled heels with a clicking left heel, and that bracelet, on the same woman: that's who we want.",
       ),
       say(
         'ada',
@@ -168,7 +168,6 @@ export const chapter4: Scene[] = [
       say('chioma', 'happy', 'Copy that, Ada.'),
     ],
     'ow4_party',
-    { change: { chioma: 'waitress' } },
   ),
 
   scene(
@@ -182,7 +181,7 @@ export const chapter4: Scene[] = [
         'You are Blessing tonight. Blessing carries a tray of champagne, smiles at nobody, and is invisible. It is the most powerful you have ever felt.',
       ),
       n(
-        'In your ear, a crackle, then Ada\'s voice from the car park: "Talk to me."',
+        'In the earbud under your wig, Ada\'s voice from the car park: "Talk to me."',
       ),
       say(
         'chioma',
@@ -209,6 +208,15 @@ export const chapter4: Scene[] = [
         'chioma',
         'normal',
         "(whispering) And under that boring grey suit? Red soles. Real ones. On a PA's salary.",
+      ),
+      n(
+        'Grace crosses the marble floor towards the cake. Tap. Click. Tap. Click. The left heel. Metal on stone, exactly like the footage.',
+        { effect: 'pulse' },
+      ),
+      say(
+        'chioma',
+        'normal',
+        "(whispering) Of course she wore them again. Nobody buys real red soles to keep them in a box. She hasn't even fixed the heel.",
       ),
       n(
         'Grace is typing on a phone you have never seen before. Not her work phone. A second one, in a pink case. Every few minutes she checks the room, then types again.',
@@ -248,12 +256,12 @@ export const chapter4: Scene[] = [
               'You record all eleven seconds of it on the phone shaking inside your apron.',
             ),
           ],
-          set: { evidence: 1 },
+          set: { evidence: 1, heardCall: 1 },
         },
       ),
       gemChoice(
         'spill',
-        'Spill a whole glass of champagne on her. Accidentally. Grab the phone in the chaos.',
+        'Spill a whole glass of champagne on her. Accidentally. Get two minutes with that phone.',
         'ow4_caught',
         15,
         {
@@ -263,7 +271,15 @@ export const chapter4: Scene[] = [
             ),
             say('chioma', 'shocked', 'Ah! Sorry, ma! Sorry! Let me help!'),
             n(
-              'In the chaos of napkins and apologies, the pink phone slides off the table and into your apron pocket.',
+              'In the chaos of napkins and apologies, the pink phone slides off the table and into your apron pocket, still unlocked from her typing.',
+            ),
+            n(
+              'In the kitchen corridor, you film the screen with your own phone while you scroll: the blog, the emails, a spreadsheet. Ninety seconds. Your thumb is shaking so much you nearly drop both.',
+            ),
+            say(
+              'chioma',
+              'normal',
+              'Ma! Your phone fell under the table. I found it.',
             ),
           ],
           set: { evidence: 2 },
@@ -279,12 +295,12 @@ export const chapter4: Scene[] = [
     'party_hall',
     [
       n(
-        "Grace turns around, and her eyes meet yours. A long look. At the wig. At the glasses. At your face, which she has seen in Ada's office a hundred times.",
+        'Grace turns around, and her eyes meet yours. A long look. At the wig. At the glasses. At your face, which she has seen beside Ada at every planning meeting this month.',
         {
           variants: [
             {
               condition: is('evidence', 2),
-              text: "Thirty seconds later, Grace is patting her bag, then her pockets, then looking slowly around the room. Her eyes stop on you. At the wig. At the glasses. At your face, which she has seen in Ada's office a hundred times.",
+              text: 'Grace takes the phone, checks the screen, and looks at it a beat too long. Then she looks at you. At the wig. At the glasses. At your face, which she has seen beside Ada at every planning meeting this month.',
             },
           ],
         },
@@ -355,11 +371,19 @@ export const chapter4: Scene[] = [
         condition: atLeast('evidence', 1),
       }),
       n(
-        "You go through it together on the laptop. Grace's pink phone is logged into Lagos Gist as an editor. And into a second email account: the one-letter-off address that cancelled the band, the canopies and the lace.",
-        { condition: is('evidence', 1) },
+        "You go through the photos together on the laptop, zooming until the pixels give up. Grace's pink phone is logged into Lagos Gist as an editor. In the next tab, a second email account: the one-letter-off address that cancelled the band, the canopies and the lace.",
+        {
+          condition: is('evidence', 1),
+          variants: [
+            {
+              condition: is('heardCall', 1),
+              text: 'You play the recording eleven times. "Post it at midnight. Not before. Use the photo from the yacht." At exactly 12:00, Lagos Gist posts a new photo from the yacht. Grace\'s call. Grace\'s blog.',
+            },
+          ],
+        },
       ),
       n(
-        'Better than photos: the phone itself. Grace never locks it. Lagos Gist, the fake email account, and a spreadsheet called "W.O.Y. invoices." Every emergency replacement vendor billed at triple the price. Every one of them owned by Grace\'s cousins.',
+        'Better than photos: ninety seconds of video, scrolling through the phone itself. Lagos Gist, the fake email account, and a spreadsheet called "W.O.Y. invoices." Every emergency replacement vendor billed at triple the price. Every one of them owned by Grace\'s cousins.',
         { condition: is('evidence', 2) },
       ),
       say(

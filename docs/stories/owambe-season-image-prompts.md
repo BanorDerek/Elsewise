@@ -106,10 +106,10 @@ After saving images, run `npm run assets`.
 
 - [ ] `assets/stories/owambe-season/backgrounds/reception_night.png`
 
-  A glamorous Nigerian wedding reception at night under a lit marquee: gold and white decor, fairy lights, guests dancing and spraying money, a couple at the centre of the dance floor. vertical 9:16 phone-screen composition, no text, no logos, no watermark, keep the bottom third darker and less busy so dialogue text stays readable. warm romantic-comedy visual novel illustration, semi-realistic digital painting, golden-hour and festive lighting, rich Lagos colours (coral, gold, emerald), soft depth of field, cinematic
+  A glamorous Nigerian wedding reception at night under a huge open-sided white marquee on a lagoon-side lawn in Lagos, just after a rainstorm: wet grass glistening under strings of fairy lights, gold and white decor, guests in coral and gold aso-ebi dancing and spraying naira notes on a bride and groom at the centre of the dance floor, notes scattered on the floor, the dark lagoon behind. vertical 9:16 phone-screen composition, no text, no logos, no watermark, keep the bottom third darker and less busy so dialogue text stays readable. warm romantic-comedy visual novel illustration, semi-realistic digital painting, golden-hour and festive lighting, rich Lagos colours (coral, gold, emerald), soft depth of field, cinematic
 
   Used in:
-  - Ch 6 · ow6_reception: “Night falls. The storm passes. The reception lights up like a city.”
+  - Ch 6 · ow6_reception: “By seven, the storm has blown out over the lagoon. The reception marquee on the lawn rode it out with its s…”
 
 - [ ] `assets/stories/owambe-season/backgrounds/suya_shop_night.png`
 
