@@ -136,7 +136,6 @@ export const chapter5: Scene[] = [
       ),
       n(
         'No shame. No tears. She is not going to confess. In your bag, very faintly, the call with Chioma goes dead.',
-        { condition: atLeast('reputation', 6) },
       ),
       say('ada', 'normal', 'Why, Grace?'),
       say(
@@ -146,7 +145,6 @@ export const chapter5: Scene[] = [
       ),
       n(
         'Behind you, the study door opens. Tolani, her phone held up, recording. "Chioma called me," she says. "She heard every word through your bag. And I heard the rest."',
-        { condition: atLeast('reputation', 6) },
       ),
     ],
     'ow5_exposed',
