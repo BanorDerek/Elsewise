@@ -10,7 +10,7 @@
 
 import type { ImageSourcePropType } from 'react-native';
 import { useSyncExternalStore } from 'react';
-import { ASSETS } from './registry.generated';
+import { ASSETS, UI_ASSETS } from './registry.generated';
 import RemoteArt from '../services/RemoteArtService';
 
 export const PLACEHOLDER_BACKGROUND: ImageSourcePropType = require('../../assets/app/placeholder_background.png');
@@ -96,4 +96,9 @@ export function hasStoryArt(storyId: string): boolean {
  */
 export function useArtVersion(): number {
   return useSyncExternalStore(RemoteArt.subscribe, RemoteArt.getVersion);
+}
+
+/** An app-wide picture from assets/app/ui/ (e.g. 'curtain'), or null if it hasn't been added. */
+export function getUiImage(name: string): ImageSourcePropType | null {
+  return (UI_ASSETS as Record<string, ImageSourcePropType | undefined>)[name] ?? null;
 }

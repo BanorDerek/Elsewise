@@ -1,21 +1,16 @@
 // src/components/transitions/CurtainTransition.tsx
 //
-// The story opens like a stage. Heavy velvet curtains in the story's colour
-// fill the screen with a gold-trimmed valance across the top. The title fades
-// in between them, holds, then the curtains draw apart and the first scene
-// is there behind them. Tap anywhere to skip.
+// The story opens like a stage. A real velvet curtain picture
+// (assets/app/ui/curtain.png) fills the screen with the title on it; then the
+// picture splits down the middle and the two halves draw apart onto the
+// first scene. Without the picture, the title shows on black and fades out
+// like a film opening. Tap anywhere to skip.
 
 import React, { useEffect, useRef } from 'react';
-import {
-  Animated,
-  Easing,
-  Pressable,
-  StyleSheet,
-  View,
-  useWindowDimensions,
-} from 'react-native';
+import { Animated, Easing, Image, Pressable, StyleSheet, View, useWindowDimensions } from 'react-native';
 import LinearGradient from 'react-native-linear-gradient';
 import { Text } from '../ui/Text';
+import { getUiImage } from '../../assets';
 
 type Props = {
   onComplete: () => void;
@@ -25,69 +20,11 @@ type Props = {
   subtitle?: string;
 };
 
-const FOLDS = 5;
-const GOLD = ['#7A5A1E', '#F3D27A', '#B8862B'];
+const GOLD = '#F3D27A';
 
-/** Darkens a #RRGGBB colour; amount 0..1. */
-function shade(hex: string, amount: number): string {
-  const m = /^#?([0-9a-f]{6})$/i.exec(hex);
-  if (!m) return hex;
-  const n = parseInt(m[1], 16);
-  const f = (c: number) =>
-    Math.max(0, Math.min(255, Math.round(c * (1 - amount))));
-  const r = f((n >> 16) & 255);
-  const g = f((n >> 8) & 255);
-  const b = f(n & 255);
-  return `#${((1 << 24) | (r << 16) | (g << 8) | b).toString(16).slice(1)}`;
-}
-
-function Curtain({
-  side,
-  color,
-  width,
-}: {
-  side: 'left' | 'right';
-  color: string;
-  width: number;
-}) {
-  const dark = shade(color, 0.72);
-  const mid = shade(color, 0.45);
-  const lit = shade(color, 0.15);
-  return (
-    <View style={[styles.curtain, { width }]}>
-      {Array.from({ length: FOLDS }).map((_, i) => (
-        <LinearGradient
-          key={i}
-          colors={[dark, mid, lit, mid, dark]}
-          start={{ x: 0, y: 0.5 }}
-          end={{ x: 1, y: 0.5 }}
-          style={styles.fold}
-        />
-      ))}
-      {/* Gold trim along the edge where the two curtains meet. */}
-      <LinearGradient
-        colors={GOLD}
-        start={{ x: 0, y: 0 }}
-        end={{ x: 1, y: 0 }}
-        style={[styles.trim, side === 'left' ? { right: 0 } : { left: 0 }]}
-      />
-      {/* Shadow at the bottom hem, so the curtain feels heavy. */}
-      <LinearGradient
-        colors={['rgba(0,0,0,0)', 'rgba(0,0,0,0.55)']}
-        style={styles.hem}
-      />
-    </View>
-  );
-}
-
-export const CurtainTransition: React.FC<Props> = ({
-  onComplete,
-  duration = 3000,
-  colors = { primary: '#8E1B2E', secondary: '#F4E7D8', accent: '#E8C84A' },
-  title = 'StoryLoom',
-  subtitle,
-}) => {
+export const CurtainTransition: React.FC<Props> = ({ onComplete, duration = 3200, title = 'StoryLoom', subtitle }) => {
   const { width, height } = useWindowDimensions();
+  const curtain = getUiImage('curtain');
   const titleIn = useRef(new Animated.Value(0)).current;
   const open = useRef(new Animated.Value(0)).current;
   const done = useRef(false);
@@ -98,29 +35,16 @@ export const CurtainTransition: React.FC<Props> = ({
     onComplete();
   };
 
+  const openDuration = curtain ? 1800 : 900;
+
   useEffect(() => {
-    const hold = Math.max(500, duration - 2100);
+    const hold = Math.max(500, duration - 700 - openDuration);
     const anim = Animated.sequence([
-      Animated.timing(titleIn, {
-        toValue: 1,
-        duration: 700,
-        easing: Easing.out(Easing.cubic),
-        useNativeDriver: true,
-      }),
+      Animated.timing(titleIn, { toValue: 1, duration: 700, easing: Easing.out(Easing.cubic), useNativeDriver: true }),
       Animated.delay(hold),
       Animated.parallel([
-        Animated.timing(titleIn, {
-          toValue: 2,
-          duration: 350,
-          easing: Easing.in(Easing.quad),
-          useNativeDriver: true,
-        }),
-        Animated.timing(open, {
-          toValue: 1,
-          duration: 1700,
-          easing: Easing.inOut(Easing.quad),
-          useNativeDriver: true,
-        }),
+        Animated.timing(titleIn, { toValue: 2, duration: 400, easing: Easing.in(Easing.quad), useNativeDriver: true }),
+        Animated.timing(open, { toValue: 1, duration: openDuration, easing: Easing.inOut(Easing.sin), useNativeDriver: true }),
       ]),
     ]);
     anim.start(({ finished }) => finished && finish());
@@ -132,187 +56,119 @@ export const CurtainTransition: React.FC<Props> = ({
     titleIn.stopAnimation();
     open.stopAnimation();
     Animated.parallel([
-      Animated.timing(titleIn, {
-        toValue: 2,
-        duration: 200,
-        useNativeDriver: true,
-      }),
-      Animated.timing(open, {
-        toValue: 1,
-        duration: 500,
-        easing: Easing.out(Easing.cubic),
-        useNativeDriver: true,
-      }),
+      Animated.timing(titleIn, { toValue: 2, duration: 200, useNativeDriver: true }),
+      Animated.timing(open, { toValue: 1, duration: 500, easing: Easing.out(Easing.cubic), useNativeDriver: true }),
     ]).start(() => finish());
   };
 
-  const half = width / 2 + 2;
-  // Each curtain slides off its side and bunches up a little as it goes.
-  const leftX = open.interpolate({
-    inputRange: [0, 1],
-    outputRange: [0, -half * 0.88],
-  });
-  const rightX = open.interpolate({
-    inputRange: [0, 1],
-    outputRange: [0, half * 0.88],
-  });
-  const gather = open.interpolate({
-    inputRange: [0, 1],
-    outputRange: [1, 0.45],
-  });
-  const valanceY = open.interpolate({
-    inputRange: [0, 0.6, 1],
-    outputRange: [0, 0, -140],
-  });
-  const fadeAll = open.interpolate({
-    inputRange: [0, 0.9, 1],
-    outputRange: [1, 1, 0],
-  });
+  const half = Math.ceil(width / 2);
+  const titleOpacity = titleIn.interpolate({ inputRange: [0, 1, 2], outputRange: [0, 1, 0] });
+  const titleScale = titleIn.interpolate({ inputRange: [0, 1, 2], outputRange: [0.94, 1, 1.04] });
+  const lineScale = titleIn.interpolate({ inputRange: [0, 1, 2], outputRange: [0, 1, 1] });
 
-  const titleOpacity = titleIn.interpolate({
-    inputRange: [0, 1, 2],
-    outputRange: [0, 1, 0],
-  });
-  const titleScale = titleIn.interpolate({
-    inputRange: [0, 1, 2],
-    outputRange: [0.92, 1, 1.06],
-  });
-  const lineScale = titleIn.interpolate({
-    inputRange: [0, 1, 2],
-    outputRange: [0, 1, 1],
-  });
+  const rule = (
+    <Animated.View style={[styles.rule, { transform: [{ scaleX: lineScale }] }]}>
+      <LinearGradient
+        colors={['rgba(243,210,122,0)', GOLD, 'rgba(243,210,122,0)']}
+        start={{ x: 0, y: 0 }}
+        end={{ x: 1, y: 0 }}
+        style={StyleSheet.absoluteFill}
+      />
+    </Animated.View>
+  );
+
+  const titleBlock = (
+    <View style={[styles.center, { top: height * 0.36 }]} pointerEvents="none">
+      <Animated.View style={{ opacity: titleOpacity, transform: [{ scale: titleScale }], alignItems: 'center' }}>
+        {rule}
+        <Text style={styles.title} numberOfLines={2} adjustsFontSizeToFit>
+          {title}
+        </Text>
+        {subtitle ? <Text style={styles.subtitle}>{subtitle}</Text> : null}
+        {rule}
+      </Animated.View>
+    </View>
+  );
+
+  let stage: React.ReactNode;
+  if (curtain) {
+    // Each half slides off its own side and bunches up a little as it goes.
+    const leftX = open.interpolate({ inputRange: [0, 1], outputRange: [0, -half * 0.98] });
+    const rightX = open.interpolate({ inputRange: [0, 1], outputRange: [0, half * 0.98] });
+    const gather = open.interpolate({ inputRange: [0, 1], outputRange: [1, 0.8] });
+    const fadeEnd = open.interpolate({ inputRange: [0, 0.92, 1], outputRange: [1, 1, 0] });
+    const picture = (offset: number) => (
+      <Image source={curtain} resizeMode="cover" style={{ position: 'absolute', top: 0, left: offset, width, height }} />
+    );
+    stage = (
+      <Animated.View style={[StyleSheet.absoluteFill, { opacity: fadeEnd }]} pointerEvents="none">
+        <Animated.View
+          style={[
+            styles.half,
+            {
+              left: 0,
+              width: half,
+              transform: [{ translateX: leftX }, { translateX: -half / 2 }, { scaleX: gather }, { translateX: half / 2 }],
+            },
+          ]}
+        >
+          {picture(0)}
+          {/* A soft shadow along the opening edge gives the fabric depth as it parts. */}
+          <LinearGradient
+            colors={['rgba(0,0,0,0)', 'rgba(0,0,0,0.45)']}
+            start={{ x: 0, y: 0.5 }}
+            end={{ x: 1, y: 0.5 }}
+            style={styles.edgeRight}
+          />
+        </Animated.View>
+        <Animated.View
+          style={[
+            styles.half,
+            {
+              right: 0,
+              width: half,
+              transform: [{ translateX: rightX }, { translateX: half / 2 }, { scaleX: gather }, { translateX: -half / 2 }],
+            },
+          ]}
+        >
+          {picture(-(width - half))}
+          <LinearGradient
+            colors={['rgba(0,0,0,0.45)', 'rgba(0,0,0,0)']}
+            start={{ x: 0, y: 0.5 }}
+            end={{ x: 1, y: 0.5 }}
+            style={styles.edgeLeft}
+          />
+        </Animated.View>
+        {titleBlock}
+      </Animated.View>
+    );
+  } else {
+    // No curtain picture yet: the title on black, then the black fades away.
+    const fade = open.interpolate({ inputRange: [0, 1], outputRange: [1, 0] });
+    stage = (
+      <Animated.View style={[StyleSheet.absoluteFill, styles.black, { opacity: fade }]} pointerEvents="none">
+        {titleBlock}
+      </Animated.View>
+    );
+  }
 
   return (
     <Pressable
       style={StyleSheet.absoluteFill}
       onPress={skip}
       accessibilityRole="button"
-      accessibilityLabel={`${title}${
-        subtitle ? `. ${subtitle}` : ''
-      }. Tap to start.`}
+      accessibilityLabel={`${title}${subtitle ? `. ${subtitle}` : ''}. Tap to start.`}
     >
-      <Animated.View
-        style={[StyleSheet.absoluteFill, { opacity: fadeAll }]}
-        pointerEvents="none"
-      >
-        <Animated.View
-          style={[
-            styles.side,
-            {
-              left: 0,
-              width: half,
-              transform: [
-                { translateX: leftX },
-                { translateX: -half / 2 },
-                { scaleX: gather },
-                { translateX: half / 2 },
-              ],
-            },
-          ]}
-        >
-          <Curtain side="left" color={colors.primary} width={half} />
-        </Animated.View>
-        <Animated.View
-          style={[
-            styles.side,
-            {
-              right: 0,
-              width: half,
-              transform: [
-                { translateX: rightX },
-                { translateX: half / 2 },
-                { scaleX: gather },
-                { translateX: -half / 2 },
-              ],
-            },
-          ]}
-        >
-          <Curtain side="right" color={colors.primary} width={half} />
-        </Animated.View>
-
-        {/* Valance: a gathered band across the top with a gold fringe. */}
-        <Animated.View
-          style={[
-            styles.valance,
-            { width, transform: [{ translateY: valanceY }] },
-          ]}
-        >
-          <LinearGradient
-            colors={[shade(colors.primary, 0.75), shade(colors.primary, 0.35)]}
-            style={styles.valanceBand}
-          />
-          <View style={styles.scallops}>
-            {Array.from({ length: Math.ceil(width / 44) + 1 }).map((_, i) => (
-              <View
-                key={i}
-                style={[
-                  styles.scallop,
-                  {
-                    backgroundColor: shade(colors.primary, 0.35),
-                    borderColor: GOLD[1],
-                  },
-                ]}
-              />
-            ))}
-          </View>
-        </Animated.View>
-
-        {/* Title between the curtains. */}
-        <View style={[styles.center, { top: height * 0.36 }]}>
-          <Animated.View
-            style={{
-              opacity: titleOpacity,
-              transform: [{ scale: titleScale }],
-              alignItems: 'center',
-            }}
-          >
-            <Animated.View
-              style={[styles.rule, { transform: [{ scaleX: lineScale }] }]}
-            >
-              <LinearGradient
-                colors={['rgba(243,210,122,0)', GOLD[1], 'rgba(243,210,122,0)']}
-                start={{ x: 0, y: 0 }}
-                end={{ x: 1, y: 0 }}
-                style={StyleSheet.absoluteFill}
-              />
-            </Animated.View>
-            <Text style={styles.title} numberOfLines={2} adjustsFontSizeToFit>
-              {title}
-            </Text>
-            {subtitle ? <Text style={styles.subtitle}>{subtitle}</Text> : null}
-            <Animated.View
-              style={[styles.rule, { transform: [{ scaleX: lineScale }] }]}
-            >
-              <LinearGradient
-                colors={['rgba(243,210,122,0)', GOLD[1], 'rgba(243,210,122,0)']}
-                start={{ x: 0, y: 0 }}
-                end={{ x: 1, y: 0 }}
-                style={StyleSheet.absoluteFill}
-              />
-            </Animated.View>
-          </Animated.View>
-        </View>
-      </Animated.View>
+      {stage}
     </Pressable>
   );
 };
 
 const styles = StyleSheet.create({
-  side: { position: 'absolute', top: 0, bottom: 0, overflow: 'hidden' },
-  curtain: { flex: 1, flexDirection: 'row' },
-  fold: { flex: 1 },
-  trim: { position: 'absolute', top: 0, bottom: 0, width: 6 },
-  hem: { position: 'absolute', left: 0, right: 0, bottom: 0, height: 140 },
-  valance: { position: 'absolute', top: 0, left: 0 },
-  valanceBand: { height: 92 },
-  scallops: { flexDirection: 'row', marginTop: -22, overflow: 'hidden' },
-  scallop: {
-    width: 44,
-    height: 44,
-    borderRadius: 22,
-    borderBottomWidth: 3,
-    marginRight: 0,
-  },
+  half: { position: 'absolute', top: 0, bottom: 0, overflow: 'hidden' },
+  edgeRight: { position: 'absolute', top: 0, bottom: 0, right: 0, width: 36 },
+  edgeLeft: { position: 'absolute', top: 0, bottom: 0, left: 0, width: 36 },
+  black: { backgroundColor: '#07090C' },
   center: { position: 'absolute', left: 28, right: 28, alignItems: 'center' },
   rule: { width: 180, height: 2, marginVertical: 14, overflow: 'hidden' },
   title: {
@@ -321,16 +177,19 @@ const styles = StyleSheet.create({
     fontWeight: '900',
     textAlign: 'center',
     letterSpacing: 0.5,
-    textShadowColor: 'rgba(0,0,0,0.6)',
+    textShadowColor: 'rgba(0,0,0,0.75)',
     textShadowOffset: { width: 0, height: 2 },
-    textShadowRadius: 10,
+    textShadowRadius: 12,
   },
   subtitle: {
-    color: '#F3D27A',
+    color: GOLD,
     fontSize: 15,
     fontWeight: '700',
     letterSpacing: 1.2,
     marginTop: 8,
     textAlign: 'center',
+    textShadowColor: 'rgba(0,0,0,0.75)',
+    textShadowOffset: { width: 0, height: 1 },
+    textShadowRadius: 8,
   },
 });
