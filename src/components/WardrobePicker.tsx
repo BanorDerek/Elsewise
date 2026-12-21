@@ -3,7 +3,8 @@
 // A wardrobe moment: "What will Ada wear to the wedding?" The reader swipes
 // through outfit cards under the scene (the speaker and the question stay on
 // screen). Tapping one blurs the scene and shows the whole look big, head to
-// shoes, with a light sweep and sparkles (LookStage). Then they wear it. Free looks
+// shoes, with no card around it: it rises in, flashes softly and sparkles
+// (LookStage). Then they wear it. Free looks
 // say Free, bought ones say Owned, the rest show their gem price. Outfits
 // without full-length art show the waist-up image, and outfits with no art at
 // all show a designed swatch, so the picker never looks broken.
@@ -173,7 +174,7 @@ const SPARKLES = [
   { x: 0.5, y: 0.06, size: 12, delay: 0.75 },
 ];
 
-/** The selected outfit, big: rises in, a light sweeps across it, sparkles twinkle. */
+/** The selected outfit, big and frameless: rises in, flashes softly, sparkles twinkle. */
 export function LookStage({ card, palette, onClose }: { card: WardrobeCard; palette: ChoicePalette; onClose: () => void }) {
   const [box, setBox] = useState({ width: 0, height: 0 });
   const appear = useRef(new Animated.Value(0)).current;
@@ -190,11 +191,9 @@ export function LookStage({ card, palette, onClose }: { card: WardrobeCard; pale
     ]).start();
   }, [card.outfitId, appear, sweep]);
 
-  // Full-length art fills the stage; a waist-up image or swatch sits in a 3:4 frame.
+  // No card or frame: the image stands straight on the blurred scene.
   const frameH = Math.max(0, box.height - 44);
-  const isFull = !!card.full;
-  const frameW = isFull ? Math.min(box.width - 24, frameH * (9 / 16)) : Math.min(box.width - 48, frameH * 0.75);
-  const framed = !card.full?.cutout;
+  const frameW = box.width;
 
   return (
     <Pressable
@@ -208,20 +207,6 @@ export function LookStage({ card, palette, onClose }: { card: WardrobeCard; pale
       {box.height > 0 && (
         <>
           <Animated.View
-            pointerEvents="none"
-            style={[
-              styles.glow,
-              {
-                width: frameH * 0.8,
-                height: frameH * 0.8,
-                borderRadius: frameH * 0.4,
-                backgroundColor: premium ? PREMIUM_CHOICE.from : palette.glow,
-                opacity: appear.interpolate({ inputRange: [0, 1], outputRange: [0, 0.35] }),
-                transform: [{ scale: appear.interpolate({ inputRange: [0, 1], outputRange: [0.5, 1] }) }],
-              },
-            ]}
-          />
-          <Animated.View
             style={{
               width: frameW,
               height: frameH,
@@ -232,43 +217,26 @@ export function LookStage({ card, palette, onClose }: { card: WardrobeCard; pale
               ],
             }}
           >
-            <View style={[styles.figure, framed && [styles.frame, { borderColor: accent }]]}>
-              {card.full ? (
-                <Image source={card.full.source} style={styles.preview} resizeMode={framed ? 'cover' : 'contain'} />
-              ) : card.preview ? (
-                <Image source={card.preview} style={styles.preview} resizeMode="cover" />
+            <View style={styles.figure}>
+              {card.full || card.preview ? (
+                <Image source={(card.full?.source ?? card.preview)!} style={styles.preview} resizeMode="contain" />
               ) : (
-                <GradientView
-                  colors={premium ? [PREMIUM_CHOICE.from, PREMIUM_CHOICE.edge] : [palette.glow, palette.edge]}
-                  start={{ x: 0, y: 0 }}
-                  end={{ x: 1, y: 1 }}
-                  style={[styles.preview, styles.swatch]}
-                >
-                  <Shirt size={72} color="rgba(255,255,255,0.9)" strokeWidth={1.4} />
-                </GradientView>
+                <View style={[styles.preview, styles.swatch]}>
+                  <Shirt size={96} color="rgba(255,255,255,0.85)" strokeWidth={1.2} />
+                </View>
               )}
-              {/* The light sweep: a soft bright band that passes once across the look. */}
-              <Animated.View
-                pointerEvents="none"
-                style={[
-                  styles.sweep,
-                  {
-                    width: frameW * 0.45,
-                    opacity: sweep.interpolate({ inputRange: [0, 0.15, 0.85, 1], outputRange: [0, 0.9, 0.9, 0] }),
-                    transform: [
-                      { translateX: sweep.interpolate({ inputRange: [0, 1], outputRange: [-frameW * 0.6, frameW * 1.2] }) },
-                      { skewX: '-18deg' },
-                    ],
-                  },
-                ]}
-              >
-                <LinearGradient
-                  colors={['rgba(255,255,255,0)', 'rgba(255,255,255,0.45)', 'rgba(255,255,255,0)']}
-                  start={{ x: 0, y: 0.5 }}
-                  end={{ x: 1, y: 0.5 }}
-                  style={StyleSheet.absoluteFill}
+              {/* A soft flash shaped exactly like the outfit, as if a light just hit it. */}
+              {(card.full || card.preview) && (
+                <Animated.Image
+                  source={(card.full?.source ?? card.preview)!}
+                  resizeMode="contain"
+                  style={[
+                    styles.preview,
+                    styles.shine,
+                    { opacity: sweep.interpolate({ inputRange: [0, 0.25, 1], outputRange: [0, 0.55, 0] }) },
+                  ]}
                 />
-              </Animated.View>
+              )}
             </View>
           </Animated.View>
           {SPARKLES.map((s, i) => (
@@ -312,10 +280,8 @@ function Tag({ bg, color, label, icon }: { bg: string; color: string; label: str
 
 const styles = StyleSheet.create({
   stage: { flex: 1, alignItems: 'center', justifyContent: 'flex-start', paddingTop: 4, overflow: 'hidden' },
-  glow: { position: 'absolute', top: '8%' },
   figure: { flex: 1, overflow: 'hidden' },
-  frame: { borderRadius: 22, borderWidth: 3, backgroundColor: '#1D252E' },
-  sweep: { position: 'absolute', top: -20, bottom: -20, left: 0 },
+  shine: { position: 'absolute', top: 0, left: 0, tintColor: '#FFFFFF' },
   namePill: {
     position: 'absolute',
     bottom: 6,
