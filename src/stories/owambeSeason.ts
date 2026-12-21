@@ -245,7 +245,17 @@ export const owambeSeason = defineStory(
         color: '#888',
         icon: 'mask',
         hidden: true,
-        description: '1 photos of her phone, 2 the phone itself',
+        description:
+          '1 photos of her phone or a recording, 2 video of the phone itself',
+      },
+      {
+        id: 'heardCall',
+        label: 'Recorded Grace on the balcony',
+        color: '#888',
+        icon: 'mask',
+        hidden: true,
+        description:
+          "1 when Chioma recorded Grace's call instead of photographing her phone",
       },
       {
         id: 'graceMethod',
@@ -562,11 +572,7 @@ export const owambeSeason = defineStory(
             'normal',
             'Ada Nwosu, ma. Ada & Co. Events. Thank you for having me.',
           ),
-          say(
-            'mummy',
-            'normal',
-            'I have not had you yet. Sit.',
-          ),
+          say('mummy', 'normal', 'I have not had you yet. Sit.'),
           n(
             'A blur of sequins and perfume bursts in from the hallway and drops onto the sofa beside you.',
           ),
@@ -592,8 +598,16 @@ export const owambeSeason = defineStory(
           ),
           say('ada', 'confused', 'Peacocks, ma?'),
           say('tolani', 'happy', 'Real ones! Walking around! Like a palace!'),
-          say('tolani', 'normal', 'And outside, Mummy. By the water, under the sky. You promised.'),
-          say('mummy', 'normal', 'Yes, yes. By the water. She has wanted that since she was six. Nobody in this house has been allowed to forget it.'),
+          say(
+            'tolani',
+            'normal',
+            'And outside, Mummy. By the water, under the sky. You promised.',
+          ),
+          say(
+            'mummy',
+            'normal',
+            'Yes, yes. By the water. She has wanted that since she was six. Nobody in this house has been allowed to forget it.',
+          ),
           n(
             'It is December in Lagos. Thirty-three degrees in the shade. A thousand guests, two hundred generators, and live birds that scream like car alarms.',
           ),

@@ -122,11 +122,7 @@ export const chapter5: Scene[] = [
     'ikoyi_mansion_parlour',
     [
       n(
-        'Grace will deny everything; she has had twenty-two years of practice. On the stairs, you text Tolani: "Hallway outside the study. Come quietly. Record."',
-        { condition: atLeast('reputation', 6) },
-      ),
-      n(
-        'You find Grace alone in the study, filing. You put the photos on the desk in front of her.',
+        'You find Grace alone in the study, filing. Chioma rang about the caterer just as you walked in, and your phone is still on the call, face down in your bag. You put the evidence on the desk in front of her.',
       ),
       say(
         'ada',
@@ -139,7 +135,17 @@ export const chapter5: Scene[] = [
         "You think she'll believe a girl from Yaba over me? Twenty-two years, Ada.",
       ),
       n(
-        "Behind you, the study door opens. Tolani has been standing in the hallway since your text. She holds up her phone. It's been recording.",
+        'No shame. No tears. She is not going to confess. In your bag, very faintly, the call with Chioma goes dead.',
+        { condition: atLeast('reputation', 6) },
+      ),
+      say('ada', 'normal', 'Why, Grace?'),
+      say(
+        'grace',
+        'angry',
+        "Because I have run this house for twenty-two years, and she still introduces me as 'my PA.' Do you know what a PA earns, Ada? Do you know what a hospital costs?",
+      ),
+      n(
+        'Behind you, the study door opens. Tolani, her phone held up, recording. "Chioma called me," she says. "She heard every word through your bag. And I heard the rest."',
         { condition: atLeast('reputation', 6) },
       ),
     ],
