@@ -12,6 +12,8 @@ After saving images, run `npm run assets`.
   A busy American hospital intensive care unit at 4 a.m.: monitors glowing, a nurse in navy scrubs doing CPR at a bed, cold blue light, a clock on the wall. vertical 9:16 phone-screen composition, no text, no logos, no watermark, keep the bottom third darker and less busy so dialogue text stays readable. family drama visual novel illustration, semi-realistic digital painting, hazy harmattan dry-season light, dusty warm palette of ochre, rust and pale gold, soft diffused sun, nostalgic and tender
 
   Used in:
+  - Ch 2 · hh2_atlanta__quit: “You walk into your manager's office still wearing your scrubs. Ten minutes later you walk out without a job…”
+  - Ch 2 · hh2_atlanta__leave_unpaid: “Six weeks, unpaid. Denise signs it with a sigh and a hug. "Keep the door open, honey," she says. "Just don'…”
   - Ch 2 · hh2_atlanta: “Atlanta. Grady Memorial, 4 a.m. Bed 12 is crashing and you are doing compressions while a resident reads th…”
 
 - [ ] `assets/stories/harmattan-homecoming/backgrounds/burial_ground.png`
@@ -19,6 +21,8 @@ After saving images, run `npm run assets`.
   A family burial behind a village house at midday: a casket being lowered, mourners in black and white, an umbrella shading the family, harmattan haze making the sun white. vertical 9:16 phone-screen composition, no text, no logos, no watermark, keep the bottom third darker and less busy so dialogue text stays readable. family drama visual novel illustration, semi-realistic digital painting, hazy harmattan dry-season light, dusty warm palette of ochre, rust and pale gold, soft diffused sun, nostalgic and tender
 
   Used in:
+  - Ch 1 · hh_burial__speak_flaws: “You tell them about the man who read the newspaper aloud to the whole house every morning, and who also nev…”
+  - Ch 1 · hh_burial__speak_chief: “You tell them about Chief Emeka Okonkwo, headmaster, elder, the man who paid half the village's school fees…”
   - Ch 1 · hh_burial: “The burial. Midday, the sun white through the harmattan haze. His casket is lowered into the earth behind t…”
 
 - [ ] `assets/stories/harmattan-homecoming/backgrounds/car_road_harmattan.png`
@@ -26,6 +30,8 @@ After saving images, run `npm run assets`.
   View from a car on a rural road in Enugu State during dry season: golden-brown hills, red dust road, women carrying basins on their heads, a goat by the roadside, hazy sky. vertical 9:16 phone-screen composition, no text, no logos, no watermark, keep the bottom third darker and less busy so dialogue text stays readable. family drama visual novel illustration, semi-realistic digital painting, hazy harmattan dry-season light, dusty warm palette of ochre, rust and pale gold, soft diffused sun, nostalgic and tender
 
   Used in:
+  - Ch 1 · hh_drive__send_money: “You open your banking app and send it before you can think. Four million naira. Your savings for a deposit…”
+  - Ch 1 · hh_drive__see_budget: “Send me the budget. Line by line. Then I'll send it.”
   - Ch 1 · hh_drive: “The road to Amaeze runs through hills gone gold and brown with dry season. Women with basins on their heads…”
 
 - [ ] `assets/stories/harmattan-homecoming/backgrounds/compound_back_step_night.png`
@@ -33,6 +39,8 @@ After saving images, run `npm run assets`.
   The back step of a family compound house in a southeast Nigerian village at night: a concrete step, a plastic bucket, an orange tree, a sky thick with stars above the harmattan haze, a single lit window behind. vertical 9:16 phone-screen composition, no text, no logos, no watermark, keep the bottom third darker and less busy so dialogue text stays readable. family drama visual novel illustration, semi-realistic digital painting, hazy harmattan dry-season light, dusty warm palette of ochre, rust and pale gold, soft diffused sun, nostalgic and tender
 
   Used in:
+  - Ch 3 · hh3_adaku_night__tell_fear: “She hands you a cup. You drink tea on the back step until the stars fade.”
+  - Ch 3 · hh3_adaku_night__joke: “I'm counting how many ways Uncle Obiora could fall in a well.”
   - Ch 3 · hh3_adaku_night: “Night. You can't sleep in your dead father's guest room, so you're sitting on the back step in the dark, co…”
 
 - [ ] `assets/stories/harmattan-homecoming/backgrounds/compound_evening_veranda.png`
@@ -40,11 +48,11 @@ After saving images, run `npm run assets`.
   The veranda of a village house at dusk: a generator humming in the corner, a radio on a stool, plastic chairs, the gate visible beyond, warm amber light. vertical 9:16 phone-screen composition, no text, no logos, no watermark, keep the bottom third darker and less busy so dialogue text stays readable. family drama visual novel illustration, semi-realistic digital painting, hazy harmattan dry-season light, dusty warm palette of ochre, rust and pale gold, soft diffused sun, nostalgic and tender
 
   Used in:
+  - Ch 1 · hh_chidi__ask_legal: “You hand him Uncle's paper. He reads it twice under the veranda bulb, and his face changes the second time.”
+  - Ch 1 · hh_chidi__just_talk: “You don't talk about land. You talk about the mango tree, and Atlanta, and the teacher who made you both kn…”
   - Ch 1 · hh_chidi: “Evening on the veranda. The generator hums. Somewhere a radio plays Oliver De Coque.”
-  - Ch 1 · hh_atlanta: “Midnight. You step out onto the veranda to breathe. Your phone buzzes: a WhatsApp call from Atlanta. Denise…”
-  - Ch 2 · hh2_nneka: “That same night, your phone lights up with your sister's name.”
-  - Ch 2 · hh2_home: “Three days after Uncle's convoy at the gate. The surveyor's pegs are still in the ground on the hill. Nobod…”
-  - …and 4 more scenes
+  - Ch 1 · hh_atlanta__ask_leave: “A long pause. You can hear Denise deciding.”
+  - …and 12 more scenes
 
 - [ ] `assets/stories/harmattan-homecoming/backgrounds/compound_gate_day.png`
 
@@ -58,11 +66,11 @@ After saving images, run `npm run assets`.
   The red gate of a family compound in the early morning, a cluster of people gathered outside, harmattan dust in the low sunlight, tension in the air. vertical 9:16 phone-screen composition, no text, no logos, no watermark, keep the bottom third darker and less busy so dialogue text stays readable. family drama visual novel illustration, semi-realistic digital painting, hazy harmattan dry-season light, dusty warm palette of ochre, rust and pale gold, soft diffused sun, nostalgic and tender
 
   Used in:
+  - Ch 1 · hh_adaku__ask_leave: “Adaku nods. She picks up her bag and walks to the bus stop at the end of the road. She sits there all day.…”
+  - Ch 1 · hh_adaku__ask_proof: “Adaku opens her bag without a word and hands you a photo: your father, younger, holding a baby girl in a ye…”
   - Ch 1 · hh_adaku: “The next morning, a commotion at the gate. Ike shouting. The gateman shouting back.”
   - Ch 1 · hh_after: “At 6 a.m. the next morning, a convoy pulls up at the gate. Uncle Obiora, four men, and a surveyor with a tr…”
-  - Ch 1 · hh_end_sisters: “Adaku comes out in a borrowed wrapper, barefoot, her face still swollen from crying. She stands beside you…”
-  - Ch 1 · hh_end_court: “Uncle Obiora's face goes from brown to grey.”
-  - …and 3 more scenes
+  - …and 7 more scenes
 
 - [ ] `assets/stories/harmattan-homecoming/backgrounds/cover.png`
 
@@ -76,9 +84,11 @@ After saving images, run `npm run assets`.
   Outside the arrivals hall of a small Nigerian airport in Enugu during harmattan: thick dusty haze, the sun a pale disc, taxis and waiting families, travellers with suitcases. vertical 9:16 phone-screen composition, no text, no logos, no watermark, keep the bottom third darker and less busy so dialogue text stays readable. family drama visual novel illustration, semi-realistic digital painting, hazy harmattan dry-season light, dusty warm palette of ochre, rust and pale gold, soft diffused sun, nostalgic and tender
 
   Used in:
+  - Ch 1 · hh_airport__hug_ike: “You drop both bags on the pavement and hold him. He smells of dust and cologne and the Camry's air freshene…”
+  - Ch 1 · hh_airport__who_somebody: “See who?”
   - Ch 1 · hh_airport: “Akanu Ibiam Airport, Enugu. The doors open and the harmattan hits you like a memory.”
   - Ch 1 · hh_end_leave: “Three days later. Akanu Ibiam Airport. The harmattan is lifting.”
-  - Ch 6 · hh6_end_return: “Akanu Ibiam Airport. The harmattan is lifting again. Adaku drives you this time, in Papa's old Peugeot, whi…”
+  - …and 1 more scenes
 
 - [ ] `assets/stories/harmattan-homecoming/backgrounds/enugu_courthouse.png`
 
@@ -92,6 +102,7 @@ After saving images, run `npm run assets`.
   The parlour of a retired headmaster's house in an Igbo village: old armchair covered with a white cloth, framed photographs and certificates on the wall, lace curtains, a wooden cabinet, camphor-and-memory atmosphere. vertical 9:16 phone-screen composition, no text, no logos, no watermark, keep the bottom third darker and less busy so dialogue text stays readable. family drama visual novel illustration, semi-realistic digital painting, hazy harmattan dry-season light, dusty warm palette of ochre, rust and pale gold, soft diffused sun, nostalgic and tender
 
   Used in:
+  - Ch 1 · hh_compound__keep_sealed: “You slide the envelope into your blouse, against your skin. Mama nods once, as if you have passed a test sh…”
   - Ch 1 · hh_compound: “Inside, the parlour smells of camphor and Lux soap. His armchair is covered with a white cloth.”
   - Ch 1 · hh_mama_hint: “She pats your hand twice, the way she used to when you passed an exam, and goes to see about the rice.”
 
@@ -102,8 +113,9 @@ After saving images, run `npm run assets`.
   Used in:
   - Ch 1 · hh_letter: “You open it in his study, under his old reading lamp, while Mama stands in the doorway and does not say a w…”
   - Ch 1 · hh_after: “After. The guests are gone. The canopies are down. The house is quieter than it has ever been.”
-  - Ch 2 · hh2_letter: “Papa's study. Two daughters, one lamp, one letter. You open it together, one edge each.”
-  - Ch 4 · hh4_job: “That night, an email from Atlanta. Subject: "Your position."”
+  - Ch 2 · hh2_letter__hug_adaku: “You put your arms around your sister. She stiffens for a second, then holds on so hard you both nearly fall…”
+  - Ch 2 · hh2_letter__hard_question: “He used you. He used all of us. And now we're supposed to clean it up?”
+  - …and 5 more scenes
 
 - [ ] `assets/stories/harmattan-homecoming/backgrounds/hospital_enugu.png`
 
@@ -125,6 +137,8 @@ After saving images, run `npm run assets`.
   A modest bedroom in a village house at night: a bed with a patterned wrapper as a cover, a framed wedding photo on the bedside table, a small lamp, quiet grief. vertical 9:16 phone-screen composition, no text, no logos, no watermark, keep the bottom third darker and less busy so dialogue text stays readable. family drama visual novel illustration, semi-realistic digital painting, hazy harmattan dry-season light, dusty warm palette of ochre, rust and pale gold, soft diffused sun, nostalgic and tender
 
   Used in:
+  - Ch 1 · hh_mama_truth__hold_hand: “You sit beside her and hold her hand. Neither of you says anything. After a while, she rests her head on yo…”
+  - Ch 1 · hh_mama_truth__why_secret: “Why didn't you ever tell us?”
   - Ch 1 · hh_mama_truth: “That night, Mama calls you into her room. She is sitting on the edge of the bed in her nightdress, his phot…”
 
 - [ ] `assets/stories/harmattan-homecoming/backgrounds/mango_tree_dusk.png`
@@ -133,9 +147,10 @@ After saving images, run `npm run assets`.
 
   Used in:
   - Ch 1 · hh_mango: “The mango tree is smaller than you remember, and bigger. The branch where you carved your initials is still…”
-  - Ch 3 · hh3_chidi: “Sunday evening. The mango tree again. Chidi, again. You're starting to think the tree is a kind of appointm…”
-  - Ch 5 · hh5_chidi: “The mango tree. Of course.”
-  - Ch 6 · hh6_end_home: “Harmattan again, a year later. The haze, the pale sun, the dust soft as smoke.”
+  - Ch 3 · hh3_chidi__kiss: “You kiss him under the mango tree. He makes a small, surprised sound, as if he's been waiting twenty years…”
+  - Ch 3 · hh3_chidi__honest: “To my face. Okay. That's all I wanted.”
+  - Ch 3 · hh3_chidi__friends: “Your friend. I can do that. I've had practice.”
+  - …and 6 more scenes
 
 - [ ] `assets/stories/harmattan-homecoming/backgrounds/new_yam_festival.png`
 
@@ -143,9 +158,10 @@ After saving images, run `npm run assets`.
 
   Used in:
   - Ch 6 · hh6_title: “CHAPTER 6”
-  - Ch 6 · hh6_festival: “The Iri Ji. The New Yam festival. The village square at Amaeze, packed from the church to the market.”
-  - Ch 6 · hh6_adaku: “The Igwe raises his staff. Silence across the square.”
-  - Ch 6 · hh6_decision: “The yam breaks clean. The square erupts. The masquerades go wild. Somewhere, a woman is ululating so loudly…”
+  - Ch 6 · hh6_festival__papa: “You speak about Papa. Thirty-seven years of saying no, to money that would have made him the richest man in…”
+  - Ch 6 · hh6_festival__farms: “You speak about Nne Ugo, and the six yam barns, and the truck with its lights off reversing down the hill a…”
+  - Ch 6 · hh6_festival__coop_speech: “You hold up Adaku's plan. Eleven pages, then forty. "The hill should belong to the people who live on it. A…”
+  - …and 5 more scenes
 
 - [ ] `assets/stories/harmattan-homecoming/backgrounds/nike_lake_dinner.png`
 
@@ -153,6 +169,8 @@ After saving images, run `npm run assets`.
 
   Used in:
   - Ch 5 · hh5_title: “CHAPTER 5”
+  - Ch 5 · hh5_dinner__lease: “Engineer Okoro's smile stays exactly where it is. His eyes go cold.”
+  - Ch 5 · hh5_dinner__refuse: “You push the contract back across the white tablecloth, gold pen and all.”
   - Ch 5 · hh5_dinner: “Nike Lake Resort. A private dining room over the water, the lake black and still, a waiter for every guest.”
 
 - [ ] `assets/stories/harmattan-homecoming/backgrounds/nsukka_room.png`
@@ -169,16 +187,19 @@ After saving images, run `npm run assets`.
   An outdoor family meeting under a large ube (African pear) tree in a village compound: a half circle of plastic chairs, elderly men in red caps and wrappers, kola nuts on a saucer, dappled hazy light. vertical 9:16 phone-screen composition, no text, no logos, no watermark, keep the bottom third darker and less busy so dialogue text stays readable. family drama visual novel illustration, semi-realistic digital painting, hazy harmattan dry-season light, dusty warm palette of ochre, rust and pale gold, soft diffused sun, nostalgic and tender
 
   Used in:
+  - Ch 1 · hh_umunna__refuse_sign: “The ube tree goes quiet. Uncle Obiora's smile stays exactly where it is.”
   - Ch 1 · hh_umunna: “That afternoon, under the old ube tree. Plastic chairs in a half circle. Eleven of your father's kinsmen, t…”
   - Ch 3 · hh3_title: “CHAPTER 3”
-  - Ch 3 · hh3_meeting: “The ube tree. The umunna again, all eleven, and today there are more chairs. People from Umuezi and Ogbu ha…”
-  - Ch 3 · hh3_mama: “Then something happens that has not happened under this tree in living memory.”
+  - Ch 3 · hh3_meeting__law: “Murmurs. One old man says, loudly, that Abuja does not know Amaeze. Another tells him to keep quiet.”
+  - …and 5 more scenes
 
 - [ ] `assets/stories/harmattan-homecoming/backgrounds/ugwu_oma_hill.png`
 
   A gentle hill in Enugu state at golden hour: cassava and yam farms climbing its slopes, a footpath to the top, a few small farmers working, the brown harmattan haze over the valley below. vertical 9:16 phone-screen composition, no text, no logos, no watermark, keep the bottom third darker and less busy so dialogue text stays readable. family drama visual novel illustration, semi-realistic digital painting, hazy harmattan dry-season light, dusty warm palette of ochre, rust and pale gold, soft diffused sun, nostalgic and tender
 
   Used in:
+  - Ch 2 · hh2_hill__promise: “Nne Ugo holds your face in her rough hands, the way she did when you were six and burnt the abacha.”
+  - Ch 2 · hh2_hill__honest: “Nne Ugo nods slowly. "That is a start," she says.”
   - Ch 2 · hh2_hill: “Ugwu Ọma. Red earth, palm trees, cassava in neat rows, women bent over yam mounds in the pale harmattan sun…”
   - Ch 6 · hh6_end_sisters: “A year later. Ugwu Ọma Community Minerals Cooperative has four hundred and twelve members, one geologist, a…”
 
@@ -187,6 +208,8 @@ After saving images, run `npm run assets`.
   A yam barn and farmland burning on a hillside in an Igbo village at 2 a.m.: orange flames against the night sky, villagers running with buckets, the silhouette of a truck driving away with its lights off. vertical 9:16 phone-screen composition, no text, no logos, no watermark, keep the bottom third darker and less busy so dialogue text stays readable. family drama visual novel illustration, semi-realistic digital painting, hazy harmattan dry-season light, dusty warm palette of ochre, rust and pale gold, soft diffused sun, nostalgic and tender
 
   Used in:
+  - Ch 4 · hh4_fire__police: “You write the number on your arm in biro, because there is no paper. Tomorrow you will take it to Enugu. To…”
+  - Ch 4 · hh4_fire__rally: “You climb onto a water drum, soot on your face, and speak to everyone in the light of the burning barns. "T…”
   - Ch 4 · hh4_fire: “2 a.m. The church bell in Amaeze is ringing, and it isn't Sunday.”
 
 - [ ] `assets/stories/harmattan-homecoming/backgrounds/wake_keeping_night.png`
@@ -194,6 +217,8 @@ After saving images, run `npm run assets`.
   A Nigerian wake-keeping at night in a village compound: canopies with string lights, a highlife band, plastic chairs, people eating and dancing, palm wine in calabashes. vertical 9:16 phone-screen composition, no text, no logos, no watermark, keep the bottom third darker and less busy so dialogue text stays readable. family drama visual novel illustration, semi-realistic digital painting, hazy harmattan dry-season light, dusty warm palette of ochre, rust and pale gold, soft diffused sun, nostalgic and tender
 
   Used in:
+  - Ch 1 · hh_wake__forgive_ike: “You sit on the next bucket and put your arm around him. He cries into your shoulder like he did when he was…”
+  - Ch 1 · hh_wake__blame_ike: “Ike flinches as if you have slapped him. He doesn't argue. That is somehow worse.”
   - Ch 1 · hh_wake: “The wake-keeping. Canopies across the compound, a highlife band, the smell of nkwobi and palm wine, two hun…”
   - Ch 1 · hh_recording: “Twenty minutes later, Ike comes back from the canopy where Uncle Obiora is holding court. He hands you your…”
 
