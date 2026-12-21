@@ -500,7 +500,7 @@ export const chapter2: Scene[] = [
       n('Saturday, 1:14 a.m. Chioma wakes you with a phone call and a scream.'),
       say('chioma', 'shocked', 'The camera, Ada! The camera caught someone!'),
       n(
-        'Grainy night footage. A woman climbing your stairs at 12:51 a.m. Huge gele hiding her face. Red-soled heels. She tries your door handle, takes a photo, leaves.',
+        'Grainy night footage. A woman climbing your stairs at 12:51 a.m. Huge gele hiding her face. Red-soled heels, and the left one has lost its heel tip: every step on the concrete gives a little metal click. She tries your door handle, takes a photo, leaves.',
       ),
       n(
         'You zoom in on her wrist. A coral-bead bracelet with a gold clasp shaped like a crown.',

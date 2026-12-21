@@ -96,7 +96,11 @@ function ChoiceItem({
   const slide = enter.interpolate({ inputRange: [0, 1], outputRange: [40, 0] });
 
   const power = choice.statCost;
-  const powerPalette = power ? choicePalette(statDef?.color) : null;
+  // A stat check ("needs Composure 3") is shown on the button like a power move,
+  // so the reader can see which stat the choice leans on.
+  const check = !power && choice.statRequirement ? { stat: choice.statRequirement.stat, amount: choice.statRequirement.minValue } : null;
+  const statBadge = power ?? check;
+  const powerPalette = statBadge ? choicePalette(statDef?.color) : null;
   const fill = locked ? '#4B5563' : powerPalette?.fill ?? palette.fill;
   const edge = locked ? '#1F2937' : powerPalette?.edge ?? palette.edge;
   const textColor = isPremium ? PREMIUM_CHOICE.text : '#FFFFFF';
@@ -117,10 +121,10 @@ function ChoiceItem({
           <Text style={styles.priceText}>Unlocked</Text>
         </View>
       )}
-      {power && (
+      {statBadge && (
         <View style={styles.price}>
           {statDef && <StatIcon name={statDef.icon} size={15} color={statDef.color} />}
-          <Text style={styles.priceText}>{power.amount}</Text>
+          <Text style={styles.priceText}>{statBadge.amount}</Text>
         </View>
       )}
     </View>
@@ -131,7 +135,7 @@ function ChoiceItem({
       <Pressable
         accessibilityRole="button"
         accessibilityState={{ disabled: !canTake }}
-        accessibilityLabel={`${choice.text}${isPremium ? (owned ? '. Already unlocked' : `. Costs ${gemCost} gems`) : ''}${power ? `. Uses ${power.amount} ${statLabel ?? power.stat}` : ''}${locked ? '. Locked' : ''}`}
+        accessibilityLabel={`${choice.text}${isPremium ? (owned ? '. Already unlocked' : `. Costs ${gemCost} gems`) : ''}${power ? `. Uses ${power.amount} ${statLabel ?? power.stat}` : ''}${check ? `. Needs ${statLabel ?? check.stat} ${check.amount}` : ''}${locked ? '. Locked' : ''}`}
         onPress={() => canTake && onChoose(choice.id)}
         onPressIn={() => canTake && pressTo(1)}
         onPressOut={() => pressTo(0)}
@@ -146,7 +150,7 @@ function ChoiceItem({
               {face}
             </GradientView>
           ) : (
-            <View style={[styles.face, { backgroundColor: fill }, power && !locked && statDef ? { borderWidth: 2, borderColor: statDef.color } : null]}>
+            <View style={[styles.face, { backgroundColor: fill }, statBadge && !locked && statDef ? { borderWidth: 2, borderColor: statDef.color } : null]}>
               <View style={styles.highlight} />
               {face}
             </View>
@@ -161,11 +165,11 @@ function ChoiceItem({
             : `🔒 ${statLabel ?? power.stat} ${req.current}/${req.required} needed`}
         </Text>
       )}
-      {!power && choice.statRequirement && (
-        <Text style={[styles.note, { color: req.met ? theme.success : '#F3F5F7' }]}>
-          {req.met ? '✓ ' : '🔒 '}
-          {statLabel ?? choice.statRequirement.stat} {req.current}/{req.required}
-          {req.met ? '' : ' needed'}
+      {check && (
+        <Text style={[styles.note, { color: req.met ? statDef?.color ?? theme.success : '#F3F5F7' }]}>
+          {req.met
+            ? `✓ Your ${statLabel ?? check.stat} (${req.current}) is enough. Needs ${req.required}`
+            : `🔒 ${statLabel ?? check.stat} ${req.current}/${req.required} needed`}
         </Text>
       )}
       {isPremium && !affordable && onGemPurchasePress && (
@@ -202,7 +206,7 @@ export default function ChoiceList({
           owned={isOwned?.(choice) ?? false}
           stats={stats}
           statLabel={choice.statCost ? labels[choice.statCost.stat] : choice.statRequirement ? labels[choice.statRequirement.stat] : undefined}
-          statDef={choice.statCost ? defs[choice.statCost.stat] : undefined}
+          statDef={choice.statCost ? defs[choice.statCost.stat] : choice.statRequirement ? defs[choice.statRequirement.stat] : undefined}
           onGemPurchasePress={onGemPurchasePress}
           disabled={disabled}
           palette={palette}

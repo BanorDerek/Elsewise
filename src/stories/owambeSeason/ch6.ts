@@ -201,7 +201,7 @@ export const chapter6: Scene[] = [
         { condition: is('look', 2) },
       ),
       n(
-        'You arrive in emerald silk. The rain stops for you, briefly, out of respect. Across the aisle, Kelechi forgets the word "rings". By the kitchen tent, Damola drops a spoon.',
+        'You arrive in emerald silk, and heads turn. The rain stops for you, briefly, out of respect. Across the aisle, Kelechi takes one look at you and forgets the word "rings" halfway through briefing the groomsmen. By the kitchen tent, Damola sees you, and his spoon hits the floor.',
         { condition: is('look', 3) },
       ),
       n(
@@ -278,7 +278,12 @@ export const chapter6: Scene[] = [
     'ow6_reception',
     'reception_night',
     [
-      n('Night falls. The storm passes. The reception lights up like a city.'),
+      n(
+        'By seven, the storm has blown out over the lagoon. The reception marquee on the lawn rode it out with its sides rolled down. Now the crew rolls them up, the wet grass shines under a thousand fairy lights, and twelve hundred guests pour out of the rain-soaked ceremony and into the dry.',
+      ),
+      n(
+        'The reception lights up like a city. Within the hour, the aunties are spraying crisp naira on Tolani and Femi until the dance floor is carpeted in notes.',
+      ),
       n(
         "At ten o'clock, every light on the lawn goes out at once. Twelve hundred guests gasp. Somebody's auntie screams.",
         { condition: is('bigPitch', 1), effect: 'flash' },
