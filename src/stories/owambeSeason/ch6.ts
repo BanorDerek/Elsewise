@@ -282,6 +282,19 @@ export const chapter6: Scene[] = [
         'By seven, the storm has blown out over the lagoon. The reception marquee on the lawn rode it out with its sides rolled down. Now the crew rolls them up, the wet grass shines under a thousand fairy lights, and twelve hundred guests pour out of the rain-soaked ceremony and into the dry.',
       ),
       n(
+        'The band strikes up, and the MC roars for the couple. Tolani and Femi make their entrance in their second outfits: matching emerald and gold, her gown fitted like a mermaid, his agbada sweeping the floor.',
+      ),
+      say(
+        'tolani',
+        'happy',
+        'Ada! Dress number two! Mummy wanted ivory again. I said, "Mummy, the rain has already given us drama. Let me give them colour."',
+      ),
+      say(
+        'tolani',
+        'happy',
+        'Now come and spray me before the aunties finish all the money.',
+      ),
+      n(
         'The reception lights up like a city. Within the hour, the aunties are spraying crisp naira on Tolani and Femi until the dance floor is carpeted in notes.',
       ),
       n(
@@ -336,6 +349,7 @@ export const chapter6: Scene[] = [
       ),
     ],
     'ow6_final',
+    { change: { tolani: 'reception' } },
   ),
 
   scene(
