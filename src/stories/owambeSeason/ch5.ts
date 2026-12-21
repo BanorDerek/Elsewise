@@ -292,6 +292,10 @@ export const chapter5: Scene[] = [
         { effect: 'shake' },
       ),
       n('The wedding is at 2 p.m. Outdoors. On the lagoon.'),
+      n(
+        'A second message, from Tolani: "Ada. Please. Not inside. I\'ve waited since I was six."',
+      ),
+      n('Then a third: "Sorry. I know you can\'t control the sky. Goodnight."'),
       say(
         'chioma',
         'shocked',

@@ -72,6 +72,11 @@ export const chapter6: Scene[] = [
         "The wind just took a whole flower arch. It's in the lagoon. It's floating to Ikorodu.",
       ),
       say(
+        'tolani',
+        'sad',
+        "Ada. Please don't put me in a glass box. I've dreamed of getting married by the water since I was six. Under the sky.",
+      ),
+      say(
         'mummy',
         'normal',
         'Miss Nwosu. Whatever you decide, I trust you. Decide quickly.',
@@ -79,11 +84,14 @@ export const chapter6: Scene[] = [
       n(
         'Mrs. Adebayo-Coker said "I trust you." Out loud. In front of people. You will think about that later.',
       ),
+      n(
+        "Inside the pavilion is safe and dry, and it is everything Tolani didn't want. Tents would keep her by the water, under canvas. Or you could give her the sky, rain and all, if you can pull it off.",
+      ),
     ],
     [
       choice(
         'indoors',
-        'Move everything inside the glass pavilion. Tight, but dry.',
+        'Move everything inside the glass pavilion. Dry and safe, but not the sky she dreamed of.',
         'ow6_ceremony',
         {
           effects: { composure: 1 },
@@ -106,12 +114,18 @@ export const chapter6: Scene[] = [
               'Florists rebuild the arch under the glass roof while the rain starts to drum on it. By 1:40 p.m., it looks as if it was always meant to be here.',
               { background: 'wedding_setup_inside' },
             ),
+            say(
+              'tolani',
+              'normal',
+              "It's fine. It's beautiful. It's... fine.",
+              { background: 'wedding_setup_inside' },
+            ),
           ],
         },
       ),
       choice(
         'tents',
-        'Call every tent company that owes you a favour. Keep it on the lawn.',
+        'Call every tent company that owes you a favour. Keep her by the water, under canvas.',
         'ow6_ceremony',
         {
           effects: { reputation: 1 },
@@ -128,12 +142,17 @@ export const chapter6: Scene[] = [
               'normal',
               'The canopy man says, and I quote, "na God go help una." I said God is busy. Bring the tents.',
             ),
+            say(
+              'tolani',
+              'normal',
+              "I can still see the water. That's enough. That's almost enough.",
+            ),
           ],
         },
       ),
       gemChoice(
         'rain_wedding',
-        'Lean into it. Clear umbrellas for every guest. A wedding in the rain on the water.',
+        'Give Tolani her sky. Clear umbrellas for every guest, a wedding in the rain by the water.',
         'ow6_ceremony',
         20,
         {
@@ -195,6 +214,14 @@ export const chapter6: Scene[] = [
             },
           ],
         },
+      ),
+      n(
+        'Halfway down the aisle, Tolani glances through the glass at the grey lagoon outside. Just for a second. Then she looks at Femi, and smiles anyway.',
+        { condition: is('plan', 1) },
+      ),
+      n(
+        'Through the open side of the marquee, Tolani can see the water. She keeps looking at it all the way down the aisle.',
+        { condition: is('plan', 2) },
       ),
       n(
         'The pastor reaches the rings. Kelechi, best man, reaches into his pocket.',
@@ -285,6 +312,14 @@ export const chapter6: Scene[] = [
         'tolani',
         'happy',
         'Ada! Forty metres of train and not one drop of rain on it. You let me have my song. I owe you my whole life.',
+        {
+          variants: [
+            {
+              condition: is('plan', 3),
+              text: 'Ada! I got married under the sky. In the RAIN. By the water. Like the bride in Badagry. I owe you my whole life.',
+            },
+          ],
+        },
       ),
       say(
         'mummy',

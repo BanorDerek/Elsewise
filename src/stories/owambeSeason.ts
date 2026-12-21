@@ -592,6 +592,8 @@ export const owambeSeason = defineStory(
           ),
           say('ada', 'confused', 'Peacocks, ma?'),
           say('tolani', 'happy', 'Real ones! Walking around! Like a palace!'),
+          say('tolani', 'normal', 'And outside, Mummy. By the water, under the sky. You promised.'),
+          say('mummy', 'normal', 'Yes, yes. By the water. She has wanted that since she was six. Nobody in this house has been allowed to forget it.'),
           n(
             'It is December in Lagos. Thirty-three degrees in the shade. A thousand guests, two hundred generators, and live birds that scream like car alarms.',
           ),
