@@ -106,7 +106,7 @@ After saving images, run `npm run assets`.
 
 - [ ] `assets/stories/owambe-season/backgrounds/reception_night.png`
 
-  A glamorous Nigerian wedding reception at night under a huge open-sided white marquee on a lagoon-side lawn in Lagos, just after a rainstorm: wet grass glistening under strings of fairy lights, gold and white decor, guests in coral and gold aso-ebi dancing and spraying naira notes on a bride and groom at the centre of the dance floor, notes scattered on the floor, the dark lagoon behind. vertical 9:16 phone-screen composition, no text, no logos, no watermark, keep the bottom third darker and less busy so dialogue text stays readable. warm romantic-comedy visual novel illustration, semi-realistic digital painting, golden-hour and festive lighting, rich Lagos colours (coral, gold, emerald), soft depth of field, cinematic
+  A glamorous Nigerian wedding reception at night under a huge open-sided white marquee on a lagoon-side lawn in Lagos, just after a rainstorm: wet grass glistening under strings of fairy lights, gold and white decor, guests in coral and gold aso-ebi dancing and clapping around a bride and groom in emerald and gold at the centre of the dance floor, the dark lagoon behind. vertical 9:16 phone-screen composition, no text, no logos, no watermark, keep the bottom third darker and less busy so dialogue text stays readable. warm romantic-comedy visual novel illustration, semi-realistic digital painting, golden-hour and festive lighting, rich Lagos colours (coral, gold, emerald), soft depth of field, cinematic
 
   Used in:
   - Ch 6 · ow6_reception: “By seven, the storm has blown out over the lagoon. The reception marquee on the lawn rode it out with its s…”
@@ -133,6 +133,7 @@ After saving images, run `npm run assets`.
 
   Used in:
   - Ch 6 · ow6_ceremony: “2 p.m. The rain arrives exactly on time, like a guest who RSVP'd. Under forty borrowed white marquees on th…”
+  - Ch 6 · ow6_vows: “Then it is done. The pastor pronounces them husband and wife, Femi kisses his bride, and twelve hundred gue…”
 
 - [ ] `assets/stories/owambe-season/backgrounds/wedding_ceremony_tents.png`
 
@@ -140,6 +141,7 @@ After saving images, run `npm run assets`.
 
   Used in:
   - Ch 6 · ow6_ceremony: “2 p.m. The rain arrives exactly on time, like a guest who RSVP'd. Under forty borrowed white marquees on th…”
+  - Ch 6 · ow6_vows: “Then it is done. The pastor pronounces them husband and wife, Femi kisses his bride, and twelve hundred gue…”
 
 - [ ] `assets/stories/owambe-season/backgrounds/wedding_ceremony_umbrellas.png`
 
@@ -147,6 +149,7 @@ After saving images, run `npm run assets`.
 
   Used in:
   - Ch 6 · ow6_ceremony: “2 p.m. The rain arrives exactly on time, like a guest who RSVP'd. Under forty borrowed white marquees on th…”
+  - Ch 6 · ow6_vows: “Then it is done. The pastor pronounces them husband and wife, Femi kisses his bride, and twelve hundred gue…”
 
 - [ ] `assets/stories/owambe-season/backgrounds/wedding_setup_inside.png`
 
