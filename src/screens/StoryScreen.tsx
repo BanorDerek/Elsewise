@@ -11,7 +11,7 @@ import LinearGradient from 'react-native-linear-gradient';
 import { OutfitNotPaidError, PremiumChoiceNotPaidError, StoryEngine, isGemChoice } from '../engine/StoryEngine';
 import { asyncSaveStorage } from '../engine/storage';
 import { Story, StatDef, StoryTransition as TransitionConfig } from '../engine/types';
-import { getBackground, getFace, useArtVersion } from '../assets';
+import { getBackground, getFace, getFullLook, useArtVersion } from '../assets';
 import RemoteArtService from '../services/RemoteArtService';
 import SoundService from '../services/SoundService';
 import DialogueBox from '../components/DialogueBox';
@@ -391,7 +391,8 @@ export default function StoryScreen({ storyId, onExit, onGemPurchase }: Props) {
       ? wardrobe.options.map((o) => {
           const who = story.characters[wardrobe.character];
           const def = who?.outfits?.[o.outfitId];
-          const art = o.outfitId === 'default' ? getFace(story.id, who?.artId ?? wardrobe.character, 'normal') : getFace(story.id, who?.artId ?? wardrobe.character, 'normal', o.outfitId);
+          const artId = who?.artId ?? wardrobe.character;
+          const art = o.outfitId === 'default' ? getFace(story.id, artId, 'normal') : getFace(story.id, artId, 'normal', o.outfitId);
           return {
             outfitId: o.outfitId,
             name: def?.name ?? 'Usual look',
@@ -399,6 +400,7 @@ export default function StoryScreen({ storyId, onExit, onGemPurchase }: Props) {
             gemCost: o.gemCost ?? 0,
             owned: (o.gemCost ?? 0) > 0 && UserDataService.ownsOutfit(story.id, wardrobe.character, o.outfitId),
             preview: art && !(o.outfitId !== 'default' && art.missing) ? art.source : null,
+            full: getFullLook(story.id, artId, o.outfitId),
           };
         })
       : [];
@@ -513,59 +515,64 @@ export default function StoryScreen({ storyId, onExit, onGemPurchase }: Props) {
           </View>
         </View>
 
-        <View style={styles.flexFill} />
-
-        <LinearGradient colors={['rgba(11,15,20,0)', 'rgba(11,15,20,0.6)']} style={styles.bottomShade} pointerEvents="none" />
-        <View>
-          {speaker && (
-            <CharacterStage
-              key={`${speaker.id}:${scene.id}`}
-              name={speaker.name}
-              image={face?.source}
-              cutout={face?.cutout}
-              color={speakerColor}
-              side={isYou ? 'right' : 'left'}
-              compact={showChoices}
-            />
-          )}
-          <DialogueBox
-            key={beatKey}
-            beat={beat}
-            text={engine.getCurrentText()}
-            speakerName={speaker?.name}
-            isYou={isYou}
-            color={speakerColor}
-            missingArtPath={missingArt}
-            hideHint={showChoices}
-            hint={endHint}
-            onNext={showChoices ? () => {} : handleNext}
+        {showWardrobe && wardrobe ? (
+          // A wardrobe moment takes the whole stage: the look shows full-length above the picker.
+          <WardrobePicker
+            key={scene.id}
+            prompt={wardrobe.prompt}
+            cards={wardrobeCards}
+            gemBalance={gemBalance}
+            palette={palette}
+            busy={busy}
+            onWear={handleWear}
+            onGetGems={() => onGemPurchase?.()}
           />
-          {showWardrobe && wardrobe ? (
-            <WardrobePicker
-              key={scene.id}
-              prompt={wardrobe.prompt}
-              cards={wardrobeCards}
-              gemBalance={gemBalance}
-              palette={palette}
-              busy={busy}
-              onWear={handleWear}
-              onGetGems={() => onGemPurchase?.()}
-            />
-          ) : showChoices && (
-            <ChoiceList
-              choices={engine.getAvailableChoices()}
-              onChoose={handleChoice}
-              gemBalance={gemBalance}
-              isOwned={(c) => UserDataService.ownsChoice(storyId, scene.id, c.id)}
-              stats={stats}
-              statDefs={story.stats}
-              onGemPurchasePress={onGemPurchase}
-              disabled={busy}
-              palette={palette}
-              key={`${scene.id}`}
-            />
-          )}
-        </View>
+        ) : (
+          <>
+            <View style={styles.flexFill} />
+
+            <LinearGradient colors={['rgba(11,15,20,0)', 'rgba(11,15,20,0.6)']} style={styles.bottomShade} pointerEvents="none" />
+            <View>
+              {speaker && (
+                <CharacterStage
+                  key={`${speaker.id}:${scene.id}`}
+                  name={speaker.name}
+                  image={face?.source}
+                  cutout={face?.cutout}
+                  color={speakerColor}
+                  side={isYou ? 'right' : 'left'}
+                  compact={showChoices}
+                />
+              )}
+              <DialogueBox
+                key={beatKey}
+                beat={beat}
+                text={engine.getCurrentText()}
+                speakerName={speaker?.name}
+                isYou={isYou}
+                color={speakerColor}
+                missingArtPath={missingArt}
+                hideHint={showChoices}
+                hint={endHint}
+                onNext={showChoices ? () => {} : handleNext}
+              />
+              {showChoices && (
+                <ChoiceList
+                  choices={engine.getAvailableChoices()}
+                  onChoose={handleChoice}
+                  gemBalance={gemBalance}
+                  isOwned={(c) => UserDataService.ownsChoice(storyId, scene.id, c.id)}
+                  stats={stats}
+                  statDefs={story.stats}
+                  onGemPurchasePress={onGemPurchase}
+                  disabled={busy}
+                  palette={palette}
+                  key={`${scene.id}`}
+                />
+              )}
+            </View>
+          </>
+        )}
       </SafeAreaView>
       {chapterSheet}
     </ImageBackground>

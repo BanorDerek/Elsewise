@@ -66,6 +66,16 @@ export function getFace(storyId: string, artId: string, expression = 'normal', o
   return null;
 }
 
+/**
+ * The full-length image of a character in an outfit, shown when the reader
+ * picks clothes in a wardrobe moment: characters/<artId>/<outfit>/full.png
+ * (or characters/<artId>/full.png for their usual clothes). Null until made.
+ */
+export function getFullLook(storyId: string, artId: string, outfit?: string): { source: ImageSourcePropType; cutout: boolean } | null {
+  const setId = outfit && outfit !== 'default' ? `${artId}/${outfit}` : artId;
+  return exactFace(storyId, setId, 'full');
+}
+
 /** Cover for story lists: a remote URL, or a bundled background key. */
 export function getCover(storyId: string, coverImage: string | undefined): ResolvedImage {
   if (coverImage && /^https?:\/\//.test(coverImage)) {

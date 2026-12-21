@@ -52,6 +52,7 @@ export interface ArtManifest {
 export const IMAGE_SPECS = {
   background: { width: 1080, height: 1920, ratio: '9:16', format: 'PNG or JPG' },
   face: { width: 900, height: 1200, ratio: '3:4', format: 'PNG (transparent background for a standing figure)' },
+  fullLook: { width: 1080, height: 1920, ratio: '9:16', format: 'PNG (transparent background)' },
 };
 
 export const FACE_FRAMING =
@@ -60,12 +61,28 @@ export const FACE_FRAMING =
   'isolated on a plain flat light-grey studio backdrop with no props and no shadows on it, so the background is easy to remove ' +
   '(save as a transparent PNG so the character stands in the scene)';
 
+// The wardrobe picker shows the whole outfit, head to shoes, with a calm face.
+export const FULL_LOOK_FRAMING =
+  'vertical 9:16 image, full-length fashion shot of one person standing, the whole body visible from the top of the head to the shoes ' +
+  'with a little space above and below, facing the viewer in a confident relaxed pose, one hand lightly on the hip, ' +
+  'neutral composed expression with a slight smile, the outfit clearly shown with its fabric, cut and accessories, ' +
+  'isolated on a plain flat light-grey studio backdrop with no props and no shadows on it, so the background is easy to remove ' +
+  '(save as a transparent PNG)';
+
 export const BACKGROUND_FRAMING =
   'vertical 9:16 phone-screen composition, no text, no logos, no watermark, ' +
   'keep the bottom third darker and less busy so dialogue text stays readable';
 
 export function backgroundPrompt(art: ArtManifest, key: string): string {
   return `${art.backgrounds[key]}. ${BACKGROUND_FRAMING}. ${art.backgroundStyle}`;
+}
+
+/** Full-length look for the wardrobe picker. outfit 'default' (or none) = their usual clothes. */
+export function fullLookPrompt(art: ArtManifest, characterId: string, outfit?: string): string {
+  const base = art.characters[characterId];
+  const look = outfit && outfit !== 'default' ? base.outfits?.[outfit] ?? base.look : base.look;
+  const style = art.characterStyle.replace(/waist-up,\s*/g, 'full-length, ');
+  return `${look}. ${FULL_LOOK_FRAMING}. ${style}`;
 }
 
 export function facePrompt(art: ArtManifest, characterId: string, expression: string, outfit?: string): string {

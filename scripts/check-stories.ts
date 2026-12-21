@@ -56,6 +56,13 @@ for (const { story } of BUNDLED_STORIES) {
       }
     }
   }
+  // Wardrobe moments show each outfit full-length.
+  for (const [charId, outfits] of Object.entries(used.wardrobeLooks)) {
+    for (const o of outfits) {
+      const rel = o === 'default' ? path.join('characters', charId, 'full') : path.join('characters', charId, o, 'full');
+      if (!hasImage(path.join(dir, rel))) missingFaces.push(o === 'default' ? `${charId}/full` : `${charId}/${o}/full`);
+    }
+  }
 
 
   const scenes = Object.keys(story.scenes).length;

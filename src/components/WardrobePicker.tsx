@@ -1,9 +1,11 @@
 // src/components/WardrobePicker.tsx
 //
 // A wardrobe moment: "What will Ada wear to the wedding?" The reader swipes
-// through outfit cards, taps one, and wears it. Free looks say Free, bought
-// ones say Owned, the rest show their gem price. Outfits without art yet show
-// a designed swatch, so the picker never looks broken.
+// through outfit cards, taps one, and the whole look appears big on screen,
+// head to shoes, with a light sweep and sparkles. Then they wear it. Free looks
+// say Free, bought ones say Owned, the rest show their gem price. Outfits
+// without full-length art show the waist-up image, and outfits with no art at
+// all show a designed swatch, so the picker never looks broken.
 
 import React, { useEffect, useRef, useState } from 'react';
 import { Animated, Easing, Image, ImageSourcePropType, Pressable, ScrollView, StyleSheet, View, useWindowDimensions } from 'react-native';
@@ -24,6 +26,8 @@ export type WardrobeCard = {
   owned: boolean;
   /** Art of the character in this outfit; null when it hasn't been made yet. */
   preview: ImageSourcePropType | null;
+  /** Full-length image (characters/<id>/<outfit>/full.png); null until made. */
+  full: { source: ImageSourcePropType; cutout: boolean } | null;
 };
 
 type Props = {
@@ -38,14 +42,14 @@ type Props = {
 
 // Cards shrink on shorter phones so the description and the Wear button
 // always fit on screen under the dialogue box.
-const MAX_CARD_H = 210;
-const MIN_CARD_H = 120;
+const MAX_CARD_H = 150;
+const MIN_CARD_H = 96;
 const CARD_RATIO = 0.88; // width / height
 
 export default function WardrobePicker({ prompt, cards, gemBalance, palette, busy, onWear, onGetGems }: Props) {
   const { theme } = useTheme();
   const { height } = useWindowDimensions();
-  const cardH = Math.round(Math.max(MIN_CARD_H, Math.min(MAX_CARD_H, height * 0.16)));
+  const cardH = Math.round(Math.max(MIN_CARD_H, Math.min(MAX_CARD_H, height * 0.13)));
   const cardSize = { width: Math.round(cardH * CARD_RATIO), height: cardH };
   const [selected, setSelected] = useState(cards[0]?.outfitId);
   const enter = useRef(new Animated.Value(0)).current;
@@ -59,6 +63,8 @@ export default function WardrobePicker({ prompt, cards, gemBalance, palette, bus
   const short = mustBuy ? card.gemCost - gemBalance : 0;
 
   return (
+    <View style={styles.root}>
+    {card ? <LookStage card={card} palette={palette} /> : <View style={styles.root} />}
     <Animated.View
       style={[
         styles.panel,
@@ -152,6 +158,141 @@ export default function WardrobePicker({ prompt, cards, gemBalance, palette, bus
         <Text style={[styles.small, { color: theme.textMuted }]}>Yours to keep for every replay of this story.</Text>
       )}
     </Animated.View>
+    </View>
+  );
+}
+
+// Where the little sparkles sit around the figure (fractions of the stage).
+const SPARKLES = [
+  { x: 0.2, y: 0.18, size: 18, delay: 0.15 },
+  { x: 0.78, y: 0.26, size: 22, delay: 0.3 },
+  { x: 0.14, y: 0.58, size: 14, delay: 0.45 },
+  { x: 0.84, y: 0.62, size: 16, delay: 0.6 },
+  { x: 0.5, y: 0.06, size: 12, delay: 0.75 },
+];
+
+/** The selected outfit, big: rises in, a light sweeps across it, sparkles twinkle. */
+function LookStage({ card, palette }: { card: WardrobeCard; palette: ChoicePalette }) {
+  const [box, setBox] = useState({ width: 0, height: 0 });
+  const appear = useRef(new Animated.Value(0)).current;
+  const sweep = useRef(new Animated.Value(0)).current;
+  const premium = card.gemCost > 0;
+  const accent = premium ? PREMIUM_CHOICE.to : palette.fill;
+
+  useEffect(() => {
+    appear.setValue(0);
+    sweep.setValue(0);
+    Animated.parallel([
+      Animated.spring(appear, { toValue: 1, friction: 8, tension: 60, useNativeDriver: true }),
+      Animated.timing(sweep, { toValue: 1, duration: 1100, delay: 180, easing: Easing.inOut(Easing.quad), useNativeDriver: true }),
+    ]).start();
+  }, [card.outfitId, appear, sweep]);
+
+  // Full-length art fills the stage; a waist-up image or swatch sits in a 3:4 frame.
+  const frameH = Math.max(0, box.height - 44);
+  const isFull = !!card.full;
+  const frameW = isFull ? Math.min(box.width - 24, frameH * (9 / 16)) : Math.min(box.width - 48, frameH * 0.75);
+  const framed = !card.full?.cutout;
+
+  return (
+    <View
+      style={styles.stage}
+      onLayout={(e) => setBox({ width: e.nativeEvent.layout.width, height: e.nativeEvent.layout.height })}
+      accessibilityLabel={`${card.name}, shown full length`}
+    >
+      {box.height > 0 && (
+        <>
+          <Animated.View
+            pointerEvents="none"
+            style={[
+              styles.glow,
+              {
+                width: frameH * 0.8,
+                height: frameH * 0.8,
+                borderRadius: frameH * 0.4,
+                backgroundColor: premium ? PREMIUM_CHOICE.from : palette.glow,
+                opacity: appear.interpolate({ inputRange: [0, 1], outputRange: [0, 0.35] }),
+                transform: [{ scale: appear.interpolate({ inputRange: [0, 1], outputRange: [0.5, 1] }) }],
+              },
+            ]}
+          />
+          <Animated.View
+            style={{
+              width: frameW,
+              height: frameH,
+              opacity: appear,
+              transform: [
+                { translateY: appear.interpolate({ inputRange: [0, 1], outputRange: [36, 0] }) },
+                { scale: appear.interpolate({ inputRange: [0, 1], outputRange: [0.92, 1] }) },
+              ],
+            }}
+          >
+            <View style={[styles.figure, framed && [styles.frame, { borderColor: accent }]]}>
+              {card.full ? (
+                <Image source={card.full.source} style={styles.preview} resizeMode={framed ? 'cover' : 'contain'} />
+              ) : card.preview ? (
+                <Image source={card.preview} style={styles.preview} resizeMode="cover" />
+              ) : (
+                <GradientView
+                  colors={premium ? [PREMIUM_CHOICE.from, PREMIUM_CHOICE.edge] : [palette.glow, palette.edge]}
+                  start={{ x: 0, y: 0 }}
+                  end={{ x: 1, y: 1 }}
+                  style={[styles.preview, styles.swatch]}
+                >
+                  <Shirt size={72} color="rgba(255,255,255,0.9)" strokeWidth={1.4} />
+                </GradientView>
+              )}
+              {/* The light sweep: a soft bright band that passes once across the look. */}
+              <Animated.View
+                pointerEvents="none"
+                style={[
+                  styles.sweep,
+                  {
+                    width: frameW * 0.45,
+                    opacity: sweep.interpolate({ inputRange: [0, 0.15, 0.85, 1], outputRange: [0, 0.9, 0.9, 0] }),
+                    transform: [
+                      { translateX: sweep.interpolate({ inputRange: [0, 1], outputRange: [-frameW * 0.6, frameW * 1.2] }) },
+                      { skewX: '-18deg' },
+                    ],
+                  },
+                ]}
+              >
+                <LinearGradient
+                  colors={['rgba(255,255,255,0)', 'rgba(255,255,255,0.45)', 'rgba(255,255,255,0)']}
+                  start={{ x: 0, y: 0.5 }}
+                  end={{ x: 1, y: 0.5 }}
+                  style={StyleSheet.absoluteFill}
+                />
+              </Animated.View>
+            </View>
+          </Animated.View>
+          {SPARKLES.map((s, i) => (
+            <Animated.View
+              key={i}
+              pointerEvents="none"
+              style={{
+                position: 'absolute',
+                left: box.width * s.x - s.size / 2,
+                top: box.height * s.y - s.size / 2,
+                opacity: sweep.interpolate({
+                  inputRange: [0, s.delay, Math.min(1, s.delay + 0.15), Math.min(1, s.delay + 0.35), 1],
+                  outputRange: [0, 0, 1, 0, 0],
+                  extrapolate: 'clamp',
+                }),
+                transform: [{ scale: sweep.interpolate({ inputRange: [s.delay, s.delay + 0.2], outputRange: [0.3, 1.1], extrapolate: 'clamp' }) }],
+              }}
+            >
+              <Sparkles size={s.size} color={premium ? PREMIUM_CHOICE.to : '#FFFFFF'} strokeWidth={2} />
+            </Animated.View>
+          ))}
+          <Animated.View style={[styles.namePill, { borderColor: accent, opacity: appear }]}>
+            <Text style={styles.nameText} numberOfLines={1}>
+              {card.name}
+            </Text>
+          </Animated.View>
+        </>
+      )}
+    </View>
   );
 }
 
@@ -165,6 +306,23 @@ function Tag({ bg, color, label, icon }: { bg: string; color: string; label: str
 }
 
 const styles = StyleSheet.create({
+  root: { flex: 1 },
+  stage: { flex: 1, alignItems: 'center', justifyContent: 'flex-start', paddingTop: 4, overflow: 'hidden' },
+  glow: { position: 'absolute', top: '8%' },
+  figure: { flex: 1, overflow: 'hidden' },
+  frame: { borderRadius: 22, borderWidth: 3, backgroundColor: '#1D252E' },
+  sweep: { position: 'absolute', top: -20, bottom: -20, left: 0 },
+  namePill: {
+    position: 'absolute',
+    bottom: 6,
+    paddingHorizontal: 16,
+    paddingVertical: 7,
+    borderRadius: 999,
+    borderWidth: 2,
+    backgroundColor: 'rgba(11,15,20,0.88)',
+    maxWidth: '80%',
+  },
+  nameText: { color: '#FFFFFF', fontSize: 15, fontWeight: '900' },
   panel: {
     marginHorizontal: 12,
     marginBottom: 10,

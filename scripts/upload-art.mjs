@@ -138,7 +138,8 @@ async function toWebp(job) {
   const meta = await img.metadata();
   const stats = await img.stats();
   const cutout = job.kind === 'face' && !!meta.hasAlpha && !stats.isOpaque;
-  const max = job.kind === 'background' ? MAX_BACKGROUND : MAX_CHARACTER;
+  // Backgrounds and full-length wardrobe looks are tall 9:16 images; face cards are 3:4.
+  const max = job.kind === 'background' || job.expr === 'full' ? MAX_BACKGROUND : MAX_CHARACTER;
   const buffer = await img
     .resize({ ...max, fit: 'inside', withoutEnlargement: true })
     .webp({ quality: QUALITY, alphaQuality: 90, effort: 5, smartSubsample: true })
