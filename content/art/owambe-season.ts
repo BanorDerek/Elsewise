@@ -54,7 +54,7 @@ export const art: ArtManifest = {
     yacht_party:
       'A white yacht leaving Lekki marina at pink sunset, forty young women in matching rhinestone robes dancing on deck, champagne, the Lagos skyline behind',
     ada_flat_mirror:
-      'A small stylish bedroom in a Yaba, Lagos flat at dawn: a tall standing mirror, three outfits hanging on the wardrobe door (a black jumpsuit, gold lace with a gele, an emerald silk gown), a dressing table with makeup and a ring light, soft pink morning light through the curtains',
+      'A small stylish bedroom in a Yaba, Lagos flat at dawn: a tall standing mirror, three outfits hanging on the wardrobe door (a black dress with a gold belt, gold lace with a gele, an emerald silk gown), a dressing table with makeup and a ring light, soft pink morning light through the curtains',
   },
   characters: {
     ada: {
@@ -62,15 +62,15 @@ export const art: ArtManifest = {
         'Ada Nwosu, a 29-year-old Nigerian Igbo woman with dark brown skin, shoulder-length box braids with a few gold cuffs, expressive eyes, small gold hoop earrings, wearing a bold coral ankara top',
       outfits: {
         ankara:
-          'Ada Nwosu, a 29-year-old Nigerian Igbo woman with dark brown skin, shoulder-length box braids with a few gold cuffs, expressive eyes, small gold hoop earrings, wearing a tailored two-piece ankara outfit in a bold royal blue and orange print, a peplum top with puffed sleeves and matching trousers',
+          'Ada Nwosu, a 29-year-old Nigerian Igbo woman with dark brown skin, shoulder-length box braids with a few gold cuffs, expressive eyes, crescent-shaped gold hoop earrings, a gold watch on her left wrist and a thin gold chain bracelet on her right wrist, wearing a tailored two-piece ankara outfit in a bold royal blue and orange fan print: an asymmetric one-shoulder peplum top with big puffed elbow-length sleeves, and matching slim ankle-length trousers, with gold strappy heeled sandals',
         corporate_suit:
-          'Ada Nwosu, a 29-year-old Nigerian Igbo woman with dark brown skin, shoulder-length box braids pulled back into a neat low bun, expressive eyes, small gold hoop earrings, wearing a tailored cream trouser suit over a white silk blouse',
+          'Ada Nwosu, a 29-year-old Nigerian Igbo woman with dark brown skin, box braids pulled back into a neat low bun with a few gold cuffs, expressive eyes, crescent-shaped gold hoop earrings, a gold watch on her left wrist and a thin gold chain bracelet on her right wrist, wearing a tailored cream trouser suit with a long single-breasted blazer and gold buttons, high-waisted wide-leg cream trousers, a draped white silk camisole, and nude pointed-toe heels',
         planner_black:
-          'Ada Nwosu, a 29-year-old Nigerian Igbo woman with dark brown skin, shoulder-length box braids with a few gold cuffs, expressive eyes, small gold hoop earrings, wearing a sleek black jumpsuit with a thin gold belt',
+          'Ada Nwosu, a 29-year-old Nigerian Igbo woman with dark brown skin, shoulder-length box braids with a few gold cuffs, expressive eyes, crescent-shaped gold hoop earrings, a gold watch on her left wrist and a thin gold chain bracelet on her right wrist, wearing a fitted black dress with a square neckline and short structured sleeves, a thin gold belt with a square buckle at the waist, and a knee-length A-line skirt, with black pointed-toe heels',
         aso_ebi_gold:
-          'Ada Nwosu, a 29-year-old Nigerian Igbo woman with dark brown skin, shoulder-length box braids with a few gold cuffs, expressive eyes, small gold hoop earrings, braids tucked under a tall gold gele headtie, wearing a fitted gold lace aso-ebi blouse and wrapper',
+          'Ada Nwosu, a 29-year-old Nigerian Igbo woman with dark brown skin, braids tucked under a tall gold gele headtie, expressive eyes, crescent-shaped gold hoop earrings, a gold watch on her left wrist and a thin gold chain bracelet on her right wrist, wearing gold beaded lace aso-ebi: a fitted blouse with a square neckline and sheer elbow-length lace sleeves, and a matching ankle-length gold wrapper tied at the waist, with gold heeled sandals',
         emerald_gown:
-          'Ada Nwosu, a 29-year-old Nigerian Igbo woman with dark brown skin, shoulder-length box braids with a few gold cuffs, expressive eyes, small gold hoop earrings, wearing a floor-length emerald silk gown with an off-the-shoulder neckline',
+          'Ada Nwosu, a 29-year-old Nigerian Igbo woman with dark brown skin, shoulder-length box braids with a few gold cuffs, expressive eyes, crescent-shaped gold hoop earrings, a gold watch on her left wrist and a thin gold chain bracelet on her right wrist, wearing a floor-length emerald satin gown with a draped off-the-shoulder neckline, a fitted bodice and a soft gathered skirt that falls to the floor, gold heels just showing at the hem',
       },
     },
     chioma: {

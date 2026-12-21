@@ -64,7 +64,7 @@ export const FACE_FRAMING =
 // The wardrobe picker shows the whole outfit, head to shoes, with a calm face.
 export const FULL_LOOK_FRAMING =
   'vertical 9:16 image, full-length fashion shot of one person standing, the whole body visible from the top of the head to the shoes ' +
-  'with a little space above and below, facing the viewer in a confident relaxed pose, one hand lightly on the hip, ' +
+  'with a little space above and below, facing the viewer in a confident relaxed pose, hands loosely clasped in front at the waist, ' +
   'neutral composed expression with a slight smile, the outfit clearly shown with its fabric, cut and accessories, ' +
   'isolated on a plain flat light-grey studio backdrop with no props and no shadows on it, so the background is easy to remove ' +
   '(save as a transparent PNG)';
