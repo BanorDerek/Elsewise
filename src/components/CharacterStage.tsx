@@ -19,6 +19,8 @@ type Props = {
   side: 'left' | 'right';
   /** Smaller when choices also need the room. */
   compact?: boolean;
+  /** What a screen reader says for the picture, e.g. "Picture of Ada, smiling". */
+  alt?: string;
 };
 
 function initialsOf(name: string) {
@@ -26,7 +28,7 @@ function initialsOf(name: string) {
   return ((parts[0]?.[0] ?? '?') + (parts[1]?.[0] ?? '')).toUpperCase();
 }
 
-export default function CharacterStage({ name, image, cutout, color, side, compact }: Props) {
+export default function CharacterStage({ name, image, cutout, color, side, compact, alt }: Props) {
   const { width, height } = useWindowDimensions();
   const enter = useRef(new Animated.Value(0)).current;
 
@@ -45,6 +47,9 @@ export default function CharacterStage({ name, image, cutout, color, side, compa
     return (
       <Animated.View
         pointerEvents="none"
+        accessible
+        accessibilityRole="image"
+        accessibilityLabel={alt ?? `Picture of ${name}`}
         style={[styles.row, side === 'right' && styles.right, { opacity: enter, transform: [{ translateX }] }]}
       >
         <Image source={image} style={{ width: Math.min(width * 0.7, h * 0.75), height: h }} resizeMode="contain" />
@@ -55,6 +60,9 @@ export default function CharacterStage({ name, image, cutout, color, side, compa
   return (
     <Animated.View
       pointerEvents="none"
+      accessible
+      accessibilityRole="image"
+      accessibilityLabel={alt ?? `Picture of ${name}`}
       style={[styles.row, side === 'right' && styles.right, { opacity: enter, transform: [{ translateX }] }]}
     >
       <View

@@ -175,7 +175,7 @@ const SPARKLES = [
 ];
 
 /** The selected outfit, big and frameless: rises in, flashes softly, sparkles twinkle. */
-export function LookStage({ card, palette, onClose }: { card: WardrobeCard; palette: ChoicePalette; onClose: () => void }) {
+export function LookStage({ card, palette, wearer }: { card: WardrobeCard; palette: ChoicePalette; wearer: string }) {
   const [box, setBox] = useState({ width: 0, height: 0 });
   const appear = useRef(new Animated.Value(0)).current;
   const sweep = useRef(new Animated.Value(0)).current;
@@ -196,13 +196,12 @@ export function LookStage({ card, palette, onClose }: { card: WardrobeCard; pale
   const frameW = box.width;
 
   return (
-    <Pressable
-      accessibilityRole="button"
-      accessibilityHint="Closes the full look"
-      onPress={onClose}
+    <View
       style={styles.stage}
       onLayout={(e) => setBox({ width: e.nativeEvent.layout.width, height: e.nativeEvent.layout.height })}
-      accessibilityLabel={`${card.name}, shown full length`}
+      accessible
+      accessibilityRole="image"
+      accessibilityLabel={`${wearer} in the ${card.name}, head to toe.${card.description ? ` ${card.description}` : ''}`}
     >
       {box.height > 0 && (
         <>
@@ -265,7 +264,7 @@ export function LookStage({ card, palette, onClose }: { card: WardrobeCard; pale
           </Animated.View>
         </>
       )}
-    </Pressable>
+    </View>
   );
 }
 
