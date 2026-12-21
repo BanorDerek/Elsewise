@@ -565,7 +565,7 @@ export const owambeSeason = defineStory(
           say(
             'mummy',
             'normal',
-            'I have not decided whether I am having you yet. Sit.',
+            'I have not had you yet. Sit.',
           ),
           n(
             'A blur of sequins and perfume bursts in from the hallway and drops onto the sofa beside you.',
