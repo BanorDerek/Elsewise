@@ -120,7 +120,9 @@ export const chapter2: Scene[] = [
       n(
         'Alhaja shows you the order email. Changed last Thursday. "Coral" crossed out, "salmon" typed in. From an address one letter off the family\'s. Again.',
       ),
-      n('Twelve hundred guests are collecting their fabric on Saturday.'),
+      n(
+        'One thousand two hundred guests are collecting their fabric on Saturday.',
+      ),
     ],
     [
       choice(
@@ -160,7 +162,7 @@ export const chapter2: Scene[] = [
         {
           then: [
             n(
-              'One phone call to Cotonou, in French, Yoruba and pure charm. By evening, twelve hundred yards of perfect coral lace are on a bus to Lagos.',
+              'One phone call to Cotonou, in French, Yoruba and pure charm. By evening, one thousand two hundred yards of perfect coral lace are on a bus to Lagos.',
             ),
             n(
               'Damola texts: "My aunty says you are polite. She has never said that about anyone."',
@@ -481,7 +483,7 @@ export const chapter2: Scene[] = [
             say(
               'ada',
               'happy',
-              "Chief, how would you like a front-row seat at the wedding of the year? Ikoyi. Twelve hundred guests. The Governor's mother.",
+              "Chief, how would you like a front-row seat at the wedding of the year? Ikoyi. One thousand two hundred guests. The Governor's mother.",
             ),
             n(
               'Chief Adewale has never been invited to anything in Ikoyi. He gives you two more weeks and asks if he can bring his wife.',

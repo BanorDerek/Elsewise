@@ -177,6 +177,9 @@ export const chapter5: Scene[] = [
     'ow5_exposed',
     'ikoyi_mansion_parlour',
     [
+      n(
+        'Aunty Bisola has arrived for tea in the middle of it all. She stands frozen in the parlour doorway, gold kaftan, sunglasses pushed up, teacup halfway to her mouth.',
+      ),
       say(
         'grace',
         'sad',
@@ -186,6 +189,20 @@ export const chapter5: Scene[] = [
         'mummy',
         'angry',
         'You could have asked me. I would have given it to you. You made me shout at an honest girl instead.',
+      ),
+      say('bisola', 'shocked', 'Grace. The lace.'),
+      say(
+        'bisola',
+        'angry',
+        "You rang me that afternoon, laughing. 'Alhaja Kudi has disgraced the Yaba girl.' I told half of Ikoyi by dinner. I thought it was gossip. I didn't know I was your loudspeaker.",
+      ),
+      say('ada', 'normal', 'So that is who told you about the lace, Aunty.', {
+        condition: is('bisolaSuspect', 1),
+      }),
+      say(
+        'bisola',
+        'sad',
+        'Remi, I owe this girl an apology too. Me, Bisola. Write the date down.',
       ),
       n(
         'Grace leaves with a security guard on either side and her clipboard left behind on the sofa.',
@@ -197,6 +214,11 @@ export const chapter5: Scene[] = [
         'mummy',
         'sad',
         'Miss Nwosu. I owe you an apology. And a great deal more than that.',
+      ),
+      say(
+        'bisola',
+        'happy',
+        'I said she was younger than your driver, Remi. I did not say she was cleverer than all of us. She is.',
       ),
     ],
     'ow5_offers',
@@ -300,7 +322,7 @@ export const chapter5: Scene[] = [
     'yaba_office_night',
     [
       n(
-        'Friday night. Rehearsal dinner done. Seating chart done. Twelve hundred coral fans stacked in boxes taller than Chioma.',
+        'Friday night. Rehearsal dinner done. Seating chart done. One thousand two hundred coral fans stacked in boxes taller than Chioma.',
       ),
       n('Your phone buzzes one last time before bed. A weather alert.'),
       n(

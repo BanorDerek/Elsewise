@@ -133,7 +133,7 @@ After saving images, run `npm run assets`.
 
   Used in:
   - Ch 6 · ow6_ceremony: “2 p.m. The rain arrives exactly on time, like a guest who RSVP'd. Under forty borrowed white marquees on th…”
-  - Ch 6 · ow6_vows: “Then it is done. The pastor pronounces them husband and wife, Femi kisses his bride, and twelve hundred gue…”
+  - Ch 6 · ow6_vows: “Then it is done. The pastor pronounces them husband and wife, Femi kisses his bride, and one thousand two h…”
 
 - [ ] `assets/stories/owambe-season/backgrounds/wedding_ceremony_tents.png`
 
@@ -141,7 +141,7 @@ After saving images, run `npm run assets`.
 
   Used in:
   - Ch 6 · ow6_ceremony: “2 p.m. The rain arrives exactly on time, like a guest who RSVP'd. Under forty borrowed white marquees on th…”
-  - Ch 6 · ow6_vows: “Then it is done. The pastor pronounces them husband and wife, Femi kisses his bride, and twelve hundred gue…”
+  - Ch 6 · ow6_vows: “Then it is done. The pastor pronounces them husband and wife, Femi kisses his bride, and one thousand two h…”
 
 - [ ] `assets/stories/owambe-season/backgrounds/wedding_ceremony_umbrellas.png`
 
@@ -149,7 +149,7 @@ After saving images, run `npm run assets`.
 
   Used in:
   - Ch 6 · ow6_ceremony: “2 p.m. The rain arrives exactly on time, like a guest who RSVP'd. Under forty borrowed white marquees on th…”
-  - Ch 6 · ow6_vows: “Then it is done. The pastor pronounces them husband and wife, Femi kisses his bride, and twelve hundred gue…”
+  - Ch 6 · ow6_vows: “Then it is done. The pastor pronounces them husband and wife, Femi kisses his bride, and one thousand two h…”
 
 - [ ] `assets/stories/owambe-season/backgrounds/wedding_setup_inside.png`
 
