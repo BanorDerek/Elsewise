@@ -1,104 +1,328 @@
 // Owambe Season — Chapter 6: The Wedding of the Year
 import { Scene } from '../../engine/types';
-import { choice, gemChoice, is, atLeast, n, outfit, say, scene, titleCard, wardrobe } from '../dsl';
+import {
+  choice,
+  gemChoice,
+  is,
+  atLeast,
+  n,
+  outfit,
+  say,
+  scene,
+  titleCard,
+  wardrobe,
+} from '../dsl';
 
 export const chapter6: Scene[] = [
-  titleCard('ow6_title', 'wedding_storm', 'CHAPTER 6', 'THE WEDDING OF THE YEAR', 'ow6_dress'),
+  titleCard(
+    'ow6_title',
+    'wedding_storm',
+    'CHAPTER 6',
+    'THE WEDDING OF THE YEAR',
+    'ow6_dress',
+  ),
 
   wardrobe(
     'ow6_dress',
     'ada_flat_mirror',
     [
-      n('Saturday, 6 a.m. Your flat in Yaba. Three outfits hanging on the wardrobe door, and one mirror that has never lied to you.'),
-      say('chioma', 'happy', 'Ada. Today, the planner is also a guest. Wear something that says "I built this wedding with my bare hands."'),
-      n('The planner\'s rule: never outshine the bride. Today, you\'re not sure the rule applies.'),
+      n(
+        'Saturday, 6 a.m. Your flat in Yaba. Three outfits hanging on the wardrobe door, and one mirror that has never lied to you.',
+      ),
+      say(
+        'chioma',
+        'happy',
+        'Ada. Today, the planner is also a guest. Wear something that says "I built this wedding with my bare hands."',
+      ),
+      n(
+        "The planner's rule: never outshine the bride. Today, you're not sure the rule applies.",
+      ),
     ],
     {
       character: 'ada',
       prompt: 'What will Ada wear to the wedding of the year?',
       options: [
         outfit('planner_black'),
-        outfit('aso_ebi_gold', 20, { effects: { reputation: 1 }, set: { look: 2 } }),
-        outfit('emerald_gown', 30, { effects: { romanceKelechi: 1, romanceDamola: 1 }, set: { look: 3 } }),
+        outfit('aso_ebi_gold', 20, {
+          effects: { reputation: 1 },
+          set: { look: 2 },
+        }),
+        outfit('emerald_gown', 30, {
+          effects: { romanceKelechi: 1, romanceDamola: 1 },
+          set: { look: 3 },
+        }),
       ],
     },
     'ow6_storm',
   ),
 
-  scene('ow6_storm', 'wedding_storm', [
-    n('Saturday, 11 a.m. The Lagoon Pavilion. The sky over Victoria Island is the colour of a bruise.'),
-    n('Twelve hundred chairs on the lawn by the water. White roses on every one. Twelve hundred coral fans. A string quartet tuning up under a tree that is starting to bend.'),
-    say('chioma', 'shocked', 'The wind just took a whole flower arch. It\'s in the lagoon. It\'s floating to Ikorodu.'),
-    say('mummy', 'normal', 'Miss Nwosu. Whatever you decide, I trust you. Decide quickly.'),
-    n('Mrs. Adebayo-Coker said "I trust you." Out loud. In front of people. You will think about that later.'),
-  ], [
-    choice('indoors', 'Move everything inside the glass pavilion. Tight, but dry.', 'ow6_ceremony', { effects: { composure: 1 }, set: { plan: 1 } }),
-    choice('tents', 'Call every tent company that owes you a favour. Keep it on the lawn.', 'ow6_ceremony', { effects: { reputation: 1 }, set: { plan: 2 } }),
-    gemChoice('rain_wedding', 'Lean into it. Clear umbrellas for every guest. A wedding in the rain on the water.', 'ow6_ceremony', 20, { effects: { reputation: 3 }, set: { plan: 3 } }),
-  ]),
+  scene(
+    'ow6_storm',
+    'wedding_storm',
+    [
+      n(
+        'Saturday, 11 a.m. The Lagoon Pavilion. The sky over Victoria Island is the colour of a bruise.',
+      ),
+      n(
+        'Twelve hundred chairs on the lawn by the water. White roses on every one. Twelve hundred coral fans. A string quartet tuning up under a tree that is starting to bend.',
+      ),
+      say(
+        'chioma',
+        'shocked',
+        "The wind just took a whole flower arch. It's in the lagoon. It's floating to Ikorodu.",
+      ),
+      say(
+        'mummy',
+        'normal',
+        'Miss Nwosu. Whatever you decide, I trust you. Decide quickly.',
+      ),
+      n(
+        'Mrs. Adebayo-Coker said "I trust you." Out loud. In front of people. You will think about that later.',
+      ),
+    ],
+    [
+      choice(
+        'indoors',
+        'Move everything inside the glass pavilion. Tight, but dry.',
+        'ow6_ceremony',
+        { effects: { composure: 1 }, set: { plan: 1 } },
+      ),
+      choice(
+        'tents',
+        'Call every tent company that owes you a favour. Keep it on the lawn.',
+        'ow6_ceremony',
+        { effects: { reputation: 1 }, set: { plan: 2 } },
+      ),
+      gemChoice(
+        'rain_wedding',
+        'Lean into it. Clear umbrellas for every guest. A wedding in the rain on the water.',
+        'ow6_ceremony',
+        20,
+        { effects: { reputation: 3 }, set: { plan: 3 } },
+      ),
+    ],
+  ),
 
-  scene('ow6_ceremony', 'wedding_ceremony', [
-    n('2 p.m. The rain arrives exactly on time, like a guest who RSVP\'d.', {
-      variants: [
-        { condition: is('plan', 1), text: '2 p.m. The rain hammers the glass roof of the pavilion like applause. Inside, twelve hundred people in coral are packed together, warm and dry and slightly too close to their in-laws.' },
-        { condition: is('plan', 3), text: '2 p.m. Twelve hundred clear umbrellas on the lawn, rain streaming down them like glass, the lagoon silver behind. Every photographer in Lagos is crying. Mrs. Adebayo-Coker is crying. Tolani is laughing so hard her mascara runs, and she doesn\'t care.' },
-      ],
-    }),
-    n('Mrs. Adebayo-Coker sees you in the family\'s gold aso-ebi lace, gele tied exactly the way she ties hers. For one second, she looks at you like a daughter.', { condition: is('look', 2) }),
-    n('You arrive in emerald silk. The rain stops for you, briefly, out of respect. Across the lawn, Kelechi forgets the word "rings". By the kitchen tent, Damola drops a spoon.', { condition: is('look', 3) }),
-    n('Tolani walks down the aisle on her father\'s arm in a dress with forty metres of train. She chose her own song. Not the one Mummy chose. Femi starts crying before she reaches the second row.', {
-      variants: [{ condition: is('tolaniWish', 1), text: 'Tolani walks down the aisle to the song she told you about on the yacht: the playlist Femi made her when she had malaria. Her one thing. Femi recognises it after three notes and has to sit down.' }],
-    }),
-    n('The pastor reaches the rings. Kelechi, best man, reaches into his pocket.'),
-    n('He reaches into his other pocket. His face changes.', { effect: 'pulse' }),
-  ], [
-    choice('spare_rings', 'You always carry spare rings. Hand them to him without anyone noticing.', 'ow6_reception', { effects: { reputation: 2, composure: 1 } }),
-    choice('stall', 'Signal the quartet to play a long interlude while you search.', 'ow6_reception', { effects: { composure: 1 } }),
-  ], { change: { tolani: 'bride' } }),
+  scene(
+    'ow6_ceremony',
+    'wedding_ceremony',
+    [
+      n("2 p.m. The rain arrives exactly on time, like a guest who RSVP'd.", {
+        variants: [
+          {
+            condition: is('plan', 1),
+            text: '2 p.m. The rain hammers the glass roof of the pavilion like applause. Inside, twelve hundred people in coral are packed together, warm and dry and slightly too close to their in-laws.',
+          },
+          {
+            condition: is('plan', 3),
+            text: "2 p.m. Twelve hundred clear umbrellas on the lawn, rain streaming down them like glass, the lagoon silver behind. Every photographer in Lagos is crying. Mrs. Adebayo-Coker is crying. Tolani is laughing so hard her mascara runs, and she doesn't care.",
+          },
+        ],
+      }),
+      n(
+        "Mrs. Adebayo-Coker sees you in the family's gold aso-ebi lace, gele tied exactly the way she ties hers. For one second, she looks at you like a daughter.",
+        { condition: is('look', 2) },
+      ),
+      n(
+        'You arrive in emerald silk. The rain stops for you, briefly, out of respect. Across the lawn, Kelechi forgets the word "rings". By the kitchen tent, Damola drops a spoon.',
+        { condition: is('look', 3) },
+      ),
+      n(
+        "Tolani walks down the aisle on her father's arm in a dress with forty metres of train. She chose her own song. Not the one Mummy chose. Femi starts crying before she reaches the second row.",
+        {
+          variants: [
+            {
+              condition: is('tolaniWish', 1),
+              text: 'Tolani walks down the aisle to the song she told you about on the yacht: the playlist Femi made her when she had malaria. Her one thing. Femi recognises it after three notes and has to sit down.',
+            },
+          ],
+        },
+      ),
+      n(
+        'The pastor reaches the rings. Kelechi, best man, reaches into his pocket.',
+      ),
+      n('He reaches into his other pocket. His face changes.', {
+        effect: 'pulse',
+      }),
+    ],
+    [
+      choice(
+        'spare_rings',
+        'You always carry spare rings. Hand them to him without anyone noticing.',
+        'ow6_reception',
+        {
+          then: [
+            n(
+              "You slip the spare rings into Kelechi's palm during the pastor's long pause. He doesn't even blink. Nobody sees a thing.",
+            ),
+            n(
+              'Later, he finds the real ones in his inside pocket and laughs until the photographer asks him to stop.',
+            ),
+          ],
+          effects: { reputation: 2, composure: 1 },
+        },
+      ),
+      choice(
+        'stall',
+        'Signal the quartet to play a long interlude while you search.',
+        'ow6_reception',
+        {
+          then: [
+            n(
+              "The quartet launches into a long, very dramatic interlude. Twelve hundred guests sway politely. You find the rings in Kelechi's inside pocket, where they were the whole time.",
+            ),
+            n(
+              'Nobody will ever know except you, him and the pastor, who winked.',
+            ),
+          ],
+          effects: { composure: 1 },
+        },
+      ),
+    ],
+    { change: { tolani: 'bride' } },
+  ),
 
-  scene('ow6_reception', 'reception_night', [
-    n('The rings were in Kelechi\'s inside pocket the whole time. Of course they were. Nobody will ever know except you, him, and the pastor, who winked.'),
-    n('Night falls. The storm passes. The reception lights up like a city.'),
-    n('At ten o\'clock, every light on the lawn goes out at once. Twelve hundred guests gasp. Somebody\'s auntie screams.', { condition: is('bigPitch', 1), effect: 'flash' }),
-    n('A thousand drones rise off the lagoon and draw TOLANI & FEMI across the sky in gold. Below them, forty canoes glide past with lanterns on their bows, and the highlife band plays them in. The idea you saved for years, finally out of your notebook.', { condition: is('bigPitch', 1), background: 'reception_drone_sky' }),
-    say('tolani', 'shocked', 'Mummy. MUMMY. Are you crying?', { condition: is('bigPitch', 1), background: 'reception_drone_sky' }),
-    say('mummy', 'sad', 'It is the smoke from the jollof. Be quiet and watch.', { condition: is('bigPitch', 1), background: 'reception_drone_sky' }),
-    n('Jollof Wars is the talk of the night. The smoky party jollof wins by four hundred votes. Damola pretends not to care, then lifts the trophy over his head.', { condition: atLeast('romanceDamola', 3) }),
-    n('Uncle Sunny and His Golden Stars play until the governor\'s mother is dancing on a chair.', { condition: is('helpFrom', 4) }),
-    n('Mrs. Adebayo-Coker takes the microphone for her speech. She thanks God. She thanks her husband. She thanks her daughter.'),
-    say('tolani', 'happy', 'Ada! Forty metres of train and not one drop of rain on it. You let me have my song. I owe you my whole life.'),
-    say('mummy', 'happy', 'And I would like to thank Ada Nwosu of Ada & Co. Events. The best decision I made this year was to listen to a girl from Yaba.'),
-    n('Twelve hundred people turn to look at you. Chioma is screaming somewhere near the cake.'),
-  ], 'ow6_final'),
+  scene(
+    'ow6_reception',
+    'reception_night',
+    [
+      n('Night falls. The storm passes. The reception lights up like a city.'),
+      n(
+        "At ten o'clock, every light on the lawn goes out at once. Twelve hundred guests gasp. Somebody's auntie screams.",
+        { condition: is('bigPitch', 1), effect: 'flash' },
+      ),
+      n(
+        'A thousand drones rise off the lagoon and draw TOLANI & FEMI across the sky in gold. Below them, forty canoes glide past with lanterns on their bows, and the highlife band plays them in. The idea you saved for years, finally out of your notebook.',
+        { condition: is('bigPitch', 1), background: 'reception_drone_sky' },
+      ),
+      say('tolani', 'shocked', 'Mummy. MUMMY. Are you crying?', {
+        condition: is('bigPitch', 1),
+        background: 'reception_drone_sky',
+      }),
+      say(
+        'mummy',
+        'sad',
+        'It is the smoke from the jollof. Be quiet and watch.',
+        { condition: is('bigPitch', 1), background: 'reception_drone_sky' },
+      ),
+      n(
+        'Jollof Wars is the talk of the night. The smoky party jollof wins by four hundred votes. Damola pretends not to care, then lifts the trophy over his head.',
+        { condition: atLeast('romanceDamola', 3) },
+      ),
+      n(
+        "Uncle Sunny and His Golden Stars play until the governor's mother is dancing on a chair.",
+        { condition: is('helpFrom', 4) },
+      ),
+      n(
+        'Mrs. Adebayo-Coker takes the microphone for her speech. She thanks God. She thanks her husband. She thanks her daughter.',
+      ),
+      say(
+        'tolani',
+        'happy',
+        'Ada! Forty metres of train and not one drop of rain on it. You let me have my song. I owe you my whole life.',
+      ),
+      say(
+        'mummy',
+        'happy',
+        'And I would like to thank Ada Nwosu of Ada & Co. Events. The best decision I made this year was to listen to a girl from Yaba.',
+      ),
+      n(
+        'Twelve hundred people turn to look at you. Chioma is screaming somewhere near the cake.',
+      ),
+    ],
+    'ow6_final',
+  ),
 
-  scene('ow6_final', 'ceremony_night_carpark', [
-    n('Midnight. The last guests stumble to their cars with plates of small chops wrapped in foil.'),
-    n('You walk out to the car park with your shoes in your hand, again. Some things never change.'),
-    n('Kelechi is waiting by the gate, tie undone, the old velvet box in his hand.', { condition: atLeast('romanceKelechi', 6) }),
-    n('Damola is sitting on the bumper of the catering van, two plates on his knees, the Jollof Wars trophy beside him.', { condition: atLeast('romanceDamola', 6) }),
-    n('And somewhere behind you, Chioma is shouting "ADA! THE ICE SCULPTURE IS LEAVING WITHOUT PAYING!"'),
-  ], [
-    choice('kelechi', 'Walk to Kelechi.', 'ow6_end_kelechi', { condition: atLeast('romanceKelechi', 6) }),
-    choice('damola', 'Walk to Damola.', 'ow6_end_damola', { condition: atLeast('romanceDamola', 6) }),
-    choice('chioma', 'Go and catch the ice sculpture. Then celebrate with your best friend.', 'ow6_end_boss'),
-  ]),
+  scene(
+    'ow6_final',
+    'ceremony_night_carpark',
+    [
+      n(
+        'Midnight. The last guests stumble to their cars with plates of small chops wrapped in foil.',
+      ),
+      n(
+        'You walk out to the car park with your shoes in your hand, again. Some things never change.',
+      ),
+      n(
+        'Kelechi is waiting by the gate, tie undone, the old velvet box in his hand.',
+        { condition: atLeast('romanceKelechi', 6) },
+      ),
+      n(
+        'Damola is sitting on the bumper of the catering van, two plates on his knees, the Jollof Wars trophy beside him.',
+        { condition: atLeast('romanceDamola', 6) },
+      ),
+      n(
+        'And somewhere behind you, Chioma is shouting "ADA! THE ICE SCULPTURE IS LEAVING WITHOUT PAYING!"',
+      ),
+    ],
+    [
+      choice('kelechi', 'Walk to Kelechi.', 'ow6_end_kelechi', {
+        condition: atLeast('romanceKelechi', 6),
+      }),
+      choice('damola', 'Walk to Damola.', 'ow6_end_damola', {
+        condition: atLeast('romanceDamola', 6),
+      }),
+      choice(
+        'chioma',
+        'Go and catch the ice sculpture. Then celebrate with your best friend.',
+        'ow6_end_boss',
+      ),
+    ],
+  ),
 
-  scene('ow6_end_kelechi', 'ceremony_night_carpark', [
-    say('kelechi', 'normal', 'I\'m not asking you anything tonight. I promised myself I wouldn\'t.'),
-    say('kelechi', 'happy', 'But I\'m staying in Lagos. I told the London firm this morning. So if one day you want to ask me something, I\'ll be around.'),
-    n('He puts the velvet box back in his pocket. You take his hand anyway. Four years late, right on time.'),
-  ], { ending: 'second-chance' }),
+  scene(
+    'ow6_end_kelechi',
+    'ceremony_night_carpark',
+    [
+      say(
+        'kelechi',
+        'normal',
+        "I'm not asking you anything tonight. I promised myself I wouldn't.",
+      ),
+      say(
+        'kelechi',
+        'happy',
+        "But I'm staying in Lagos. I told the London firm this morning. So if one day you want to ask me something, I'll be around.",
+      ),
+      n(
+        'He puts the velvet box back in his pocket. You take his hand anyway. Four years late, right on time.',
+      ),
+    ],
+    { ending: 'second-chance' },
+  ),
 
-  scene('ow6_end_damola', 'ceremony_night_carpark', [
-    say('damola', 'happy', 'I won. I want it on record. Officially the best jollof in Lagos.'),
-    say('damola', 'normal', 'Plan my opening night. Then sit at table one with me. Then let me cook for you every Sunday for the rest of your life. In that order.'),
-    n('You sit on the bumper beside him. The jollof is cold. It\'s perfect.'),
-  ], { ending: 'new-flame' }),
+  scene(
+    'ow6_end_damola',
+    'ceremony_night_carpark',
+    [
+      say(
+        'damola',
+        'happy',
+        'I won. I want it on record. Officially the best jollof in Lagos.',
+      ),
+      say(
+        'damola',
+        'normal',
+        'Plan my opening night. Then sit at table one with me. Then let me cook for you every Sunday for the rest of your life. In that order.',
+      ),
+      n("You sit on the bumper beside him. The jollof is cold. It's perfect."),
+    ],
+    { ending: 'new-flame' },
+  ),
 
-  scene('ow6_end_boss', 'ceremony_night_carpark', [
-    n('You and Chioma catch the ice sculpture van at the gate, negotiate the bill down by thirty per cent, and then sit on the kerb laughing until you cry.'),
-    say('chioma', 'happy', 'Ada. We did the wedding of the year.'),
-    say('ada', 'happy', 'We did the wedding of the year.'),
-    n('Your phone is already buzzing. Three new enquiries. One of them is from a senator\'s daughter. One from a footballer in Manchester. Owambe season has only just started.'),
-  ], { ending: 'boss-moves' }),
+  scene(
+    'ow6_end_boss',
+    'ceremony_night_carpark',
+    [
+      n(
+        'You and Chioma catch the ice sculpture van at the gate, negotiate the bill down by thirty per cent, and then sit on the kerb laughing until you cry.',
+      ),
+      say('chioma', 'happy', 'Ada. We did the wedding of the year.'),
+      say('ada', 'happy', 'We did the wedding of the year.'),
+      n(
+        "Your phone is already buzzing. Three new enquiries. One of them is from a senator's daughter. One from a footballer in Manchester. Owambe season has only just started.",
+      ),
+    ],
+    { ending: 'boss-moves' },
+  ),
 ];

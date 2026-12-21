@@ -410,3 +410,28 @@ describe('power moves (statCost)', () => {
     expect(validateStory(bad).errors.join(' ')).toMatch(/no always-available free choice/);
   });
 });
+
+describe('ending scenes', () => {
+  it('play every line of a multi-line ending', () => {
+    const s = defineStory(
+      {
+        id: 'end-story', title: 'E', tagline: 't', synopsis: 's', genre: [], coverImage: 'bg', estimatedPlayTime: 1,
+        protagonist: 'hero', chapters: [{ number: 1, title: 'One', startSceneId: 'start' }], stats: [],
+        characters: { hero: { id: 'hero', name: 'Hero', playable: true, intro: 'You.' } },
+        endings: { end: { id: 'end', title: 'End', description: 'd' } },
+      },
+      [scene('start', 'bg', [n('go')], 'fin'), scene('fin', 'bg', [n('one'), n('two'), n('three')], { ending: 'end' })],
+    );
+    const e = new StoryEngine(s, null, memoryStorage());
+    e.acknowledgePov();
+    e.advance();
+    expect(e.isCompleted()).toBe(true);
+    expect(e.getCurrentText()).toBe('one');
+    e.advance();
+    e.advance();
+    expect(e.getCurrentText()).toBe('three');
+    expect(e.isOnLastBeat()).toBe(true);
+    e.advance();
+    expect(e.getCurrentText()).toBe('three');
+  });
+});

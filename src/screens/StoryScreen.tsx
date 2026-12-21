@@ -126,6 +126,11 @@ export default function StoryScreen({ storyId, onExit, onGemPurchase }: Props) {
       unsubscribe = loaded.subscribe(() => setTick((n) => n + 1));
       setStory(data);
       setEngine(loaded);
+      // Carry over gem choices bought before they were remembered per player,
+      // so restarting or replaying never asks for them again.
+      const saved = loaded.getState();
+      const bought = [saved, ...Object.values(saved.chapterStarts ?? {})].flatMap((st) => st.gemChoices ?? []);
+      if (bought.length) void UserDataService.rememberChoices(storyId, bought);
       setShowSummary(loaded.isCompleted() && loaded.isOnLastBeat());
       setLoading(false);
     })();
@@ -190,7 +195,10 @@ export default function StoryScreen({ storyId, onExit, onGemPurchase }: Props) {
       const before = engine.getStats();
       setBusy(true);
       try {
-        if (isGemChoice(choice)) {
+        if (isGemChoice(choice) && UserDataService.ownsChoice(storyId, scene.id, choiceId)) {
+          // Bought in an earlier playthrough: free this time.
+          engine.choose(choiceId, { paid: true });
+        } else if (isGemChoice(choice)) {
           const cost = choice.gemCost ?? 0;
           if (UserDataService.getUserData().gems < cost) {
             Alert.alert('💎 Not enough gems', `This choice costs ${cost} gems. You have ${UserDataService.getUserData().gems}.`, [
@@ -199,12 +207,7 @@ export default function StoryScreen({ storyId, onExit, onGemPurchase }: Props) {
             ]);
             return;
           }
-          const paid = await UserDataService.spendGems({
-            amount: cost,
-            storyId,
-            sceneId: scene.id,
-            choiceId,
-          });
+          const paid = await UserDataService.buyChoice({ cost, storyId, sceneId: scene.id, choiceId });
           if (!paid) {
             Alert.alert('Something went wrong', 'Your gems were not spent. Please try again.');
             return;
@@ -526,6 +529,7 @@ export default function StoryScreen({ storyId, onExit, onGemPurchase }: Props) {
               choices={engine.getAvailableChoices()}
               onChoose={handleChoice}
               gemBalance={gemBalance}
+              isOwned={(c) => UserDataService.ownsChoice(storyId, scene.id, c.id)}
               stats={stats}
               statDefs={story.stats}
               onGemPurchasePress={onGemPurchase}
