@@ -382,6 +382,11 @@ export interface UserData {
   purchasedStories: string[];
   /** "storyId/characterId/outfitId" for outfits bought with gems. */
   ownedOutfits?: string[];
+  /**
+   * Gem choices already paid for, as "<storyId>/<sceneId>/<choiceId>". They
+   * stay unlocked when the story is restarted or a chapter is replayed.
+   */
+  ownedChoices?: string[];
   ownedStories: string[];
 }
 

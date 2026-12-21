@@ -416,14 +416,17 @@ export class StoryEngine {
 
   /** Move to the next beat, or the next scene for linear scenes. */
   advance() {
-    if (this.state.chapterBreak || this.state.completed) return;
+    if (this.state.chapterBreak) return;
     const scene = this.getCurrentScene();
     const next = this.nextPlayableIndex(this.state.beatIndex + 1);
     if (next !== -1) {
+      // Ending scenes are marked complete as soon as they start, but their
+      // lines still need to play through to the last one.
       this.state.beatIndex = next;
       this.changed();
       return;
     }
+    if (this.state.completed) return;
     if (this.getAvailableChoices().length > 0) return; // waiting on a choice
     if (scene.wardrobe) return; // waiting on an outfit
     const branch = scene.branches?.find((b) => conditionPasses(b.condition, this.state.stats));

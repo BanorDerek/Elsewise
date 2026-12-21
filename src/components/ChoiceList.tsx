@@ -11,7 +11,7 @@
 import React, { useEffect, useRef } from 'react';
 import { Animated, Easing, Pressable, StyleSheet, View } from 'react-native';
 import GradientView from './ui/GradientView';
-import { Gem, Lock } from 'lucide-react-native';
+import { Check, Gem, Lock } from 'lucide-react-native';
 import { Text } from './ui/Text';
 import StatIcon from './StatIcon';
 import { Choice, StatDef } from '../engine/types';
@@ -22,6 +22,8 @@ interface ChoiceListProps {
   choices: Choice[];
   onChoose: (id: string) => void;
   gemBalance?: number;
+  /** Gem choices bought in an earlier playthrough: shown as unlocked, no charge. */
+  isOwned?: (choice: Choice) => boolean;
   stats?: Record<string, number>;
   statDefs?: StatDef[];
   onGemPurchasePress?: () => void;
@@ -50,10 +52,12 @@ function ChoiceItem({
   stats,
   statLabel,
   statDef,
+  owned,
   onGemPurchasePress,
   disabled,
   palette,
 }: {
+  owned?: boolean;
   choice: Choice;
   index: number;
   onChoose: (id: string) => void;
@@ -82,7 +86,7 @@ function ChoiceItem({
 
   const isPremium = choice.premium === true && (choice.gemCost ?? 0) > 0;
   const gemCost = choice.gemCost ?? 0;
-  const affordable = !isPremium || gemBalance >= gemCost;
+  const affordable = !isPremium || owned || gemBalance >= gemCost;
   const req = requirementStatus(choice, stats);
   const locked = !req.met;
   const canTake = affordable && req.met && !disabled;
@@ -101,10 +105,16 @@ function ChoiceItem({
     <View style={styles.row}>
       {locked && <Lock size={17} color="#E5E7EB" strokeWidth={2.4} />}
       <Text style={[styles.text, { color: textColor }]}>{choice.text}</Text>
-      {isPremium && (
+      {isPremium && !owned && (
         <View style={styles.price}>
           <Gem size={14} color="#5CC8FF" strokeWidth={2.6} />
           <Text style={styles.priceText}>{gemCost}</Text>
+        </View>
+      )}
+      {isPremium && owned && (
+        <View style={styles.price}>
+          <Check size={14} color="#7CF0A0" strokeWidth={3} />
+          <Text style={styles.priceText}>Unlocked</Text>
         </View>
       )}
       {power && (
@@ -121,7 +131,7 @@ function ChoiceItem({
       <Pressable
         accessibilityRole="button"
         accessibilityState={{ disabled: !canTake }}
-        accessibilityLabel={`${choice.text}${isPremium ? `. Costs ${gemCost} gems` : ''}${power ? `. Uses ${power.amount} ${statLabel ?? power.stat}` : ''}${locked ? '. Locked' : ''}`}
+        accessibilityLabel={`${choice.text}${isPremium ? (owned ? '. Already unlocked' : `. Costs ${gemCost} gems`) : ''}${power ? `. Uses ${power.amount} ${statLabel ?? power.stat}` : ''}${locked ? '. Locked' : ''}`}
         onPress={() => canTake && onChoose(choice.id)}
         onPressIn={() => canTake && pressTo(1)}
         onPressOut={() => pressTo(0)}
@@ -171,6 +181,7 @@ export default function ChoiceList({
   choices,
   onChoose,
   gemBalance = 0,
+  isOwned,
   stats = {},
   statDefs = [],
   onGemPurchasePress,
@@ -188,6 +199,7 @@ export default function ChoiceList({
           choice={choice}
           onChoose={onChoose}
           gemBalance={gemBalance}
+          owned={isOwned?.(choice) ?? false}
           stats={stats}
           statLabel={choice.statCost ? labels[choice.statCost.stat] : choice.statRequirement ? labels[choice.statRequirement.stat] : undefined}
           statDef={choice.statCost ? defs[choice.statCost.stat] : undefined}

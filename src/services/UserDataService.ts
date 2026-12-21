@@ -250,6 +250,41 @@ class UserDataService {
     return true;
   }
 
+  // ── gem choices: paid once, unlocked for good ─────────────────────────────
+
+  private choiceKey(storyId: string, sceneId: string, choiceId: string) {
+    return `${storyId}/${sceneId}/${choiceId}`;
+  }
+
+  /** True if this gem choice was paid for before (any playthrough). */
+  ownsChoice(storyId: string, sceneId: string, choiceId: string): boolean {
+    return (this.getUserData().ownedChoices ?? []).includes(this.choiceKey(storyId, sceneId, choiceId));
+  }
+
+  /**
+   * Pay for a gem choice once. Later playthroughs (restart, chapter replay)
+   * get it free. Returns false if there aren't enough gems.
+   */
+  async buyChoice(args: { storyId: string; sceneId: string; choiceId: string; cost: number }): Promise<boolean> {
+    if (this.ownsChoice(args.storyId, args.sceneId, args.choiceId)) return true;
+    const paid = await this.spendGems({ amount: args.cost, storyId: args.storyId, sceneId: args.sceneId, choiceId: args.choiceId });
+    if (!paid) return false;
+    await this.rememberChoices(args.storyId, [{ sceneId: args.sceneId, choiceId: args.choiceId }]);
+    return true;
+  }
+
+  /** Records gem choices already bought (also used to carry over older saves). */
+  async rememberChoices(storyId: string, choices: { sceneId: string; choiceId: string }[]) {
+    const user = this.getUserData();
+    const owned = new Set(user.ownedChoices ?? []);
+    const before = owned.size;
+    for (const c of choices) owned.add(this.choiceKey(storyId, c.sceneId, c.choiceId));
+    if (owned.size === before) return;
+    user.ownedChoices = [...owned];
+    await this.save();
+    this.notify();
+  }
+
   // ── outfits bought with gems ──────────────────────────────────────────────
 
   /** Outfits are bought once per story and character, then free forever. */
