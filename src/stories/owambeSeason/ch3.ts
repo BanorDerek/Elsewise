@@ -363,7 +363,7 @@ export const chapter3: Scene[] = [
         },
       ),
       n(
-        'Forty-one thousand likes. Your phone has eighty missed calls. One of them is from an Ikoyi number you now know by heart.',
+        'Forty-one thousand likes. Your phone has eighty missed calls. Three of them are from Mrs. Adebayo-Coker.',
       ),
       n('Text from Mrs. Adebayo-Coker: "My house. 10 a.m. Do not be late."'),
     ],

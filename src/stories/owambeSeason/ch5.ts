@@ -122,6 +122,10 @@ export const chapter5: Scene[] = [
     'ikoyi_mansion_parlour',
     [
       n(
+        'Grace will deny everything; she has had twenty-two years of practice. On the stairs, you text Tolani: "Hallway outside the study. Come quietly. Record."',
+        { condition: atLeast('reputation', 6) },
+      ),
+      n(
         'You find Grace alone in the study, filing. You put the photos on the desk in front of her.',
       ),
       say(
@@ -135,7 +139,7 @@ export const chapter5: Scene[] = [
         "You think she'll believe a girl from Yaba over me? Twenty-two years, Ada.",
       ),
       n(
-        "Behind you, the study door opens. Tolani, who heard everything from the hallway, holds up her phone. It's been recording.",
+        "Behind you, the study door opens. Tolani has been standing in the hallway since your text. She holds up her phone. It's been recording.",
         { condition: atLeast('reputation', 6) },
       ),
     ],

@@ -156,7 +156,7 @@ export const chapter4: Scene[] = [
       say(
         'ada',
         'normal',
-        "Rules. You look. You take photos. You do not catch anybody. Red-soled heels and that bracelet on the same woman: that's who we want.",
+        "Rules. You look. You take photos. You do not catch anybody. Red-soled heels with a clicking left heel, and that bracelet, on the same woman: that's who we want.",
       ),
       say(
         'ada',
@@ -168,7 +168,6 @@ export const chapter4: Scene[] = [
       say('chioma', 'happy', 'Copy that, Ada.'),
     ],
     'ow4_party',
-    { change: { chioma: 'waitress' } },
   ),
 
   scene(
@@ -209,6 +208,15 @@ export const chapter4: Scene[] = [
         'chioma',
         'normal',
         "(whispering) And under that boring grey suit? Red soles. Real ones. On a PA's salary.",
+      ),
+      n(
+        'Grace crosses the marble floor towards the cake. Tap. Click. Tap. Click. The left heel. Metal on stone, exactly like the footage.',
+        { effect: 'pulse' },
+      ),
+      say(
+        'chioma',
+        'normal',
+        "(whispering) Of course she wore them again. Nobody buys real red soles to keep them in a box. She hasn't even fixed the heel.",
       ),
       n(
         'Grace is typing on a phone you have never seen before. Not her work phone. A second one, in a pink case. Every few minutes she checks the room, then types again.',

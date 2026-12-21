@@ -201,7 +201,7 @@ export const chapter6: Scene[] = [
         { condition: is('look', 2) },
       ),
       n(
-        'You arrive in emerald silk. The rain stops for you, briefly, out of respect. Across the aisle, Kelechi forgets the word "rings". By the kitchen tent, Damola drops a spoon.',
+        'You arrive in emerald silk, and heads turn. The rain stops for you, briefly, out of respect. Across the aisle, Kelechi takes one look at you and forgets the word "rings" halfway through briefing the groomsmen. By the kitchen tent, Damola sees you, and his spoon hits the floor.',
         { condition: is('look', 3) },
       ),
       n(
