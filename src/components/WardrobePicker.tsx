@@ -1,8 +1,9 @@
 // src/components/WardrobePicker.tsx
 //
 // A wardrobe moment: "What will Ada wear to the wedding?" The reader swipes
-// through outfit cards, taps one, and the whole look appears big on screen,
-// head to shoes, with a light sweep and sparkles. Then they wear it. Free looks
+// through outfit cards under the scene (the speaker and the question stay on
+// screen). Tapping one blurs the scene and shows the whole look big, head to
+// shoes, with a light sweep and sparkles (LookStage). Then they wear it. Free looks
 // say Free, bought ones say Owned, the rest show their gem price. Outfits
 // without full-length art show the waist-up image, and outfits with no art at
 // all show a designed swatch, so the picker never looks broken.
@@ -36,6 +37,9 @@ type Props = {
   gemBalance: number;
   palette: ChoicePalette;
   busy?: boolean;
+  /** The outfit being looked at; null until the reader taps one. */
+  selected: string | null;
+  onSelect: (outfitId: string) => void;
   onWear: (outfitId: string) => void;
   onGetGems: () => void;
 };
@@ -46,25 +50,22 @@ const MAX_CARD_H = 150;
 const MIN_CARD_H = 96;
 const CARD_RATIO = 0.88; // width / height
 
-export default function WardrobePicker({ prompt, cards, gemBalance, palette, busy, onWear, onGetGems }: Props) {
+export default function WardrobePicker({ prompt, cards, gemBalance, palette, busy, selected, onSelect, onWear, onGetGems }: Props) {
   const { theme } = useTheme();
   const { height } = useWindowDimensions();
   const cardH = Math.round(Math.max(MIN_CARD_H, Math.min(MAX_CARD_H, height * 0.13)));
   const cardSize = { width: Math.round(cardH * CARD_RATIO), height: cardH };
-  const [selected, setSelected] = useState(cards[0]?.outfitId);
   const enter = useRef(new Animated.Value(0)).current;
 
   useEffect(() => {
     Animated.timing(enter, { toValue: 1, duration: 320, easing: Easing.out(Easing.cubic), useNativeDriver: true }).start();
   }, [enter]);
 
-  const card = cards.find((c) => c.outfitId === selected) ?? cards[0];
+  const card = cards.find((c) => c.outfitId === selected);
   const mustBuy = !!card && card.gemCost > 0 && !card.owned;
   const short = mustBuy ? card.gemCost - gemBalance : 0;
 
   return (
-    <View style={styles.root}>
-    {card ? <LookStage card={card} palette={palette} /> : <View style={styles.root} />}
     <Animated.View
       style={[
         styles.panel,
@@ -88,7 +89,7 @@ export default function WardrobePicker({ prompt, cards, gemBalance, palette, bus
               accessibilityRole="button"
               accessibilityState={{ selected: isSel }}
               accessibilityLabel={`${c.name}. ${premium && !c.owned ? `${c.gemCost} gems` : c.owned ? 'Owned' : 'Free'}`}
-              onPress={() => setSelected(c.outfitId)}
+              onPress={() => onSelect(c.outfitId)}
               style={[
                 styles.card,
                 cardSize,
@@ -141,7 +142,9 @@ export default function WardrobePicker({ prompt, cards, gemBalance, palette, bus
         </Text>
       ) : null}
 
-      {mustBuy && short > 0 ? (
+      {!card ? (
+        <Button label="Tap a look to see it" icon={Shirt} size="lg" variant="secondary" disabled onPress={() => {}} style={styles.button} />
+      ) : mustBuy && short > 0 ? (
         <Button label={`Get ${short} more gems`} icon={Gem} size="lg" variant="secondary" onPress={onGetGems} style={styles.button} />
       ) : (
         <Button
@@ -158,7 +161,6 @@ export default function WardrobePicker({ prompt, cards, gemBalance, palette, bus
         <Text style={[styles.small, { color: theme.textMuted }]}>Yours to keep for every replay of this story.</Text>
       )}
     </Animated.View>
-    </View>
   );
 }
 
@@ -172,7 +174,7 @@ const SPARKLES = [
 ];
 
 /** The selected outfit, big: rises in, a light sweeps across it, sparkles twinkle. */
-function LookStage({ card, palette }: { card: WardrobeCard; palette: ChoicePalette }) {
+export function LookStage({ card, palette, onClose }: { card: WardrobeCard; palette: ChoicePalette; onClose: () => void }) {
   const [box, setBox] = useState({ width: 0, height: 0 });
   const appear = useRef(new Animated.Value(0)).current;
   const sweep = useRef(new Animated.Value(0)).current;
@@ -195,7 +197,10 @@ function LookStage({ card, palette }: { card: WardrobeCard; palette: ChoicePalet
   const framed = !card.full?.cutout;
 
   return (
-    <View
+    <Pressable
+      accessibilityRole="button"
+      accessibilityHint="Closes the full look"
+      onPress={onClose}
       style={styles.stage}
       onLayout={(e) => setBox({ width: e.nativeEvent.layout.width, height: e.nativeEvent.layout.height })}
       accessibilityLabel={`${card.name}, shown full length`}
@@ -292,7 +297,7 @@ function LookStage({ card, palette }: { card: WardrobeCard; palette: ChoicePalet
           </Animated.View>
         </>
       )}
-    </View>
+    </Pressable>
   );
 }
 
@@ -306,7 +311,6 @@ function Tag({ bg, color, label, icon }: { bg: string; color: string; label: str
 }
 
 const styles = StyleSheet.create({
-  root: { flex: 1 },
   stage: { flex: 1, alignItems: 'center', justifyContent: 'flex-start', paddingTop: 4, overflow: 'hidden' },
   glow: { position: 'absolute', top: '8%' },
   figure: { flex: 1, overflow: 'hidden' },

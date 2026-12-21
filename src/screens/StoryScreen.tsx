@@ -4,7 +4,7 @@
 // unlocks, art) comes from the story data and the asset registry.
 
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { View, Pressable, StyleSheet, SafeAreaView, ImageBackground, Alert } from 'react-native';
+import { View, Pressable, StyleSheet, SafeAreaView, ImageBackground, Alert, Animated, Image, ImageSourcePropType } from 'react-native';
 import { Text } from '../components/ui/Text';
 import { Gem, ArrowLeft, X, ListOrdered, Volume2, VolumeX } from 'lucide-react-native';
 import LinearGradient from 'react-native-linear-gradient';
@@ -22,7 +22,7 @@ import StatIcon from '../components/StatIcon';
 import PovCard from '../components/PovCard';
 import ChapterSelectSheet from '../components/ChapterSelectSheet';
 import CharacterStage from '../components/CharacterStage';
-import WardrobePicker, { WardrobeCard } from '../components/WardrobePicker';
+import WardrobePicker, { LookStage, WardrobeCard } from '../components/WardrobePicker';
 import { characterColor, choicePalette } from '../theme/storyColors';
 import { onArt } from '../theme/colors';
 import { radius } from '../theme/tokens';
@@ -99,6 +99,10 @@ export default function StoryScreen({ storyId, onExit, onGemPurchase }: Props) {
 
   // ── sound ─────────────────────────────────────────────────────────────────
   const [muted, setMuted] = useState(false);
+  // The outfit the reader is looking at in a wardrobe moment (null = the scene as normal).
+  const [lookId, setLookId] = useState<string | null>(null);
+  const wardrobeSceneId = engine?.isWardrobeOpen() ? engine.getCurrentSceneId() : null;
+  useEffect(() => setLookId(null), [wardrobeSceneId]);
   useEffect(() => {
     void SoundService.enterStory(storyId);
     void SoundService.getSettings().then((s) => setMuted(s.muted));
@@ -404,6 +408,7 @@ export default function StoryScreen({ storyId, onExit, onGemPurchase }: Props) {
           };
         })
       : [];
+  const lookCard = showWardrobe ? wardrobeCards.find((c) => c.outfitId === lookId) ?? null : null;
   const canGoBack = engine.canGoBack();
   const pov = engine.getPov();
   const povFace = pov ? getFace(story.id, pov.artId ?? pov.id, 'normal', engine.getOutfit(pov.id)) : null;
@@ -421,6 +426,7 @@ export default function StoryScreen({ storyId, onExit, onGemPurchase }: Props) {
 
   return (
     <ImageBackground source={background.source} style={[styles.background, { backgroundColor: theme.background }]} resizeMode="cover">
+      {lookCard && <BlurredScene source={background.source} />}
       {statPopup && <StatPopup data={statPopup} onComplete={() => setStatPopup(null)} />}
       {showTransition && (
         <Transition story={story} subtitle={`Chapter ${chapter.number}: ${chapter.title}`} onDone={() => setShowTransition(false)} />
@@ -515,67 +521,85 @@ export default function StoryScreen({ storyId, onExit, onGemPurchase }: Props) {
           </View>
         </View>
 
-        {showWardrobe && wardrobe ? (
-          // A wardrobe moment takes the whole stage: the look shows full-length above the picker.
-          <WardrobePicker
-            key={scene.id}
-            prompt={wardrobe.prompt}
-            cards={wardrobeCards}
-            gemBalance={gemBalance}
-            palette={palette}
-            busy={busy}
-            onWear={handleWear}
-            onGetGems={() => onGemPurchase?.()}
-          />
+        {lookCard ? (
+          // The reader tapped an outfit: the scene blurs and the whole look shows above the picker.
+          <LookStage card={lookCard} palette={palette} onClose={() => setLookId(null)} />
         ) : (
-          <>
-            <View style={styles.flexFill} />
-
-            <LinearGradient colors={['rgba(11,15,20,0)', 'rgba(11,15,20,0.6)']} style={styles.bottomShade} pointerEvents="none" />
-            <View>
-              {speaker && (
-                <CharacterStage
-                  key={`${speaker.id}:${scene.id}`}
-                  name={speaker.name}
-                  image={face?.source}
-                  cutout={face?.cutout}
-                  color={speakerColor}
-                  side={isYou ? 'right' : 'left'}
-                  compact={showChoices}
-                />
-              )}
-              <DialogueBox
-                key={beatKey}
-                beat={beat}
-                text={engine.getCurrentText()}
-                speakerName={speaker?.name}
-                isYou={isYou}
-                color={speakerColor}
-                missingArtPath={missingArt}
-                hideHint={showChoices}
-                hint={endHint}
-                onNext={showChoices ? () => {} : handleNext}
-              />
-              {showChoices && (
-                <ChoiceList
-                  choices={engine.getAvailableChoices()}
-                  onChoose={handleChoice}
-                  gemBalance={gemBalance}
-                  isOwned={(c) => UserDataService.ownsChoice(storyId, scene.id, c.id)}
-                  stats={stats}
-                  statDefs={story.stats}
-                  onGemPurchasePress={onGemPurchase}
-                  disabled={busy}
-                  palette={palette}
-                  key={`${scene.id}`}
-                />
-              )}
-            </View>
-          </>
+          <View style={styles.flexFill} />
         )}
+
+        <LinearGradient colors={['rgba(11,15,20,0)', 'rgba(11,15,20,0.6)']} style={styles.bottomShade} pointerEvents="none" />
+        <View>
+          {speaker && !lookCard && (
+            <CharacterStage
+              key={`${speaker.id}:${scene.id}`}
+              name={speaker.name}
+              image={face?.source}
+              cutout={face?.cutout}
+              color={speakerColor}
+              side={isYou ? 'right' : 'left'}
+              compact={showChoices}
+            />
+          )}
+          {!lookCard && (
+            <DialogueBox
+              key={beatKey}
+              beat={beat}
+              text={engine.getCurrentText()}
+              speakerName={speaker?.name}
+              isYou={isYou}
+              color={speakerColor}
+              missingArtPath={missingArt}
+              hideHint={showChoices}
+              hint={endHint}
+              onNext={showChoices ? () => {} : handleNext}
+            />
+          )}
+          {showWardrobe && wardrobe ? (
+            <WardrobePicker
+              key={scene.id}
+              prompt={wardrobe.prompt}
+              cards={wardrobeCards}
+              gemBalance={gemBalance}
+              palette={palette}
+              busy={busy}
+              selected={lookId}
+              onSelect={setLookId}
+              onWear={handleWear}
+              onGetGems={() => onGemPurchase?.()}
+            />
+          ) : showChoices && (
+            <ChoiceList
+              choices={engine.getAvailableChoices()}
+              onChoose={handleChoice}
+              gemBalance={gemBalance}
+              isOwned={(c) => UserDataService.ownsChoice(storyId, scene.id, c.id)}
+              stats={stats}
+              statDefs={story.stats}
+              onGemPurchasePress={onGemPurchase}
+              disabled={busy}
+              palette={palette}
+              key={`${scene.id}`}
+            />
+          )}
+        </View>
       </SafeAreaView>
       {chapterSheet}
     </ImageBackground>
+  );
+}
+
+/** The scene background, softly blurred and dimmed, fading in behind a full outfit look. */
+function BlurredScene({ source }: { source: ImageSourcePropType }) {
+  const fade = useRef(new Animated.Value(0)).current;
+  useEffect(() => {
+    Animated.timing(fade, { toValue: 1, duration: 260, useNativeDriver: true }).start();
+  }, [fade]);
+  return (
+    <Animated.View pointerEvents="none" style={[StyleSheet.absoluteFill, { opacity: fade }]}>
+      <Image source={source} blurRadius={22} resizeMode="cover" style={StyleSheet.absoluteFill} />
+      <View style={[StyleSheet.absoluteFill, { backgroundColor: 'rgba(11,15,20,0.3)' }]} />
+    </Animated.View>
   );
 }
 
