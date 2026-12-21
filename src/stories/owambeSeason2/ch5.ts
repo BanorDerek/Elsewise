@@ -569,10 +569,19 @@ export const chapter5: Scene[] = [
         'sad',
         'She said when she owned the company, I would run it. CEO. She said you would never notice. You never notice me, Aunty. Thirty-five years and you have never once noticed me.',
       ),
+      say('mummy', 'normal', 'A job. You did all this for a job?'),
+      say(
+        'dapo',
+        'angry',
+        "Not only the job. Simi showed me a letter. About Tolani. About who her father really was. If Tolani is not an Adebayo by blood, Uncle Babatunde's shares come back to the family. To the uncles. To me. It is the law of our people, Aunty. I only wanted what is ours.",
+      ),
+      n(
+        'Through the phone, a silence so complete you can hear the fires crackling behind the guest house.',
+      ),
       say(
         'mummy',
         'normal',
-        "I notice you now. Give me my car keys. Get out of my family's business. Get a lawyer. A better one than you.",
+        "I notice you now. Give me my car keys. Get out of my family's business. Get a lawyer. A better one than you. You will need him, because you are going to lose.",
       ),
       say(
         'mummy',
@@ -623,6 +632,11 @@ export const chapter5: Scene[] = [
         'femi',
         'sad',
         'It is about your father. I am sorry. It is not mine to tell.',
+      ),
+      say(
+        'femi',
+        'sad',
+        'But it was never only Lagos Gist, Tola. If the wrong people in your family saw that letter, they could go to court and take everything your father left you. I could not let that happen. I did not know how to stop it without lying.',
       ),
       n(
         'In the doorway of the guest house, in the dark, Mrs. Adebayo-Coker is standing very still. She has heard every word.',

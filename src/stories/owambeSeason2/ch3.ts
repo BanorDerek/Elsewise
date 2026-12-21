@@ -362,6 +362,15 @@ export const chapter3: Scene[] = [
       say('dapo', 'normal', 'A group of investors, Aunty. Private.', {
         condition: office(2),
       }),
+      say(
+        'dapo',
+        'happy',
+        "Oh, and Aunty, before I forget. The uncles want the family meeting about Uncle Babatunde's estate moved to January. They are asking questions about the shares. Who gets what. Who is family.",
+      ),
+      say('mummy', 'angry', 'The uncles can wait until they die, Dapo.'),
+      n(
+        'Dapo smiles and writes something in his folder. "Who is family." It is a strange thing to say about a dead man\'s estate.',
+      ),
     ],
     [
       choice(
