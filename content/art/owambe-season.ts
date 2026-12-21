@@ -48,7 +48,9 @@ export const art: ArtManifest = {
     wedding_ceremony_umbrellas:
       'A Lagos lagoon-side wedding on an open lawn in the rain: hundreds of guests in coral and gold aso-ebi holding clear transparent umbrellas, rain streaming down them like glass, a white-flower aisle and flower arch, the silver lagoon behind, magical and joyful',
     wedding_storm:
-      'A luxury lagoon-side wedding pavilion on Victoria Island under a dark bruised storm sky: white chairs in rows, florists racing to cover flowers, palm trees bending in the wind',
+      'Outdoors on an open green lawn beside the Lagos lagoon at 11 a.m. as a storm rolls in: rows of empty white wedding chairs set out on the grass facing a flower arch that is tipping over in the wind, dark bruised storm clouds, palm trees bending hard, petals and napkins blowing across the lawn, a glass pavilion in the background, staff in black running to hold things down, the choppy grey lagoon behind',
+    wedding_setup_inside:
+      'Inside an empty glass lagoon-side event pavilion in Lagos during a rainstorm, before the guests arrive: rows of white chairs set out on a pale marble floor, staff in casual clothes hurriedly putting up a flower arch on a small wooden stage and covering flower arrangements with plastic sheeting, string lights overhead, rain streaming down the glass walls and roof, palm trees and the Lagos skyline outside',
     yacht_party:
       'A white yacht leaving Lekki marina at pink sunset, forty young women in matching rhinestone robes dancing on deck, champagne, the Lagos skyline behind',
     ada_flat_mirror:

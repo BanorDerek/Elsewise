@@ -85,20 +85,75 @@ export const chapter6: Scene[] = [
         'indoors',
         'Move everything inside the glass pavilion. Tight, but dry.',
         'ow6_ceremony',
-        { effects: { composure: 1 }, set: { plan: 1 } },
+        {
+          effects: { composure: 1 },
+          set: { plan: 1 },
+          then: [
+            n('You don\'t wait. "Everything inside. Now."', {
+              background: 'wedding_setup_inside',
+            }),
+            n(
+              'Twelve hundred chairs go through the pavilion doors in a human chain: waiters, drivers, three groomsmen in agbada and one very surprised pastor.',
+              { background: 'wedding_setup_inside' },
+            ),
+            say(
+              'chioma',
+              'shocked',
+              "Not that way! The cake goes LEFT! Who is carrying the cake? Ah, ah, Femi, put it down, you're the groom!",
+              { background: 'wedding_setup_inside' },
+            ),
+            n(
+              'Florists rebuild the arch under the glass roof while the rain starts to drum on it. By 1:40 p.m., it looks as if it was always meant to be here.',
+              { background: 'wedding_setup_inside' },
+            ),
+          ],
+        },
       ),
       choice(
         'tents',
         'Call every tent company that owes you a favour. Keep it on the lawn.',
         'ow6_ceremony',
-        { effects: { reputation: 1 }, set: { plan: 2 } },
+        {
+          effects: { reputation: 1 },
+          set: { plan: 2 },
+          then: [
+            n(
+              'You call every tent company in Lagos that has ever owed you anything. Four of them answer.',
+            ),
+            n(
+              "By noon, forty white marquees are going up on the lawn in the wind. One escapes and cartwheels towards the lagoon. Damola's kitchen team runs after it and drags it back by the ropes.",
+            ),
+            say(
+              'chioma',
+              'normal',
+              'The canopy man says, and I quote, "na God go help una." I said God is busy. Bring the tents.',
+            ),
+          ],
+        },
       ),
       gemChoice(
         'rain_wedding',
         'Lean into it. Clear umbrellas for every guest. A wedding in the rain on the water.',
         'ow6_ceremony',
         20,
-        { effects: { reputation: 3 }, set: { plan: 3 } },
+        {
+          effects: { reputation: 3 },
+          set: { plan: 3 },
+          then: [
+            say(
+              'chioma',
+              'shocked',
+              'Twelve hundred umbrellas? Clear ones? In two hours? Ada, where?',
+            ),
+            n(
+              'Every market in Lagos, it turns out. By 1:15 p.m., three danfo buses pull up at the gate, stuffed to the roof with clear umbrellas.',
+            ),
+            say('mummy', 'normal', 'This had better work, Miss Nwosu.'),
+            n(
+              'You hand the first umbrella to Tolani. She opens it, looks up at the rain running down it like glass, and starts to cry. The good kind.',
+            ),
+          ],
+        },
       ),
     ],
   ),

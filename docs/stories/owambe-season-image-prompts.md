@@ -148,9 +148,13 @@ After saving images, run `npm run assets`.
   Used in:
   - Ch 6 · ow6_ceremony: “2 p.m. The rain arrives exactly on time, like a guest who RSVP'd. Under forty borrowed white marquees on th…”
 
+- [ ] `assets/stories/owambe-season/backgrounds/wedding_setup_inside.png`
+
+  Inside an empty glass lagoon-side event pavilion in Lagos during a rainstorm, before the guests arrive: rows of white chairs set out on a pale marble floor, staff in casual clothes hurriedly putting up a flower arch on a small wooden stage and covering flower arrangements with plastic sheeting, string lights overhead, rain streaming down the glass walls and roof, palm trees and the Lagos skyline outside. vertical 9:16 phone-screen composition, no text, no logos, no watermark, keep the bottom third darker and less busy so dialogue text stays readable. warm romantic-comedy visual novel illustration, semi-realistic digital painting, golden-hour and festive lighting, rich Lagos colours (coral, gold, emerald), soft depth of field, cinematic
+
 - [ ] `assets/stories/owambe-season/backgrounds/wedding_storm.png`
 
-  A luxury lagoon-side wedding pavilion on Victoria Island under a dark bruised storm sky: white chairs in rows, florists racing to cover flowers, palm trees bending in the wind. vertical 9:16 phone-screen composition, no text, no logos, no watermark, keep the bottom third darker and less busy so dialogue text stays readable. warm romantic-comedy visual novel illustration, semi-realistic digital painting, golden-hour and festive lighting, rich Lagos colours (coral, gold, emerald), soft depth of field, cinematic
+  Outdoors on an open green lawn beside the Lagos lagoon at 11 a.m. as a storm rolls in: rows of empty white wedding chairs set out on the grass facing a flower arch that is tipping over in the wind, dark bruised storm clouds, palm trees bending hard, petals and napkins blowing across the lawn, a glass pavilion in the background, staff in black running to hold things down, the choppy grey lagoon behind. vertical 9:16 phone-screen composition, no text, no logos, no watermark, keep the bottom third darker and less busy so dialogue text stays readable. warm romantic-comedy visual novel illustration, semi-realistic digital painting, golden-hour and festive lighting, rich Lagos colours (coral, gold, emerald), soft depth of field, cinematic
 
   Used in:
   - Ch 6 · ow6_title: “CHAPTER 6”
