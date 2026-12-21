@@ -474,7 +474,7 @@ export const owambeSeason = defineStory(
       },
       {
         id: 'wedding_in_rain',
-        name: 'Twelve Hundred Umbrellas',
+        name: 'One Thousand Two Hundred Umbrellas',
         icon: '☔',
         description: 'The most photographed wedding in Lagos history.',
         condition: is('plan', 3),
@@ -727,7 +727,7 @@ export const owambeSeason = defineStory(
           say(
             'ada',
             'normal',
-            'Ada Nwosu. The planner Mrs. Adebayo-Coker hired yesterday. Your smokers go where the fire marshal says, which is not beside twelve hundred guests in aso-ebi.',
+            'Ada Nwosu. The planner Mrs. Adebayo-Coker hired yesterday. Your smokers go where the fire marshal says, which is not beside one thousand two hundred guests in aso-ebi.',
           ),
           n(
             'He looks at you for a long second. He has a burn scar across his knuckles and the most annoyed eyebrows you have ever seen.',
@@ -1170,7 +1170,7 @@ export const owambeSeason = defineStory(
             },
           ),
           n(
-            'And on your screen, the seating chart. Twelve hundred names. Forty-one of them are not speaking to each other.',
+            'And on your screen, the seating chart. One thousand two hundred names. Forty-one of them are not speaking to each other.',
           ),
         ],
         [

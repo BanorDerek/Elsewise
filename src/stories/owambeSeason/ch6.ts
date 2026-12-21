@@ -21,7 +21,13 @@ export const chapter6: Scene[] = [
     'THE WEDDING OF THE YEAR',
     'ow6_dress',
     // Before the wedding chapter begins: the bride, head to toe, in her gown.
-    { reveal: { character: 'tolani', outfit: 'bride', caption: 'Tolani, the bride' } },
+    {
+      reveal: {
+        character: 'tolani',
+        outfit: 'bride',
+        caption: 'Tolani, the bride',
+      },
+    },
   ),
 
   wardrobe(
@@ -66,7 +72,7 @@ export const chapter6: Scene[] = [
         'Saturday, 11 a.m. The Lagoon Pavilion. The sky over Victoria Island is the colour of a bruise.',
       ),
       n(
-        'Twelve hundred chairs on the lawn by the water. White roses on every one. Twelve hundred coral fans. A string quartet tuning up under a tree that is starting to bend.',
+        'One thousand two hundred chairs on the lawn by the water. White roses on every one. One thousand two hundred coral fans. A string quartet tuning up under a tree that is starting to bend.',
       ),
       say(
         'chioma',
@@ -103,7 +109,7 @@ export const chapter6: Scene[] = [
               background: 'wedding_setup_inside',
             }),
             n(
-              'Twelve hundred chairs go through the pavilion doors in a human chain: waiters, drivers, three groomsmen in agbada and one very surprised pastor.',
+              'One thousand two hundred chairs go through the pavilion doors in a human chain: waiters, drivers, three groomsmen in agbada and one very surprised pastor.',
               { background: 'wedding_setup_inside' },
             ),
             say(
@@ -164,7 +170,7 @@ export const chapter6: Scene[] = [
             say(
               'chioma',
               'shocked',
-              'Twelve hundred umbrellas? Clear ones? In two hours? Ada, where?',
+              'One thousand two hundred umbrellas? Clear ones? In two hours? Ada, where?',
             ),
             n(
               'Every market in Lagos, it turns out. By 1:15 p.m., three danfo buses pull up at the gate, stuffed to the roof with clear umbrellas.',
@@ -184,16 +190,16 @@ export const chapter6: Scene[] = [
     'wedding_ceremony',
     [
       n(
-        "2 p.m. The rain arrives exactly on time, like a guest who RSVP'd. Under forty borrowed white marquees on the lawn, twelve hundred guests cheer at the sound of it drumming on the canvas.",
+        "2 p.m. The rain arrives exactly on time, like a guest who RSVP'd. Under forty borrowed white marquees on the lawn, one thousand two hundred guests cheer at the sound of it drumming on the canvas.",
         {
           variants: [
             {
               condition: is('plan', 1),
-              text: '2 p.m. The rain hammers the glass roof of the pavilion like applause. Inside, twelve hundred people in coral are packed together, warm and dry and slightly too close to their in-laws.',
+              text: '2 p.m. The rain hammers the glass roof of the pavilion like applause. Inside, one thousand two hundred people in coral are packed together, warm and dry and slightly too close to their in-laws.',
             },
             {
               condition: is('plan', 3),
-              text: "2 p.m. Twelve hundred clear umbrellas on the lawn, rain streaming down them like glass, the lagoon silver behind. Every photographer in Lagos is crying. Mrs. Adebayo-Coker is crying. Tolani is laughing so hard her mascara runs, and she doesn't care.",
+              text: "2 p.m. One thousand two hundred clear umbrellas on the lawn, rain streaming down them like glass, the lagoon silver behind. Every photographer in Lagos is crying. Mrs. Adebayo-Coker is crying. Tolani is laughing so hard her mascara runs, and she doesn't care.",
             },
           ],
         },
@@ -256,7 +262,7 @@ export const chapter6: Scene[] = [
         {
           then: [
             n(
-              "The quartet launches into a long, very dramatic interlude. Twelve hundred guests sway politely. You find the rings in Kelechi's inside pocket, where they were the whole time.",
+              "The quartet launches into a long, very dramatic interlude. One thousand two hundred guests sway politely. You find the rings in Kelechi's inside pocket, where they were the whole time.",
             ),
             n(
               'Nobody will ever know except you, him and the pastor, who winked.',
@@ -281,7 +287,7 @@ export const chapter6: Scene[] = [
     'wedding_ceremony',
     [
       n(
-        'Then it is done. The pastor pronounces them husband and wife, Femi kisses his bride, and twelve hundred guests cheer loud enough to drown out the rain.',
+        'Then it is done. The pastor pronounces them husband and wife, Femi kisses his bride, and one thousand two hundred guests cheer loud enough to drown out the rain.',
       ),
       n(
         'On her way back up the aisle, forty metres of train and all, Tolani stops at your row and grabs both your hands.',
@@ -312,7 +318,7 @@ export const chapter6: Scene[] = [
     'reception_night',
     [
       n(
-        'By seven, the storm has blown out over the lagoon. The reception marquee on the lawn rode it out with its sides rolled down. Now the crew rolls them up, the wet grass shines under a thousand fairy lights, and twelve hundred guests pour out of the rain-soaked ceremony and into the dry.',
+        'By seven, the storm has blown out over the lagoon. The reception marquee on the lawn rode it out with its sides rolled down. Now the crew rolls them up, the wet grass shines under a thousand fairy lights, and one thousand two hundred guests pour out of the rain-soaked ceremony and into the dry.',
       ),
       n(
         'The band strikes up, and the MC roars for the couple. Tolani and Femi make their entrance in their second outfits: matching emerald and gold, her gown fitted like a mermaid, his agbada sweeping the floor.',
@@ -324,7 +330,7 @@ export const chapter6: Scene[] = [
       ),
       n('The reception lights up like a city.'),
       n(
-        "At ten o'clock, every light on the lawn goes out at once. Twelve hundred guests gasp. Somebody's auntie screams.",
+        "At ten o'clock, every light on the lawn goes out at once. One thousand two hundred guests gasp. Somebody's auntie screams.",
         { condition: is('bigPitch', 1), effect: 'flash' },
       ),
       n(
@@ -371,7 +377,7 @@ export const chapter6: Scene[] = [
         'And I would like to thank Ada Nwosu of Ada & Co. Events. The best decision I made this year was to listen to a girl from Yaba.',
       ),
       n(
-        'Twelve hundred people turn to look at you. Chioma is screaming somewhere near the cake.',
+        'One thousand two hundred people turn to look at you. Chioma is screaming somewhere near the cake.',
       ),
     ],
     'ow6_final',
