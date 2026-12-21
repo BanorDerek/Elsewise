@@ -73,6 +73,12 @@ export function validateStory(story: Story): ValidationResult {
       if (!c) err(`${where} wear: "${charId}" is not a character`);
       else if (outfitId !== 'default' && !c.outfits?.[outfitId]) err(`${where} wear: ${charId} has no outfit "${outfitId}"`);
     }
+    if (scene.reveal) {
+      const c = story.characters[scene.reveal.character];
+      const o = scene.reveal.outfit;
+      if (!c) err(`${where} reveal: "${scene.reveal.character}" is not a character`);
+      else if (o && o !== 'default' && !c.outfits?.[o]) err(`${where} reveal: ${scene.reveal.character} has no outfit "${o}"`);
+    }
     if (scene.wardrobe) {
       const w = scene.wardrobe;
       const c = story.characters[w.character];
@@ -246,6 +252,10 @@ export function artUsedBy(story: Story): {
   }
   const looks: Record<string, Set<string>> = {};
   for (const scene of Object.values(story.scenes)) {
+    if (scene.reveal) {
+      const artId = story.characters[scene.reveal.character]?.artId ?? scene.reveal.character;
+      (looks[artId] ??= new Set()).add(scene.reveal.outfit ?? 'default');
+    }
     if (!scene.wardrobe) continue;
     const artId = story.characters[scene.wardrobe.character]?.artId ?? scene.wardrobe.character;
     for (const o of scene.wardrobe.options) (looks[artId] ??= new Set()).add(o.outfitId);

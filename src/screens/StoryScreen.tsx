@@ -28,7 +28,7 @@ import { characterAlt, sceneAlt } from '../utils/a11y';
 import { onArt } from '../theme/colors';
 import { radius } from '../theme/tokens';
 import { FlashEffect, GlitchEffect, ShakeEffect, PulseEffect, FadeEffect } from '../components/ScreenEffects';
-import { VortexTransition, BloodTransition, DreamTransition, FadeTransition } from '../components/transitions';
+import { CurtainTransition } from '../components/transitions';
 import StoryStorageService from '../services/StoryStorageService';
 import UserDataService from '../services/UserDataService';
 import ContinuePlayingService from '../services/ContinuePlayingService';
@@ -51,19 +51,12 @@ function Transition({ story, subtitle, onDone }: { story: Story; subtitle: strin
     title: config.title ?? story.title,
     subtitle,
   };
-  switch (config.type) {
-    case 'none':
-      onDone();
-      return null;
-    case 'blood':
-      return <BloodTransition {...common} duration={config.duration ?? 2500} />;
-    case 'dream':
-      return <DreamTransition {...common} duration={config.duration ?? 2500} />;
-    case 'fade':
-      return <FadeTransition {...common} duration={config.duration ?? 2000} />;
-    default:
-      return <VortexTransition {...common} duration={config.duration ?? 2200} />;
+  if (config.type === 'none') {
+    onDone();
+    return null;
   }
+  // Every story opens like a stage: curtains in the story's colour draw apart.
+  return <CurtainTransition {...common} duration={3000} />;
 }
 
 /** The first visible stat a choice changed, for the floating popup. */
@@ -104,6 +97,8 @@ export default function StoryScreen({ storyId, onExit, onGemPurchase }: Props) {
   const [lookId, setLookId] = useState<string | null>(null);
   // Whether that outfit is open full screen. Closing it keeps the outfit selected.
   const [showLook, setShowLook] = useState(false);
+  // Scenes whose full-screen character reveal the reader has already tapped past.
+  const [revealsSeen, setRevealsSeen] = useState<string[]>([]);
   const wardrobeSceneId = engine?.isWardrobeOpen() ? engine.getCurrentSceneId() : null;
   useEffect(() => {
     setLookId(null);
@@ -419,6 +414,20 @@ export default function StoryScreen({ storyId, onExit, onGemPurchase }: Props) {
   const pov = engine.getPov();
   const povFace = pov ? getFace(story.id, pov.artId ?? pov.id, 'normal', engine.getOutfit(pov.id)) : null;
   const showPovCard = !showTransition && engine.needsPovIntro() && !!pov;
+  // A full-screen, head-to-toe look before the scene starts (e.g. the bride before the wedding chapter).
+  const reveal = scene.reveal;
+  const revealWho = reveal ? story.characters[reveal.character] : undefined;
+  const revealCard: WardrobeCard | null = (() => {
+    if (!reveal || !revealWho) return null;
+    const artId = revealWho.artId ?? revealWho.id;
+    const full = getFullLook(story.id, artId, reveal.outfit);
+    const waistUp = getFace(story.id, artId, 'normal', reveal.outfit && reveal.outfit !== 'default' ? reveal.outfit : undefined);
+    const preview = waistUp && !waistUp.missing ? waistUp.source : null;
+    if (!full && !preview) return null; // no art yet: skip quietly
+    return { outfitId: reveal.outfit ?? 'default', name: reveal.caption, gemCost: 0, owned: true, preview, full };
+  })();
+  const showReveal =
+    !!revealCard && !showTransition && !showPovCard && engine.isAtSceneStart() && !revealsSeen.includes(scene.id);
   const chapter = engine.getChapter();
   const isYou = !!speaker && speaker.id === pov?.id;
   const speakerColor = speaker ? (isYou ? palette.fill : characterColor(speaker.id, palette.fill)) : palette.fill;
@@ -433,9 +442,6 @@ export default function StoryScreen({ storyId, onExit, onGemPurchase }: Props) {
   return (
     <ImageBackground source={background.source} style={[styles.background, { backgroundColor: theme.background }]} resizeMode="cover">
       {statPopup && <StatPopup data={statPopup} onComplete={() => setStatPopup(null)} />}
-      {showTransition && (
-        <Transition story={story} subtitle={`Chapter ${chapter.number}: ${chapter.title}`} onDone={() => setShowTransition(false)} />
-      )}
       {showPovCard && pov && (
         <PovCard
           name={pov.name}
@@ -589,6 +595,16 @@ export default function StoryScreen({ storyId, onExit, onGemPurchase }: Props) {
         </View>
       </SafeAreaView>
       {chapterSheet}
+      {showReveal && revealCard && (
+        <LookOverlay
+          card={revealCard}
+          palette={palette}
+          wearer=""
+          background={background.source}
+          mode="continue"
+          onClose={() => setRevealsSeen((seen) => [...seen, scene.id])}
+        />
+      )}
       {lookCard && wardrobe && (
         <LookOverlay
           card={lookCard}
@@ -597,6 +613,10 @@ export default function StoryScreen({ storyId, onExit, onGemPurchase }: Props) {
           background={background.source}
           onClose={() => setShowLook(false)}
         />
+      )}
+      {/* The opening curtain sits on top of everything, header included. */}
+      {showTransition && (
+        <Transition story={story} subtitle={`Chapter ${chapter.number}: ${chapter.title}`} onDone={() => setShowTransition(false)} />
       )}
     </ImageBackground>
   );
@@ -613,12 +633,15 @@ function LookOverlay({
   wearer,
   background,
   onClose,
+  mode = 'close',
 }: {
   card: WardrobeCard;
   palette: ReturnType<typeof choicePalette>;
   wearer: string;
   background: ImageSourcePropType;
   onClose: () => void;
+  /** 'close': an X button (outfit picker). 'continue': tap anywhere to go on (scene reveal). */
+  mode?: 'close' | 'continue';
 }) {
   const fade = useRef(new Animated.Value(0)).current;
   useEffect(() => {
@@ -631,14 +654,27 @@ function LookOverlay({
       <Image source={background} blurRadius={24} resizeMode="cover" style={StyleSheet.absoluteFill} accessible={false} />
       <View style={[StyleSheet.absoluteFill, styles.lookTint]} />
       <SafeAreaView style={styles.safe}>
-        <View style={styles.lookTop}>
-          <IconButton label="Close outfit view" onPress={onClose}>
-            <X size={22} color={onArt.title} strokeWidth={2.4} />
-          </IconButton>
-        </View>
+        {mode === 'close' ? (
+          <View style={styles.lookTop}>
+            <IconButton label="Close outfit view" onPress={onClose}>
+              <X size={22} color={onArt.title} strokeWidth={2.4} />
+            </IconButton>
+          </View>
+        ) : (
+          <View style={styles.lookTopSpacer} />
+        )}
         <LookStage card={card} palette={palette} wearer={wearer} />
         {card.description ? <Text style={styles.lookDescription}>{card.description}</Text> : null}
+        {mode === 'continue' && (
+          <Pressable accessibilityRole="button" accessibilityLabel="Continue" onPress={onClose} style={styles.lookContinue}>
+            <Text style={styles.lookContinueText}>Tap to continue</Text>
+          </Pressable>
+        )}
       </SafeAreaView>
+      {mode === 'continue' && (
+        // Tap anywhere to go on.
+        <Pressable style={StyleSheet.absoluteFill} onPress={onClose} accessible={false} importantForAccessibility="no" />
+      )}
     </Animated.View>
   );
 }
@@ -669,6 +705,9 @@ const styles = StyleSheet.create({
   lookBase: { backgroundColor: '#0B0F14' },
   lookTint: { backgroundColor: 'rgba(11,15,20,0.4)' },
   lookTop: { flexDirection: 'row', justifyContent: 'flex-end', paddingHorizontal: 14, paddingTop: 6 },
+  lookTopSpacer: { height: 30 },
+  lookContinue: { alignSelf: 'center', paddingVertical: 10, paddingHorizontal: 18, marginBottom: 14 },
+  lookContinueText: { color: onArt.body, fontSize: 14, fontWeight: '700', letterSpacing: 0.6, opacity: 0.85 },
   lookDescription: { color: onArt.body, fontSize: 15, lineHeight: 21, textAlign: 'center', paddingHorizontal: 28, paddingBottom: 18, paddingTop: 6 },
   topShade: { position: 'absolute', top: 0, left: 0, right: 0, height: 170 },
   bottomShade: { position: 'absolute', left: 0, right: 0, bottom: 0, height: 320 },

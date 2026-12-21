@@ -201,7 +201,7 @@ export function LookStage({ card, palette, wearer }: { card: WardrobeCard; palet
       onLayout={(e) => setBox({ width: e.nativeEvent.layout.width, height: e.nativeEvent.layout.height })}
       accessible
       accessibilityRole="image"
-      accessibilityLabel={`${wearer} in the ${card.name}, head to toe.${card.description ? ` ${card.description}` : ''}`}
+      accessibilityLabel={`${wearer ? `${wearer} in the ${card.name}` : card.name}, head to toe.${card.description ? ` ${card.description}` : ''}`}
     >
       {box.height > 0 && (
         <>

@@ -20,6 +20,8 @@ export const chapter6: Scene[] = [
     'CHAPTER 6',
     'THE WEDDING OF THE YEAR',
     'ow6_dress',
+    // Before the wedding chapter begins: the bride, head to toe, in her gown.
+    { reveal: { character: 'tolani', outfit: 'bride', caption: 'Tolani, the bride' } },
   ),
 
   wardrobe(
