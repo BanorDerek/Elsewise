@@ -76,6 +76,23 @@ export const chapter6: Scene[] = [
       say('tolani', 'sad', 'Daddy knew? From the first day?'),
       say('mummy', 'sad', 'From the first day.'),
       say(
+        'mummy',
+        'normal',
+        'And Dapo and the uncles think that letter makes you less of an Adebayo. Let them think it. Your father thought of them first.',
+      ),
+      n(
+        'She takes a folded envelope from the pocket of her shawl. The paper is old and soft. The handwriting on it is large and slanting, the handwriting on every birthday card Tolani ever got from her father.',
+      ),
+      n(
+        '"Lagos, 14th March 1999. To my family, and to any court in Nigeria. Tolani Adebayo-Coker is my daughter in every way that matters, and in my will. Any man in this family who says otherwise can take it up with me in heaven. Babatunde Adebayo-Coker."',
+      ),
+      say(
+        'mummy',
+        'sad',
+        'He wrote it the week you were born. He knew his brothers. He made his lawyer keep a copy, and he made me keep this one close to me, always.',
+      ),
+      n('Tolani reads it three times. Her lips move on the last line.'),
+      say(
         'tolani',
         'normal',
         'Then he is my father. That is the end of the story.',
