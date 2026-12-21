@@ -34,13 +34,7 @@ export type Condition =
 // Beats, choices, scenes
 // ─────────────────────────────────────────────────────────────────────────────
 
-export type BeatEffect =
-  | 'flash'
-  | 'glitch'
-  | 'shake'
-  | 'pulse'
-  | 'fade'
-  | 'none';
+export type BeatEffect = 'flash' | 'glitch' | 'shake' | 'pulse' | 'fade' | 'none';
 
 /** Alternative text for a beat. The first variant whose condition passes wins. */
 export interface TextVariant {

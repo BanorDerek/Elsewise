@@ -43,7 +43,10 @@ export interface SaveStorage {
 export const SAVE_KEY_PREFIX = 'story-save:';
 
 export class OutfitNotPaidError extends Error {
-  constructor(public outfitId: string, public cost: number) {
+  constructor(
+    public outfitId: string,
+    public cost: number,
+  ) {
     super(`Outfit "${outfitId}" costs ${cost} gems`);
     this.name = 'OutfitNotPaidError';
   }
@@ -51,9 +54,7 @@ export class OutfitNotPaidError extends Error {
 
 export class PremiumChoiceNotPaidError extends Error {
   constructor(public readonly choice: Choice) {
-    super(
-      `Choice "${choice.id}" costs ${choice.gemCost} gems and was not paid for`,
-    );
+    super(`Choice "${choice.id}" costs ${choice.gemCost} gems and was not paid for`);
     this.name = 'PremiumChoiceNotPaidError';
   }
 }
@@ -72,14 +73,7 @@ export function isGemChoice(choice: Choice): boolean {
 function snapshotOf(state: SaveState): ChapterStart {
   const { chapterStarts: _starts, updatedAt: _at, ...rest } = state;
   // Replaying a chapter should always open with "You are playing as …".
-  return JSON.parse(
-    JSON.stringify({
-      ...rest,
-      povAnnounced: null,
-      chapterBreak: null,
-      completed: false,
-    }),
-  );
+  return JSON.parse(JSON.stringify({ ...rest, povAnnounced: null, chapterBreak: null, completed: false }));
 }
 
 export function freshState(story: Story): SaveState {
@@ -104,10 +98,7 @@ export function freshState(story: Story): SaveState {
   return state;
 }
 
-function isUsableSave(
-  story: Story,
-  saved: Partial<SaveState> | null | undefined,
-): saved is SaveState {
+function isUsableSave(story: Story, saved: Partial<SaveState> | null | undefined): saved is SaveState {
   return (
     !!saved &&
     saved.storyId === story.id &&
@@ -123,11 +114,7 @@ export class StoryEngine {
   private readonly storage?: SaveStorage;
   private listeners: Array<() => void> = [];
 
-  constructor(
-    story: Story,
-    savedState?: SaveState | null,
-    storage?: SaveStorage,
-  ) {
+  constructor(story: Story, savedState?: SaveState | null, storage?: SaveStorage) {
     this.story = story;
     this.storage = storage;
     if (isUsableSave(story, savedState)) {
@@ -145,8 +132,7 @@ export class StoryEngine {
         povAnnounced: savedState.povAnnounced ?? null,
         chapterBreak: savedState.chapterBreak ?? null,
         // Saves from before chapter select only know where chapter 1 starts.
-        chapterStarts:
-          savedState.chapterStarts ?? freshState(story).chapterStarts,
+        chapterStarts: savedState.chapterStarts ?? freshState(story).chapterStarts,
       };
     } else {
       this.state = freshState(story);
@@ -171,23 +157,20 @@ export class StoryEngine {
   subscribe(fn: () => void): () => void {
     this.listeners.push(fn);
     return () => {
-      this.listeners = this.listeners.filter(l => l !== fn);
+      this.listeners = this.listeners.filter((l) => l !== fn);
     };
   }
 
   private changed() {
     this.state.updatedAt = new Date().toISOString();
-    this.listeners.forEach(fn => fn());
+    this.listeners.forEach((fn) => fn());
     void this.persist();
   }
 
   private async persist() {
     if (!this.storage) return;
     try {
-      await this.storage.setItem(
-        SAVE_KEY_PREFIX + this.story.id,
-        JSON.stringify(this.state),
-      );
+      await this.storage.setItem(SAVE_KEY_PREFIX + this.story.id, JSON.stringify(this.state));
     } catch (e) {
       console.warn('[StoryEngine] could not save progress', e);
     }
@@ -213,10 +196,7 @@ export class StoryEngine {
 
   getCurrentScene(): Scene {
     const scene = this.story.scenes[this.state.currentSceneId];
-    if (!scene)
-      throw new Error(
-        `Scene "${this.state.currentSceneId}" not found in ${this.story.id}`,
-      );
+    if (!scene) throw new Error(`Scene "${this.state.currentSceneId}" not found in ${this.story.id}`);
     return scene;
   }
 
@@ -245,9 +225,7 @@ export class StoryEngine {
     const beat = this.getCurrentBeat();
     const scene = this.getCurrentScene();
     if (beat.background) return beat.background;
-    const variant = scene.backgroundVariants?.find(v =>
-      conditionPasses(v.condition, this.state.stats),
-    );
+    const variant = scene.backgroundVariants?.find((v) => conditionPasses(v.condition, this.state.stats));
     return variant?.background ?? scene.background;
   }
 
@@ -284,9 +262,7 @@ export class StoryEngine {
 
   getChapter(): ChapterDef {
     const n = this.getCurrentScene().chapter ?? 1;
-    return (
-      this.story.chapters.find(c => c.number === n) ?? this.story.chapters[0]
-    );
+    return this.story.chapters.find((c) => c.number === n) ?? this.story.chapters[0];
   }
 
   /** True while the "Chapter N complete" summary should be showing. */
@@ -297,18 +273,13 @@ export class StoryEngine {
   getChapterSummary(): ChapterSummary | null {
     const brk = this.state.chapterBreak;
     if (!brk) return null;
-    const chapter =
-      this.story.chapters.find(c => c.number === brk.chapter) ??
-      this.getChapter();
-    const next =
-      this.story.chapters.find(c => c.number === brk.chapter + 1) ?? null;
+    const chapter = this.story.chapters.find((c) => c.number === brk.chapter) ?? this.getChapter();
+    const next = this.story.chapters.find((c) => c.number === brk.chapter + 1) ?? null;
     return {
       chapter,
       next,
       stats: this.visibleStats(),
-      choicesMade: this.state.choicesMade.filter(
-        c => c.chapter === brk.chapter,
-      ),
+      choicesMade: this.state.choicesMade.filter((c) => c.chapter === brk.chapter),
       unlocked: this.getUnlocked(),
     };
   }
@@ -320,10 +291,7 @@ export class StoryEngine {
     this.state.outfits = {}; // picked outfits last one chapter
     this.goToScene(brk.nextSceneId);
     const n = this.getChapter().number;
-    this.state.chapterStarts = {
-      ...(this.state.chapterStarts ?? {}),
-      [n]: snapshotOf(this.state),
-    };
+    this.state.chapterStarts = { ...(this.state.chapterStarts ?? {}), [n]: snapshotOf(this.state) };
     this.changed();
   }
 
@@ -339,23 +307,13 @@ export class StoryEngine {
     const finishedStory = this.state.completed;
     const brk = this.state.chapterBreak;
     const current = brk ? brk.chapter : this.getChapter().number;
-    return this.story.chapters.map(chapter => {
+    return this.story.chapters.map((chapter) => {
       const reached = !!starts[chapter.number] || chapter.number <= current;
       let status: ChapterProgress['status'] = 'locked';
-      if (
-        finishedStory ||
-        chapter.number < current ||
-        (brk && chapter.number === brk.chapter)
-      )
-        status = 'done';
+      if (finishedStory || chapter.number < current || (brk && chapter.number === brk.chapter)) status = 'done';
       else if (chapter.number === current) status = 'current';
-      else if (brk && chapter.number === brk.chapter + 1)
-        return { chapter, status: 'next', canReplay: false };
-      return {
-        chapter,
-        status: reached ? status : 'locked',
-        canReplay: !!starts[chapter.number],
-      };
+      else if (brk && chapter.number === brk.chapter + 1) return { chapter, status: 'next', canReplay: false };
+      return { chapter, status: reached ? status : 'locked', canReplay: !!starts[chapter.number] };
     });
   }
 
@@ -371,8 +329,7 @@ export class StoryEngine {
     const start: ChapterStart | undefined = this.state.chapterStarts?.[n];
     if (!start) throw new Error(`Chapter ${n} hasn't been reached yet`);
     const kept: Record<string, ChapterStart> = {};
-    for (const [k, v] of Object.entries(this.state.chapterStarts ?? {}))
-      if (Number(k) <= n) kept[k] = v;
+    for (const [k, v] of Object.entries(this.state.chapterStarts ?? {})) if (Number(k) <= n) kept[k] = v;
     this.state = { ...JSON.parse(JSON.stringify(start)), chapterStarts: kept };
     this.snapToValidBeat();
     this.changed();
@@ -387,11 +344,7 @@ export class StoryEngine {
 
   /** True when the app should show "You are playing as …" / "Now playing as …". */
   needsPovIntro(): boolean {
-    return (
-      !this.state.chapterBreak &&
-      !this.state.completed &&
-      this.state.povAnnounced !== this.state.pov
-    );
+    return !this.state.chapterBreak && !this.state.completed && this.state.povAnnounced !== this.state.pov;
   }
 
   /** True if the reader has already played as someone else in this story. */
@@ -411,20 +364,14 @@ export class StoryEngine {
     return conditionPasses(beat.condition, this.state.stats);
   }
 
-  private nextPlayableIndex(
-    from: number,
-    scene = this.getCurrentScene(),
-  ): number {
+  private nextPlayableIndex(from: number, scene = this.getCurrentScene()): number {
     for (let i = from; i < scene.beats.length; i++) {
       if (this.beatPlays(scene.beats[i])) return i;
     }
     return -1;
   }
 
-  private previousPlayableIndex(
-    from: number,
-    scene = this.getCurrentScene(),
-  ): number {
+  private previousPlayableIndex(from: number, scene = this.getCurrentScene()): number {
     for (let i = Math.min(from, scene.beats.length - 1); i >= 0; i--) {
       if (this.beatPlays(scene.beats[i])) return i;
     }
@@ -433,10 +380,7 @@ export class StoryEngine {
 
   private snapToValidBeat() {
     const scene = this.getCurrentScene();
-    const forward = this.nextPlayableIndex(
-      Math.max(0, this.state.beatIndex),
-      scene,
-    );
+    const forward = this.nextPlayableIndex(Math.max(0, this.state.beatIndex), scene);
     if (forward !== -1) {
       this.state.beatIndex = forward;
       return;
@@ -457,32 +401,17 @@ export class StoryEngine {
 
   getAvailableChoices(): Choice[] {
     const scene = this.getCurrentScene();
-    return (scene.choices ?? []).filter(c =>
-      conditionPasses(c.condition, this.state.stats),
-    );
+    return (scene.choices ?? []).filter((c) => conditionPasses(c.condition, this.state.stats));
   }
 
   shouldShowChoices(): boolean {
-    return (
-      !this.state.chapterBreak &&
-      this.isOnLastBeat() &&
-      this.getAvailableChoices().length > 0
-    );
+    return !this.state.chapterBreak && this.isOnLastBeat() && this.getAvailableChoices().length > 0;
   }
 
   meetsRequirement(choice: Choice): boolean {
     const stats = this.state.stats;
-    if (
-      choice.statRequirement &&
-      (stats[choice.statRequirement.stat] ?? 0) <
-        choice.statRequirement.minValue
-    )
-      return false;
-    if (
-      choice.statCost &&
-      (stats[choice.statCost.stat] ?? 0) < choice.statCost.amount
-    )
-      return false;
+    if (choice.statRequirement && (stats[choice.statRequirement.stat] ?? 0) < choice.statRequirement.minValue) return false;
+    if (choice.statCost && (stats[choice.statCost.stat] ?? 0) < choice.statCost.amount) return false;
     return true;
   }
 
@@ -503,16 +432,11 @@ export class StoryEngine {
     if (this.state.completed) return;
     if (this.getAvailableChoices().length > 0) return; // waiting on a choice
     if (scene.wardrobe) return; // waiting on an outfit
-    const branch = scene.branches?.find(b =>
-      conditionPasses(b.condition, this.state.stats),
-    );
+    const branch = scene.branches?.find((b) => conditionPasses(b.condition, this.state.stats));
     const target = branch?.nextSceneId ?? scene.nextSceneId;
     if (!target) return;
     if (scene.chapterEnd) {
-      this.state.chapterBreak = {
-        chapter: scene.chapter ?? this.getChapter().number,
-        nextSceneId: target,
-      };
+      this.state.chapterBreak = { chapter: scene.chapter ?? this.getChapter().number, nextSceneId: target };
       this.changed();
       return;
     }
@@ -521,13 +445,9 @@ export class StoryEngine {
 
   choose(choiceId: string, opts: { paid?: boolean } = {}) {
     const scene = this.getCurrentScene();
-    const choice = this.getAvailableChoices().find(c => c.id === choiceId);
-    if (!choice)
-      throw new Error(
-        `Choice "${choiceId}" is not available on scene "${scene.id}"`,
-      );
-    if (!this.meetsRequirement(choice))
-      throw new Error(`Choice "${choiceId}" is still locked`);
+    const choice = this.getAvailableChoices().find((c) => c.id === choiceId);
+    if (!choice) throw new Error(`Choice "${choiceId}" is not available on scene "${scene.id}"`);
+    if (!this.meetsRequirement(choice)) throw new Error(`Choice "${choiceId}" is still locked`);
 
     if (isGemChoice(choice)) {
       if (!opts.paid) throw new PremiumChoiceNotPaidError(choice);
@@ -540,17 +460,8 @@ export class StoryEngine {
       });
     }
 
-    this.state.choicePoints.push({
-      sceneId: scene.id,
-      beatIndex: this.state.beatIndex,
-      choiceId,
-    });
-    this.state.choicesMade.push({
-      sceneId: scene.id,
-      choiceId,
-      choiceText: choice.text,
-      chapter: scene.chapter,
-    });
+    this.state.choicePoints.push({ sceneId: scene.id, beatIndex: this.state.beatIndex, choiceId });
+    this.state.choicesMade.push({ sceneId: scene.id, choiceId, choiceText: choice.text, chapter: scene.chapter });
 
     if (choice.statCost) {
       const { stat, amount } = choice.statCost;
@@ -574,20 +485,14 @@ export class StoryEngine {
    */
   getOutfit(characterId: string): string | undefined {
     const scene = this.getCurrentScene();
-    const outfit =
-      scene.wear?.[characterId] ?? this.state.outfits?.[characterId];
+    const outfit = scene.wear?.[characterId] ?? this.state.outfits?.[characterId];
     return outfit && outfit !== 'default' ? outfit : undefined;
   }
 
   /** True when the last beat of a wardrobe scene is showing and an outfit must be picked. */
   isWardrobeOpen(): boolean {
     const scene = this.getCurrentScene();
-    return (
-      !!scene.wardrobe &&
-      this.isOnLastBeat() &&
-      !this.state.chapterBreak &&
-      !this.state.completed
-    );
+    return !!scene.wardrobe && this.isOnLastBeat() && !this.state.chapterBreak && !this.state.completed;
   }
 
   getWardrobe(): WardrobeDef | undefined {
@@ -595,25 +500,17 @@ export class StoryEngine {
   }
 
   /** Pick an outfit. Gem outfits need paid: true (bought now, or owned already). */
-  chooseOutfit(
-    outfitId: string,
-    opts: { paid?: boolean; boughtNow?: boolean } = {},
-  ) {
+  chooseOutfit(outfitId: string, opts: { paid?: boolean; boughtNow?: boolean } = {}) {
     const scene = this.getCurrentScene();
     const wardrobe = scene.wardrobe;
     if (!wardrobe) throw new Error(`Scene "${scene.id}" has no wardrobe`);
-    const option = wardrobe.options.find(o => o.outfitId === outfitId);
-    if (!option)
-      throw new Error(
-        `Outfit "${outfitId}" isn't offered on scene "${scene.id}"`,
-      );
+    const option = wardrobe.options.find((o) => o.outfitId === outfitId);
+    if (!option) throw new Error(`Outfit "${outfitId}" isn't offered on scene "${scene.id}"`);
     const cost = option.gemCost ?? 0;
     if (cost > 0 && !opts.paid) throw new OutfitNotPaidError(outfitId, cost);
 
     const character = this.story.characters[wardrobe.character];
-    const outfitName =
-      character?.outfits?.[outfitId]?.name ??
-      (outfitId === 'default' ? 'their usual clothes' : outfitId);
+    const outfitName = character?.outfits?.[outfitId]?.name ?? (outfitId === 'default' ? 'their usual clothes' : outfitId);
     if (cost > 0 && opts.boughtNow) {
       this.state.gemChoices.push({
         choiceId: `outfit:${outfitId}`,
@@ -623,35 +520,27 @@ export class StoryEngine {
         timestamp: new Date().toISOString(),
       });
     }
-    this.state.outfits = {
-      ...(this.state.outfits ?? {}),
-      [wardrobe.character]: outfitId,
-    };
+    this.state.outfits = { ...(this.state.outfits ?? {}), [wardrobe.character]: outfitId };
     this.state.choicesMade.push({
       sceneId: scene.id,
       choiceId: `outfit:${outfitId}`,
       choiceText: `${character?.name ?? wardrobe.character} wore ${outfitName}`,
       chapter: scene.chapter,
     });
-    for (const [key, delta] of Object.entries(option.effects ?? {}))
-      this.state.stats[key] = (this.state.stats[key] ?? 0) + delta;
-    for (const [key, value] of Object.entries(option.set ?? {}))
-      this.state.stats[key] = value;
-    if (!scene.nextSceneId)
-      throw new Error(`Wardrobe scene "${scene.id}" needs a next scene`);
+    for (const [key, delta] of Object.entries(option.effects ?? {})) this.state.stats[key] = (this.state.stats[key] ?? 0) + delta;
+    for (const [key, value] of Object.entries(option.set ?? {})) this.state.stats[key] = value;
+    if (!scene.nextSceneId) throw new Error(`Wardrobe scene "${scene.id}" needs a next scene`);
     this.goToScene(scene.nextSceneId);
   }
 
   private goToScene(sceneId: string) {
     const scene = this.story.scenes[sceneId];
-    if (!scene)
-      throw new Error(`Scene "${sceneId}" not found in ${this.story.id}`);
+    if (!scene) throw new Error(`Scene "${sceneId}" not found in ${this.story.id}`);
     this.state.currentSceneId = sceneId;
     this.state.beatIndex = 0;
     this.state.history.push(sceneId);
     if (scene.pov) this.state.pov = scene.pov;
-    if (scene.change)
-      this.state.outfits = { ...(this.state.outfits ?? {}), ...scene.change };
+    if (scene.change) this.state.outfits = { ...(this.state.outfits ?? {}), ...scene.change };
     this.snapToValidBeat();
     if (scene.isEnding) this.state.completed = true;
     this.changed();
@@ -678,9 +567,7 @@ export class StoryEngine {
   goBack() {
     if (!this.canGoBack()) return;
     if (!this.isOnFirstBeat()) {
-      this.state.beatIndex = this.previousPlayableIndex(
-        this.state.beatIndex - 1,
-      );
+      this.state.beatIndex = this.previousPlayableIndex(this.state.beatIndex - 1);
     } else {
       this.state.history.pop();
       const previousSceneId = this.state.history[this.state.history.length - 1];
@@ -709,29 +596,21 @@ export class StoryEngine {
     if (this.state.completed) return 100;
     const total = Math.max(1, this.story.chapters.length);
     const chapter = this.getChapter().number;
-    const inChapter =
-      Object.values(this.story.scenes).filter(s => s.chapter === chapter)
-        .length || 1;
-    const visited = new Set(
-      this.state.history.filter(
-        id => this.story.scenes[id]?.chapter === chapter,
-      ),
-    ).size;
+    const inChapter = Object.values(this.story.scenes).filter((s) => s.chapter === chapter).length || 1;
+    const visited = new Set(this.state.history.filter((id) => this.story.scenes[id]?.chapter === chapter)).size;
     const within = Math.min(0.95, visited / Math.max(1, inChapter * 0.5));
     const done = this.state.chapterBreak ? chapter : chapter - 1 + within;
     return Math.min(99, Math.round((done / total) * 100));
   }
 
   getUnlocked(): UnlockDef[] {
-    return (this.story.unlocks ?? []).filter(u =>
-      conditionPasses(u.condition, this.state.stats),
-    );
+    return (this.story.unlocks ?? []).filter((u) => conditionPasses(u.condition, this.state.stats));
   }
 
   private visibleStats() {
     return this.story.stats
-      .filter(def => !def.hidden)
-      .map(def => ({ def, value: this.state.stats[def.id] ?? 0 }));
+      .filter((def) => !def.hidden)
+      .map((def) => ({ def, value: this.state.stats[def.id] ?? 0 }));
   }
 
   getEndingSummary(): EndingSummary | null {
