@@ -494,8 +494,11 @@ function artGuide(story: Story, art: ArtManifest): (Paragraph | Table)[] {
 function whereUsed(story: Story, key: string, max = 4): string[] {
   const out: string[] = [];
   for (const scene of Object.values(story.scenes)) {
-    const beats = scene.beats.filter((b) => (b.background ?? scene.background) === key);
-    if (!beats.length) continue;
+    const viaVariant = scene.backgroundVariants?.some((v) => v.background === key);
+    const beats = viaVariant
+      ? scene.beats.filter((b) => !b.background)
+      : scene.beats.filter((b) => (b.background ?? scene.background) === key);
+    if (!beats.length || scene.id.includes('__')) continue;
     const line = (beats.find((b) => b.type === 'narration') ?? beats[0]).text.replace(/\s+/g, ' ');
     const excerpt = line.length > 110 ? line.slice(0, 107).trimEnd() + '…' : line;
     out.push(`Ch ${scene.chapter ?? 1} · ${scene.id}: “${excerpt}”`);

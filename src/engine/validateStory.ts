@@ -228,6 +228,7 @@ export function artUsedBy(story: Story): {
   const faces: Record<string, Set<string>> = {};
   for (const scene of Object.values(story.scenes)) {
     backgrounds.add(scene.background);
+    for (const v of scene.backgroundVariants ?? []) backgrounds.add(v.background);
     for (const beat of scene.beats) {
       if (beat.background) backgrounds.add(beat.background);
       if (beat.type === 'dialogue' && beat.speakerId) {

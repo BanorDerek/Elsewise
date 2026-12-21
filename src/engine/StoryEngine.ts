@@ -223,7 +223,10 @@ export class StoryEngine {
 
   getCurrentBackground(): string {
     const beat = this.getCurrentBeat();
-    return beat.background ?? this.getCurrentScene().background;
+    const scene = this.getCurrentScene();
+    if (beat.background) return beat.background;
+    const variant = scene.backgroundVariants?.find((v) => conditionPasses(v.condition, this.state.stats));
+    return variant?.background ?? scene.background;
   }
 
   getSpeaker(speakerId: string | undefined): CharacterDef | undefined {

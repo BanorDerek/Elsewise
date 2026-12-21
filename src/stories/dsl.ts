@@ -109,6 +109,8 @@ type SceneOpts = {
   wear?: Record<string, string>;
   /** Outfits that stay on until the chapter ends, e.g. { osaro: 'caterer' }. */
   change?: Record<string, string>;
+  /** A different background after certain choices: [{ condition, background }]. */
+  backgroundVariants?: { condition: Condition; background: string }[];
 };
 
 export function scene(
@@ -126,6 +128,7 @@ export function scene(
     ...(opts.pov ? { pov: opts.pov } : {}),
     ...(opts.wear ? { wear: opts.wear } : {}),
     ...(opts.change ? { change: opts.change } : {}),
+    ...(opts.backgroundVariants ? { backgroundVariants: opts.backgroundVariants } : {}),
   };
   if (typeof exit === 'string') return { ...base, nextSceneId: exit };
   if (Array.isArray(exit)) return { ...base, choices: exit };
@@ -216,6 +219,7 @@ export function defineStory(
             beats,
             nextSceneId: c.nextSceneId,
             ...(s.wear ? { wear: s.wear } : {}),
+            ...(s.backgroundVariants ? { backgroundVariants: s.backgroundVariants } : {}),
           },
           Number(num),
         );
