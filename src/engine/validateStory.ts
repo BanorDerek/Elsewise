@@ -223,6 +223,8 @@ export function artUsedBy(story: Story): {
   faces: Record<string, string[]>;
   /** artId → outfit ids. Each outfit needs the full set of standard expressions. */
   outfits: Record<string, string[]>;
+  /** artId → outfit ids picked in a wardrobe moment ('default' = usual clothes). Each needs a full-length image. */
+  wardrobeLooks: Record<string, string[]>;
 } {
   const backgrounds = new Set<string>([story.coverImage]);
   const faces: Record<string, Set<string>> = {};
@@ -242,9 +244,16 @@ export function artUsedBy(story: Story): {
     const ids = Object.keys(c.outfits ?? {});
     if (ids.length) outfits[c.artId ?? c.id] = ids.sort();
   }
+  const looks: Record<string, Set<string>> = {};
+  for (const scene of Object.values(story.scenes)) {
+    if (!scene.wardrobe) continue;
+    const artId = story.characters[scene.wardrobe.character]?.artId ?? scene.wardrobe.character;
+    for (const o of scene.wardrobe.options) (looks[artId] ??= new Set()).add(o.outfitId);
+  }
   return {
     backgrounds: [...backgrounds].sort(),
     faces: Object.fromEntries(Object.entries(faces).map(([k, v]) => [k, [...v].sort()])),
     outfits,
+    wardrobeLooks: Object.fromEntries(Object.entries(looks).map(([k, v]) => [k, [...v].sort()])),
   };
 }

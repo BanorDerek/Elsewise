@@ -42,6 +42,7 @@ import {
   STANDARD_EXPRESSIONS,
   backgroundPrompt,
   facePrompt,
+  fullLookPrompt,
 } from '../content/art/types';
 
 const ROOT = path.resolve(__dirname, '..');
@@ -487,6 +488,25 @@ function artGuide(story: Story, art: ArtManifest): (Paragraph | Table)[] {
       }
     }
   }
+  const looks = Object.entries(used.wardrobeLooks);
+  if (looks.length) {
+    out.push(
+      h2('Wardrobe: full-length looks'),
+      p('When the reader taps an outfit in a wardrobe moment, the app shows the whole look on screen, head to shoes. One image per outfit, normal face only. Make each from the character\'s normal image as the reference so the face stays the same. Until one exists, the picker shows the waist-up image instead.', { color: MUTED }),
+    );
+    for (const [charId, outfits] of looks) {
+      const c = story.characters[charId] ?? Object.values(story.characters).find((x) => x.artId === charId);
+      for (const o of outfits) {
+        const rel = o === 'default' ? `characters/${charId}/full` : `characters/${charId}/${o}/full`;
+        const done = imageExists(story.id, rel);
+        const name = o === 'default' ? 'Usual look' : c?.outfits?.[o]?.name ?? o;
+        out.push(
+          runs([{ text: `${done ? '✓ ' : ''}${c?.name ?? charId}: ${name}`, bold: true, color: ACCENT }, { text: `   →  assets/stories/${story.id}/${rel}.png${done ? '   (already added)' : ''}`, color: MUTED, size: 18 }], 40),
+          p(fullLookPrompt(art, charId, o), { size: 19 }),
+        );
+      }
+    }
+  }
   return out;
 }
 
@@ -546,6 +566,19 @@ function promptSheet(story: Story, art: ArtManifest): string {
           const done = imageExists(story.id, `characters/${charId}/${o}/${expr}`);
           lines.push(`- [${done ? 'x' : ' '}] \`assets/stories/${story.id}/characters/${charId}/${o}/${expr}.png\``, '', `  ${facePrompt(art, charId, expr, o)}`, '');
         }
+      }
+    }
+  }
+  const looks = Object.entries(used.wardrobeLooks);
+  if (looks.length) {
+    lines.push('## Wardrobe: full-length looks', '', 'Shown big on screen when the reader taps an outfit. One image per outfit, head to shoes, normal face only. Make each from the character\'s `normal` image as the reference so the face stays the same. Save as a transparent PNG if you can.', '');
+    for (const [charId, outfits] of looks) {
+      const c = story.characters[charId] ?? Object.values(story.characters).find((x) => x.artId === charId);
+      for (const o of outfits) {
+        const rel = o === 'default' ? `characters/${charId}/full` : `characters/${charId}/${o}/full`;
+        const done = imageExists(story.id, rel);
+        const name = o === 'default' ? 'Usual look' : c?.outfits?.[o]?.name ?? o;
+        lines.push(`- [${done ? 'x' : ' '}] \`assets/stories/${story.id}/${rel}.png\` (${c?.name ?? charId}: ${name})`, '', `  ${fullLookPrompt(art, charId, o)}`, '');
       }
     }
   }

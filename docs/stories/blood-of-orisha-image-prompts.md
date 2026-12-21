@@ -26,9 +26,6 @@ After saving images, run `npm run assets`.
   Interior of a car at night, a man driving and a young woman in the passenger seat, rain on the windscreen, dashboard glow. vertical 9:16 phone-screen composition, no text, no logos, no watermark, keep the bottom third darker and less busy so dialogue text stays readable. photorealistic cinematic still, dark moody supernatural thriller, Lagos at night in heavy rain, warm tungsten practical lights against deep shadows, shallow depth of field, film grain
 
   Used in:
-  - Ch 3 · bo3_road__thank_kunle: “He drives the next ten kilometres with both hands on the wheel and his eyes wet, and you pretend not to not…”
-  - Ch 3 · bo3_road__angry_kunle: “In the back seat, Baba Àdìó says nothing at all, which is somehow the loudest thing in the car.”
-  - Ch 3 · bo3_road__use_it: “He types with one thumb while overtaking a trailer: "Good evening. They are going to Ibadan."”
   - Ch 3 · bo3_road: “Wednesday, 5 a.m. The Lagos–Abẹ́òkúta expressway, empty in the blue before dawn. Kunle drives. Baba Àdìó si…”
 
 - [x] `assets/stories/blood-of-orisha/backgrounds/amaka_kunle_out.png`
@@ -43,8 +40,6 @@ After saving images, run `npm run assets`.
   A rear-view mirror in a car at night reflecting the eyes of the driver and a pair of headlights following behind. vertical 9:16 phone-screen composition, no text, no logos, no watermark, keep the bottom third darker and less busy so dialogue text stays readable. photorealistic cinematic still, dark moody supernatural thriller, Lagos at night in heavy rain, warm tungsten practical lights against deep shadows, shallow depth of field, film grain
 
   Used in:
-  - Ch 3 · bo3_rearview__back_roads: “Kunle swings off the expressway onto red laterite, the Corolla bouncing like a danfo. Dust everywhere. Goat…”
-  - Ch 3 · bo3_rearview__stay_calm: “You stay on the expressway. The SUV stays behind you, never closer, never further, all the way to the turni…”
   - Ch 3 · bo3_rearview: “Twenty kilometres from Abẹ́òkúta, a black SUV sits in the rear-view mirror. It has sat there for eleven kil…”
 
 - [x] `assets/stories/blood-of-orisha/backgrounds/bookcover.png`
@@ -60,8 +55,6 @@ After saving images, run `npm run assets`.
 
   Used in:
   - Ch 2 · bo2_chase: “Kunle's Corolla has no business doing what he makes it do on the Third Mainland Bridge.”
-  - Ch 4 · bo4_escape__patch_lip: “You take the handkerchief and press it to his lip yourself. He goes very still.”
-  - Ch 4 · bo4_escape__scold: “You hit his arm. He laughs. Then you both stop laughing, because you nearly lost him.”
   - Ch 4 · bo4_escape: “Chaos. Guards running toward the noise. In the confusion, Tunde comes down the back stairs two at a time, h…”
 
 - [x] `assets/stories/blood-of-orisha/backgrounds/church_interior.png`
@@ -69,11 +62,8 @@ After saving images, run `npm run assets`.
   Inside a large Anglican cathedral in Lagos during a funeral service: wooden pews full of mourners in black and white, candles, a casket at the altar. vertical 9:16 phone-screen composition, no text, no logos, no watermark, keep the bottom third darker and less busy so dialogue text stays readable. photorealistic cinematic still, dark moody supernatural thriller, Lagos at night in heavy rain, warm tungsten practical lights against deep shadows, shallow depth of field, film grain
 
   Used in:
-  - Ch 1 · bo1_funeral__tell_tunde: “He writes nothing down. He just listens, the way he used to when you were children and you told him your mo…”
-  - Ch 1 · bo1_funeral__deflect_tunde: “He nods slowly. He doesn't believe you. Worse, you can tell he doesn't believe it either.”
-  - Ch 1 · bo1_funeral__ask_why: “He says it quietly, and then he walks away before you can ask anything else.”
   - Ch 1 · bo1_funeral: “Saturday. The Cathedral Church of Christ, Marina. Six hundred people in white lace and black gele. Grandma…”
-  - …and 3 more scenes
+  - Ch 5 · bo5_cathedral: “Midnight. The Cathedral Church of Christ, Marina. The verger who has known you since you were four lets you…”
 
 - [x] `assets/stories/blood-of-orisha/backgrounds/convoy_night.png`
 
@@ -87,11 +77,11 @@ After saving images, run `npm run assets`.
   The living room of a middle-aged Lagos woman's house at 3 a.m. turned into a war room: plastic-covered sofas, family photos on the wall, papers and photographs spread over the dining table, a standing fan, a single lamp. vertical 9:16 phone-screen composition, no text, no logos, no watermark, keep the bottom third darker and less busy so dialogue text stays readable. photorealistic cinematic still, dark moody supernatural thriller, Lagos at night in heavy rain, warm tungsten practical lights against deep shadows, shallow depth of field, film grain
 
   Used in:
-  - Ch 3 · bo3_folake__forgive: “Folake puts her face in her hands. You sit beside her on the sofa until the candle in front of Grandma's ph…”
-  - Ch 3 · bo3_folake__demand: “She looks at the ceiling as she says it, and you suddenly understand that she means it literally.”
-  - Ch 3 · bo3_folake__teach_me: “She teaches you the casters' song, properly, in tune. She makes you sing it back three times. On the third…”
   - Ch 3 · bo3_folake: “Evening. Aunty Folake's house in Gbagada. Plastic still on the dining chairs from 1998. A framed photo of G…”
-  - …and 8 more scenes
+  - Ch 3 · bo3_end: “Folake's phone rings on the coffee table. No name. An Abuja number.”
+  - Ch 4 · bo4_plan: “Saturday afternoon. Aunty Folake's dining table, the plastic finally off the chairs. Kunle, Tunde, and a pl…”
+  - Ch 4 · bo4_end: “1 a.m. You drive to Gbagada to check on Aunty Folake before you go home.”
+  - …and 2 more scenes
 
 - [ ] `assets/stories/blood-of-orisha/backgrounds/folake_spare_room.png`
 
@@ -112,9 +102,6 @@ After saving images, run `npm run assets`.
   A lonely park bench in Freedom Park, Lagos at night, old prison wall behind it, a single lamp post, warm light on wet paving, a nearly full moon above the palms. vertical 9:16 phone-screen composition, no text, no logos, no watermark, keep the bottom third darker and less busy so dialogue text stays readable. photorealistic cinematic still, dark moody supernatural thriller, Lagos at night in heavy rain, warm tungsten practical lights against deep shadows, shallow depth of field, film grain
 
   Used in:
-  - Ch 5 · bo5_bench__kiss: “You kiss him. It tastes of the night air and something you should have done twenty years ago.”
-  - Ch 5 · bo5_bench__hands: “You take his hand. Neither of you says anything. You stay like that until the park lamps click off at midni…”
-  - Ch 5 · bo5_bench__friends: “He means it. You can tell, because he doesn't look disappointed. Only a little bit.”
   - Ch 5 · bo5_bench: “Monday night. Tomorrow is the eclipse. You can't sleep, so you walk, and somehow you end up back at Freedom…”
 
 - [x] `assets/stories/blood-of-orisha/backgrounds/freedom_park_day.png`
@@ -129,9 +116,6 @@ After saving images, run `npm run assets`.
   A modern Ikoyi apartment bedroom at night during heavy rain: a bed with a dark patterned throw, a single bulb hanging from the ceiling, rain streaking the window with city lights beyond. vertical 9:16 phone-screen composition, no text, no logos, no watermark, keep the bottom third darker and less busy so dialogue text stays readable. photorealistic cinematic still, dark moody supernatural thriller, Lagos at night in heavy rain, warm tungsten practical lights against deep shadows, shallow depth of field, film grain
 
   Used in:
-  - Ch 1 · bo1_box__wear_it: “The chain is cold for one second, then warm, as if it has been waiting for your neck.”
-  - Ch 1 · bo1_box__box_it: “You close the lid and push the box to the far end of the bed. The hum doesn't care. It carries on through t…”
-  - Ch 1 · bo1_box__record_it: “You set up the recorder on the pillow, headphones on, levels up. Your hands are shaking. Your hands never s…”
   - Ch 1 · bo1_box: “Lagos. The third night of rain since your grandmother died.”
 
 - [x] `assets/stories/blood-of-orisha/backgrounds/ikoyi_cemetery.png`
@@ -158,26 +142,23 @@ After saving images, run `npm run assets`.
   - Ch 6 · bo6_title: “CHAPTER 6”
   - Ch 6 · bo6_shrine: “The shrine stone is older than Lagos. Three hollows carved in its face: a crescent, a full circle, an empty…”
   - Ch 6 · bo6_blast: “You don't decide to do it. You just open your hand.”
-  - …and 12 more scenes
+  - …and 10 more scenes
 
 - [x] `assets/stories/blood-of-orisha/backgrounds/law_office.png`
 
   An empty detectives' room in a Lagos police station at 2 a.m.: battered metal desks, stacked case files, a slow ceiling fan, a flickering tube light, a wall map of Lagos with pins. vertical 9:16 phone-screen composition, no text, no logos, no watermark, keep the bottom third darker and less busy so dialogue text stays readable. photorealistic cinematic still, dark moody supernatural thriller, Lagos at night in heavy rain, warm tungsten practical lights against deep shadows, shallow depth of field, film grain
 
   Used in:
-  - Ch 1 · bo1_case_file__official: “You type the request at 2:40 a.m. and send it before you can talk yourself out of it. Request: autopsy to b…”
-  - Ch 1 · bo1_case_file__quiet: “You photocopy every page on the old machine in the corridor, one page at a time, wincing every time it clun…”
   - Ch 1 · bo1_case_file: “Monday, 2 a.m. Lagos State Police Command, Ikeja. The detectives' room is empty except for you and a dying…”
   - Ch 1 · bo1_end: “By morning, the original file has gone missing from the cabinet.”
-  - …and 6 more scenes
+  - Ch 2 · bo2_tunde_boss: “Same afternoon. Assistant Commissioner Okafor's office. Air conditioning so cold it hurts, and a framed pho…”
+  - Ch 3 · bo3_tunde: “Same day, Lagos. You arrive at the office to find your desk cleared into a cardboard box.”
 
 - [x] `assets/stories/blood-of-orisha/backgrounds/mansion_hallway_night.png`
 
   A dark upstairs hallway in a wealthy Lagos mansion at night: polished marble floor, oil portraits of an elderly politician's ancestors, a locked heavy wooden office door at the end, moonlight through tall windows. vertical 9:16 phone-screen composition, no text, no logos, no watermark, keep the bottom third darker and less busy so dialogue text stays readable. photorealistic cinematic still, dark moody supernatural thriller, Lagos at night in heavy rain, warm tungsten practical lights against deep shadows, shallow depth of field, film grain
 
   Used in:
-  - Ch 4 · bo4_dada__photograph: “Click. Click. Click. You put every page back exactly where it was, the corners lined up with the dust marks…”
-  - Ch 4 · bo4_dada__take_it: “You fold the originals into your jacket. Photos can be called fakes. Paper with a pharmacy stamp is harder…”
   - Ch 4 · bo4_dada: “Upstairs. Dàda's office. The door was locked; Ṣẹ́gun's master key was not.”
   - Ch 4 · bo4_caught: “The door opens behind you.”
 
@@ -194,9 +175,6 @@ After saving images, run `npm run assets`.
   A tiny cramped pawnshop in Ojo market, Lagos at night: shelves crammed with old radios, rice cookers, phones and a wedding dress in a plastic bag, a glass counter, a single bare bulb. vertical 9:16 phone-screen composition, no text, no logos, no watermark, keep the bottom third darker and less busy so dialogue text stays readable. photorealistic cinematic still, dark moody supernatural thriller, Lagos at night in heavy rain, warm tungsten practical lights against deep shadows, shallow depth of field, film grain
 
   Used in:
-  - Ch 2 · bo2_pawnshop__take_half: “Evidence bag. Label. Date, time, signature. If this ever reaches a courtroom, nobody will be able to say yo…”
-  - Ch 2 · bo2_pawnshop__give_amaka: “You wrap it in a clean handkerchief instead of an evidence bag. Some things belong to a family before they…”
-  - Ch 2 · bo2_pawnshop__warrant: “You leave it on the counter and tell Alhaji Bello you will be back tomorrow, with paper. He promises to kee…”
   - Ch 2 · bo2_pawnshop: “Ọ̀jọ́, 8 p.m. A pawnshop the size of a wardrobe, crammed with radios, rice cookers and a wedding dress in a…”
 
 - [x] `assets/stories/blood-of-orisha/backgrounds/pendant_closeup.png`
@@ -234,11 +212,11 @@ After saving images, run `npm run assets`.
   A cluttered university professor's study at night: shelves of old books, bronze artefacts and masks, a desk lamp, papers everywhere, rain on the window. vertical 9:16 phone-screen composition, no text, no logos, no watermark, keep the bottom third darker and less busy so dialogue text stays readable. photorealistic cinematic still, dark moody supernatural thriller, Lagos at night in heavy rain, warm tungsten practical lights against deep shadows, shallow depth of field, film grain
 
   Used in:
-  - Ch 2 · bo2_study__believe: “The professor sits down very slowly, as if his knees have decided for him.”
-  - Ch 2 · bo2_study__skeptic: “The crescent hums in your palm, as if it is laughing at you.”
   - Ch 2 · bo2_study: “"Don't ever let it go quiet." Her note. Of course.”
   - Ch 2 · bo2_mask: “The moment the crescent comes near the mask, the hum changes key. A second note answers it. Older. Deeper.”
-  - …and 3 more scenes
+  - Ch 2 · bo2_journal: “A single page torn from a notebook. Her handwriting, shakier than you remember.”
+  - Ch 2 · bo2_eze_gone: “11:40 p.m. Professor Eze calls you, whispering.”
+  - …and 1 more scenes
 
 - [x] `assets/stories/blood-of-orisha/backgrounds/reception_greeting.png`
 
@@ -252,8 +230,6 @@ After saving images, run `npm run assets`.
   A funeral reception hall in Lagos: round tables with white cloths, guests in black and white, a framed portrait of an elderly woman on an easel. vertical 9:16 phone-screen composition, no text, no logos, no watermark, keep the bottom third darker and less busy so dialogue text stays readable. photorealistic cinematic still, dark moody supernatural thriller, Lagos at night in heavy rain, warm tungsten practical lights against deep shadows, shallow depth of field, film grain
 
   Used in:
-  - Ch 1 · bo1_reception__polite: “You walk away with a smile fixed on your face. Behind you, you can feel the aide watching you all the way t…”
-  - Ch 1 · bo1_reception__cold: “The aide's smile doesn't move at all. That is somehow worse.”
   - Ch 1 · bo1_reception: “Then the room goes quiet the way rooms in Lagos go quiet for one kind of person.”
 
 - [x] `assets/stories/blood-of-orisha/backgrounds/room_dark_glow.png`
@@ -284,11 +260,9 @@ After saving images, run `npm run assets`.
   A grand formal dining room in a Nigerian senator's mansion: a long polished table set for forty but with only three places laid at one end, crystal chandelier, silver, gold curtains, portraits on the walls. vertical 9:16 phone-screen composition, no text, no logos, no watermark, keep the bottom third darker and less busy so dialogue text stays readable. photorealistic cinematic still, dark moody supernatural thriller, Lagos at night in heavy rain, warm tungsten practical lights against deep shadows, shallow depth of field, film grain
 
   Used in:
-  - Ch 4 · bo4_dinner__play_along: “He smiles. He likes being told he is generous. Under the table, your hand is shaking so hard you have to ho…”
-  - Ch 4 · bo4_dinner__accuse: “Aunty Folake goes grey. The servants freeze. The Senator only sighs, like a man whose dinner guest has used…”
   - Ch 4 · bo4_dinner: “The dining room could seat forty. Tonight it seats three: the Senator at the head, Aunty Folake on his left…”
   - Ch 4 · bo4_listen: “The room falls away. Under the clink of silver there is a voice, very close, in your grandmother's exact tone.”
-  - …and 4 more scenes
+  - Ch 4 · bo4_distraction: “Downstairs, the crescent goes cold against your skin. Ice cold. The way it went cold the night your flat wa…”
 
 - [x] `assets/stories/blood-of-orisha/backgrounds/suya_spot_arrival.png`
 
@@ -647,3 +621,19 @@ _Every eye in the room on you, which means no eyes on Tunde upstairs._
 - [ ] `assets/stories/blood-of-orisha/characters/amaka/red_gown/shocked.png`
 
   Amaka, a Nigerian woman in her late twenties with dark brown skin, long curly hair pulled up into a loose high bun with tendrils around her face, a thin gold chain necklace, wearing a floor-length blood-red satin gown, shocked expression, wide eyes, eyebrows raised, lips parted, one hand raised towards the chest. vertical 3:4 image, one person shown from the waist up, facing slightly towards the viewer, head in the upper third with space above the hair, both hands inside the frame, same outfit and hairstyle in every image, isolated on a plain flat light-grey studio backdrop with no props and no shadows on it, so the background is easy to remove (save as a transparent PNG so the character stands in the scene). photorealistic cinematic character render, waist-up, soft even front light with a warm amber rim light on one edge, sharp focus on the whole figure, consistent character design
+
+## Wardrobe: full-length looks
+
+Shown big on screen when the reader taps an outfit. One image per outfit, head to shoes, normal face only. Make each from the character's `normal` image as the reference so the face stays the same. Save as a transparent PNG if you can.
+
+- [ ] `assets/stories/blood-of-orisha/characters/amaka/black_dress/full.png` (Amaka: Little black dress)
+
+  Amaka, a Nigerian woman in her late twenties with dark brown skin, long curly hair pulled up into a loose high bun with tendrils around her face, a thin gold chain necklace, wearing a simple fitted black dress. vertical 9:16 image, full-length fashion shot of one person standing, the whole body visible from the top of the head to the shoes with a little space above and below, facing the viewer in a confident relaxed pose, one hand lightly on the hip, neutral composed expression with a slight smile, the outfit clearly shown with its fabric, cut and accessories, isolated on a plain flat light-grey studio backdrop with no props and no shadows on it, so the background is easy to remove (save as a transparent PNG). photorealistic cinematic character render, full-length, soft even front light with a warm amber rim light on one edge, sharp focus on the whole figure, consistent character design
+
+- [ ] `assets/stories/blood-of-orisha/characters/amaka/iro_buba/full.png` (Amaka: Grandma's iro and buba)
+
+  Amaka, a Nigerian woman in her late twenties with dark brown skin, long curly hair pulled up into a loose high bun with tendrils around her face, a thin gold chain necklace, hair wrapped in an emerald gele, wearing an emerald hand-woven aso-oke iro and buba. vertical 9:16 image, full-length fashion shot of one person standing, the whole body visible from the top of the head to the shoes with a little space above and below, facing the viewer in a confident relaxed pose, one hand lightly on the hip, neutral composed expression with a slight smile, the outfit clearly shown with its fabric, cut and accessories, isolated on a plain flat light-grey studio backdrop with no props and no shadows on it, so the background is easy to remove (save as a transparent PNG). photorealistic cinematic character render, full-length, soft even front light with a warm amber rim light on one edge, sharp focus on the whole figure, consistent character design
+
+- [ ] `assets/stories/blood-of-orisha/characters/amaka/red_gown/full.png` (Amaka: Blood-red gown)
+
+  Amaka, a Nigerian woman in her late twenties with dark brown skin, long curly hair pulled up into a loose high bun with tendrils around her face, a thin gold chain necklace, wearing a floor-length blood-red satin gown. vertical 9:16 image, full-length fashion shot of one person standing, the whole body visible from the top of the head to the shoes with a little space above and below, facing the viewer in a confident relaxed pose, one hand lightly on the hip, neutral composed expression with a slight smile, the outfit clearly shown with its fabric, cut and accessories, isolated on a plain flat light-grey studio backdrop with no props and no shadows on it, so the background is easy to remove (save as a transparent PNG). photorealistic cinematic character render, full-length, soft even front light with a warm amber rim light on one edge, sharp focus on the whole figure, consistent character design
