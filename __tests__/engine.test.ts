@@ -435,3 +435,41 @@ describe('ending scenes', () => {
     expect(e.getCurrentText()).toBe('three');
   });
 });
+
+describe('background variants', () => {
+  it('picks the scene background from earlier choices', () => {
+    const s = defineStory(
+      {
+        id: 'bg-story', title: 'B', tagline: 't', synopsis: 's', genre: [], coverImage: 'bg', estimatedPlayTime: 1,
+        protagonist: 'hero', chapters: [{ number: 1, title: 'One', startSceneId: 'start' }],
+        stats: [{ id: 'plan', label: 'Plan', color: '#888', icon: 'mask', hidden: true }],
+        characters: { hero: { id: 'hero', name: 'Hero', playable: true, intro: 'You.' } },
+        endings: { end: { id: 'end', title: 'End', description: 'd' } },
+      },
+      [
+        scene('start', 'bg', [n('go')], [
+          choice('inside', 'Inside', 'wedding', { set: { plan: 1 } }),
+          choice('tents', 'Tents', 'wedding', { set: { plan: 2 }, then: [n('Calling tent companies.')] }),
+        ]),
+        scene('wedding', 'hall', [n('vows'), n('rings', { background: 'rings_closeup' })], { ending: 'end' }, {
+          backgroundVariants: [{ condition: is('plan', 2), background: 'lawn_tents' }],
+        }),
+      ],
+    );
+    const play = (pick: string) => {
+      const e = new StoryEngine(s, null, memoryStorage());
+      e.acknowledgePov();
+      e.choose(pick);
+      return e;
+    };
+    const inside = play('inside');
+    expect(inside.getCurrentBackground()).toBe('hall');
+    const tents = play('tents');
+    expect(tents.getCurrentBackground()).toBe('bg'); // the reaction lines stay where the choice was made
+    tents.advance();
+    expect(tents.getCurrentBackground()).toBe('lawn_tents');
+    tents.advance();
+    expect(tents.getCurrentBackground()).toBe('rings_closeup');
+    expect(validateStory(s).errors).toEqual([]);
+  });
+});

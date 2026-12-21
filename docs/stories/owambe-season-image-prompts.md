@@ -38,41 +38,33 @@ After saving images, run `npm run assets`.
 
   Used in:
   - Ch 2 · ow2_title: “CHAPTER 2”
-  - Ch 2 · ow2_market__haggle: “It takes forty minutes, two bottles of Coke and a promise you will probably regret, but Alhaja finally agre…”
-  - Ch 2 · ow2_market__pivot: “You photograph the salmon lace in the best light Balogun has to offer and send it to Ikoyi with the caption…”
-  - Ch 2 · ow2_market__damola_aunty: “One phone call to Cotonou, in French, Yoruba and pure charm. By evening, twelve hundred yards of perfect co…”
-  - …and 1 more scenes
+  - Ch 2 · ow2_market: “Balogun Market. Lace stalls from floor to roof, traders calling "fine sister, come and see," and a woman we…”
 
 - [ ] `assets/stories/owambe-season/backgrounds/hotel_rooftop_night.png`
 
   A stylish hotel rooftop bar in Victoria Island at night: low lounge seating, warm lanterns, a glowing bar, the Lagos skyline and lagoon lights spread below, romantic and quiet. vertical 9:16 phone-screen composition, no text, no logos, no watermark, keep the bottom third darker and less busy so dialogue text stays readable. warm romantic-comedy visual novel illustration, semi-realistic digital painting, golden-hour and festive lighting, rich Lagos colours (coral, gold, emerald), soft depth of field, cinematic
 
   Used in:
-  - Ch 1 · ow_rooftop__let_him_finish: “You leave your drink half finished. At the lift, you look back. He is still standing, as if sitting down wo…”
-  - Ch 1 · ow_rooftop__too_late: “He walks you to the lift and doesn't try to touch you. When the doors close, you let out a breath you have…”
   - Ch 1 · ow_rooftop: “The rooftop bar is all low lights and Afrobeats turned down to a polite volume. Kelechi is already there. H…”
   - Ch 1 · ow_ring: “He does not answer. He reaches into his jacket and puts a small, worn velvet box on the table between your…”
-  - …and 3 more scenes
+  - Ch 2 · ow2_kelechi: “Kelechi takes you to dinner at the rooftop. Same table. He remembered.”
 
 - [ ] `assets/stories/owambe-season/backgrounds/ikoyi_mansion_parlour.png`
 
   A grand parlour in an Ikoyi mansion: polished marble floor, cream leather sofas, gold-framed family portraits, a crystal chandelier, tall windows onto a manicured garden, intimidating and very wealthy. vertical 9:16 phone-screen composition, no text, no logos, no watermark, keep the bottom third darker and less busy so dialogue text stays readable. warm romantic-comedy visual novel illustration, semi-realistic digital painting, golden-hour and festive lighting, rich Lagos colours (coral, gold, emerald), soft depth of field, cinematic
 
   Used in:
-  - Ch 1 · ow_mansion__promise_everything: “Mrs. Adebayo-Coker says nothing. She looks at you the way a jeweller looks at a stone she suspects is glass.”
   - Ch 1 · ow_mansion: “Ikoyi. The gate alone is taller than your building. A man in white gloves leads you across marble so polish…”
   - Ch 1 · ow_hired: “Mrs. Adebayo-Coker's face does something it has probably not done since 1998. It moves.”
-  - Ch 1 · ow_tolani__promise_tolani: “Tolani hugs you so hard her sequins leave a pattern on your arm.”
-  - …and 18 more scenes
+  - Ch 1 · ow_tolani: “After the tasting, Tolani catches your wrist in the hallway and pulls you into the guest toilet. Gold taps.…”
+  - Ch 2 · ow2_bisola: “The first fitting. Tolani in a cloud of tulle. Mummy on the sofa, reviewing swatches like a general reviewi…”
+  - …and 7 more scenes
 
 - [ ] `assets/stories/owambe-season/backgrounds/introduction_ceremony.png`
 
   A joyful Nigerian traditional introduction ceremony in a mansion courtyard: hundreds of guests in coral and gold aso-ebi, women in tall gele headwraps, decorated canopies, a highlife band on a small stage, money being sprayed in the air, celebration and colour. vertical 9:16 phone-screen composition, no text, no logos, no watermark, keep the bottom third darker and less busy so dialogue text stays readable. warm romantic-comedy visual novel illustration, semi-realistic digital painting, golden-hour and festive lighting, rich Lagos colours (coral, gold, emerald), soft depth of field, cinematic
 
   Used in:
-  - Ch 1 · ow_ceremony__tell_truth: “Mrs. Adebayo-Coker looks at you for a long time.”
-  - Ch 1 · ow_ceremony__deny: “Mrs. Adebayo-Coker looks at you for a long moment. You have the horrible feeling she already knows the truth.”
-  - Ch 1 · ow_ceremony__turn_it: “Then find them, Miss Nwosu. Quickly. Before they find something else to cancel.”
   - Ch 1 · ow_ceremony: “By 2:15 p.m., the compound is a sea of coral and gold aso-ebi.”
 
 - [ ] `assets/stories/owambe-season/backgrounds/lagoon_pavilion_day.png`
@@ -80,11 +72,8 @@ After saving images, run `npm run assets`.
   An empty luxury glass event pavilion on Victoria Island beside the lagoon during the day, white floors, high ceilings, sunlight on the water, staging and floor-plan markings for a wedding setup in progress. vertical 9:16 phone-screen composition, no text, no logos, no watermark, keep the bottom third darker and less busy so dialogue text stays readable. warm romantic-comedy visual novel illustration, semi-realistic digital painting, golden-hour and festive lighting, rich Lagos colours (coral, gold, emerald), soft depth of field, cinematic
 
   Used in:
-  - Ch 1 · ow_venue__fight_kitchen: “He stares at you. You stare back. Behind you, Chioma is pretending to read a brochure upside down.”
-  - Ch 1 · ow_venue__tease_damola: “For half a second, the corner of his mouth twitches. Then he remembers he is angry and goes back to glaring.”
-  - Ch 1 · ow_venue__strictly_professional: “You don't look back. You can feel him not looking at you, very hard.”
   - Ch 1 · ow_venue: “The Lagoon Pavilion, Victoria Island. Glass walls, white floors, the water glittering like it has somewhere…”
-  - …and 4 more scenes
+  - Ch 1 · ow_kelechi: “Voices at the entrance. The groom, Femi, tall and nervous, shaking every hand twice.”
 
 - [ ] `assets/stories/owambe-season/backgrounds/party_canopy_chaos.png`
 
@@ -98,11 +87,8 @@ After saving images, run `npm run assets`.
   The Eko Hotel ballroom during a lavish Lagos party: three hundred guests in matching gold aso-ebi, chandeliers, a huge tiered cake, indoor sparklers, a live band on stage. vertical 9:16 phone-screen composition, no text, no logos, no watermark, keep the bottom third darker and less busy so dialogue text stays readable. warm romantic-comedy visual novel illustration, semi-realistic digital painting, golden-hour and festive lighting, rich Lagos colours (coral, gold, emerald), soft depth of field, cinematic
 
   Used in:
-  - Ch 4 · ow4_party__photo_phone: “You glide past with the tray, your phone hidden under the napkins, and press the button three times. Click.…”
-  - Ch 4 · ow4_party__follow_grace: “Grace slips out to a quiet balcony. You follow with an empty tray, pretending to collect glasses.”
-  - Ch 4 · ow4_party__spill: “You trip over absolutely nothing. A full glass of champagne lands on Grace's grey suit.”
   - Ch 4 · ow4_party: “Eko Hotel ballroom. Three hundred guests in gold. A cake shaped like Aunty Bisola's face. Fireworks indoors…”
-  - …and 3 more scenes
+  - Ch 4 · ow4_caught: “Grace turns around, and her eyes meet yours. A long look. At the wig. At the glasses. At your face, which s…”
 
 - [ ] `assets/stories/owambe-season/backgrounds/pavilion_car_park_day.png`
 
@@ -130,30 +116,37 @@ After saving images, run `npm run assets`.
   A narrow roadside suya shop in Surulere at night: a glowing charcoal grill with skewers of spiced meat, smoke drifting in the street light, a hand-painted sign reading nothing legible, a danfo bus passing, warm orange glow. vertical 9:16 phone-screen composition, no text, no logos, no watermark, keep the bottom third darker and less busy so dialogue text stays readable. warm romantic-comedy visual novel illustration, semi-realistic digital painting, golden-hour and festive lighting, rich Lagos colours (coral, gold, emerald), soft depth of field, cinematic
 
   Used in:
-  - Ch 1 · ow_suya__share_struggle: “He says it like a man stating a fact about pepper. For some reason, you believe him.”
-  - Ch 1 · ow_suya__keep_light: “You walk back to your car with yaji on your lips and the sound of his laugh following you down the street.”
   - Ch 1 · ow_suya: “Surulere, ten o'clock. Smoke & Pepper is a narrow shop with a grill out front, glowing like a small sun. Da…”
   - Ch 1 · ow_dance: “He dances terribly. Wonderfully terribly. A danfo driver honks his approval. An old woman selling oranges s…”
-  - …and 3 more scenes
+  - Ch 2 · ow2_damola: “Damola is waiting at the grill with two plates and a bottle of zobo.”
 
 - [ ] `assets/stories/owambe-season/backgrounds/tasting_room.png`
 
   A private tasting room set up for a wedding menu tasting: long table with Nigerian party dishes in elegant serving bowls (smoky party jollof rice, asun, peppered snails, ofada rice with green sauce), chef's tasting spoons, white linen, warm lighting. vertical 9:16 phone-screen composition, no text, no logos, no watermark, keep the bottom third darker and less busy so dialogue text stays readable. warm romantic-comedy visual novel illustration, semi-realistic digital painting, golden-hour and festive lighting, rich Lagos colours (coral, gold, emerald), soft depth of field, cinematic
 
   Used in:
-  - Ch 1 · ow_tasting__back_damola: “But when she thinks nobody is looking, she takes a second spoonful. Damola sees it. He looks at you as if y…”
-  - Ch 1 · ow_tasting__side_mummy: “He takes the pot away without another word. The silence follows him all the way back to the kitchen.”
-  - Ch 1 · ow_tasting__jollof_wars: “Why choose? Two pots. Damola's smoky party jollof and a gentle one. The guests vote at the reception, and t…”
   - Ch 1 · ow_tasting: “Two days later. The tasting. Damola has laid out the menu like a museum exhibition.”
 
 - [ ] `assets/stories/owambe-season/backgrounds/wedding_ceremony.png`
 
-  A Lagos lagoon-side wedding ceremony in sudden heavy rain: guests in colourful aso-ebi rushing under umbrellas, a flower arch, a pastor and a couple laughing in the downpour. vertical 9:16 phone-screen composition, no text, no logos, no watermark, keep the bottom third darker and less busy so dialogue text stays readable. warm romantic-comedy visual novel illustration, semi-realistic digital painting, golden-hour and festive lighting, rich Lagos colours (coral, gold, emerald), soft depth of field, cinematic
+  Inside a glass lagoon-side event pavilion in Lagos during a heavy rainstorm: rain streaming down the glass walls and roof, a white-flower aisle between packed rows of guests in coral and gold aso-ebi, a flower arch and a pastor at the front, warm golden lights, the grey stormy lagoon visible through the glass. vertical 9:16 phone-screen composition, no text, no logos, no watermark, keep the bottom third darker and less busy so dialogue text stays readable. warm romantic-comedy visual novel illustration, semi-realistic digital painting, golden-hour and festive lighting, rich Lagos colours (coral, gold, emerald), soft depth of field, cinematic
 
   Used in:
-  - Ch 6 · ow6_ceremony__spare_rings: “You slip the spare rings into Kelechi's palm during the pastor's long pause. He doesn't even blink. Nobody…”
-  - Ch 6 · ow6_ceremony__stall: “The quartet launches into a long, very dramatic interlude. Twelve hundred guests sway politely. You find th…”
-  - Ch 6 · ow6_ceremony: “2 p.m. The rain arrives exactly on time, like a guest who RSVP'd.”
+  - Ch 6 · ow6_ceremony: “2 p.m. The rain arrives exactly on time, like a guest who RSVP'd. Under forty borrowed white marquees on th…”
+
+- [ ] `assets/stories/owambe-season/backgrounds/wedding_ceremony_tents.png`
+
+  A Lagos lagoon-side wedding on a lawn under rows of white marquee tents in heavy rain: guests in coral and gold aso-ebi seated under the canvas, a white-flower aisle, a flower arch at the front, rain pouring off the tent edges, the grey lagoon behind. vertical 9:16 phone-screen composition, no text, no logos, no watermark, keep the bottom third darker and less busy so dialogue text stays readable. warm romantic-comedy visual novel illustration, semi-realistic digital painting, golden-hour and festive lighting, rich Lagos colours (coral, gold, emerald), soft depth of field, cinematic
+
+  Used in:
+  - Ch 6 · ow6_ceremony: “2 p.m. The rain arrives exactly on time, like a guest who RSVP'd. Under forty borrowed white marquees on th…”
+
+- [ ] `assets/stories/owambe-season/backgrounds/wedding_ceremony_umbrellas.png`
+
+  A Lagos lagoon-side wedding on an open lawn in the rain: hundreds of guests in coral and gold aso-ebi holding clear transparent umbrellas, rain streaming down them like glass, a white-flower aisle and flower arch, the silver lagoon behind, magical and joyful. vertical 9:16 phone-screen composition, no text, no logos, no watermark, keep the bottom third darker and less busy so dialogue text stays readable. warm romantic-comedy visual novel illustration, semi-realistic digital painting, golden-hour and festive lighting, rich Lagos colours (coral, gold, emerald), soft depth of field, cinematic
+
+  Used in:
+  - Ch 6 · ow6_ceremony: “2 p.m. The rain arrives exactly on time, like a guest who RSVP'd. Under forty borrowed white marquees on th…”
 
 - [ ] `assets/stories/owambe-season/backgrounds/wedding_storm.png`
 
@@ -169,10 +162,10 @@ After saving images, run `npm run assets`.
 
   Used in:
   - Ch 1 · ow_intro: “Yaba. 6:40 a.m. The generator next door coughs to life like an old man clearing his throat.”
-  - Ch 2 · ow2_morning__camera: “By noon, a camera the size of a matchbox is watching the stairs. Chioma names it Inspector Bayo and says go…”
-  - Ch 2 · ow2_morning__tell_mummy: “You call Ikoyi. Mrs. Adebayo-Coker listens to the whole thing without interrupting once.”
-  - Ch 2 · ow2_morning__tell_tolani: “You send Tolani the photo. Her reply arrives in seconds.”
-  - …and 14 more scenes
+  - Ch 2 · ow2_morning: “Monday. Nineteen days to the wedding. You slept four hours with the photo of your own office door on your p…”
+  - Ch 2 · ow2_landlord: “Friday. Your landlord, Chief Adewale, arrives with two boys and a padlock.”
+  - Ch 3 · ow3_end: “Sunday, 7:03 a.m. Chioma's voice note is just screaming for nine seconds.”
+  - …and 5 more scenes
 
 - [ ] `assets/stories/owambe-season/backgrounds/yaba_office_night.png`
 
@@ -181,9 +174,9 @@ After saving images, run `npm run assets`.
   Used in:
   - Ch 1 · ow_evening: “9:12 p.m. The office smells of printer ink and cold puff-puff.”
   - Ch 1 · ow_late: “Midnight. Chioma arrives with two plates of rice and a look that says she knows you ignored two men tonight.”
-  - Ch 1 · ow_crisis_late__keep_evidence: “You lock the envelope in your bottom drawer, turn off the light and sit in the dark for a while. Whoever di…”
-  - Ch 1 · ow_crisis_late__tell_tolani: “Your phone buzzes back before you have even put it down.”
-  - …and 13 more scenes
+  - Ch 1 · ow_crisis_late: “You print every email. You put them in an envelope. You write SABOTAGE on the front in red marker, then fee…”
+  - Ch 2 · ow2_route: “That evening, your phone buzzes twice in a row.”
+  - …and 6 more scenes
 
 - [ ] `assets/stories/owambe-season/backgrounds/yacht_party.png`
 
@@ -192,9 +185,9 @@ After saving images, run `npm run assets`.
   Used in:
   - Ch 3 · ow3_title: “CHAPTER 3”
   - Ch 3 · ow3_yacht: “Saturday. A white yacht sliding out from Lekki marina into a pink sunset. Forty girls in matching robes tha…”
-  - Ch 3 · ow3_tolani__reassure: “Tolani rests her head on your shoulder and doesn't say anything for a long time.”
-  - Ch 3 · ow3_tolani__honest: “You don't know my mother.”
-  - …and 10 more scenes
+  - Ch 3 · ow3_tolani: “Later, Tolani finds you at the rail, tipsy, her robe slipping off one shoulder.”
+  - Ch 3 · ow3_dance: “The DJ plays the song. You know the song. Everyone at every Lagos party knows the song.”
+  - …and 2 more scenes
 
 ## Characters
 

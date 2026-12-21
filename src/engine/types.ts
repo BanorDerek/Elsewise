@@ -34,7 +34,13 @@ export type Condition =
 // Beats, choices, scenes
 // ─────────────────────────────────────────────────────────────────────────────
 
-export type BeatEffect = 'flash' | 'glitch' | 'shake' | 'pulse' | 'fade' | 'none';
+export type BeatEffect =
+  | 'flash'
+  | 'glitch'
+  | 'shake'
+  | 'pulse'
+  | 'fade'
+  | 'none';
 
 /** Alternative text for a beat. The first variant whose condition passes wins. */
 export interface TextVariant {
@@ -98,6 +104,12 @@ export interface SceneBranch {
 export interface Scene {
   id: string;
   background: string;
+  /**
+   * A different background depending on earlier choices, e.g. the wedding
+   * indoors or on the lawn. The first passing one wins; otherwise
+   * `background` is used. A beat's own background still wins over these.
+   */
+  backgroundVariants?: { condition: Condition; background: string }[];
   beats: Beat[];
   /** Filled in by defineStory: which chapter this scene belongs to. */
   chapter?: number;

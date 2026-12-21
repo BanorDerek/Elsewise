@@ -107,24 +107,27 @@ export const chapter6: Scene[] = [
     'ow6_ceremony',
     'wedding_ceremony',
     [
-      n("2 p.m. The rain arrives exactly on time, like a guest who RSVP'd.", {
-        variants: [
-          {
-            condition: is('plan', 1),
-            text: '2 p.m. The rain hammers the glass roof of the pavilion like applause. Inside, twelve hundred people in coral are packed together, warm and dry and slightly too close to their in-laws.',
-          },
-          {
-            condition: is('plan', 3),
-            text: "2 p.m. Twelve hundred clear umbrellas on the lawn, rain streaming down them like glass, the lagoon silver behind. Every photographer in Lagos is crying. Mrs. Adebayo-Coker is crying. Tolani is laughing so hard her mascara runs, and she doesn't care.",
-          },
-        ],
-      }),
+      n(
+        "2 p.m. The rain arrives exactly on time, like a guest who RSVP'd. Under forty borrowed white marquees on the lawn, twelve hundred guests cheer at the sound of it drumming on the canvas.",
+        {
+          variants: [
+            {
+              condition: is('plan', 1),
+              text: '2 p.m. The rain hammers the glass roof of the pavilion like applause. Inside, twelve hundred people in coral are packed together, warm and dry and slightly too close to their in-laws.',
+            },
+            {
+              condition: is('plan', 3),
+              text: "2 p.m. Twelve hundred clear umbrellas on the lawn, rain streaming down them like glass, the lagoon silver behind. Every photographer in Lagos is crying. Mrs. Adebayo-Coker is crying. Tolani is laughing so hard her mascara runs, and she doesn't care.",
+            },
+          ],
+        },
+      ),
       n(
         "Mrs. Adebayo-Coker sees you in the family's gold aso-ebi lace, gele tied exactly the way she ties hers. For one second, she looks at you like a daughter.",
         { condition: is('look', 2) },
       ),
       n(
-        'You arrive in emerald silk. The rain stops for you, briefly, out of respect. Across the lawn, Kelechi forgets the word "rings". By the kitchen tent, Damola drops a spoon.',
+        'You arrive in emerald silk. The rain stops for you, briefly, out of respect. Across the aisle, Kelechi forgets the word "rings". By the kitchen tent, Damola drops a spoon.',
         { condition: is('look', 3) },
       ),
       n(
@@ -179,7 +182,14 @@ export const chapter6: Scene[] = [
         },
       ),
     ],
-    { change: { tolani: 'bride' } },
+    {
+      change: { tolani: 'bride' },
+      // Where the wedding happens depends on the storm plan.
+      backgroundVariants: [
+        { condition: is('plan', 2), background: 'wedding_ceremony_tents' },
+        { condition: is('plan', 3), background: 'wedding_ceremony_umbrellas' },
+      ],
+    },
   ),
 
   scene(
