@@ -565,7 +565,7 @@ export const owambeSeason = defineStory(
           say(
             'mummy',
             'normal',
-            'I have not decided whether I am having you yet. Sit.',
+            'I have not had you yet. Sit.',
           ),
           n(
             'A blur of sequins and perfume bursts in from the hallway and drops onto the sofa beside you.',
@@ -593,7 +593,7 @@ export const owambeSeason = defineStory(
           say('ada', 'confused', 'Peacocks, ma?'),
           say('tolani', 'happy', 'Real ones! Walking around! Like a palace!'),
           n(
-            'It is December in Lagos. Thirty-three degrees in the shade. Twelve hundred guests, two hundred generators, and live birds that scream like car alarms.',
+            'It is December in Lagos. Thirty-three degrees in the shade. A thousand guests, two hundred generators, and live birds that scream like car alarms.',
           ),
           n('You need this job more than you have needed anything in years.'),
         ],
