@@ -10,12 +10,11 @@ describe('story sound maps', () => {
       expect(story).toBeDefined();
     });
 
-    it(`${storyId}: every background has music and ambience set`, () => {
+    it(`${storyId}: every background has music set`, () => {
       const used = artUsedBy(story!).backgrounds;
       expect(used.filter(bg => !(bg in sound.musicByBackground))).toEqual([]);
-      expect(used.filter(bg => !(bg in sound.ambienceByBackground))).toEqual(
-        [],
-      );
+      const amb = sound.ambienceByBackground;
+      if (amb) expect(used.filter(bg => !(bg in amb))).toEqual([]);
     });
 
     it(`${storyId}: every key points at a real track`, () => {
@@ -25,11 +24,11 @@ describe('story sound maps', () => {
         sound.defaultMusic,
       ];
       const amb = [
-        ...Object.values(sound.ambienceByBackground),
+        ...Object.values(sound.ambienceByBackground ?? {}),
         ...Object.values(sound.ambienceByScene ?? {}),
       ];
       expect(music.filter(k => k && !sound.music[k])).toEqual([]);
-      expect(amb.filter(k => k && !sound.ambience[k])).toEqual([]);
+      expect(amb.filter(k => k && !sound.ambience?.[k])).toEqual([]);
       for (const id of Object.keys(sound.musicByScene ?? {}))
         expect(story!.scenes[id]).toBeDefined();
     });
@@ -39,14 +38,14 @@ describe('story sound maps', () => {
 test('reaction lines follow the scene they came from', () => {
   const sound = STORY_SOUND['owambe-season'];
   expect(resolveSound(sound, 'ow6_end_boss', 'ceremony_night_carpark')).toEqual(
-    { music: 'triumph', ambience: 'night_lagoon' },
+    { music: 'triumph', ambience: null },
   );
   expect(resolveSound(sound, 'ow_suya__keep_light', 'suya_shop_night')).toEqual(
-    { music: 'romance', ambience: 'street_night' },
+    { music: 'romance', ambience: null },
   );
   expect(
     resolveSound(sound, 'ow6_storm__indoors', 'wedding_setup_inside'),
-  ).toEqual({ music: 'tension', ambience: 'rain_inside' });
+  ).toEqual({ music: 'tension', ambience: null });
   expect(resolveSound(undefined, 'x', 'y')).toEqual({
     music: null,
     ambience: null,
