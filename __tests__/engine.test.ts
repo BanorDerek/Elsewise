@@ -336,6 +336,27 @@ describe('outfits', () => {
     expect(e.getOutfit('hero')).toBe('disguise');
   });
 
+  it('going Back out of a scene with a change restores the earlier outfit', () => {
+    const changing = defineStory(
+      { ...dressUp, id: 'changing', chapters: [{ number: 1, title: 'One', startSceneId: 'x' }] },
+      {
+        1: [
+          scene('x', 'bg', [say('pal', 'happy', 'In my uniform')], 'y', { change: { pal: 'uniform' } }),
+          scene('y', 'bg', [say('pal', 'happy', 'Changed for the party')], 'z', { change: { pal: 'gala' } }),
+          scene('z', 'bg', [n('end')], { ending: 'done' }),
+        ],
+      },
+    );
+    const e = new StoryEngine(changing);
+    expect(e.getOutfit('pal')).toBe('uniform');
+    e.advance();
+    expect(e.getCurrentSceneId()).toBe('y');
+    expect(e.getOutfit('pal')).toBe('gala');
+    e.goBack();
+    expect(e.getCurrentSceneId()).toBe('x');
+    expect(e.getOutfit('pal')).toBe('uniform');
+  });
+
   it('counts gems spent on outfits in the summary', () => {
     const e = new StoryEngine(dressUp);
     e.chooseOutfit('gold', { paid: true, boughtNow: true });

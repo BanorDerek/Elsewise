@@ -312,6 +312,12 @@ export interface SaveState {
   /** Outfits picked in a wardrobe moment. They last until the chapter ends. */
   outfits?: Record<string, string>;
   /**
+   * Outfits and viewpoint as they were before each scene was entered, one per
+   * scene change, so going Back puts the old clothes back on. Older saves
+   * don't have it; Back then keeps the current clothes.
+   */
+  backStack?: { outfits?: Record<string, string>; pov: string }[];
+  /**
    * The state as it was when each chapter started, keyed by chapter number.
    * Replaying a chapter restores its snapshot and drops every later one, so
    * later chapters lock again until the reader plays through to them.

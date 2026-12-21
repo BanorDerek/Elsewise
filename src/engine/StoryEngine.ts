@@ -92,6 +92,8 @@ export function freshState(story: Story): SaveState {
     pov: story.scenes[start]?.pov ?? story.protagonist,
     povAnnounced: null,
     chapterBreak: null,
+    // The first scene can put clothes on too.
+    ...(story.scenes[start]?.change ? { outfits: { ...story.scenes[start].change } } : {}),
   };
   const first = story.chapters[0]?.number ?? 1;
   state.chapterStarts = { [first]: snapshotOf(state) };
@@ -539,6 +541,9 @@ export class StoryEngine {
     this.state.currentSceneId = sceneId;
     this.state.beatIndex = 0;
     this.state.history.push(sceneId);
+    const stack = [...(this.state.backStack ?? []), { outfits: this.state.outfits ? { ...this.state.outfits } : undefined, pov: this.state.pov }];
+    // Only recent scenes can be gone back to; keep the stack small in saves.
+    this.state.backStack = stack.slice(-50);
     if (scene.pov) this.state.pov = scene.pov;
     if (scene.change) this.state.outfits = { ...(this.state.outfits ?? {}), ...scene.change };
     this.snapToValidBeat();
@@ -570,6 +575,12 @@ export class StoryEngine {
       this.state.beatIndex = this.previousPlayableIndex(this.state.beatIndex - 1);
     } else {
       this.state.history.pop();
+      // Undo what entering that scene changed: clothes (e.g. the reception gown) and viewpoint.
+      const before = this.state.backStack?.pop();
+      if (before) {
+        this.state.outfits = before.outfits;
+        this.state.pov = before.pov;
+      }
       const previousSceneId = this.state.history[this.state.history.length - 1];
       this.state.currentSceneId = previousSceneId;
       const scene = this.getCurrentScene();
