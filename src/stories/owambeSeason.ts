@@ -307,7 +307,7 @@ export const owambeSeason = defineStory(
             id: 'planner_black',
             name: 'Planner black',
             description:
-              'A sleek black jumpsuit with pockets for everything. Invisible, unstoppable, never outshines the bride.',
+              'A fitted black dress with a thin gold belt. Invisible, unstoppable, never outshines the bride.',
           },
           aso_ebi_gold: {
             id: 'aso_ebi_gold',
