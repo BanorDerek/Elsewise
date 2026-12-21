@@ -20,8 +20,10 @@ After saving images, run `npm run assets`.
 
   Used in:
   - Ch 1 · bj_intro: “London. Tuesday. Rain on the pavement grates above your head.”
-  - Ch 1 · bj_ashcombe: “Wednesday afternoon. You are photographing the iyoba for the catalogue when the basement door opens and the…”
-  - Ch 1 · bj_voss: “Thursday, 9 a.m. You are back in the basement, because missing work today would be the most suspicious thin…”
+  - Ch 1 · bj_ashcombe__bite_tongue: “You say nothing else. You smile until your face aches. He pats the crate once more and leaves, pleased with…”
+  - Ch 1 · bj_ashcombe__correct_him: “Sir Julian's smile doesn't move. He looks at you the way you might look at a painting that has started to t…”
+  - Ch 1 · bj_ashcombe__ask_buyer_ashcombe: “He laughs at his own joke all the way up the stairs.”
+  - …and 4 more scenes
 
 - [ ] `assets/stories/the-bronze-job/backgrounds/benin_museum.png`
 
@@ -42,9 +44,11 @@ After saving images, run `npm run assets`.
   A young hacker's cramped flat in Peckham, London at night: four glowing monitors, two cats on the desk, energy-drink cans, fairy lights, a window with rain and a London bus passing below. vertical 9:16 phone-screen composition, no text, no logos, no watermark, keep the bottom third darker and less busy so dialogue text stays readable. heist thriller visual novel illustration, semi-realistic digital painting, moody London palette of slate blue and wet grey with warm bronze-gold accents, rain, dramatic chiaroscuro lighting, cinematic
 
   Used in:
+  - Ch 2 · bj2_bisi__dig_deeper: “You open a fresh energy drink and go deeper. Shell company. Shell company. Shell company. Then, at 4 a.m.,…”
+  - Ch 2 · bj2_bisi__cover_tracks: “First, the crew. You wipe every camera, every card payment, every phone ping from Thursday night. Then, and…”
   - Ch 2 · bj2_bisi: “Peckham. Your flat. Four screens, two cats, and a fridge that's just energy drinks and one sad lemon.”
   - Ch 2 · bj2_found: “4:12 a.m. A customs declaration. A crate. "Bronze sculpture, West African, 19th century, private collection…”
-  - Ch 4 · bj4_traced: “Rennick's hacker is sitting in a Freeport office on the third floor. Which means, for eleven glorious minut…”
+  - …and 1 more scenes
 
 - [ ] `assets/stories/the-bronze-job/backgrounds/bronze_closeup.png`
 
@@ -82,26 +86,31 @@ After saving images, run `npm run assets`.
   The kitchen of a small Nigerian restaurant in Peckham after closing: big pots on the stove, pepper soup steaming, stainless steel counters, a calendar with a Nigerian church on the wall, warm light. vertical 9:16 phone-screen composition, no text, no logos, no watermark, keep the bottom third darker and less busy so dialogue text stays readable. heist thriller visual novel illustration, semi-realistic digital painting, moody London palette of slate blue and wet grey with warm bronze-gold accents, rain, dramatic chiaroscuro lighting, cinematic
 
   Used in:
+  - Ch 1 · bj_efe__promise: “I promise, Auntie. It goes home.”
   - Ch 1 · bj_efe: “Auntie Efe's restaurant in Peckham, after closing. The kitchen smells of pepper soup and bleach.”
   - Ch 1 · bj_efe_secret: “She stops stirring.”
-  - Ch 2 · bj2_efe: “Auntie Efe opens the restaurant door in a nightdress and a headtie, takes one look at your face, and puts t…”
+  - Ch 2 · bj2_efe__forgive_efe: “You take her hand across the table.”
+  - …and 2 more scenes
 
 - [ ] `assets/stories/the-bronze-job/backgrounds/freeport_vault.png`
 
   A high-security art storage vault: bare concrete walls, climate-control vents, a black plinth under a single spotlight, champagne glasses on a side table, a heavy steel vault door. vertical 9:16 phone-screen composition, no text, no logos, no watermark, keep the bottom third darker and less busy so dialogue text stays readable. heist thriller visual novel illustration, semi-realistic digital painting, moody London palette of slate blue and wet grey with warm bronze-gold accents, rain, dramatic chiaroscuro lighting, cinematic
 
   Used in:
+  - Ch 5 · bj5_inside__distract: “You catch Auntie Efe's eye across the vault and touch your left earring. She nods, very slightly, and pushe…”
+  - Ch 5 · bj5_inside__question: “Every buyer turns to hear his answer. Rennick smiles, and starts a long, loving lecture. Behind them, Aunti…”
   - Ch 5 · bj5_inside: “Vault 7-C. Concrete. Climate control humming. Four buyers in good coats sipping champagne.”
-  - Ch 5 · bj5_swap: “Auntie Efe trips. Beautifully. Forty tiny cakes across the floor and a scream that could raise the dead in…”
-  - Ch 5 · bj5_end: “The vault door begins to close.”
-  - Ch 6 · bj6_title: “CHAPTER 6”
-  - …and 5 more scenes
+  - Ch 5 · bj5_swap__bluff: “Mr. Rennick, your guests are waiting.”
+  - …and 9 more scenes
 
 - [ ] `assets/stories/the-bronze-job/backgrounds/gala_ballroom.png`
 
   An elegant private gala in a Belgravia townhouse ballroom: chandeliers, a string quartet, guests in evening wear, waiters with silver trays, a glass display case on a plinth at the far end. vertical 9:16 phone-screen composition, no text, no logos, no watermark, keep the bottom third darker and less busy so dialogue text stays readable. heist thriller visual novel illustration, semi-realistic digital painting, moody London palette of slate blue and wet grey with warm bronze-gold accents, rain, dramatic chiaroscuro lighting, cinematic
 
   Used in:
+  - Ch 1 · bj_gala__fire_alarm: “You touch your earpiece twice. Somewhere upstairs, an alarm starts screaming. A hundred people in black tie…”
+  - Ch 1 · bj_gala__wait_speech: “You wait. The speech goes on for eleven more minutes. Then fireworks bloom over the garden, and every guest…”
+  - Ch 1 · bj_gala__ashcombe_tour: “He is delighted. He leads you to the vault personally, unlocks it with his own key and talks for ten minute…”
   - Ch 1 · bj_gala: “Ashcombe's house, Belgravia. Chandeliers, string quartet, a hundred people who have never once wondered whe…”
 
 - [ ] `assets/stories/the-bronze-job/backgrounds/geneva_cafe.png`
@@ -109,6 +118,8 @@ After saving images, run `npm run assets`.
   A café on the banks of the Rhone in Geneva in November: steamed windows, small marble tables, black coffee, grey river and old buildings outside. vertical 9:16 phone-screen composition, no text, no logos, no watermark, keep the bottom third darker and less busy so dialogue text stays readable. heist thriller visual novel illustration, semi-realistic digital painting, moody London palette of slate blue and wet grey with warm bronze-gold accents, rain, dramatic chiaroscuro lighting, cinematic
 
   Used in:
+  - Ch 3 · bj3_voss__partner_voss: “You shake her hand. Her grip is dry and firm, like a contract.”
+  - Ch 3 · bj3_voss__wary_voss: “You caught me in a vault a month ago, Ms. Voss. Forgive me if I keep you at arm's length.”
   - Ch 3 · bj3_voss: “A café by the Rhône. Voss orders black coffee and doesn't drink it.”
 
 - [ ] `assets/stories/the-bronze-job/backgrounds/geneva_freeport.png`
@@ -116,6 +127,8 @@ After saving images, run `npm run assets`.
   The Geneva Freeport: a plain grey industrial warehouse building with biometric security gates, cameras, customs officers and a loading dock, overcast winter sky. vertical 9:16 phone-screen composition, no text, no logos, no watermark, keep the bottom third darker and less busy so dialogue text stays readable. heist thriller visual novel illustration, semi-realistic digital painting, moody London palette of slate blue and wet grey with warm bronze-gold accents, rain, dramatic chiaroscuro lighting, cinematic
 
   Used in:
+  - Ch 3 · bj3_freeport__approach_voss: “You walk straight up to her. She turns before you reach her, as if she heard you coming in the next country.”
+  - Ch 3 · bj3_freeport__follow_voss: “You follow her along the Rhône, three bridges and a tram stop. At the fourth bridge, she stops, turns round…”
   - Ch 3 · bj3_freeport: “The Geneva Freeport looks like a warehouse in an industrial park. That's the trick. Inside, there's more ar…”
   - Ch 5 · bj5_title: “CHAPTER 5”
 
@@ -125,6 +138,8 @@ After saving images, run `npm run assets`.
 
   Used in:
   - Ch 3 · bj3_end: “Your hotel room. 11 p.m. On the desk, an envelope that wasn't there when you left. Cream paper. Beautiful h…”
+  - Ch 4 · bj4_bisi__trace_back: “You crack your knuckles and follow the intruder home, hop by hop, like a fox following a chicken back to it…”
+  - Ch 4 · bj4_bisi__feed_lies: “You leave the door open, just a little. Then you start typing the most beautiful lie of your career.”
   - Ch 4 · bj4_bisi: “You are in the hotel room with your headphones on, listening to Osaro have dinner with the devil.”
 
 - [ ] `assets/stories/the-bronze-job/backgrounds/geneva_jetty_night.png`
@@ -141,7 +156,9 @@ After saving images, run `npm run assets`.
   Used in:
   - Ch 3 · bj3_title: “CHAPTER 3”
   - Ch 3 · bj3_arrive: “Geneva in November. Grey lake, white mountains, a fountain shooting a hundred and forty metres into the col…”
-  - Ch 3 · bj3_marcus: “Marcus picks up on the first ring. He sounds like he's been waiting by the phone.”
+  - Ch 3 · bj3_marcus__marcus_yes: “Get on the plane.”
+  - Ch 3 · bj3_marcus__marcus_no: “Not this time, Marcus. Stay safe.”
+  - …and 1 more scenes
 
 - [ ] `assets/stories/the-bronze-job/backgrounds/getaway_van_night.png`
 
@@ -151,8 +168,8 @@ After saving images, run `npm run assets`.
   - Ch 1 · bj_end_clean: “You walk past her. She doesn't stop you. You don't know why. You don't look back to find out.”
   - Ch 1 · bj_end_chase: “You run. Through the service corridor, through a kitchen full of shouting chefs, over a garden wall that ta…”
   - Ch 1 · bj_end_turn: “Voss reads the card. She reads it again. Then she looks at the bronze in your arms for a long, long moment.”
-  - Ch 5 · bj5_van: “Thursday, 6:40 p.m. A catering van in the Freeport car park. Four screens, a flask of Auntie Efe's pepper s…”
-  - …and 1 more scenes
+  - Ch 5 · bj5_van__loop: “Old-school loops, one camera at a time. Slow. Boring. Perfect.”
+  - …and 7 more scenes
 
 - [ ] `assets/stories/the-bronze-job/backgrounds/london_rain_street.png`
 
@@ -166,6 +183,8 @@ After saving images, run `npm run assets`.
   A motorway service road near Heathrow at 5am in the rain: an armoured security van stopped by fake roadworks cones and flashing amber lights, sodium street lights, a figure in a high-vis jacket. vertical 9:16 phone-screen composition, no text, no logos, no watermark, keep the bottom third darker and less busy so dialogue text stays readable. heist thriller visual novel illustration, semi-realistic digital painting, moody London palette of slate blue and wet grey with warm bronze-gold accents, rain, dramatic chiaroscuro lighting, cinematic
 
   Used in:
+  - Ch 1 · bj_van__roadworks: “You walk up to the van in a hard hat and a high-vis vest. "Safety inspection, lads. Won't take a minute." B…”
+  - Ch 1 · bj_van__fuel_stop: “You let them go. Forty minutes later, the van pulls into Heston services with an empty tank, and two guards…”
   - Ch 1 · bj_van: “Friday, 5:40 a.m. The M25, junction 14, the airport exit. Rain, sodium lights, and an armoured van with two…”
 
 - [ ] `assets/stories/the-bronze-job/backgrounds/police_interview.png`
@@ -173,6 +192,9 @@ After saving images, run `npm run assets`.
   A police interview room in London: grey walls, a metal table with photographs of a bronze head spread across it, a recording device, a two-way mirror, harsh strip lighting. vertical 9:16 phone-screen composition, no text, no logos, no watermark, keep the bottom third darker and less busy so dialogue text stays readable. heist thriller visual novel illustration, semi-realistic digital painting, moody London palette of slate blue and wet grey with warm bronze-gold accents, rain, dramatic chiaroscuro lighting, cinematic
 
   Used in:
+  - Ch 2 · bj2_police__nothing: “DS Okafor-Lee nods as if she expected nothing else. "Of course. Take your time." She doesn't stop watching…”
+  - Ch 2 · bj2_police__truth_half: “DS Okafor-Lee stops writing. She looks at you for a long time. "Now that," she says, "is interesting."”
+  - Ch 2 · bj2_police__perform: “You are magnificent. Somewhere, a drama teacher feels a disturbance. DS Okafor-Lee writes "very upset" in h…”
   - Ch 2 · bj2_police: “Monday. Harrowgate & Finch has called the Metropolitan Police. Sir Julian Ashcombe's "priceless Benin bronz…”
 
 - [ ] `assets/stories/the-bronze-job/backgrounds/rennick_dinner.png`
@@ -181,6 +203,8 @@ After saving images, run `npm run assets`.
 
   Used in:
   - Ch 4 · bj4_title: “CHAPTER 4”
+  - Ch 4 · bj4_dinner__play_along: “He does. For forty minutes. Pension, private jet, a studio in Zurich. You nod at all the right moments. You…”
+  - Ch 4 · bj4_dinner__refuse: “My grandfather's hands built your fortune. I'd rather starve.”
   - Ch 4 · bj4_dinner: “The Beau-Rivage. A private dining room looking over the black lake. Silver. Candles. One other guest.”
 
 - [ ] `assets/stories/the-bronze-job/backgrounds/replica_workshop.png`
@@ -188,16 +212,19 @@ After saving images, run `npm run assets`.
   A small foundry and workshop at night: a crucible of glowing molten bronze, clay moulds, wax models on a bench, a resin 3D-printed head next to a gleaming bronze casting, sparks and heat. vertical 9:16 phone-screen composition, no text, no logos, no watermark, keep the bottom third darker and less busy so dialogue text stays readable. heist thriller visual novel illustration, semi-realistic digital painting, moody London palette of slate blue and wet grey with warm bronze-gold accents, rain, dramatic chiaroscuro lighting, cinematic
 
   Used in:
+  - Ch 1 · bj_replica__all_night: “You work until the trains stop and start again. Every bead. Every pit. Every place where five hundred years…”
+  - Ch 1 · bj_replica__good_enough: “You put the brush down at midnight. Good enough. You lie awake until three anyway, thinking about Voss and…”
   - Ch 1 · bj_replica: “Every plan needs the same thing: a perfect copy, so nobody notices the real one is gone until it's already…”
   - Ch 1 · bj_lost_wax: “Marcus finds you a small foundry in Deptford that asks no questions for cash.”
-  - Ch 2 · bj2_title: “CHAPTER 2”
-  - Ch 2 · bj2_mark: “Saturday, 3 a.m. The railway arch. The bronze you risked everything for sits on the workbench under a lamp,…”
+  - …and 4 more scenes
 
 - [ ] `assets/stories/the-bronze-job/backgrounds/victorian_sewer.png`
 
   A beautiful Victorian brick storm sewer tunnel under London: arched brickwork, water flowing knee deep, a torch beam, an iron grate in the ceiling with light coming through. vertical 9:16 phone-screen composition, no text, no logos, no watermark, keep the bottom third darker and less busy so dialogue text stays readable. heist thriller visual novel illustration, semi-realistic digital painting, moody London palette of slate blue and wet grey with warm bronze-gold accents, rain, dramatic chiaroscuro lighting, cinematic
 
   Used in:
+  - Ch 1 · bj_sewer__push_on: “You cut the grate with water at your chest, cold enough to stop your heart. It gives on the third try.”
+  - Ch 1 · bj_sewer__wait_signal: “You wait in the dark, water rising past your waist, counting. Then Bisi: "Loop's running, babe. Go."”
   - Ch 1 · bj_sewer: “Thursday, 11:50 p.m. A Victorian storm sewer under Chelsea. Brick tunnels, beautiful and horrible, water to…”
 
 ## Characters
