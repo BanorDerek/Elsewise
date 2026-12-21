@@ -135,7 +135,7 @@ export const chapter5: Scene[] = [
         "You think she'll believe a girl from Yaba over me? Twenty-two years, Ada.",
       ),
       n(
-        'No shame. No tears. She is not going to confess. In your bag, very faintly, the call with Chioma goes dead.',
+        'No shame. No tears. She is not going to confess. In your bag, very faintly, the call beeps twice: someone else has joined it.',
       ),
       say('ada', 'normal', 'Why, Grace?'),
       say(
@@ -144,7 +144,15 @@ export const chapter5: Scene[] = [
         "Because I have run this house for twenty-two years, and she still introduces me as 'my PA.' Do you know what a PA earns, Ada? Do you know what a hospital costs?",
       ),
       n(
-        'Behind you, the study door opens. Tolani, her phone held up, recording. "Chioma called me," she says. "She heard every word through your bag. And I heard the rest."',
+        'Behind you, the study door opens. Tolani, her phone still at her ear. "Chioma added me to the call," she says quietly. "I heard every word, Aunty Grace."',
+      ),
+      say(
+        'tolani',
+        'angry',
+        'Mummy is in the parlour. You can walk there and tell her yourself, or I can tell her what I just heard. You have one minute.',
+      ),
+      n(
+        'Grace looks at Tolani for a long time. Then she takes off her reading glasses, folds them, and walks to the parlour.',
       ),
     ],
     'ow5_exposed',
