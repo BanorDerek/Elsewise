@@ -106,7 +106,7 @@ After saving images, run `npm run assets`.
 
 - [ ] `assets/stories/owambe-season/backgrounds/reception_night.png`
 
-  A glamorous Nigerian wedding reception at night under a huge open-sided white marquee on a lagoon-side lawn in Lagos, just after a rainstorm: wet grass glistening under strings of fairy lights, gold and white decor, guests in coral and gold aso-ebi dancing and spraying naira notes on a bride and groom at the centre of the dance floor, notes scattered on the floor, the dark lagoon behind. vertical 9:16 phone-screen composition, no text, no logos, no watermark, keep the bottom third darker and less busy so dialogue text stays readable. warm romantic-comedy visual novel illustration, semi-realistic digital painting, golden-hour and festive lighting, rich Lagos colours (coral, gold, emerald), soft depth of field, cinematic
+  A glamorous Nigerian wedding reception at night under a huge open-sided white marquee on a lagoon-side lawn in Lagos, just after a rainstorm: wet grass glistening under strings of fairy lights, gold and white decor, guests in coral and gold aso-ebi dancing and clapping around a bride and groom in emerald and gold at the centre of the dance floor, the dark lagoon behind. vertical 9:16 phone-screen composition, no text, no logos, no watermark, keep the bottom third darker and less busy so dialogue text stays readable. warm romantic-comedy visual novel illustration, semi-realistic digital painting, golden-hour and festive lighting, rich Lagos colours (coral, gold, emerald), soft depth of field, cinematic
 
   Used in:
   - Ch 6 · ow6_reception: “By seven, the storm has blown out over the lagoon. The reception marquee on the lawn rode it out with its s…”
@@ -133,6 +133,7 @@ After saving images, run `npm run assets`.
 
   Used in:
   - Ch 6 · ow6_ceremony: “2 p.m. The rain arrives exactly on time, like a guest who RSVP'd. Under forty borrowed white marquees on th…”
+  - Ch 6 · ow6_vows: “Then it is done. The pastor pronounces them husband and wife, Femi kisses his bride, and twelve hundred gue…”
 
 - [ ] `assets/stories/owambe-season/backgrounds/wedding_ceremony_tents.png`
 
@@ -140,6 +141,7 @@ After saving images, run `npm run assets`.
 
   Used in:
   - Ch 6 · ow6_ceremony: “2 p.m. The rain arrives exactly on time, like a guest who RSVP'd. Under forty borrowed white marquees on th…”
+  - Ch 6 · ow6_vows: “Then it is done. The pastor pronounces them husband and wife, Femi kisses his bride, and twelve hundred gue…”
 
 - [ ] `assets/stories/owambe-season/backgrounds/wedding_ceremony_umbrellas.png`
 
@@ -147,6 +149,7 @@ After saving images, run `npm run assets`.
 
   Used in:
   - Ch 6 · ow6_ceremony: “2 p.m. The rain arrives exactly on time, like a guest who RSVP'd. Under forty borrowed white marquees on th…”
+  - Ch 6 · ow6_vows: “Then it is done. The pastor pronounces them husband and wife, Femi kisses his bride, and twelve hundred gue…”
 
 - [ ] `assets/stories/owambe-season/backgrounds/wedding_setup_inside.png`
 
@@ -602,6 +605,34 @@ _Ivory lace with forty metres of train._
 - [ ] `assets/stories/owambe-season/characters/tolani/bride/shocked.png`
 
   Tolani Adebayo-Coker, a 27-year-old glamorous Nigerian woman with light brown skin, long sleek straight hair, flawless glam makeup, wearing an ivory lace wedding gown with a long sheer veil, shocked expression, wide eyes, eyebrows raised, lips parted, one hand raised towards the chest. vertical 3:4 image, one person shown from the waist up, facing slightly towards the viewer, head in the upper third with space above the hair, both hands inside the frame, same outfit and hairstyle in every image, isolated on a plain flat light-grey studio backdrop with no props and no shadows on it, so the background is easy to remove (save as a transparent PNG so the character stands in the scene). semi-realistic digital painting, visual novel character art, waist-up, bright soft even light with a warm rim light, crisp detail on face, fabric and jewellery, consistent character design
+
+### Tolani: Reception gown
+
+_Emerald and gold mermaid gown with a matching gele, for the dance._
+
+- [ ] `assets/stories/owambe-season/characters/tolani/reception/normal.png`
+
+  Tolani Adebayo-Coker, a 27-year-old glamorous Nigerian bride with light brown skin, flawless glam makeup, her hair tucked under a tall emerald green gele headtie, wearing an emerald green and gold embroidered brocade mermaid gown with layered ruffled cap sleeves and a sweetheart neckline, gold drop earrings and a delicate gold necklace, neutral, composed expression, relaxed posture, arms loose at the sides, looking at the viewer. vertical 3:4 image, one person shown from the waist up, facing slightly towards the viewer, head in the upper third with space above the hair, both hands inside the frame, same outfit and hairstyle in every image, isolated on a plain flat light-grey studio backdrop with no props and no shadows on it, so the background is easy to remove (save as a transparent PNG so the character stands in the scene). semi-realistic digital painting, visual novel character art, waist-up, bright soft even light with a warm rim light, crisp detail on face, fabric and jewellery, consistent character design
+
+- [ ] `assets/stories/owambe-season/characters/tolani/reception/happy.png`
+
+  Tolani Adebayo-Coker, a 27-year-old glamorous Nigerian bride with light brown skin, flawless glam makeup, her hair tucked under a tall emerald green gele headtie, wearing an emerald green and gold embroidered brocade mermaid gown with layered ruffled cap sleeves and a sweetheart neckline, gold drop earrings and a delicate gold necklace, warm genuine smile, eyes slightly crinkled, open relaxed posture, looking at the viewer. vertical 3:4 image, one person shown from the waist up, facing slightly towards the viewer, head in the upper third with space above the hair, both hands inside the frame, same outfit and hairstyle in every image, isolated on a plain flat light-grey studio backdrop with no props and no shadows on it, so the background is easy to remove (save as a transparent PNG so the character stands in the scene). semi-realistic digital painting, visual novel character art, waist-up, bright soft even light with a warm rim light, crisp detail on face, fabric and jewellery, consistent character design
+
+- [ ] `assets/stories/owambe-season/characters/tolani/reception/sad.png`
+
+  Tolani Adebayo-Coker, a 27-year-old glamorous Nigerian bride with light brown skin, flawless glam makeup, her hair tucked under a tall emerald green gele headtie, wearing an emerald green and gold embroidered brocade mermaid gown with layered ruffled cap sleeves and a sweetheart neckline, gold drop earrings and a delicate gold necklace, sad expression, downcast eyes, slight frown, shoulders dropped, one hand holding the other arm. vertical 3:4 image, one person shown from the waist up, facing slightly towards the viewer, head in the upper third with space above the hair, both hands inside the frame, same outfit and hairstyle in every image, isolated on a plain flat light-grey studio backdrop with no props and no shadows on it, so the background is easy to remove (save as a transparent PNG so the character stands in the scene). semi-realistic digital painting, visual novel character art, waist-up, bright soft even light with a warm rim light, crisp detail on face, fabric and jewellery, consistent character design
+
+- [ ] `assets/stories/owambe-season/characters/tolani/reception/angry.png`
+
+  Tolani Adebayo-Coker, a 27-year-old glamorous Nigerian bride with light brown skin, flawless glam makeup, her hair tucked under a tall emerald green gele headtie, wearing an emerald green and gold embroidered brocade mermaid gown with layered ruffled cap sleeves and a sweetheart neckline, gold drop earrings and a delicate gold necklace, angry expression, furrowed brows, tight jaw, arms crossed, intense stare at the viewer. vertical 3:4 image, one person shown from the waist up, facing slightly towards the viewer, head in the upper third with space above the hair, both hands inside the frame, same outfit and hairstyle in every image, isolated on a plain flat light-grey studio backdrop with no props and no shadows on it, so the background is easy to remove (save as a transparent PNG so the character stands in the scene). semi-realistic digital painting, visual novel character art, waist-up, bright soft even light with a warm rim light, crisp detail on face, fabric and jewellery, consistent character design
+
+- [ ] `assets/stories/owambe-season/characters/tolani/reception/confused.png`
+
+  Tolani Adebayo-Coker, a 27-year-old glamorous Nigerian bride with light brown skin, flawless glam makeup, her hair tucked under a tall emerald green gele headtie, wearing an emerald green and gold embroidered brocade mermaid gown with layered ruffled cap sleeves and a sweetheart neckline, gold drop earrings and a delicate gold necklace, confused expression, one eyebrow raised, head slightly tilted, one hand raised a little, palm up. vertical 3:4 image, one person shown from the waist up, facing slightly towards the viewer, head in the upper third with space above the hair, both hands inside the frame, same outfit and hairstyle in every image, isolated on a plain flat light-grey studio backdrop with no props and no shadows on it, so the background is easy to remove (save as a transparent PNG so the character stands in the scene). semi-realistic digital painting, visual novel character art, waist-up, bright soft even light with a warm rim light, crisp detail on face, fabric and jewellery, consistent character design
+
+- [ ] `assets/stories/owambe-season/characters/tolani/reception/shocked.png`
+
+  Tolani Adebayo-Coker, a 27-year-old glamorous Nigerian bride with light brown skin, flawless glam makeup, her hair tucked under a tall emerald green gele headtie, wearing an emerald green and gold embroidered brocade mermaid gown with layered ruffled cap sleeves and a sweetheart neckline, gold drop earrings and a delicate gold necklace, shocked expression, wide eyes, eyebrows raised, lips parted, one hand raised towards the chest. vertical 3:4 image, one person shown from the waist up, facing slightly towards the viewer, head in the upper third with space above the hair, both hands inside the frame, same outfit and hairstyle in every image, isolated on a plain flat light-grey studio backdrop with no props and no shadows on it, so the background is easy to remove (save as a transparent PNG so the character stands in the scene). semi-realistic digital painting, visual novel character art, waist-up, bright soft even light with a warm rim light, crisp detail on face, fabric and jewellery, consistent character design
 
 ## Wardrobe: full-length looks
 

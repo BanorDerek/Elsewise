@@ -40,7 +40,7 @@ export const art: ArtManifest = {
     reception_drone_sky:
       'A Nigerian wedding reception by the Lagos lagoon at night seen from the lawn: a thousand glowing drones forming a huge heart and two linked wedding rings in gold light across the dark sky, wooden canoes with glowing lanterns gliding on the water below, guests in coral and gold aso-ebi looking up, fairy-lit marquee at the edge, reflections shimmering on the lagoon',
     reception_night:
-      'A glamorous Nigerian wedding reception at night under a huge open-sided white marquee on a lagoon-side lawn in Lagos, just after a rainstorm: wet grass glistening under strings of fairy lights, gold and white decor, guests in coral and gold aso-ebi dancing and spraying naira notes on a bride and groom at the centre of the dance floor, notes scattered on the floor, the dark lagoon behind',
+      'A glamorous Nigerian wedding reception at night under a huge open-sided white marquee on a lagoon-side lawn in Lagos, just after a rainstorm: wet grass glistening under strings of fairy lights, gold and white decor, guests in coral and gold aso-ebi dancing and clapping around a bride and groom in emerald and gold at the centre of the dance floor, the dark lagoon behind',
     wedding_ceremony:
       'Inside a glass lagoon-side event pavilion in Lagos during a heavy rainstorm: rain streaming down the glass walls and roof, a white-flower aisle between packed rows of guests in coral and gold aso-ebi, a flower arch and a pastor at the front, warm golden lights, the grey stormy lagoon visible through the glass',
     wedding_ceremony_tents:
@@ -99,6 +99,8 @@ export const art: ArtManifest = {
       outfits: {
         bride:
           'Tolani Adebayo-Coker, a 27-year-old glamorous Nigerian woman with light brown skin, long sleek straight hair, flawless glam makeup, wearing an ivory lace wedding gown with a long sheer veil',
+        reception:
+          'Tolani Adebayo-Coker, a 27-year-old glamorous Nigerian bride with light brown skin, flawless glam makeup, her hair tucked under a tall emerald green gele headtie, wearing an emerald green and gold embroidered brocade mermaid gown with layered ruffled cap sleeves and a sweetheart neckline, gold drop earrings and a delicate gold necklace',
       },
     },
     bisola: {

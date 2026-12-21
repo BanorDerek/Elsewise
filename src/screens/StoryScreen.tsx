@@ -24,6 +24,7 @@ import ChapterSelectSheet from '../components/ChapterSelectSheet';
 import CharacterStage from '../components/CharacterStage';
 import WardrobePicker, { LookStage, WardrobeCard } from '../components/WardrobePicker';
 import { characterColor, choicePalette } from '../theme/storyColors';
+import { characterAlt, sceneAlt } from '../utils/a11y';
 import { onArt } from '../theme/colors';
 import { radius } from '../theme/tokens';
 import { FlashEffect, GlitchEffect, ShakeEffect, PulseEffect, FadeEffect } from '../components/ScreenEffects';
@@ -101,8 +102,13 @@ export default function StoryScreen({ storyId, onExit, onGemPurchase }: Props) {
   const [muted, setMuted] = useState(false);
   // The outfit the reader is looking at in a wardrobe moment (null = the scene as normal).
   const [lookId, setLookId] = useState<string | null>(null);
+  // Whether that outfit is open full screen. Closing it keeps the outfit selected.
+  const [showLook, setShowLook] = useState(false);
   const wardrobeSceneId = engine?.isWardrobeOpen() ? engine.getCurrentSceneId() : null;
-  useEffect(() => setLookId(null), [wardrobeSceneId]);
+  useEffect(() => {
+    setLookId(null);
+    setShowLook(false);
+  }, [wardrobeSceneId]);
   useEffect(() => {
     void SoundService.enterStory(storyId);
     void SoundService.getSettings().then((s) => setMuted(s.muted));
@@ -408,7 +414,7 @@ export default function StoryScreen({ storyId, onExit, onGemPurchase }: Props) {
           };
         })
       : [];
-  const lookCard = showWardrobe ? wardrobeCards.find((c) => c.outfitId === lookId) ?? null : null;
+  const lookCard = showWardrobe && showLook ? wardrobeCards.find((c) => c.outfitId === lookId) ?? null : null;
   const canGoBack = engine.canGoBack();
   const pov = engine.getPov();
   const povFace = pov ? getFace(story.id, pov.artId ?? pov.id, 'normal', engine.getOutfit(pov.id)) : null;
@@ -426,7 +432,6 @@ export default function StoryScreen({ storyId, onExit, onGemPurchase }: Props) {
 
   return (
     <ImageBackground source={background.source} style={[styles.background, { backgroundColor: theme.background }]} resizeMode="cover">
-      {lookCard && <BlurredScene source={background.source} />}
       {statPopup && <StatPopup data={statPopup} onComplete={() => setStatPopup(null)} />}
       {showTransition && (
         <Transition story={story} subtitle={`Chapter ${chapter.number}: ${chapter.title}`} onDone={() => setShowTransition(false)} />
@@ -448,6 +453,8 @@ export default function StoryScreen({ storyId, onExit, onGemPurchase }: Props) {
       {effect.type === 'fade' && <FadeEffect key={effect.key} active />}
 
       <SafeAreaView style={styles.overlay}>
+        {/* Simple alt text for the scene picture, read first by screen readers. */}
+        <View accessible accessibilityRole="image" accessibilityLabel={`Scene: ${sceneAlt(engine.getCurrentBackground())}`} style={styles.srOnly} />
         <LinearGradient colors={['rgba(11,15,20,0.85)', 'rgba(11,15,20,0)']} style={styles.topShade} pointerEvents="none" />
         <View style={styles.header}>
           <View style={styles.headerRow}>
@@ -511,7 +518,7 @@ export default function StoryScreen({ storyId, onExit, onGemPurchase }: Props) {
             {hudStats.length > 0 && (
               <View style={styles.statsRow}>
                 {hudStats.map((def) => (
-                  <View key={def.id} accessibilityLabel={`${def.label} ${stats[def.id] ?? 0}`} style={styles.statChip}>
+                  <View key={def.id} accessible accessibilityLabel={`${def.label} ${stats[def.id] ?? 0}`} style={styles.statChip}>
                     <StatIcon name={def.icon} size={14} color={def.color} />
                     <Text style={styles.statValue}>{stats[def.id] ?? 0}</Text>
                   </View>
@@ -521,16 +528,11 @@ export default function StoryScreen({ storyId, onExit, onGemPurchase }: Props) {
           </View>
         </View>
 
-        {lookCard ? (
-          // The reader tapped an outfit: the scene blurs and the whole look shows above the picker.
-          <LookStage card={lookCard} palette={palette} onClose={() => setLookId(null)} />
-        ) : (
-          <View style={styles.flexFill} />
-        )}
+        <View style={styles.flexFill} />
 
         <LinearGradient colors={['rgba(11,15,20,0)', 'rgba(11,15,20,0.6)']} style={styles.bottomShade} pointerEvents="none" />
         <View>
-          {speaker && !lookCard && (
+          {speaker && (
             <CharacterStage
               key={`${speaker.id}:${scene.id}`}
               name={speaker.name}
@@ -539,22 +541,21 @@ export default function StoryScreen({ storyId, onExit, onGemPurchase }: Props) {
               color={speakerColor}
               side={isYou ? 'right' : 'left'}
               compact={showChoices}
+              alt={characterAlt(speaker.name, beat.expression)}
             />
           )}
-          {!lookCard && (
-            <DialogueBox
-              key={beatKey}
-              beat={beat}
-              text={engine.getCurrentText()}
-              speakerName={speaker?.name}
-              isYou={isYou}
-              color={speakerColor}
-              missingArtPath={missingArt}
-              hideHint={showChoices}
-              hint={endHint}
-              onNext={showChoices ? () => {} : handleNext}
-            />
-          )}
+          <DialogueBox
+            key={beatKey}
+            beat={beat}
+            text={engine.getCurrentText()}
+            speakerName={speaker?.name}
+            isYou={isYou}
+            color={speakerColor}
+            missingArtPath={missingArt}
+            hideHint={showChoices}
+            hint={endHint}
+            onNext={showChoices ? () => {} : handleNext}
+          />
           {showWardrobe && wardrobe ? (
             <WardrobePicker
               key={scene.id}
@@ -564,7 +565,10 @@ export default function StoryScreen({ storyId, onExit, onGemPurchase }: Props) {
               palette={palette}
               busy={busy}
               selected={lookId}
-              onSelect={setLookId}
+              onSelect={(id) => {
+                setLookId(id);
+                setShowLook(true);
+              }}
               onWear={handleWear}
               onGetGems={() => onGemPurchase?.()}
             />
@@ -585,20 +589,56 @@ export default function StoryScreen({ storyId, onExit, onGemPurchase }: Props) {
         </View>
       </SafeAreaView>
       {chapterSheet}
+      {lookCard && wardrobe && (
+        <LookOverlay
+          card={lookCard}
+          palette={palette}
+          wearer={story.characters[wardrobe.character]?.name ?? 'Your character'}
+          background={background.source}
+          onClose={() => setShowLook(false)}
+        />
+      )}
     </ImageBackground>
   );
 }
 
-/** The scene background, softly blurred and dimmed, fading in behind a full outfit look. */
-function BlurredScene({ source }: { source: ImageSourcePropType }) {
+/**
+ * An outfit, full screen: the whole screen blurs (the scene, the dialogue and
+ * the picker are all behind it) and the look stands head to toe in the middle,
+ * with a close button. Screen readers stay inside it until it's closed.
+ */
+function LookOverlay({
+  card,
+  palette,
+  wearer,
+  background,
+  onClose,
+}: {
+  card: WardrobeCard;
+  palette: ReturnType<typeof choicePalette>;
+  wearer: string;
+  background: ImageSourcePropType;
+  onClose: () => void;
+}) {
   const fade = useRef(new Animated.Value(0)).current;
   useEffect(() => {
     Animated.timing(fade, { toValue: 1, duration: 260, useNativeDriver: true }).start();
   }, [fade]);
   return (
-    <Animated.View pointerEvents="none" style={[StyleSheet.absoluteFill, { opacity: fade }]}>
-      <Image source={source} blurRadius={22} resizeMode="cover" style={StyleSheet.absoluteFill} />
-      <View style={[StyleSheet.absoluteFill, { backgroundColor: 'rgba(11,15,20,0.3)' }]} />
+    <Animated.View style={[StyleSheet.absoluteFill, { opacity: fade }]} accessibilityViewIsModal onAccessibilityEscape={onClose}>
+      {/* Solid base first, so nothing behind can show through the blur's soft edges. */}
+      <View style={[StyleSheet.absoluteFill, styles.lookBase]} />
+      <Image source={background} blurRadius={24} resizeMode="cover" style={StyleSheet.absoluteFill} accessible={false} />
+      <View style={[StyleSheet.absoluteFill, styles.lookTint]} />
+      <SafeAreaView style={styles.safe}>
+        <View style={styles.lookTop}>
+          <IconButton label="Close outfit view" onPress={onClose}>
+            <X size={22} color={onArt.title} strokeWidth={2.4} />
+          </IconButton>
+        </View>
+        <LookStage card={card} palette={palette} wearer={wearer} />
+        {card.description ? <Text style={styles.lookDescription}>{card.description}</Text> : null}
+      </SafeAreaView>
     </Animated.View>
   );
 }
@@ -625,6 +665,11 @@ const styles = StyleSheet.create({
   background: { flex: 1 },
   overlay: { flex: 1 },
   flexFill: { flex: 1 },
+  srOnly: { position: 'absolute', width: 1, height: 1, opacity: 0 },
+  lookBase: { backgroundColor: '#0B0F14' },
+  lookTint: { backgroundColor: 'rgba(11,15,20,0.4)' },
+  lookTop: { flexDirection: 'row', justifyContent: 'flex-end', paddingHorizontal: 14, paddingTop: 6 },
+  lookDescription: { color: onArt.body, fontSize: 15, lineHeight: 21, textAlign: 'center', paddingHorizontal: 28, paddingBottom: 18, paddingTop: 6 },
   topShade: { position: 'absolute', top: 0, left: 0, right: 0, height: 170 },
   bottomShade: { position: 'absolute', left: 0, right: 0, bottom: 0, height: 320 },
   header: { paddingHorizontal: 14, paddingTop: 6, gap: 10 },

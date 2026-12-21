@@ -3,7 +3,7 @@
 // Floating stat change notification that appears and fades out.
 
 import React, { useEffect, useRef } from 'react';
-import { View, Animated, StyleSheet, Easing } from 'react-native';
+import { View, Animated, StyleSheet, Easing, AccessibilityInfo } from 'react-native';
 import { Text } from './ui/Text';
 import { useTheme } from '../context/ThemeContext';
 import { StatDef } from '../engine/types';
@@ -34,6 +34,11 @@ export default function StatPopup({
 
   useEffect(() => {
     if (!data) return;
+
+    // Screen readers hear the change too, e.g. "Composure up 1".
+    AccessibilityInfo.announceForAccessibility(
+      `${data.def.label} ${data.value >= 0 ? 'up' : 'down'} ${Math.abs(data.value)}`,
+    );
 
     translateY.setValue(0);
     opacity.setValue(1);

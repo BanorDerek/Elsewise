@@ -56,7 +56,7 @@ export default function StoryDownloadModal({
         <View style={[styles.modalContent, { backgroundColor: theme.surface, borderColor: theme.border }]}>
           <View style={[styles.modalHeader, { borderBottomColor: theme.border }]}>
             <Text style={[styles.modalTitle, { color: theme.textPrimary }]}>{metadata.title}</Text>
-            <TouchableOpacity onPress={onCancel} style={[styles.closeButton, { backgroundColor: theme.surfaceElevated }]}>
+            <TouchableOpacity accessibilityRole="button" accessibilityLabel="Close" onPress={onCancel} style={[styles.closeButton, { backgroundColor: theme.surfaceElevated }]}>
               <X size={16} color={theme.textSecondary} strokeWidth={2.2} />
             </TouchableOpacity>
           </View>
@@ -142,7 +142,7 @@ export default function StoryDownloadModal({
           </View>
 
           <View style={[styles.modalFooter, { borderTopColor: theme.border }]}>
-            <TouchableOpacity style={[styles.cancelButton, { backgroundColor: theme.surfaceElevated, borderColor: theme.border }]} onPress={onCancel}>
+            <TouchableOpacity accessibilityRole="button" style={[styles.cancelButton, { backgroundColor: theme.surfaceElevated, borderColor: theme.border }]} onPress={onCancel}>
               <Text style={[styles.cancelButtonText, { color: theme.textSecondary }]}>Cancel</Text>
             </TouchableOpacity>
 
@@ -156,6 +156,9 @@ export default function StoryDownloadModal({
                 ]}
                 onPress={onPurchase}
                 disabled={!canAfford || isPurchasing}
+                accessibilityRole="button"
+                accessibilityLabel={`Buy this story for ${metadata.price} gems`}
+                accessibilityState={{ disabled: !canAfford || isPurchasing, busy: isPurchasing }}
               >
                 {isPurchasing ? (
                   <ActivityIndicator color={theme.background} />
@@ -178,6 +181,9 @@ export default function StoryDownloadModal({
                 ]}
                 onPress={onDownload}
                 disabled={isDownloading}
+                accessibilityRole="button"
+                accessibilityLabel={`Download, ${formatSize(metadata.downloadSize)}`}
+                accessibilityState={{ disabled: isDownloading, busy: isDownloading }}
               >
                 {isDownloading ? (
                   <ActivityIndicator color={theme.background} />
@@ -197,6 +203,7 @@ export default function StoryDownloadModal({
                   styles.subscriptionButton,
                   { backgroundColor: theme.subscription },
                 ]}
+                accessibilityRole="button"
               >
                 <View style={styles.actionButtonContent}>
                   <Crown size={14} color={theme.background} strokeWidth={2.4} />

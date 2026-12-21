@@ -141,7 +141,7 @@ export default function SettingsScreen({ onClose }: Props) {
       <SafeAreaView style={[styles.safe, { backgroundColor: theme.background }]}>
         <View style={styles.header}>
           <Text style={[styles.title, { color: theme.textPrimary }]}>Settings</Text>
-          <TouchableOpacity onPress={onClose} style={styles.closeButton}>
+          <TouchableOpacity accessibilityRole="button" accessibilityLabel="Close" onPress={onClose} style={styles.closeButton}>
             <X size={24} color={theme.textPrimary} />
           </TouchableOpacity>
         </View>
@@ -156,7 +156,7 @@ export default function SettingsScreen({ onClose }: Props) {
     <SafeAreaView style={[styles.safe, { backgroundColor: theme.background }]}>
       <View style={styles.header}>
         <Text style={[styles.title, { color: theme.textPrimary }]}>Settings</Text>
-        <TouchableOpacity accessibilityLabel="Close settings" onPress={onClose} style={[styles.closeButton, { backgroundColor: theme.surfaceElevated }]}>
+        <TouchableOpacity accessibilityRole="button" accessibilityLabel="Close settings" onPress={onClose} style={[styles.closeButton, { backgroundColor: theme.surfaceElevated }]}>
           <X size={20} color={theme.textSecondary} strokeWidth={2.2} />
         </TouchableOpacity>
       </View>
@@ -256,7 +256,7 @@ export default function SettingsScreen({ onClose }: Props) {
               <Text style={{ color: theme.textMuted }}>›</Text>
             </TouchableOpacity>
           )}
-          <TouchableOpacity style={[styles.menuItem, { borderTopColor: theme.border }]}>
+          <TouchableOpacity accessibilityRole="button" style={[styles.menuItem, { borderTopColor: theme.border }]}>
             <View style={styles.menuLeft}>
               <Shield size={18} color={theme.textSecondary} strokeWidth={2} />
               <Text style={[styles.menuText, { color: theme.textPrimary }]}>Privacy & Security</Text>
@@ -264,7 +264,7 @@ export default function SettingsScreen({ onClose }: Props) {
             <Text style={[styles.menuArrow, { color: theme.textMuted }]}>›</Text>
           </TouchableOpacity>
 
-          <TouchableOpacity style={[styles.menuItem, { borderTopColor: theme.border }]}>
+          <TouchableOpacity accessibilityRole="button" style={[styles.menuItem, { borderTopColor: theme.border }]}>
             <View style={styles.menuLeft}>
               <HelpCircle size={18} color={theme.textSecondary} strokeWidth={2} />
               <Text style={[styles.menuText, { color: theme.textPrimary }]}>Help & Support</Text>

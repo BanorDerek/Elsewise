@@ -58,7 +58,7 @@ export default function PovCard({ name, intro, face, isSwitch, chapterLabel, onC
         </View>
         <View style={[styles.portrait, { borderColor: theme.accent, backgroundColor: theme.surfaceElevated }]}>
           {face ? (
-            <Image source={face} style={styles.portraitImage} resizeMode="cover" />
+            <Image source={face} style={styles.portraitImage} resizeMode="cover" accessibilityLabel={`Picture of ${name}`} />
           ) : (
             <Text style={[styles.initials, { color: theme.accent }]}>{initialsOf(name)}</Text>
           )}

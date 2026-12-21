@@ -374,6 +374,12 @@ export const owambeSeason = defineStory(
             name: 'Wedding dress',
             description: 'Ivory lace with forty metres of train.',
           },
+          reception: {
+            id: 'reception',
+            name: 'Reception gown',
+            description:
+              'Emerald and gold mermaid gown with a matching gele, for the dance.',
+          },
         },
       },
       bisola: {

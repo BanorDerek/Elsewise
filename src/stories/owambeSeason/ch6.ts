@@ -234,7 +234,7 @@ export const chapter6: Scene[] = [
       choice(
         'spare_rings',
         'You always carry spare rings. Hand them to him without anyone noticing.',
-        'ow6_reception',
+        'ow6_vows',
         {
           then: [
             n(
@@ -250,7 +250,7 @@ export const chapter6: Scene[] = [
       choice(
         'stall',
         'Signal the quartet to play a long interlude while you search.',
-        'ow6_reception',
+        'ow6_vows',
         {
           then: [
             n(
@@ -275,6 +275,37 @@ export const chapter6: Scene[] = [
   ),
 
   scene(
+    'ow6_vows',
+    'wedding_ceremony',
+    [
+      n(
+        'Then it is done. The pastor pronounces them husband and wife, Femi kisses his bride, and twelve hundred guests cheer loud enough to drown out the rain.',
+      ),
+      n(
+        'On her way back up the aisle, forty metres of train and all, Tolani stops at your row and grabs both your hands.',
+      ),
+      say(
+        'tolani',
+        'happy',
+        "Ada! I'm married! Look at me, I'm actually married!",
+      ),
+      say(
+        'tolani',
+        'happy',
+        'Thank you. For asking what I wanted when nobody else did. Now let me go, before I cry all over this lace and Mummy sees.',
+      ),
+    ],
+    'ow6_reception',
+    {
+      // Same place as the ceremony, so the same backgrounds.
+      backgroundVariants: [
+        { condition: is('plan', 2), background: 'wedding_ceremony_tents' },
+        { condition: is('plan', 3), background: 'wedding_ceremony_umbrellas' },
+      ],
+    },
+  ),
+
+  scene(
     'ow6_reception',
     'reception_night',
     [
@@ -282,8 +313,14 @@ export const chapter6: Scene[] = [
         'By seven, the storm has blown out over the lagoon. The reception marquee on the lawn rode it out with its sides rolled down. Now the crew rolls them up, the wet grass shines under a thousand fairy lights, and twelve hundred guests pour out of the rain-soaked ceremony and into the dry.',
       ),
       n(
-        'The reception lights up like a city. Within the hour, the aunties are spraying crisp naira on Tolani and Femi until the dance floor is carpeted in notes.',
+        'The band strikes up, and the MC roars for the couple. Tolani and Femi make their entrance in their second outfits: matching emerald and gold, her gown fitted like a mermaid, his agbada sweeping the floor.',
       ),
+      say(
+        'tolani',
+        'happy',
+        'Ada! Dress number two! Mummy wanted ivory again. I said, "Mummy, the rain has already given us drama. Let me give them colour."',
+      ),
+      n('The reception lights up like a city.'),
       n(
         "At ten o'clock, every light on the lawn goes out at once. Twelve hundred guests gasp. Somebody's auntie screams.",
         { condition: is('bigPitch', 1), effect: 'flash' },
@@ -336,6 +373,7 @@ export const chapter6: Scene[] = [
       ),
     ],
     'ow6_final',
+    { change: { tolani: 'reception' } },
   ),
 
   scene(
