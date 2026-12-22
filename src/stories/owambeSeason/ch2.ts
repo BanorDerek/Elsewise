@@ -6,6 +6,8 @@ import {
   gemChoice,
   is,
   atLeast,
+  all,
+  not,
   n,
   say,
   scene,
@@ -257,7 +259,27 @@ export const chapter2: Scene[] = [
   scene(
     'ow2_route',
     'yaba_office_night',
-    [n('That evening, your phone buzzes twice in a row.')],
+    [
+      n('That evening, back at the office, your phone buzzes.'),
+      n('Kelechi: "Dinner tonight? Same rooftop. I promise to behave."', {
+        condition: is('route', 1),
+      }),
+      n(
+        'You tell yourself it is only to talk about the lace. You still change your earrings before you leave.',
+        { condition: is('route', 1) },
+      ),
+      n('Damola: "Grill is hot. Come and eat something that isn\'t stress."', {
+        condition: is('route', 2),
+      }),
+      n(
+        'Twenty minutes later, you are parked outside his suya spot, and you can smell the yaji from the car.',
+        { condition: is('route', 2) },
+      ),
+      n(
+        'Then it buzzes again. Kelechi wants dinner. Damola wants you at his grill. You put the phone face down. Tonight is for work.',
+        { condition: all(not(is('route', 1)), not(is('route', 2))) },
+      ),
+    ],
     {
       branches: [
         branch(is('route', 1), 'ow2_kelechi'),
