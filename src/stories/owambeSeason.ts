@@ -1422,7 +1422,7 @@ export const owambeSeason = defineStory(
           say('damola', 'shocked', 'What are you doing? The coals...'),
           say('ada', 'happy', 'The coals will survive one song, chef.'),
           n(
-            'He dances terribly. Wonderfully terribly. A danfo driver honks his approval. An old woman selling oranges shouts, "Una two don craze!" (You two have gone mad!)',
+            'He dances terribly. Wonderfully terribly. A danfo driver slows down, leans on his horn and shouts, "Chef Damo! Baba Suya! Correct guy!" (Chef Damo! King of suya! Good man!) An old woman selling oranges shouts, "Una two don craze!" (You two have gone mad!)',
           ),
           n(
             'When the song ends, he does not let go of your hand straight away. Neither do you.',
