@@ -1434,7 +1434,7 @@ export const owambeSeason = defineStory(
             'If you tell anybody I danced, I will deny it in court.',
           ),
           n(
-            'You drive home at midnight with the windows down, smelling of smoke and pepper, smiling like a fool.',
+            'You drive home at midnight in your Uber Corolla, windows down because the AC packed up in March, smelling of smoke and pepper, smiling like a fool.',
           ),
         ],
         'ow_crisis',
