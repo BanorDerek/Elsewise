@@ -329,6 +329,8 @@ export interface SaveState {
   outfits?: Record<string, string>;
   /** A sequel's starting stats carried over from the earlier story (kept for restarts). */
   carriedStats?: Stats;
+  /** When the earlier story was finished, for the carried stats above (to spot a newer finish). */
+  carriedAt?: string;
   /**
    * Outfits and viewpoint as they were before each scene was entered, one per
    * scene change, so going Back puts the old clothes back on. Older saves

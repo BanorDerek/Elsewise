@@ -76,7 +76,7 @@ function snapshotOf(state: SaveState): ChapterStart {
   return JSON.parse(JSON.stringify({ ...rest, povAnnounced: null, chapterBreak: null, completed: false }));
 }
 
-export function freshState(story: Story, carried?: Stats): SaveState {
+export function freshState(story: Story, carried?: Stats, carriedAt?: string): SaveState {
   const start = story.chapters[0]?.startSceneId;
   const state: SaveState = {
     version: 4,
@@ -84,7 +84,7 @@ export function freshState(story: Story, carried?: Stats): SaveState {
     currentSceneId: start,
     beatIndex: 0,
     stats: { ...initialStatsFor(story), ...(carried ?? {}) },
-    ...(carried ? { carriedStats: carried } : {}),
+    ...(carried ? { carriedStats: carried, ...(carriedAt ? { carriedAt } : {}) } : {}),
     history: [start],
     completed: false,
     choicePoints: [],
@@ -106,18 +106,43 @@ export function freshState(story: Story, carried?: Stats): SaveState {
  * turns it into starting stats (see Story.continues). Null if they never
  * finished it, so the sequel asks them instead.
  */
-async function carriedFromEarlierStory(story: Story, storage?: SaveStorage): Promise<Stats | null> {
+async function carriedFromEarlierStory(
+  story: Story,
+  storage?: SaveStorage,
+): Promise<{ stats: Stats; finishedAt: string } | null> {
   if (!story.continues || !storage) return null;
   try {
+    // The permanent record first: it survives replays and restarts.
+    const finishedRaw = await storage.getItem(FINISHED_KEY_PREFIX + story.continues.storyId);
+    if (finishedRaw) {
+      const f = JSON.parse(finishedRaw) as FinishedRecord;
+      return {
+        stats: { ...story.continues.carry({ stats: f.stats ?? {}, endingScene: f.endingScene }), carried: 1 },
+        finishedAt: f.finishedAt ?? '',
+      };
+    }
+    // Saves from before that record existed: a save that is sitting on its ending.
     const raw = await storage.getItem(SAVE_KEY_PREFIX + story.continues.storyId);
     if (!raw) return null;
     const earlier = JSON.parse(raw) as Partial<SaveState>;
     if (!earlier.completed || !earlier.currentSceneId) return null;
-    return { ...story.continues.carry({ stats: earlier.stats ?? {}, endingScene: earlier.currentSceneId }), carried: 1 };
+    return {
+      stats: { ...story.continues.carry({ stats: earlier.stats ?? {}, endingScene: earlier.currentSceneId }), carried: 1 },
+      finishedAt: earlier.updatedAt ?? '',
+    };
   } catch {
     return null;
   }
 }
+
+function sameStats(a: Stats, b: Stats): boolean {
+  const keys = new Set([...Object.keys(a), ...Object.keys(b)]);
+  return [...keys].every((k) => (a[k] ?? 0) === (b[k] ?? 0));
+}
+
+/** Where the last finish of each story is kept: '@storyloom:finished:<storyId>'. */
+export const FINISHED_KEY_PREFIX = '@storyloom:finished:';
+type FinishedRecord = { stats: Stats; endingScene: string; finishedAt?: string };
 
 function isUsableSave(story: Story, saved: Partial<SaveState> | null | undefined): saved is SaveState {
   return (
@@ -172,7 +197,7 @@ export class StoryEngine {
     }
     const engine = new StoryEngine(story, null, storage);
     const carried = await carriedFromEarlierStory(story, storage);
-    if (carried) engine.state = freshState(story, carried);
+    if (carried) engine.state = freshState(story, carried.stats, carried.finishedAt);
     return engine;
   }
 
@@ -195,10 +220,86 @@ export class StoryEngine {
     if (!this.storage) return;
     try {
       await this.storage.setItem(SAVE_KEY_PREFIX + this.story.id, JSON.stringify(this.state));
+      // Remember a finished story for good, so a sequel can still read it
+      // after the reader replays or restarts this one.
+      if (this.state.completed) {
+        const finished: FinishedRecord = {
+          stats: this.state.stats,
+          endingScene: this.state.currentSceneId,
+          finishedAt: this.state.updatedAt ?? new Date().toISOString(),
+        };
+        await this.storage.setItem(FINISHED_KEY_PREFIX + this.story.id, JSON.stringify(finished));
+      }
     } catch (e) {
       console.warn('[StoryEngine] could not save progress', e);
     }
   }
+
+  /**
+   * For a sequel: has the reader finished the earlier story since this one
+   * took its choices (or finished it for the first time)?
+   * - 'none': nothing new.
+   * - 'applied': no choices made here yet, so the new ones were simply used.
+   * - 'ask': this story is under way; ask whether to start again with the
+   *   new choices (acceptEarlierUpdate) or keep going (declineEarlierUpdate).
+   */
+  async checkEarlierStory(): Promise<'none' | 'applied' | 'ask'> {
+    const newer = await this.newerEarlierFinish();
+    if (!newer) return 'none';
+    // No choices made yet: nothing to lose, so just use the new ones.
+    if (!this.state.completed && !this.state.choicesMade?.length) {
+      this.state = freshState(this.story, newer.stats, newer.finishedAt);
+      this.changed();
+      return 'applied';
+    }
+    return 'ask';
+  }
+
+  /** Start this sequel again from the beginning with the earlier story's latest choices. */
+  async acceptEarlierUpdate(): Promise<void> {
+    const newer = await carriedFromEarlierStory(this.story, this.storage);
+    if (!newer) return;
+    this.state = freshState(this.story, newer.stats, newer.finishedAt);
+    this.changed();
+  }
+
+  /**
+   * Keep going with the old choices. The newer finish is thrown away so the
+   * question isn't asked again; this story keeps its own copy of what it uses.
+   */
+  async declineEarlierUpdate(): Promise<void> {
+    if (!this.story.continues || !this.storage) return;
+    try {
+      await this.storage.removeItem(FINISHED_KEY_PREFIX + this.story.continues.storyId);
+    } catch {
+      // nothing to clear
+    }
+  }
+
+  /** After a restart, use the earlier story's latest finish if it is newer. */
+  async applyCarryOver(): Promise<boolean> {
+    const newer = await this.newerEarlierFinish();
+    if (!newer) return false;
+    this.state = freshState(this.story, newer.stats, newer.finishedAt);
+    this.changed();
+    return true;
+  }
+
+  private async newerEarlierFinish(): Promise<{ stats: Stats; finishedAt: string } | null> {
+    const latest = await carriedFromEarlierStory(this.story, this.storage);
+    if (!latest) return null;
+    const current = this.state.carriedStats;
+    if (current && (this.state.carriedAt ?? '') === latest.finishedAt) return null;
+    // Finished again, but it comes to exactly the same thing here: no need to
+    // ask or restart. Just note the newer finish.
+    if (current && sameStats(current, latest.stats)) {
+      this.state.carriedAt = latest.finishedAt;
+      this.changed();
+      return null;
+    }
+    return latest;
+  }
+
 
   // ── read state ────────────────────────────────────────────────────────────
 
@@ -619,7 +720,7 @@ export class StoryEngine {
 
   restart() {
     // A sequel keeps what it carried over from the earlier story.
-    this.state = freshState(this.story, this.state.carriedStats);
+    this.state = freshState(this.story, this.state.carriedStats, this.state.carriedAt);
     this.snapToValidBeat();
     this.changed();
   }
