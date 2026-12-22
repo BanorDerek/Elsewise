@@ -213,7 +213,7 @@ export const chapter6: Scene[] = [
         { condition: is('look', 3) },
       ),
       n(
-        "Tolani walks down the aisle on her father's arm in a dress with forty metres of train. She chose her own song. Not the one Mummy chose. Femi starts crying before she reaches the second row.",
+        "Tolani walks down the aisle on her mother's arm, because her father is gone and Mummy would let nobody else do it, in a dress with forty metres of train. She chose her own song. Not the one Mummy chose. Femi starts crying before she reaches the second row.",
         {
           variants: [
             {
@@ -232,41 +232,52 @@ export const chapter6: Scene[] = [
         { condition: is('plan', 2) },
       ),
       n(
-        'The pastor reaches the rings. Kelechi, best man, reaches into his pocket.',
+        'The pastor opens his book for the vows. Tolani takes a breath. And with a loud crack somewhere behind the stage, every speaker dies at once.',
+        { effect: 'shake' },
       ),
-      n('He reaches into his other pocket. His face changes.', {
-        effect: 'pulse',
-      }),
+      n(
+        "The rain has got into the power box. The microphones are dead. One thousand two hundred guests can see Tolani's lips move and cannot hear a single word of her vows.",
+      ),
+      n(
+        'Tolani looks out at the crowd, then at you. Her face says: not now. Not this.',
+        {
+          effect: 'pulse',
+        },
+      ),
     ],
     [
       choice(
-        'spare_rings',
-        'You always carry spare rings. Hand them to him without anyone noticing.',
+        'echo',
+        'Start an "echo" from the front row: every row repeats the vows to the row behind.',
         'ow6_vows',
         {
           then: [
             n(
-              "You slip the spare rings into Kelechi's palm during the pastor's long pause. He doesn't even blink. Nobody sees a thing.",
+              'You stand up, turn round to the second row and say, loudly and clearly, what Tolani just said: "I, Tolani..."',
             ),
             n(
-              'Later, he finds the real ones in his inside pocket and laughs until the photographer asks him to stop.',
+              'The second row understands immediately and turns to the third. "I, Tolani..." Then the third to the fourth. In ten seconds, her vows are rolling to the back of the crowd like a wave.',
+            ),
+            n(
+              'By "in sickness and in health", one thousand two hundred people are saying it together. Tolani is laughing and crying at the same time. The pastor gives up on his book and just conducts.',
             ),
           ],
           effects: { reputation: 2, composure: 1 },
         },
       ),
       choice(
-        'stall',
-        'Signal the quartet to play a long interlude while you search.',
+        'quartet',
+        "Run to the string quartet. Violins don't need electricity.",
         'ow6_vows',
         {
           then: [
             n(
-              "The quartet launches into a long, very dramatic interlude. One thousand two hundred guests sway politely. You find the rings in Kelechi's inside pocket, where they were the whole time.",
+              'You reach the quartet at the side of the aisle. The cellist sees your face and understands before you say a word.',
             ),
             n(
-              'Nobody will ever know except you, him and the pastor, who winked.',
+              "She draws one long, low note, and then the violins join her, soft as breathing. The whole crowd goes quiet to listen. In the hush, you can hear the vows from the back row: Tolani's voice, small and clear and certain.",
             ),
+            n('Nobody needed the speakers. They only needed to be quiet.'),
           ],
           effects: { composure: 1 },
         },
