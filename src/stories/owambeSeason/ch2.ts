@@ -81,10 +81,11 @@ export const chapter2: Scene[] = [
             say(
               'mummy',
               'normal',
-              'Then do your job, Miss Nwosu, and catch them. And keep my daughter out of it.',
+              'I will send Sule, my security man, to sit on your stairs at night. Then do your job, Miss Nwosu, and catch them. And keep my daughter out of it.',
             ),
           ],
           effects: { reputation: 1 },
+          set: { mummyGuard: 1 },
         },
       ),
       choice(
@@ -96,6 +97,9 @@ export const chapter2: Scene[] = [
             n('You send Tolani the photo. Her reply arrives in seconds.'),
             n(
               '"I KNEW something was wrong. I\'m scared, Ada. Please don\'t tell Mummy yet."',
+            ),
+            n(
+              'Chioma announces that she is sleeping at the office until this is over. With a broom. And the Holy Spirit.',
             ),
           ],
           effects: { reputation: 1, composure: 1 },
@@ -111,6 +115,9 @@ export const chapter2: Scene[] = [
             n('You send Tolani the photo. Her reply arrives in seconds.'),
             n(
               '"Again?? Ada, they came to your OFFICE? This is getting scary. Please, still don\'t tell Mummy."',
+            ),
+            n(
+              'Chioma announces that she is sleeping at the office until this is over. With a broom. And the Holy Spirit.',
             ),
           ],
           effects: { reputation: 1, composure: 1 },
@@ -544,24 +551,63 @@ export const chapter2: Scene[] = [
     'ow2_end',
     'yaba_office_night',
     [
-      n('Saturday, 1:14 a.m. Chioma wakes you with a phone call and a scream.'),
+      // Ada's own camera on the stairs: she sees it all on video.
+      n(
+        'Saturday, 1:14 a.m. Chioma wakes you with a phone call and a scream.',
+        {
+          condition: is('stairCamera', 1),
+        },
+      ),
       say('chioma', 'shocked', 'The camera, Ada! The camera caught someone!', {
         condition: is('stairCamera', 1),
       }),
-      say(
-        'chioma',
-        'shocked',
-        "Ada! Mr. Okafor's camera! The one over his pharmacy door, the one that points at our stairs. It caught someone!",
-        { condition: not(is('stairCamera', 1)) },
-      ),
       n(
         'Grainy night footage. A woman climbing your stairs at 12:51 a.m. Huge gele hiding her face. Red-soled heels, and the left one has lost its heel tip: every step on the concrete gives a little metal click. She tries your door handle, takes a photo, leaves.',
+        { condition: is('stairCamera', 1) },
       ),
       n(
         'You zoom in on her wrist. A coral-bead bracelet with a gold clasp shaped like a crown.',
+        { condition: is('stairCamera', 1) },
+      ),
+      // Mummy's guard on the stairs: he nearly catches her.
+      n(
+        'Saturday, 1:14 a.m. Your phone rings. Mrs. Adebayo-Coker. She does not say hello.',
+        {
+          condition: all(not(is('stairCamera', 1)), is('mummyGuard', 1)),
+        },
+      ),
+      say(
+        'mummy',
+        'angry',
+        'A woman came up your stairs tonight. Sule nearly had her. Go and see him.',
+        { condition: all(not(is('stairCamera', 1)), is('mummyGuard', 1)) },
       ),
       n(
-        "You've seen that bracelet. The Adebayo-Coker family crest. Every woman in the family wore one at the introduction ceremony.",
+        'By the time you reach the office, Sule is sitting on the bottom step, breathing hard. "Big gele, madam. I could not see her face. Red shoes, and the left one going click, click, click on the stairs. I caught her hand. She pulled, and this one broke."',
+        { condition: all(not(is('stairCamera', 1)), is('mummyGuard', 1)) },
+      ),
+      n(
+        'He opens his palm. Three coral beads and a gold clasp shaped like a crown.',
+        { condition: all(not(is('stairCamera', 1)), is('mummyGuard', 1)) },
+      ),
+      // Nobody set a watch: Chioma is sleeping at the office with her broom.
+      n(
+        'Saturday, 1:14 a.m. Your phone buzzes. Chioma, sleeping at the office with her broom. She is whispering.',
+        { condition: all(not(is('stairCamera', 1)), not(is('mummyGuard', 1))) },
+      ),
+      say('chioma', 'shocked', 'Ada. Somebody is on our stairs. Right now.', {
+        condition: all(not(is('stairCamera', 1)), not(is('mummyGuard', 1))),
+      }),
+      n(
+        'Through the keyhole, Chioma tells you everything, live: a huge gele hiding the face. Red-soled heels, and the left one clicks on the concrete at every step, like it has lost its heel tip.',
+        { condition: all(not(is('stairCamera', 1)), not(is('mummyGuard', 1))) },
+      ),
+      n(
+        "A hand tries the door handle. On the wrist, inches from Chioma's eye: a coral-bead bracelet with a gold clasp shaped like a crown. Then a phone flash under the door, and the footsteps go back down. Click. Click. Click.",
+        { condition: all(not(is('stairCamera', 1)), not(is('mummyGuard', 1))) },
+      ),
+      n(
+        "You've seen that crown before. The Adebayo-Coker family crest. Every woman in the family wore one at the introduction ceremony.",
         { effect: 'pulse' },
       ),
     ],

@@ -4,6 +4,8 @@ import {
   choice,
   gemChoice,
   is,
+  all,
+  not,
   atLeast,
   n,
   say,
@@ -45,7 +47,7 @@ export const chapter4: Scene[] = [
     [
       choice(
         'truth',
-        'Tell her the truth. All of it. The ex, the caterer, the yacht, the camera footage.',
+        'Tell her the truth. All of it. The ex, the caterer, the yacht, the woman on the stairs.',
         'ow4_tolani',
         {
           then: [
@@ -198,7 +200,15 @@ export const chapter4: Scene[] = [
       ),
       n(
         'Then you see the eleventh wrist, by the cake, half hidden under a grey suit sleeve. Coral beads. A gold crown.',
-        { effect: 'pulse' },
+        {
+          effect: 'pulse',
+          variants: [
+            {
+              condition: all(not(is('stairCamera', 1)), is('mummyGuard', 1)),
+              text: 'Then you see the eleventh wrist, by the cake, half hidden under a grey suit sleeve. Coral beads, freshly restrung, three short. A brand-new gold crown.',
+            },
+          ],
+        },
       ),
       say('chioma', 'shocked', "(whispering) Ada. It's Grace."),
       n(
@@ -210,7 +220,7 @@ export const chapter4: Scene[] = [
         "(whispering) And under that boring grey suit? Red soles. Real ones. On a PA's salary.",
       ),
       n(
-        'Grace crosses the marble floor towards the cake. Tap. Click. Tap. Click. The left heel. Metal on stone, exactly like the footage.',
+        'Grace crosses the marble floor towards the cake. Tap. Click. Tap. Click. The left heel. Metal on stone. The click from the stairs.',
         { effect: 'pulse' },
       ),
       say(

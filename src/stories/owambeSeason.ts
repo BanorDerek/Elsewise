@@ -218,6 +218,13 @@ export const owambeSeason = defineStory(
         hidden: true,
       },
       {
+        id: 'mummyGuard',
+        label: 'Mummy sent her guard to the office',
+        color: '#888',
+        icon: 'mask',
+        hidden: true,
+      },
+      {
         id: 'toldTolani',
         label: 'Told Tolani about the sabotage',
         color: '#888',
