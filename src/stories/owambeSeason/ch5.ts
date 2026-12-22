@@ -264,7 +264,7 @@ export const chapter5: Scene[] = [
           then: [
             say('ada', 'happy', 'Yes, ma. Thank you. Ada & Co. accepts.'),
             n(
-              'Chioma screams so loudly that the phone-repair man downstairs bangs on the ceiling with a broom.',
+              'Chioma screams so loudly that the phone-repair man downstairs runs up the stairs to ask who has died.',
             ),
           ],
           set: { business: 1 },
@@ -324,9 +324,11 @@ export const chapter5: Scene[] = [
       n(
         'Friday night. Rehearsal dinner done. Seating chart done. One thousand two hundred coral fans stacked in boxes taller than Chioma.',
       ),
-      n('Your phone buzzes one last time before bed. A weather alert.'),
       n(
-        '"NiMet: Unseasonal thunderstorms expected across Lagos Saturday afternoon. Strong winds on the lagoon."',
+        'Your phone buzzes one last time before bed. Your weather app, the one you check before every outdoor event.',
+      ),
+      n(
+        '"Severe weather alert: late-season thunderstorms expected across Lagos Saturday afternoon. Strong winds near the lagoon."',
         { effect: 'shake' },
       ),
       n('The wedding is at 2 p.m. Outdoors. On the lagoon.'),
@@ -337,7 +339,7 @@ export const chapter5: Scene[] = [
       say(
         'chioma',
         'shocked',
-        'Ada. Ada. Who prays for rain in December? Who did this?',
+        'Ada. Ada. Who prays for rain in November? Who did this?',
       ),
     ],
     { chapterEnd: 'ow6_title' },

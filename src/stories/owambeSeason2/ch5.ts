@@ -623,7 +623,7 @@ export const chapter5: Scene[] = [
       say(
         'tolani',
         'angry',
-        'What letter, Femi? What could be so bad you would lie to me for three months?',
+        'What letter, Femi? What could be so bad you would lie to me since our wedding?',
       ),
       n(
         'Femi looks at the ground. Then he looks past Tolani, at the door of the guest house.',

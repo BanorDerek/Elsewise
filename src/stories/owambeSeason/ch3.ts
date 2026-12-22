@@ -247,7 +247,7 @@ export const chapter3: Scene[] = [
             romanceDamola: 1,
             composure: 1,
           },
-          set: { danceWith: 3 },
+          set: { danceWith: 4 },
         },
       ),
     ],
@@ -323,6 +323,10 @@ export const chapter3: Scene[] = [
             {
               condition: is('danceWith', 3),
               text: 'Kelechi finds you on the back deck. "You danced with the bride. Smart." He stands close. Too close, maybe. The city lights come closer across the black water.',
+            },
+            {
+              condition: is('danceWith', 4),
+              text: 'Kelechi finds you on the back deck, still out of breath. "A Shaku Shaku line. On a yacht. You haven\'t changed one bit." He stands close. Too close, maybe. The city lights come closer across the black water.',
             },
           ],
         },

@@ -462,12 +462,12 @@ export const chapter3: Scene[] = [
     [
       n('9 p.m. You find out why. Everybody in Lagos finds out why.'),
       n(
-        "Lagos Gist. Two photos. A lounge in Lekki, 1 a.m., blue light, low sofas. Femi Adeyemi, Tolani's husband of three months, leaning close to a woman in white.",
+        "Lagos Gist. Two photos. A lounge in Lekki, 1 a.m., blue light, low sofas. Femi Adeyemi, Tolani's husband of barely two months, leaning close to a woman in white.",
         { effect: 'glitch' },
       ),
       n('Simi Lawson.'),
       n(
-        '"THREE MONTHS MARRIED, AND ALREADY...?" Two million views in an hour.',
+        '"NOT EVEN TWO MONTHS MARRIED, AND ALREADY...?" Two million views in an hour.',
       ),
       n(
         'At 11 p.m., someone knocks on your office door. Sunglasses. At night. Tolani.',
@@ -482,7 +482,10 @@ export const chapter3: Scene[] = [
         'sad',
         "Femi says it isn't what it looks like. He says he can't tell me what it is. Ada, you found Grace. You found everything. Find out what my husband is doing with that woman. And do not tell Mummy.",
       ),
-      n('Your phone buzzes. The unknown number.', { effect: 'pulse' }),
+      n(
+        'Your phone has been buzzing all evening. Buried under the missed calls, a message from the unknown number, sent the minute the photos went up.',
+        { effect: 'pulse' },
+      ),
       n('"Ask Femi where his money is going. Regards."'),
     ],
     [

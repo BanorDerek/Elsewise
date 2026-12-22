@@ -124,6 +124,9 @@ export const chapter4: Scene[] = [
       n(
         '"Look up who first registered Ivory Events. Not Lawson. The first name. Regards."',
       ),
+      n(
+        'You told nobody you were following Simi tonight. Nobody. You stare at the ceiling until 2:30, then get up.',
+      ),
     ],
     'dd4_cac',
   ),
@@ -155,8 +158,15 @@ export const chapter4: Scene[] = [
       n(
         'You keep clicking. Paid-up share capital, March 2023: eighty million naira.',
       ),
-      n(
-        'Eighty million. The exact amount Grace stole from Mrs. Adebayo-Coker through fake vendors.',
+      say(
+        'chioma',
+        'shocked',
+        "Eighty million naira in 2023? Ada, where does a PA's daughter find eighty million naira? The wedding scam was only this year.",
+      ),
+      say(
+        'chioma',
+        'normal',
+        'And that is how she undercuts everybody. Prices that do not make sense, because she does not need to make money. Somebody already gave it to her.',
       ),
       say('chioma', 'normal', 'One more. Let me check who owns Lagos Gist.'),
       n(
@@ -207,7 +217,26 @@ export const chapter4: Scene[] = [
       ),
       say('ada', 'normal', 'Ma. There is more. The eighty million.'),
       n(
-        'You tell her. Ivory Events. Lagos Gist. March 2023. Eighty million naira.',
+        'You tell her. Ivory Events. Lagos Gist. March 2023. Eighty million naira, long before the wedding.',
+      ),
+      say(
+        'mummy',
+        'sad',
+        "I know where it came from. After Grace left, I had my accountant go through twenty-two years of this house's books. He finished on Monday.",
+      ),
+      n(
+        "Two drivers and a night guard on the household payroll for nine years. Not one of them exists. Their salaries went to accounts belonging to Grace's relatives.",
+      ),
+      n(
+        "Every party Grace ever organised in this house, Mummy's sixtieth, Tolani's twenty-first, billed above cost, with the vendors paying her ten percent to keep the work.",
+      ),
+      n(
+        'And the rent from two flats in Lekki. Grace collected it in cash for years and told Mummy they were empty.',
+      ),
+      say(
+        'mummy',
+        'sad',
+        'Eighty-three million naira by the end of 2022. The wedding was not her first theft, Ada. It was only the first one anybody caught.',
       ),
       n(
         'Mrs. Adebayo-Coker puts down her cup so carefully that it does not make a sound.',
@@ -281,7 +310,7 @@ export const chapter4: Scene[] = [
       ),
       n('You promised. Not a word to her mother.'),
       n(
-        'In the car, you look at the unknown number for a long time. Every message has been right. Every message has arrived just before you needed it.',
+        "In the car, you look at the unknown number for a long time. Every message has been right. Every message has arrived just before you needed it, as if whoever sends them can see Simi's diary.",
       ),
       n(
         "Whoever this is knows Dapo. Knows the books. Knows Femi. Knows Ivory's first filing.",
@@ -376,7 +405,7 @@ export const chapter4: Scene[] = [
         'normal',
         'Twenty-two years. Mama Remi paid for my degree, and then she threw my mother out like a dirty plate. Because of you.',
       ),
-      say('ada', 'normal', 'Your mother stole eighty million naira.'),
+      say('ada', 'normal', 'Your mother stole from that house for nine years.'),
       say(
         'simi',
         'happy',
@@ -400,7 +429,7 @@ export const chapter4: Scene[] = [
             say(
               'ada',
               'normal',
-              'March 2023. Paid-up share capital, eighty million naira. The same month your mother started "paying vendors". Publish what you like, Simisola. So can I.',
+              'March 2023. Paid-up share capital, eighty million naira. Nine years of ghost drivers, padded parties and missing rent, all landing in your company in one month. Publish what you like, Simisola. So can I.',
             ),
             n(
               'Her face does not move. But her hand does: the zobo glass stops halfway to her mouth and stays there.',

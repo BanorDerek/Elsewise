@@ -258,7 +258,8 @@ export const owambeSeason = defineStory(
         color: '#888',
         icon: 'mask',
         hidden: true,
-        description: '1 Kelechi, 2 Damola, 3 Tolani',
+        description:
+          '1 Kelechi, 2 Damola, 3 Tolani, 4 Shaku Shaku line with all three',
       },
       {
         id: 'evidence',
@@ -636,7 +637,7 @@ export const owambeSeason = defineStory(
             'Yes, yes. By the water. She has wanted that since she was six. Nobody in this house has been allowed to forget it.',
           ),
           n(
-            'It is December in Lagos. Thirty-three degrees in the shade. A thousand guests, two hundred generators, and live birds that scream like car alarms.',
+            'It is October in Lagos. Thirty-three degrees in the shade. A thousand guests, two hundred generators, and live birds that scream like car alarms.',
           ),
           n('You need this job more than you have needed anything in years.'),
         ],
@@ -1174,12 +1175,10 @@ export const owambeSeason = defineStory(
         'ow_evening',
         'yaba_office_night',
         [
-          n('9:12 p.m. The office smells of printer ink and cold puff-puff.'),
-          n('Your phone buzzes. Unknown UK number.'),
+          n('9 p.m. The office smells of printer ink and cold puff-puff.'),
           n(
-            '"It\'s Kelechi. Tolani gave me your number. I know I have no right to ask. Can we talk? Rooftop bar, the hotel by the venue. 10pm. Please."',
+            "A message from 4:37 this afternoon is still sitting on your phone, unanswered. A number you don't have saved.",
           ),
-          n('Thirty seconds later, another unknown number. A Nigerian one.'),
           n(
             '"Damola. I am testing a new suya marinade at the shop tonight. You can judge it. Or insult it. Your choice. Surulere."',
             {
@@ -1190,6 +1189,11 @@ export const owambeSeason = defineStory(
                 },
               ],
             },
+          ),
+          n('You meant to reply. Then the seating chart happened.'),
+          n('Then, at 9:12, your phone buzzes again. Unknown UK number.'),
+          n(
+            '"It\'s Kelechi. Tolani gave me your number. I know I have no right to ask. Can we talk? Rooftop bar, the hotel by the venue. 10pm. Please."',
           ),
           n(
             'And on your screen, the seating chart. One thousand two hundred names. Forty-one of them are not speaking to each other.',

@@ -441,6 +441,11 @@ export const chapter6: Scene[] = [
       say(
         'grace',
         'normal',
+        'I have been reading your diary on that laptop every night since October, Simisola. Every meeting, every plan. That is how Ada always knew where you would be.',
+      ),
+      say(
+        'grace',
+        'normal',
         'That letter on the screen is the last copy left in the world. Switch it off.',
       ),
       say('simi', 'angry', 'You were supposed to be on my side!'),
