@@ -111,6 +111,8 @@ export const owambeSeason2 = defineStory(
         romanceDamola: Math.min(stats.romanceDamola ?? 0, 6),
         reputation: Math.min(stats.reputation ?? 0, 6),
         composure: Math.min(stats.composure ?? 0, 4),
+        drones: stats.bigPitch === 1 ? 1 : 0,
+        stormPlan: stats.plan ?? 0,
       }),
     },
 
@@ -212,12 +214,28 @@ export const owambeSeason2 = defineStory(
         description: '1 white suit, 2 ankara jumpsuit',
       },
       {
+        id: 'drones',
+        label: 'Part 1 had the drone show',
+        color: '#888',
+        icon: 'mask',
+        hidden: true,
+      },
+      {
+        id: 'stormPlan',
+        label: 'Part 1 storm plan',
+        color: '#888',
+        icon: 'mask',
+        hidden: true,
+        description: '1 indoors, 2 tents, 3 umbrellas in the rain',
+      },
+      {
         id: 'pitch',
         label: 'How Ada won the pitch',
         color: '#888',
         icon: 'mask',
         hidden: true,
-        description: '1 Ifeoma, 2 the fans, 3 called out Simi, 4 Uncle Sunny',
+        description:
+          '1 Ifeoma, 2 the fans, 3 cameras down for the wine, 4 mood board',
       },
       {
         id: 'mrsDaniels',
@@ -626,7 +644,7 @@ export const owambeSeason2 = defineStory(
             },
           ),
           n(
-            "The sign on the door says ADA & CO. EVENTS. This time there is a Co.: four new staff, a receptionist, and a coffee machine Chioma doesn't trust.",
+            "The sign on the door says ADA & CO. EVENTS. The Co. used to be Chioma and a borrowed generator. Now it is Chioma and five new permanent staff: a receptionist, an accountant, two planners, and Sunday, the errand boy who can round up twenty loading boys in ten minutes whenever a truck needs offloading. Plus a coffee machine Chioma doesn't trust.",
           ),
           n(
             'Six weeks since the wedding of the year. Your phone has not stopped ringing since.',
@@ -683,11 +701,16 @@ export const owambeSeason2 = defineStory(
             'happy',
             'Good morning, ladies. Small paperwork. Very routine. Sign here, here and here, and I will be out of your way.',
           ),
-          n('Your phone buzzes on the desk. Unknown number.', {
-            effect: 'pulse',
-          }),
-          n('"Don\'t sign anything Dapo gives you. Regards."'),
-          n('You look up. Dapo is smiling at you, pen held out.'),
+          n(
+            'You remember the message that woke you at 6:02 this morning. Unknown number. You thought it was spam.',
+            { effect: 'pulse' },
+          ),
+          n(
+            '"Dapo will bring you papers today. Don\'t sign anything he gives you. Regards."',
+          ),
+          n(
+            "How does a stranger know Dapo's diary better than you do? You look up. Dapo is smiling at you, pen held out.",
+          ),
         ],
         [
           choice(
@@ -985,12 +1008,12 @@ export const owambeSeason2 = defineStory(
         'dd1_single',
         'vi_office_morning',
         [
-          n('Your phone buzzes twice in one minute.'),
+          n('Two messages you have been too busy to answer.'),
           n(
-            'Kelechi: "Back in Lagos for good. Lunch? I will burn the plantain, like old times."',
+            'Kelechi, last night: "Back in Lagos for good. Lunch this week? I will burn the plantain, like old times."',
           ),
           n(
-            'Damola: "New menu tasting tonight. I need an honest mouth. Yours is the most honest in Lagos."',
+            'Damola, at 5 a.m., because chefs do not sleep: "New menu tasting tonight. I need an honest mouth. Yours is the most honest in Lagos."',
           ),
           say(
             'chioma',
@@ -1022,7 +1045,7 @@ export const owambeSeason2 = defineStory(
               say(
                 'chioma',
                 'happy',
-                'Boss moves. I respect it. I also do not respect it. But I respect it.',
+                'Ada. Two fine men are texting you, and you are replying to a wedding. Your mother is in Owerri fasting for grandchildren, and you are here fasting for venues.',
               ),
             ],
             effects: { reputation: 1 },
@@ -1103,18 +1126,23 @@ export const owambeSeason2 = defineStory(
         [
           choice(
             'tease',
-            '"Oga, smile small. Your face will not break."',
+            '"If I am Chiamaka, then you are Tunde Smiles. We are both lying today."',
             'dd1_pitch',
             {
               then: [
                 say(
                   'chioma',
                   'happy',
-                  'Oga, smile small. I promise your face will not break.',
+                  'Oga, if I am Chiamaka today, then you are Tunde Smiles. We are both lying.',
                 ),
-                say('tunde', 'normal', 'I am at work.'),
-                say('chioma', 'happy', 'And when you are not at work?'),
-                say('tunde', 'normal', 'I am preparing for work.'),
+                say('tunde', 'normal', 'I do not smile at work.'),
+                say('chioma', 'happy', 'And at home?'),
+                say('tunde', 'normal', 'At home, I am also at work.'),
+                say(
+                  'chioma',
+                  'happy',
+                  'Ah. So your face has never had a day off. Sorry, Oga.',
+                ),
                 n(
                   'But he opens the gate. And for one second, one, the corner of his mouth moves.',
                 ),
@@ -1180,12 +1208,24 @@ export const owambeSeason2 = defineStory(
             'A living room the size of a football pitch. Platinum plaques on the walls. A grand piano nobody plays.',
           ),
           n(
-            'JJ is on the sofa in a tracksuit that costs more than your car, one leg bouncing. Beside him, perfectly still, Ifeoma Daniels.',
+            'JJ is on the sofa in a designer tracksuit that costs more than a year of your old office rent in Yaba, one leg bouncing. Beside him, perfectly still, Ifeoma Daniels.',
           ),
           say(
             'jj',
             'happy',
-            'Ada! The wedding-of-the-year lady! My guy, that drone show? I watched it like four hundred times.',
+            'Ada! The wedding-of-the-year lady! My guy, that wedding in the storm? I watched the videos like four hundred times.',
+            {
+              variants: [
+                {
+                  condition: is('drones', 1),
+                  text: 'Ada! The wedding-of-the-year lady! My guy, that drone show? I watched it like four hundred times.',
+                },
+                {
+                  condition: is('stormPlan', 3),
+                  text: 'Ada! The wedding-of-the-year lady! My guy, one thousand two hundred clear umbrellas in the rain? I watched it like four hundred times.',
+                },
+              ],
+            },
           ),
           say(
             'ifeoma',
@@ -1261,19 +1301,24 @@ export const owambeSeason2 = defineStory(
             },
           ),
           choice(
-            'call_out',
-            'Point out, nicely, that her "sixty cameras" was your idea at the Ojo-Martins wedding.',
+            'cameras_down',
+            'Keep calm and turn her pitch around: cameras everywhere, except for the wine.',
             'dd1_win',
             {
               then: [
                 say(
                   'ada',
-                  'happy',
-                  'Sixty cameras. Lanterns on the water. I love it. I loved it at the Ojo-Martins wedding too, when I did it last year.',
+                  'normal',
+                  'Simi is right about one thing. The world will want to see this wedding. So give them Lagos: the white wedding, every camera she likes.',
+                ),
+                say(
+                  'ada',
+                  'normal',
+                  'But in Enugu, when Ifeoma carries the palm wine to JJ, every camera goes down. That moment belongs to her mother.',
                 ),
                 n("Silence. JJ's leg stops bouncing."),
-                say('simi', 'happy', 'Great minds, darling.'),
-                say('ifeoma', 'normal', 'Or one mind and a photocopier.'),
+                say('ifeoma', 'normal', 'Yes. That. Exactly that.'),
+                say('simi', 'happy', 'How... traditional, darling.'),
               ],
               statRequirement: { stat: 'composure', minValue: 3 },
               set: { pitch: 3 },
@@ -1281,22 +1326,25 @@ export const owambeSeason2 = defineStory(
             },
           ),
           gemChoice(
-            'sunny',
-            'Video-call Uncle Sunny. Let the highlife legend sing to Ifeoma himself.',
+            'mood_board',
+            'Open the mood board you stayed up all night making for Ifeoma.',
             'dd1_win',
             20,
             {
               then: [
                 n(
-                  'Uncle Sunny of the Golden Stars appears on your phone, trumpet in hand, in his pyjamas.',
-                ),
-                say(
-                  'ada',
-                  'happy',
-                  'Uncle, this is Ifeoma. She is getting married.',
+                  'Every slide comes from one line Ifeoma said in an interview three years ago: "My mother wore red coral when she carried the wine."',
                 ),
                 n(
-                  'He plays her four bars of "Sweet Mother". Ifeoma puts her hand over her mouth. JJ stands up and starts dancing alone.',
+                  'A courtyard in Enugu. Palm-wine gourds. Uli patterns painted along the walls. Red coral everywhere. And on the last slide, in big letters: NO CAMERAS FOR THE WINE.',
+                ),
+                say(
+                  'ifeoma',
+                  'sad',
+                  'You read that interview? Nobody read that interview.',
+                ),
+                n(
+                  'JJ looks at his fiancée, then at the screen, and quietly puts his phone face down.',
                 ),
               ],
               set: { pitch: 4 },
@@ -1359,10 +1407,19 @@ export const owambeSeason2 = defineStory(
           n(
             'In the car, you let Chioma scream for one full minute. You have the biggest wedding in Nigeria.',
           ),
-          n('At midnight, your phone buzzes. Same unknown number.', {
-            effect: 'pulse',
-          }),
+          n(
+            'At 9 p.m., JJ posts a story to forty million people: you and Chioma at his gate, captioned "WEDDING PLANNER SECURED 🔥 @adaandco". By ten, half of Lagos knows.',
+          ),
+          n(
+            'At midnight, your phone buzzes. Same unknown number as this morning.',
+            {
+              effect: 'pulse',
+            },
+          ),
           n('"Well done today. She will not stop. Regards."'),
+          n(
+            'She. Who is she? And who still knows your phone number well enough to send you two messages in one day?',
+          ),
         ],
         { chapterEnd: 'dd2_title' },
         { pov: 'ada' },

@@ -148,7 +148,7 @@ export const chapter6: Scene[] = [
             say(
               'chioma',
               'normal',
-              'The canopy man says, and I quote, "na God go help una." I said God is busy. Bring the tents.',
+              'The canopy man wants double pay because of the wind. I told him double pay is cheaper than double disgrace. Bring the tents.',
             ),
             say(
               'tolani',

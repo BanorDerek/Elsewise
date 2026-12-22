@@ -399,12 +399,12 @@ export const chapter4: Scene[] = [
       say(
         'ada',
         'shocked',
-        "She's been sabotaging the vendors so the emergency replacements, her people, get paid. And when it all went wrong, the Yaba planner takes the blame.",
+        "So that's how she does it. She cancels the real vendors from the fake email. Then, as the person who handles every invoice, she rushes in 'emergency replacements' at triple the price: her own cousins' companies. Madam pays, because there's no time to argue. And when it all goes wrong, the Yaba planner takes the blame.",
       ),
       say(
         'chioma',
         'angry',
-        'Eighty million naira, Ada. She has stolen eighty million naira from this one wedding.',
+        'Nine million naira on this one wedding, Ada. Nine million. And this is only what we can see.',
         { condition: is('evidence', 2) },
       ),
       n("Forty hours until Mummy's deadline."),

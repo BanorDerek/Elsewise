@@ -167,7 +167,7 @@ export const chapter2: Scene[] = [
     'vi_office_morning',
     [
       n(
-        'Tuesday, 7 a.m. Three emails arrived at 2:14 in the morning. Three of your four new staff. Three resignations. Same wording, same full stops.',
+        'Tuesday, 7 a.m. Three emails arrived at 2:14 in the morning. Both new planners and the accountant. Three resignations. Same wording, same full stops.',
       ),
       n(
         'By eight, their LinkedIn profiles say the same thing: "Excited to join Ivory Events!"',
@@ -190,10 +190,13 @@ export const chapter2: Scene[] = [
       n(
         'You call. The events manager is very sorry. Very, very sorry. The other client is Ivory Events.',
       ),
-      n('Your phone buzzes. The unknown number.', { effect: 'pulse' }),
+      n('By lunchtime, a message from the unknown number.', {
+        effect: 'pulse',
+      }),
       n(
         '"The venue was cancelled from your own company email. Check who still has your password. Regards."',
       ),
+      n('Whoever this is knew about the venue before you did.'),
     ],
     [
       choice(

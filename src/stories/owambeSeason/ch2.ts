@@ -96,10 +96,12 @@ export const chapter2: Scene[] = [
           then: [
             n('You send Tolani the photo. Her reply arrives in seconds.'),
             n(
-              '"I KNEW something was wrong. I\'m scared, Ada. Please don\'t tell Mummy yet."',
+              "\"I KNEW something was wrong. I'm scared, Ada. Please don't tell Mummy yet. And please, don't leave that office empty at night.\"",
             ),
-            n(
-              'Chioma announces that she is sleeping at the office until this is over. With a broom. And the Holy Spirit.',
+            say(
+              'chioma',
+              'normal',
+              'You heard the bride. Nobody is leaving this office empty. I am sleeping here until this is over. With a broom. And the Holy Spirit.',
             ),
           ],
           effects: { reputation: 1, composure: 1 },
@@ -114,10 +116,12 @@ export const chapter2: Scene[] = [
           then: [
             n('You send Tolani the photo. Her reply arrives in seconds.'),
             n(
-              '"Again?? Ada, they came to your OFFICE? This is getting scary. Please, still don\'t tell Mummy."',
+              '"Again?? Ada, they came to your OFFICE? This is getting scary. Please, still don\'t tell Mummy. And don\'t leave that office empty at night."',
             ),
-            n(
-              'Chioma announces that she is sleeping at the office until this is over. With a broom. And the Holy Spirit.',
+            say(
+              'chioma',
+              'normal',
+              'You heard the bride. Nobody is leaving this office empty. I am sleeping here until this is over. With a broom. And the Holy Spirit.',
             ),
           ],
           effects: { reputation: 1, composure: 1 },
@@ -306,7 +310,7 @@ export const chapter2: Scene[] = [
         { condition: is('route', 2) },
       ),
       n(
-        'Then it buzzes again. Kelechi wants dinner. Damola wants you at his grill. You put the phone face down. Tonight is for work.',
+        "It's Kelechi, asking about dinner. Damola asked about suya this morning, and you still haven't answered him either. You put the phone face down. Tonight is for work.",
         { condition: all(not(is('route', 1)), not(is('route', 2))) },
       ),
     ],
@@ -337,7 +341,7 @@ export const chapter2: Scene[] = [
         "Tell me about the lace. Tell me everything. I'm not just the best man. I'm a contracts lawyer. If somebody is forging emails, that's fraud.",
       ),
       n(
-        'Your phone lights up on the table. Damola: "Tasting tomorrow at 10. Bring your tongue and your attitude."',
+        'You check the time on your phone. Damola\'s message from this morning is still on the screen, unanswered: "Tasting tomorrow at 10. Bring your tongue and your attitude."',
       ),
       n("Kelechi sees it. He doesn't say anything. He doesn't have to."),
     ],
@@ -393,7 +397,7 @@ export const chapter2: Scene[] = [
         "Seriously, though. Somebody changed my gas order last week. Same trick. Wrong address, one letter off. Whoever this is, they're after me too.",
       ),
       n(
-        'Your phone lights up on the counter. Kelechi: "Dinner Thursday? I\'ll behave."',
+        'You check the time on your phone. Kelechi\'s message from yesterday is still on the screen, unanswered: "Dinner Thursday? I\'ll behave."',
       ),
       n('Damola glances at it, then very carefully turns the suya.'),
     ],
