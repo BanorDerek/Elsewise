@@ -31,6 +31,8 @@ type BeatOpts = {
   condition?: Condition;
   effect?: BeatEffect;
   variants?: TextVariant[];
+  /** The speaker is on the phone, not in the room. */
+  phone?: boolean;
 };
 
 type BeatInput = Omit<Beat, 'id'>;

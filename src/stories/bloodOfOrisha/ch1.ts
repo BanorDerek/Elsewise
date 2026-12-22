@@ -131,13 +131,14 @@ export const chapter1: Scene[] = [
       ),
       n('Your phone rings. AUNTY FOLAKE.', { background: 'phone_in_hand' }),
       say('folake', 'normal', 'Amaka. Did you open the box?', {
+        phone: true,
         background: 'phone_in_hand',
       }),
       say(
         'folake',
         'sad',
         "Don't tell anyone what's in it. Not your friends. Not the police. Promise me.",
-        { background: 'phone_in_hand' },
+        { phone: true, background: 'phone_in_hand' },
       ),
     ],
     [

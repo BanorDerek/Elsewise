@@ -228,6 +228,7 @@ export const chapter5: Scene[] = [
               'damola',
               'normal',
               "I told Simi no this morning. I read every page, like you said. Page 9 says she owns my name if I miss a payment. So I said no. Then I sat in my car for an hour, wondering how to tell you. Now I know. I'm coming.",
+              { phone: true },
             ),
             n(
               'He drives eight hours with two cooks, four bags of rice and a goat in the back of a borrowed bus. The goat is for Sunday. The goat does not know this.',
@@ -562,18 +563,25 @@ export const chapter5: Scene[] = [
         'dapo',
         'shocked',
         'Aunty, I can explain, it was only supposed to be the phone, nobody was supposed to...',
+        { phone: true },
       ),
-      say('mummy', 'angry', 'Explain clause 14, then. Explain fifty-one.'),
+      say('mummy', 'angry', 'Explain clause 14, then. Explain fifty-one.', {
+        phone: true,
+      }),
       say(
         'dapo',
         'sad',
         'She said when she owned the company, I would run it. CEO. She said you would never notice. You never notice me, Aunty. Thirty-five years and you have never once noticed me.',
+        { phone: true },
       ),
-      say('mummy', 'normal', 'A job. You did all this for a job?'),
+      say('mummy', 'normal', 'A job. You did all this for a job?', {
+        phone: true,
+      }),
       say(
         'dapo',
         'angry',
         "Not only the job. Simi showed me a letter. About Tolani. About who her father really was. If Tolani is not an Adebayo by blood, Uncle Babatunde's shares come back to the family. To the uncles. To me. It is the law of our people, Aunty. I only wanted what is ours.",
+        { phone: true },
       ),
       n(
         'Through the phone, a silence so complete you can hear the fires crackling behind the guest house.',
@@ -582,12 +590,13 @@ export const chapter5: Scene[] = [
         'mummy',
         'normal',
         "I notice you now. Give me my car keys. Get out of my family's business. Get a lawyer. A better one than you. You will need him, because you are going to lose.",
+        { phone: true },
       ),
       say(
         'mummy',
         'normal',
         'Ada. Any paper Dapo ever made you sign is void. I will have it in writing by morning.',
-        { condition: is('signedDapo', 1) },
+        { phone: true, condition: is('signedDapo', 1) },
       ),
     ],
     'dd5_femi',
