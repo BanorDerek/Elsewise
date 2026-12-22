@@ -54,6 +54,7 @@ export const chapter3: Scene[] = [
         'jj',
         'sad',
         "She has locked herself in the guest room. My manager says it's great for streams. I threw my phone at the wall, Ada. This is my second phone.",
+        { phone: true },
       ),
     ],
     [
@@ -128,6 +129,7 @@ export const chapter3: Scene[] = [
               'jj',
               'happy',
               'Ada. I will name a song after you. A slow one.',
+              { phone: true },
             ),
           ],
           set: { leak: 3 },

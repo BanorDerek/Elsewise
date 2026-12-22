@@ -246,13 +246,13 @@ export const chapter5: Scene[] = [
         'mummy',
         'normal',
         'I would like to invest in Ada & Co. Fifty million naira. A real office. Staff. Chioma as a partner, if she wants it. Think about it.',
-        { condition: atLeast('reputation', 6) },
+        { phone: true, condition: atLeast('reputation', 6) },
       ),
       say(
         'mummy',
         'normal',
         'When this is over, I would like to talk about the future of your little company. Think about what you want.',
-        { condition: atMost('reputation', 5) },
+        { phone: true, condition: atMost('reputation', 5) },
       ),
     ],
     [
@@ -287,6 +287,7 @@ export const chapter5: Scene[] = [
               'mummy',
               'normal',
               'Good. I would have thought a little less of you if you had said yes.',
+              { phone: true },
             ),
           ],
           set: { business: 2 },
