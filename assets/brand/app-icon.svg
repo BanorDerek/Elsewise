@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024"><defs><filter id="g" filterUnits="userSpaceOnUse" x="0" y="0" width="1024" height="1024"><feGaussianBlur stdDeviation="16" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<filter id="sg" filterUnits="userSpaceOnUse" x="0" y="0" width="1024" height="1024"><feGaussianBlur stdDeviation="9" result="b"/><feComponentTransfer in="b" result="b2"><feFuncA type="linear" slope="0.5"/></feComponentTransfer><feMerge><feMergeNode in="b2"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+<rect width="1024" height="1024" fill="#0B0F14"/><g transform="translate(0,-48)">
+<g fill="none" stroke="#5A4524" stroke-width="44" stroke-linecap="round"><path d="M512 660 C512 580.0 392 580.0 392 500"/><path d="M392 500 C392 410.0 332 410.0 332 320"/><path d="M392 500 C392 410.0 452 410.0 452 320"/><path d="M632 500 C632 410.0 692 410.0 692 320"/></g><g fill="#5A4524"></g>
+<path d="M512 840 L512 660 C512 580.0 632 580.0 632 500 C632 410.0 572 410.0 572 320" fill="none" stroke="#FFB547" stroke-width="44" stroke-linecap="round" stroke-linejoin="round" filter="url(#sg)"/>
+<circle cx="572" cy="314" r="40" fill="#FFD48A" filter="url(#g)"/></g></svg>
