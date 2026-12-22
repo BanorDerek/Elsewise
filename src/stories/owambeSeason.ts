@@ -211,6 +211,13 @@ export const owambeSeason = defineStory(
         description: '1 Kelechi, 2 Damola, 3 her car',
       },
       {
+        id: 'toldTolani',
+        label: 'Told Tolani about the sabotage',
+        color: '#888',
+        icon: 'mask',
+        hidden: true,
+      },
+      {
         id: 'bisolaSuspect',
         label: 'Suspects Aunt Bisola',
         color: '#888',
@@ -1517,7 +1524,7 @@ export const owambeSeason = defineStory(
                   'Tolani: "I knew it. I KNEW it. Don\'t tell Mummy yet. She\'ll cancel the whole wedding."',
                 ),
               ],
-              set: { foundSabotage: 1 },
+              set: { foundSabotage: 1, toldTolani: 1 },
               effects: { reputation: 1 },
             },
           ),
