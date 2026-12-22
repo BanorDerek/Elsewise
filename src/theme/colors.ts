@@ -60,8 +60,8 @@ export const darkTheme: ThemeColors = {
 
   free: '#3DD68C',
   freeSoft: 'rgba(61, 214, 140, 0.14)',
-  premium: '#5CC8FF',
-  premiumSoft: 'rgba(92, 200, 255, 0.14)',
+  premium: '#FFB547',
+  premiumSoft: 'rgba(255, 181, 71, 0.14)',
   subscription: '#2DD4BF',
   subscriptionSoft: 'rgba(45, 212, 191, 0.14)',
   live: '#FF6B6B',
@@ -92,8 +92,8 @@ export const lightTheme: ThemeColors = {
 
   free: '#0E8A5C',
   freeSoft: 'rgba(14, 138, 92, 0.10)',
-  premium: '#0874B0',
-  premiumSoft: 'rgba(8, 116, 176, 0.10)',
+  premium: '#B86500',
+  premiumSoft: 'rgba(184, 101, 0, 0.10)',
   subscription: '#0E8C82',
   subscriptionSoft: 'rgba(14, 140, 130, 0.10)',
   live: '#D13F3F',

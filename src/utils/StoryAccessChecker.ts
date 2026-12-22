@@ -207,7 +207,7 @@ export class StoryAccessChecker {
       case StoryAccessStatus.NEEDS_DOWNLOAD:
         return '📥 Download Required';
       case StoryAccessStatus.NEEDS_PURCHASE:
-        return '💎 Purchase Required';
+        return 'Purchase Required';
       case StoryAccessStatus.NEEDS_SUBSCRIPTION:
         return '⭐ Subscription Required';
       case StoryAccessStatus.NOT_AVAILABLE:

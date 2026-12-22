@@ -5,7 +5,7 @@
 
 import React, { useEffect, useRef } from 'react';
 import { Animated, ImageBackground, ImageSourcePropType, SafeAreaView, ScrollView, StyleSheet, View } from 'react-native';
-import { ArrowRight, Home, ListOrdered, RotateCcw } from 'lucide-react-native';
+import { ArrowRight, Gem, Home, ListOrdered, RotateCcw } from 'lucide-react-native';
 import { Text } from './ui/Text';
 import Button from './ui/Button';
 import StatIcon from './StatIcon';
@@ -113,7 +113,10 @@ export default function EndingSummaryScreen({
                 <Text style={[styles.description, { color: theme.textSecondary }]}>{summary.description}</Text>
               ) : null}
               {summary.gemsSpent > 0 && (
-                <Text style={[styles.gems, { color: theme.premium }]}>💎 {summary.gemsSpent} gems spent on premium choices</Text>
+                <View style={styles.gemRow}>
+                  <Gem size={15} color={theme.premium} strokeWidth={2.4} />
+                  <Text style={[styles.gems, { color: theme.premium }]}>{summary.gemsSpent} gems spent on premium choices</Text>
+                </View>
               )}
             </View>
 
@@ -185,6 +188,7 @@ function Section({ title, theme, children }: { title: string; theme: ThemeColors
 }
 
 const styles = StyleSheet.create({
+  gemRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6 },
   background: { flex: 1 },
   safe: { flex: 1 },
   flex: { flex: 1 },

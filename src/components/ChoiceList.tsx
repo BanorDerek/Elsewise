@@ -116,7 +116,7 @@ function ChoiceItem({
       <Text style={[styles.text, { color: textColor }]}>{choice.text}</Text>
       {isPremium && !owned && (
         <View style={styles.price}>
-          <Gem size={14} color="#5CC8FF" strokeWidth={2.6} />
+          <Gem size={14} color="#FFC85C" strokeWidth={2.6} />
           <Text style={styles.priceText}>{gemCost}</Text>
         </View>
       )}
