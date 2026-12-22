@@ -78,21 +78,24 @@ export default function ChoiceTimer({
 }
 
 const styles = StyleSheet.create({
-  wrap: { paddingHorizontal: 18, paddingTop: 6, gap: 6 },
-  label: { flexDirection: 'row', alignItems: 'center', gap: 6 },
-  labelText: {
-    fontSize: 13,
-    fontWeight: '800',
-    fontVariant: ['tabular-nums'],
-    textShadowColor: 'rgba(0,0,0,0.8)',
-    textShadowRadius: 4,
-    textShadowOffset: { width: 0, height: 1 },
+  // A dark pill behind the timer so it reads on any background picture.
+  wrap: {
+    marginHorizontal: 2,
+    paddingHorizontal: 14,
+    paddingVertical: 10,
+    gap: 8,
+    borderRadius: 16,
+    backgroundColor: 'rgba(11, 15, 20, 0.82)',
+    borderWidth: 1,
+    borderColor: 'rgba(255, 255, 255, 0.10)',
   },
+  label: { flexDirection: 'row', alignItems: 'center', gap: 6 },
+  labelText: { fontSize: 14, fontWeight: '800', fontVariant: ['tabular-nums'] },
   track: {
-    height: 6,
-    borderRadius: 3,
-    backgroundColor: 'rgba(255,255,255,0.18)',
+    height: 8,
+    borderRadius: 4,
+    backgroundColor: 'rgba(255,255,255,0.16)',
     overflow: 'hidden',
   },
-  fill: { height: 6, borderRadius: 3 },
+  fill: { height: 8, borderRadius: 4 },
 });
