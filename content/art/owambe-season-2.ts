@@ -25,7 +25,11 @@ export const art: ArtManifest = {
   backgrounds: {
     ...part1.backgrounds,
     cover:
-      'Key art for a Lagos December romance sequel: a confident young Nigerian woman event planner with box braids in a sharp white trouser suit, standing in front of a giant glowing stage at a night-time celebrity wedding, fireworks over the Lagos lagoon behind her, and in the background a woman all in white watching from the shadows, clear space in the top third for a title',
+      'Key art for a Lagos December romance sequel: two best friends side by side in the foreground at a night-time celebrity wedding, ' +
+      'on the left a confident young Nigerian woman event planner with dark brown skin and box braids in a high sleek ponytail, wearing a bright white double-breasted cropped blazer with gold buttons and white flared trousers, holding a clipboard, ' +
+      'on the right her shorter, curvy best friend with deep brown skin, a round face and short curly natural hair dyed copper at the tips, in a gold sequin crop top and skirt, laughing with one hand on her hip, ' +
+      'behind them a giant glowing stage and fireworks over the Lagos lagoon, a very tall broad-shouldered man in a black suit with an earpiece standing guard a few steps behind the friend and glancing at her, ' +
+      'and far in the background a woman all in white watching from the shadows, clear space in the top third for a title',
     vi_office_morning:
       'A bright new event-planning office on the eleventh floor of a glass tower in Victoria Island, Lagos, in the morning: floor-to-ceiling windows over the lagoon, white desks with mood boards and fabric swatches, a small reception desk, a shiny coffee machine, gold lettering on the glass door, Christmas fairy lights taped to the window',
     vi_office_night:
@@ -73,11 +77,11 @@ export const art: ArtManifest = {
       ...part1.characters.ada,
       outfits: {
         ...part1.characters.ada.outfits,
-        white_suit: `${ADA_BASE}, wearing a sharp white tailored trouser suit with gold buttons, a gold silk camisole underneath and nude pointed-toe heels`,
-        ankara_jumpsuit: `${ADA_BASE}, wearing a wide-leg ankara jumpsuit in a bold red and gold print with a wrap neckline and a thin gold belt, with gold heeled sandals`,
-        george_blouse: `${ADA_BASE}, wearing a wine-red Igbo george wrapper tied at the waist, a white lace blouse with short sleeves and a short coral bead necklace, with gold flat sandals`,
+        white_suit: `${ADA_BASE.replace('shoulder-length box braids with a few gold cuffs', 'box braids pulled up into a high sleek ponytail with gold cuffs')}, wearing a bright optic-white double-breasted blazer, cropped at the waist with strong structured shoulders and two rows of large round gold buttons, worn buttoned with nothing underneath and a deep V neckline, matching white flared trousers that pool over the shoes, a thin gold chain belt, and metallic gold pointed-toe heels`,
+        ankara_jumpsuit: `${ADA_BASE}, wearing a wide-leg ankara jumpsuit with a wrap V-neckline, short cap sleeves and a thin gold belt, the fabric a deep red ankara wax print covered in large interlocking gold rings outlined in black, with small white dots scattered between the rings, a completely different pattern from a coral top, with gold heeled sandals`,
+        george_blouse: `${ADA_BASE}, wearing a heavy wine-red Indian george wrapper with gold embroidered paisley motifs and small sequins, tied double at the waist the Igbo way and falling to the ankles, a white cord-lace blouse with short puffed sleeves and a round neckline, a short single-strand red coral bead necklace, and a small wine-red george clutch purse, with gold flat sandals`,
         ankara_gown: `${ADA_BASE}, wearing a full-skirted floor-length ankara ball gown in an emerald and gold print with an off-the-shoulder neckline, gold heels just showing at the hem`,
-        coral_queen: `${ADA_BASE}, braids under a tall wine-coloured ichafu headtie, wearing an ivory lace blouse and matching wrapper, several layered strands of real red coral beads around her neck and coral bead bracelets, with gold heeled sandals`,
+        coral_queen: `${ADA_BASE.replace('shoulder-length box braids with a few gold cuffs', 'her braids fully hidden under a tall, sculpted wine-red ichafu headtie').replace('crescent-shaped gold hoop earrings, ', '')}, wearing a fitted ivory French lace blouse with a scalloped neckline and elbow-length sleeves, and a matching ankle-length ivory lace wrapper tied at the waist with a wine-red sash, several thick layered strands of real red coral beads around her neck, red coral drop earrings, coral bead bracelets stacked on both wrists, with gold heeled sandals`,
       },
     },
     chioma: {
