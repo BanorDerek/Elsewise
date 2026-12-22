@@ -272,7 +272,7 @@ export const chapter2: Scene[] = [
         condition: is('route', 2),
       }),
       n(
-        'Twenty minutes later, your Uber Corolla is parked outside his suya spot, and you can smell the yaji from the car.',
+        'Twenty minutes later, you are parked outside his suya spot, and you can smell the yaji from the car.',
         { condition: is('route', 2) },
       ),
       n(
