@@ -77,7 +77,7 @@ export const art: ArtManifest = {
         ankara_jumpsuit: `${ADA_BASE}, wearing a wide-leg ankara jumpsuit with a wrap V-neckline, short cap sleeves and a thin gold belt, the fabric a deep red ankara wax print covered in large interlocking gold rings outlined in black, with small white dots scattered between the rings, a completely different pattern from a coral top, with gold heeled sandals`,
         george_blouse: `${ADA_BASE}, wearing a wine-red Igbo george wrapper tied at the waist, a white lace blouse with short sleeves and a short coral bead necklace, with gold flat sandals`,
         ankara_gown: `${ADA_BASE}, wearing a full-skirted floor-length ankara ball gown in an emerald and gold print with an off-the-shoulder neckline, gold heels just showing at the hem`,
-        coral_queen: `${ADA_BASE}, braids under a tall wine-coloured ichafu headtie, wearing an ivory lace blouse and matching wrapper, several layered strands of real red coral beads around her neck and coral bead bracelets, with gold heeled sandals`,
+        coral_queen: `${ADA_BASE.replace('shoulder-length box braids with a few gold cuffs', 'her braids fully hidden under a tall, sculpted wine-red ichafu headtie').replace('crescent-shaped gold hoop earrings, ', '')}, wearing a fitted ivory French lace blouse with a scalloped neckline and elbow-length sleeves, and a matching ankle-length ivory lace wrapper tied at the waist with a wine-red sash, several thick layered strands of real red coral beads around her neck, red coral drop earrings, coral bead bracelets stacked on both wrists, with gold heeled sandals`,
       },
     },
     chioma: {
