@@ -157,17 +157,23 @@ export const chapter2: Scene[] = [
         },
       ),
       choice(
-        'pivot',
-        'Make salmon the theme. "Coral is so 2025, ma." Sell it to Mummy.',
+        'dye',
+        'Take the salmon lace to the dyers in Itoku, Abeokuta. Over-dye it coral by Friday.',
         'ow2_bisola',
         {
           then: [
             n(
-              'You photograph the salmon lace in the best light Balogun has to offer and send it to Ikoyi with the caption "Sunset coral, ma. Very exclusive."',
+              'Three hours on the Lagos–Abeokuta expressway with one thousand two hundred yards of lace in the boot and Chioma praying in three languages.',
             ),
             n(
-              'Three minutes later, Mrs. Adebayo-Coker replies with one word: "Fine."',
+              'Mama Iyabo dips the first yard, holds it up to the light, and the salmon is gone. Coral. Perfect coral.',
             ),
+            say(
+              'chioma',
+              'happy',
+              'Ada. Ada! She has done it! God bless Abeokuta!',
+            ),
+            n('She charges you double for the stress. Worth it.'),
           ],
           effects: { composure: 2 },
         },
