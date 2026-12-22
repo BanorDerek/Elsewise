@@ -110,6 +110,11 @@ export interface Scene {
    * characters/<artId>/<outfit>/full.png; skipped if there's no art yet.
    */
   reveal?: { character: string; outfit?: string; caption: string };
+  /**
+   * Timed choice: seconds the reader has to choose. When time runs out, a
+   * random free choice is taken (never a gem choice or a locked one).
+   */
+  timer?: number;
   beats: Beat[];
   /** Filled in by defineStory: which chapter this scene belongs to. */
   chapter?: number;

@@ -106,6 +106,7 @@ export const chapter4: Scene[] = [
         },
       ),
     ],
+    { timer: 12 },
   ),
 
   scene(
