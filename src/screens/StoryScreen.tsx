@@ -4,7 +4,7 @@
 // unlocks, art) comes from the story data and the asset registry.
 
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { View, Pressable, StyleSheet, SafeAreaView, ImageBackground, Alert, Animated, Image, ImageSourcePropType } from 'react-native';
+import { View, Pressable, StyleSheet, SafeAreaView, ImageBackground, Alert, Animated, Image, ImageSourcePropType, AccessibilityInfo } from 'react-native';
 import { Text } from '../components/ui/Text';
 import { Gem, ArrowLeft, X, ListOrdered, Volume2, VolumeX } from 'lucide-react-native';
 import LinearGradient from 'react-native-linear-gradient';
@@ -33,6 +33,7 @@ import { CurtainTransition } from '../components/transitions';
 import StoryStorageService from '../services/StoryStorageService';
 import UserDataService from '../services/UserDataService';
 import ContinuePlayingService from '../services/ContinuePlayingService';
+import { timedChoicesEnabled } from '../services/TimedChoicesSetting';
 import { StoryAccessChecker } from '../utils/StoryAccessChecker';
 import { useTheme } from '../context/ThemeContext';
 
@@ -82,6 +83,29 @@ export default function StoryScreen({ storyId, onExit, onGemPurchase }: Props) {
   const [showSummary, setShowSummary] = useState(false);
   const [gemBalance, setGemBalance] = useState(0);
   const [busy, setBusy] = useState(false);
+  // Timed choices count down unless the reader turned them off in Settings,
+  // or a screen reader is on (reading the choices aloud takes time).
+  const [timersOn, setTimersOn] = useState(false);
+  useEffect(() => {
+    let setting = true;
+    let reader = false;
+    const update = () => setTimersOn(setting && !reader);
+    void timedChoicesEnabled().then((on) => {
+      setting = on;
+      update();
+    });
+    AccessibilityInfo.isScreenReaderEnabled()
+      .then((on) => {
+        reader = on;
+        update();
+      })
+      .catch(() => {});
+    const sub = AccessibilityInfo.addEventListener('screenReaderChanged', (on) => {
+      reader = on;
+      update();
+    });
+    return () => sub.remove();
+  }, []);
   const [statPopup, setStatPopup] = useState<StatPopupData | null>(null);
   const [showChapters, setShowChapters] = useState(false);
   const [effect, setEffect] = useState<{ type: Effect; key: number }>({ type: 'none', key: 0 });
@@ -273,6 +297,16 @@ export default function StoryScreen({ storyId, onExit, onGemPurchase }: Props) {
     },
     [engine, story, busy, storyId, onGemPurchase],
   );
+
+  // Time ran out on a timed choice: take a random free choice for the reader
+  // (never one that costs gems or needs a stat).
+  const handleTimeout = useCallback(() => {
+    if (!engine) return;
+    const free = engine.getAvailableChoices().filter((c) => !isGemChoice(c) && !c.statRequirement && !c.statCost);
+    if (!free.length) return;
+    const pick = free[Math.floor(Math.random() * free.length)];
+    void handleChoice(pick.id);
+  }, [engine, handleChoice]);
 
   const handleWear = useCallback(
     async (outfitId: string) => {
@@ -612,6 +646,8 @@ export default function StoryScreen({ storyId, onExit, onGemPurchase }: Props) {
               onGemPurchasePress={onGemPurchase}
               disabled={busy}
               palette={palette}
+              timer={timersOn ? scene.timer : undefined}
+              onTimeout={handleTimeout}
               key={`${scene.id}`}
             />
           )}

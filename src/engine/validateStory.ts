@@ -67,6 +67,12 @@ export function validateStory(story: Story): ValidationResult {
       err(`${where} has branches but no nextSceneId fallback`);
     }
     if (scene.branches?.length && scene.choices?.length) err(`${where} has both branches and choices`);
+    if (scene.timer !== undefined) {
+      if (!scene.choices?.length) err(`${where} has a timer but no choices`);
+      if (scene.timer < 5) err(`${where} has a timer under 5 seconds`);
+      const free = (scene.choices ?? []).filter((c) => !c.premium && !c.statRequirement && !c.statCost);
+      if (scene.choices?.length && !free.length) err(`${where} has a timer but no free choice to fall back on`);
+    }
     if (!scene.chapter) err(`${where} has no chapter (build the story with defineStory)`);
     for (const [charId, outfitId] of Object.entries({ ...(scene.wear ?? {}), ...(scene.change ?? {}) })) {
       const c = story.characters[charId];

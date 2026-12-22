@@ -357,7 +357,7 @@ export const chapter4: Scene[] = [
         },
       ),
     ],
-    { pov: 'chioma' },
+    { pov: 'chioma', timer: 8 },
   ),
 
   scene(

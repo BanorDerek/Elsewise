@@ -2,7 +2,8 @@
 import React, { useState, useEffect } from 'react';
 import { View, StyleSheet, SafeAreaView, ScrollView, TouchableOpacity, Switch, ActivityIndicator } from 'react-native';
 import { Text } from '../components/ui/Text';
-import { X, Moon, Bell, Download, Shield, HelpCircle, Sun, SlidersHorizontal, HardDrive, Music } from 'lucide-react-native';
+import { X, Moon, Bell, Download, Shield, HelpCircle, Sun, SlidersHorizontal, HardDrive, Music, Timer } from 'lucide-react-native';
+import { setTimedChoicesEnabled, timedChoicesEnabled } from '../services/TimedChoicesSetting';
 import { useTheme } from '../context/ThemeContext';
 import RewardedAdService from '../services/RewardedAdService';
 import RemoteArtService from '../services/RemoteArtService';
@@ -71,6 +72,11 @@ export default function SettingsScreen({ onClose }: Props) {
   
   const [notifications, setNotifications] = useState(true);
   const [autoDownload, setAutoDownload] = useState(false);
+  const [timedChoices, setTimedChoices] = useState(true);
+
+  useEffect(() => {
+    void timedChoicesEnabled().then(setTimedChoices);
+  }, []);
   const [isLoading, setIsLoading] = useState(true);
   const [adPrivacy, setAdPrivacy] = useState(false);
   const [artBytes, setArtBytes] = useState<number | null>(null);
@@ -200,6 +206,24 @@ export default function SettingsScreen({ onClose }: Props) {
               <Switch
                 value={notifications}
                 onValueChange={handleNotificationsToggle}
+                trackColor={{ false: theme.border, true: theme.accent }}
+                thumbColor="#FFFFFF"
+              />
+            }
+            theme={theme}
+          />
+
+          <SettingItem
+            icon={Timer}
+            title="Timed choices"
+            subtitle={timedChoices ? 'Some choices count down. Run out of time and one is picked for you' : 'Every choice waits for you'}
+            rightElement={
+              <Switch
+                value={timedChoices}
+                onValueChange={(v) => {
+                  setTimedChoices(v);
+                  void setTimedChoicesEnabled(v);
+                }}
                 trackColor={{ false: theme.border, true: theme.accent }}
                 thumbColor="#FFFFFF"
               />

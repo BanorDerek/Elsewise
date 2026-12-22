@@ -113,6 +113,8 @@ type SceneOpts = {
   backgroundVariants?: { condition: Condition; background: string }[];
   /** Full-screen, head-to-toe look at a character before the scene starts. */
   reveal?: { character: string; outfit?: string; caption: string };
+  /** Timed choice: seconds to choose before a random free choice is taken. */
+  timer?: number;
 };
 
 export function scene(
@@ -132,6 +134,7 @@ export function scene(
     ...(opts.change ? { change: opts.change } : {}),
     ...(opts.backgroundVariants ? { backgroundVariants: opts.backgroundVariants } : {}),
     ...(opts.reveal ? { reveal: opts.reveal } : {}),
+    ...(opts.timer ? { timer: opts.timer } : {}),
   };
   if (typeof exit === 'string') return { ...base, nextSceneId: exit };
   if (Array.isArray(exit)) return { ...base, choices: exit };

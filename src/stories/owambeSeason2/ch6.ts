@@ -406,6 +406,7 @@ export const chapter6: Scene[] = [
         effects: { romanceTunde: 1 },
       }),
     ],
+    { timer: 10 },
   ),
 
   scene(

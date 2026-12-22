@@ -8,12 +8,13 @@
 // how much they use.
 // Each choice is its own component so its animations have their own hooks.
 
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Animated, Easing, Pressable, StyleSheet, View } from 'react-native';
 import GradientView from './ui/GradientView';
 import { Check, Gem, Lock } from 'lucide-react-native';
 import { Text } from './ui/Text';
 import StatIcon from './StatIcon';
+import ChoiceTimer from './ChoiceTimer';
 import { Choice, StatDef } from '../engine/types';
 import { useTheme } from '../context/ThemeContext';
 import { ChoicePalette, PREMIUM_CHOICE, choicePalette } from '../theme/storyColors';
@@ -30,6 +31,10 @@ interface ChoiceListProps {
   disabled?: boolean;
   /** The story's own colours for its choice buttons. */
   palette?: ChoicePalette;
+  /** Timed choice: seconds to choose. Leave out for no countdown. */
+  timer?: number;
+  /** Called once when the countdown runs out. */
+  onTimeout?: () => void;
 }
 
 const EDGE = 5;
@@ -191,11 +196,22 @@ export default function ChoiceList({
   onGemPurchasePress,
   disabled,
   palette = choicePalette(),
+  timer,
+  onTimeout,
 }: ChoiceListProps) {
+  // Opening the gem store stops the clock, so nobody is rushed into paying.
+  const [timerStopped, setTimerStopped] = useState(false);
+  const openGems = onGemPurchasePress
+    ? () => {
+        setTimerStopped(true);
+        onGemPurchasePress();
+      }
+    : undefined;
   const labels = Object.fromEntries(statDefs.map((d) => [d.id, d.label]));
   const defs = Object.fromEntries(statDefs.map((d) => [d.id, d]));
   return (
     <View style={styles.container}>
+      {timer && onTimeout ? <ChoiceTimer seconds={timer} onTimeout={onTimeout} stopped={disabled || timerStopped} /> : null}
       {choices.map((choice, i) => (
         <ChoiceItem
           key={choice.id}
@@ -207,7 +223,7 @@ export default function ChoiceList({
           stats={stats}
           statLabel={choice.statCost ? labels[choice.statCost.stat] : choice.statRequirement ? labels[choice.statRequirement.stat] : undefined}
           statDef={choice.statCost ? defs[choice.statCost.stat] : choice.statRequirement ? defs[choice.statRequirement.stat] : undefined}
-          onGemPurchasePress={onGemPurchasePress}
+          onGemPurchasePress={openGems}
           disabled={disabled}
           palette={palette}
         />

@@ -290,6 +290,7 @@ export const chapter6: Scene[] = [
         { condition: is('plan', 2), background: 'wedding_ceremony_tents' },
         { condition: is('plan', 3), background: 'wedding_ceremony_umbrellas' },
       ],
+      timer: 10,
     },
   ),
 

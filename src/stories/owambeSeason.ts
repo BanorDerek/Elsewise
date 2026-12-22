@@ -905,6 +905,7 @@ export const owambeSeason = defineStory(
             },
           ),
         ],
+        { timer: 12 },
       ),
 
       scene(
@@ -1692,6 +1693,7 @@ export const owambeSeason = defineStory(
             },
           ),
         ],
+        { timer: 12 },
       ),
 
       // ── The end of the night ──────────────────────────────────────────────
