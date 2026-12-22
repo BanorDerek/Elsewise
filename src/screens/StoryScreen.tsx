@@ -188,9 +188,9 @@ export default function StoryScreen({ storyId, onExit, onGemPurchase }: Props) {
             {
               text: 'Use new choices',
               onPress: async () => {
+                setShowTransition(true);
                 await loaded.acceptEarlierUpdate();
                 setShowSummary(false);
-                setShowTransition(true);
               },
             },
           ],
@@ -252,8 +252,9 @@ export default function StoryScreen({ storyId, onExit, onGemPurchase }: Props) {
 
   const handleContinueChapter = useCallback(() => {
     if (!engine) return;
-    engine.continueToNextChapter();
+    // Curtain first, then move on, so the next chapter is never seen early.
     setShowTransition(true);
+    engine.continueToNextChapter();
   }, [engine]);
 
   const handleChoice = useCallback(
@@ -350,10 +351,10 @@ export default function StoryScreen({ storyId, onExit, onGemPurchase }: Props) {
   const handleReplayChapter = useCallback(
     async (n: number) => {
       if (!engine) return;
+      setShowTransition(true);
       engine.replayChapter(n);
       setShowChapters(false);
       setShowSummary(false);
-      setShowTransition(true);
       await ContinuePlayingService.refresh();
     },
     [engine],
@@ -371,11 +372,11 @@ export default function StoryScreen({ storyId, onExit, onGemPurchase }: Props) {
 
   const handleRestart = useCallback(async () => {
     if (!engine) return;
+    setShowTransition(true);
     engine.restart();
     // A sequel started before Part 1 was finished picks up Part 1 now.
     await engine.applyCarryOver();
     setShowSummary(false);
-    setShowTransition(true);
     await ContinuePlayingService.refresh();
   }, [engine]);
 
