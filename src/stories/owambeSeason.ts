@@ -1165,7 +1165,7 @@ export const owambeSeason = defineStory(
           n(
             '"It\'s Kelechi. Tolani gave me your number. I know I have no right to ask. Can we talk? Rooftop bar, the hotel by the venue. 10pm. Please."',
           ),
-          n('Thirty seconds later, a Lagos number.'),
+          n('Thirty seconds later, another unknown number. A Nigerian one.'),
           n(
             '"Damola. I am testing a new suya marinade at the shop tonight. You can judge it. Or insult it. Your choice. Surulere."',
             {
