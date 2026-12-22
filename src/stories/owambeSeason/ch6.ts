@@ -213,7 +213,7 @@ export const chapter6: Scene[] = [
         { condition: is('look', 3) },
       ),
       n(
-        "Tolani walks down the aisle on her mother's arm, because her father is gone and Mummy would let nobody else do it, in a dress with forty metres of train. She chose her own song. Not the one Mummy chose. Femi starts crying before she reaches the second row.",
+        "Tolani walks down the aisle on her father's arm in a dress with forty metres of train. She chose her own song. Not the one Mummy chose. Femi starts crying before she reaches the second row.",
         {
           variants: [
             {
