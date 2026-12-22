@@ -1,4 +1,4 @@
-# StoryLoom API
+# Elsewise API
 
 Node + Express + Postgres + Redis. Holds player accounts, the gem balance,
 verified store purchases and synced progress.
@@ -37,10 +37,10 @@ server uses to price premium choices and check chapter endings.
 ## In-app purchases
 
 1. Create four **consumable** products with these exact ids in App Store Connect and in the Play Console. The gem amounts live in `src/utils/constants.ts` (`GEM_PRODUCTS`).
-   - `com.banorinc.storyloom.gems.small`: 50 gems
-   - `com.banorinc.storyloom.gems.medium`: 120 + 20 bonus
-   - `com.banorinc.storyloom.gems.large`: 300 + 50 bonus
-   - `com.banorinc.storyloom.gems.mega`: 800 + 150 bonus
+   - `com.banorinc.elsewise.gems.small`: 50 gems
+   - `com.banorinc.elsewise.gems.medium`: 120 + 20 bonus
+   - `com.banorinc.elsewise.gems.large`: 300 + 50 bonus
+   - `com.banorinc.elsewise.gems.mega`: 800 + 150 bonus
 2. **iOS:** put `AppleRootCA-G3.cer` in `certs/apple/`, and set `APPLE_BUNDLE_ID`. For production, also set `APPLE_APP_ID` (the numeric id in App Store Connect) and `APPLE_ENVIRONMENT=Production`.
 3. **Android:** create a Google Cloud service account, give it access in Play Console → Users and permissions, and enable the Google Play Android Developer API. Save its JSON key and point `GOOGLE_SERVICE_ACCOUNT_FILE` at it. Never commit the key.
 4. **Local testing without a store:** set `IAP_DEV_PURCHASES=true` here, and `DEV_PURCHASES=true` in the app's `.env`. The server always refuses dev purchases when `NODE_ENV=production`.

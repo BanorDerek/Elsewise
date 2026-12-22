@@ -12,13 +12,13 @@
     "test:smoke": "tsx --test test/economy.smoke.test.ts"
   },
   "keywords": [
-    "storyloom",
+    "elsewise",
     "visual-novel",
     "api"
   ],
   "author": "",
   "license": "MIT",
-  "description": "StoryLoom API: accounts, gems, purchases, progress",
+  "description": "Elsewise API: accounts, gems, purchases, progress",
   "dependencies": {
     "@apple/app-store-server-library": "^4.0.0",
     "@googleapis/androidpublisher": "^42.5.0",

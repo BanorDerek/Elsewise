@@ -182,7 +182,7 @@ function sceneTitle(scene: Scene, index: number): string {
 
 function titlePage(story: Story): Paragraph[] {
   return [
-    new Paragraph({ spacing: { before: 2400, after: 240 }, alignment: AlignmentType.CENTER, children: [new TextRun({ text: 'STORYLOOM · STORY BIBLE', color: MUTED, size: 20 })] }),
+    new Paragraph({ spacing: { before: 2400, after: 240 }, alignment: AlignmentType.CENTER, children: [new TextRun({ text: 'ELSEWISE · STORY BIBLE', color: MUTED, size: 20 })] }),
     new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 200 }, children: [new TextRun({ text: story.title, bold: true, size: 64, color: ACCENT })] }),
     new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 600 }, children: [new TextRun({ text: story.tagline, italics: true, size: 28 })] }),
     new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 120 }, children: [new TextRun({ text: story.genre.join(' · '), size: 22 })] }),

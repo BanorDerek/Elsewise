@@ -4,7 +4,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { StatusBar } from 'react-native';
 import { colors, darkTheme, lightTheme, getTheme, ThemeMode, ThemeColors } from '../theme/colors';
 
-const THEME_STORAGE_KEY = '@storyloom:theme';
+const THEME_STORAGE_KEY = '@elsewise:theme';
 
 type ThemeContextType = {
   theme: ThemeColors;

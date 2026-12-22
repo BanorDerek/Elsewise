@@ -140,8 +140,8 @@ function sameStats(a: Stats, b: Stats): boolean {
   return [...keys].every((k) => (a[k] ?? 0) === (b[k] ?? 0));
 }
 
-/** Where the last finish of each story is kept: '@storyloom:finished:<storyId>'. */
-export const FINISHED_KEY_PREFIX = '@storyloom:finished:';
+/** Where the last finish of each story is kept: '@elsewise:finished:<storyId>'. */
+export const FINISHED_KEY_PREFIX = '@elsewise:finished:';
 type FinishedRecord = { stats: Stats; endingScene: string; finishedAt?: string };
 
 function isUsableSave(story: Story, saved: Partial<SaveState> | null | undefined): saved is SaveState {

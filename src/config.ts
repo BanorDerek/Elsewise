@@ -18,10 +18,10 @@ export const STARTING_GEMS = 100;
  * server decides what is actually credited.
  */
 export const GEM_PACKAGES = [
-  { productId: 'com.banorinc.storyloom.gems.small', gems: 50, bonus: 0, fallbackPrice: '$4.99' },
-  { productId: 'com.banorinc.storyloom.gems.medium', gems: 120, bonus: 20, fallbackPrice: '$9.99' },
-  { productId: 'com.banorinc.storyloom.gems.large', gems: 300, bonus: 50, fallbackPrice: '$19.99' },
-  { productId: 'com.banorinc.storyloom.gems.mega', gems: 800, bonus: 150, fallbackPrice: '$49.99' },
+  { productId: 'com.banorinc.elsewise.gems.small', gems: 50, bonus: 0, fallbackPrice: '$4.99' },
+  { productId: 'com.banorinc.elsewise.gems.medium', gems: 120, bonus: 20, fallbackPrice: '$9.99' },
+  { productId: 'com.banorinc.elsewise.gems.large', gems: 300, bonus: 50, fallbackPrice: '$19.99' },
+  { productId: 'com.banorinc.elsewise.gems.mega', gems: 800, bonus: 150, fallbackPrice: '$49.99' },
 ] as const;
 
 /**

@@ -1,4 +1,4 @@
-package com.storyloom
+package com.banorinc.elsewise
 
 import android.app.Application
 import com.facebook.react.PackageList

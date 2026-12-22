@@ -23,7 +23,7 @@ export const config = {
   db: {
     host: process.env.DB_HOST || 'localhost',
     port: parseInt(process.env.DB_PORT || '5432', 10),
-    database: process.env.DB_NAME || 'storyloom',
+    database: process.env.DB_NAME || 'elsewise',
     user: process.env.DB_USER || 'postgres',
     password: process.env.DB_PASSWORD || 'postgres',
     maxConnections: 20,
@@ -54,7 +54,7 @@ export const config = {
 
   iap: {
     apple: {
-      bundleId: process.env.APPLE_BUNDLE_ID || 'com.banorinc.storyloom',
+      bundleId: process.env.APPLE_BUNDLE_ID || 'com.banorinc.elsewise',
       /** Numeric App Store app id. Required to verify production purchases. */
       appAppleId: process.env.APPLE_APP_ID ? parseInt(process.env.APPLE_APP_ID, 10) : undefined,
       /** Folder holding Apple root certificates (.cer), e.g. AppleRootCA-G3.cer. */
@@ -63,7 +63,7 @@ export const config = {
       environment: (process.env.APPLE_ENVIRONMENT || 'Sandbox') as 'Sandbox' | 'Production',
     },
     google: {
-      packageName: process.env.ANDROID_PACKAGE_NAME || 'com.banorinc.storyloom',
+      packageName: process.env.ANDROID_PACKAGE_NAME || 'com.banorinc.elsewise',
       /** Path to a Google Play service-account JSON key with the Android Publisher API enabled. */
       serviceAccountFile: process.env.GOOGLE_SERVICE_ACCOUNT_FILE || '',
     },
@@ -94,6 +94,6 @@ export const config = {
     accessKeyId: process.env.AWS_ACCESS_KEY_ID || '',
     secretAccessKey: process.env.AWS_SECRET_ACCESS_KEY || '',
     region: process.env.AWS_REGION || 'us-east-1',
-    s3Bucket: process.env.AWS_S3_BUCKET || 'storyloom-stories',
+    s3Bucket: process.env.AWS_S3_BUCKET || 'elsewise-stories',
   },
 };

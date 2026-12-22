@@ -21,8 +21,8 @@ import { Dirs, FileSystem } from 'react-native-file-access';
 import { ASSETS_URL } from '../config';
 import { ArtFile, ArtManifest, isArtManifest, storyFiles } from '../assets/manifest';
 
-const MANIFEST_KEY = '@storyloom:art_manifest';
-const AUTO_DOWNLOAD_KEY = '@storyloom:autoDownload';
+const MANIFEST_KEY = '@elsewise:art_manifest';
+const AUTO_DOWNLOAD_KEY = '@elsewise:autoDownload';
 const MANIFEST_MAX_AGE_MS = 5 * 60 * 1000;
 const FETCH_TIMEOUT_MS = 10000;
 const PARALLEL_DOWNLOADS = 3;
@@ -39,7 +39,7 @@ export interface DownloadProgress {
 
 type Listener = () => void;
 
-const artDir = () => `${Dirs.CacheDir}/storyloom-art`;
+const artDir = () => `${Dirs.CacheDir}/elsewise-art`;
 /** stories/x/characters/amaka/normal.ab12.webp → stories__x__characters__amaka__normal.ab12.webp */
 const localName = (remotePath: string) => remotePath.replace(/\//g, '__');
 const localPath = (remotePath: string) => `${artDir()}/${localName(remotePath)}`;

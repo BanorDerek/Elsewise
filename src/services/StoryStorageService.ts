@@ -8,8 +8,8 @@ import { BUNDLED_METADATA, STORIES_BY_ID } from '../stories';
 
 const API_URL = Config.API_URL || 'http://localhost:3000/api';
 
-const STORY_METADATA_KEY = 'storyloom:stories:metadata';
-const DOWNLOADED_STORIES_KEY = 'storyloom:stories:downloaded';
+const STORY_METADATA_KEY = 'elsewise:stories:metadata';
+const DOWNLOADED_STORIES_KEY = 'elsewise:stories:downloaded';
 
 /**
  * Bundled stories always appear, whatever is cached or returned by the API.
@@ -102,7 +102,7 @@ class StoryStorageService {
 
   private async loadAuthToken(): Promise<void> {
     try {
-      const token = await AsyncStorage.getItem('storyloom:auth:token');
+      const token = await AsyncStorage.getItem('elsewise:auth:token');
       this.authToken = token;
     } catch (e) {
       console.warn('Failed to load auth token', e);

@@ -43,7 +43,7 @@ test('online: art comes from the art server, then from the saved copy', async ()
 
   await RemoteArtService.downloadStory('blood-of-orisha');
   const saved = getBackground('blood-of-orisha', 'brand_new_place');
-  expect(saved.source).toEqual({ uri: 'file:///cache/storyloom-art/stories__blood-of-orisha__backgrounds__brand_new_place.bbbb.webp' });
+  expect(saved.source).toEqual({ uri: 'file:///cache/elsewise-art/stories__blood-of-orisha__backgrounds__brand_new_place.bbbb.webp' });
 });
 
 test('outfit faces and cut-outs come from the art list', async () => {

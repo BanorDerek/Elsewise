@@ -172,32 +172,6 @@ After saving images, run `npm run assets`.
 
 ## Characters
 
-### Kite
-
-- [ ] `assets/stories/neon-lagoon/characters/kite/normal.png`
-
-  Kemi "Kite" Adeyemi, a 22-year-old Nigerian Yoruba woman with dark brown skin, a shaved undercut with short magenta-tipped locs on top, a glowing earpiece, a scratched waterproof courier jacket with reflective stripes, neutral, composed expression, relaxed posture, arms loose at the sides, looking at the viewer. vertical 3:4 image, one person shown from the waist up, facing slightly towards the viewer, head in the upper third with space above the hair, both hands inside the frame, same outfit and hairstyle in every image, isolated on a plain flat light-grey studio backdrop with no props and no shadows on it, so the background is easy to remove (save as a transparent PNG so the character stands in the scene). semi-realistic digital painting, Afrofuturist visual novel character art, waist-up, soft even front light with a thin cyan rim light, crisp detail, consistent character design
-
-- [ ] `assets/stories/neon-lagoon/characters/kite/happy.png`
-
-  Kemi "Kite" Adeyemi, a 22-year-old Nigerian Yoruba woman with dark brown skin, a shaved undercut with short magenta-tipped locs on top, a glowing earpiece, a scratched waterproof courier jacket with reflective stripes, warm genuine smile, eyes slightly crinkled, open relaxed posture, looking at the viewer. vertical 3:4 image, one person shown from the waist up, facing slightly towards the viewer, head in the upper third with space above the hair, both hands inside the frame, same outfit and hairstyle in every image, isolated on a plain flat light-grey studio backdrop with no props and no shadows on it, so the background is easy to remove (save as a transparent PNG so the character stands in the scene). semi-realistic digital painting, Afrofuturist visual novel character art, waist-up, soft even front light with a thin cyan rim light, crisp detail, consistent character design
-
-- [ ] `assets/stories/neon-lagoon/characters/kite/sad.png`
-
-  Kemi "Kite" Adeyemi, a 22-year-old Nigerian Yoruba woman with dark brown skin, a shaved undercut with short magenta-tipped locs on top, a glowing earpiece, a scratched waterproof courier jacket with reflective stripes, sad expression, downcast eyes, slight frown, shoulders dropped, one hand holding the other arm. vertical 3:4 image, one person shown from the waist up, facing slightly towards the viewer, head in the upper third with space above the hair, both hands inside the frame, same outfit and hairstyle in every image, isolated on a plain flat light-grey studio backdrop with no props and no shadows on it, so the background is easy to remove (save as a transparent PNG so the character stands in the scene). semi-realistic digital painting, Afrofuturist visual novel character art, waist-up, soft even front light with a thin cyan rim light, crisp detail, consistent character design
-
-- [ ] `assets/stories/neon-lagoon/characters/kite/angry.png`
-
-  Kemi "Kite" Adeyemi, a 22-year-old Nigerian Yoruba woman with dark brown skin, a shaved undercut with short magenta-tipped locs on top, a glowing earpiece, a scratched waterproof courier jacket with reflective stripes, angry expression, furrowed brows, tight jaw, arms crossed, intense stare at the viewer. vertical 3:4 image, one person shown from the waist up, facing slightly towards the viewer, head in the upper third with space above the hair, both hands inside the frame, same outfit and hairstyle in every image, isolated on a plain flat light-grey studio backdrop with no props and no shadows on it, so the background is easy to remove (save as a transparent PNG so the character stands in the scene). semi-realistic digital painting, Afrofuturist visual novel character art, waist-up, soft even front light with a thin cyan rim light, crisp detail, consistent character design
-
-- [ ] `assets/stories/neon-lagoon/characters/kite/confused.png`
-
-  Kemi "Kite" Adeyemi, a 22-year-old Nigerian Yoruba woman with dark brown skin, a shaved undercut with short magenta-tipped locs on top, a glowing earpiece, a scratched waterproof courier jacket with reflective stripes, confused expression, one eyebrow raised, head slightly tilted, one hand raised a little, palm up. vertical 3:4 image, one person shown from the waist up, facing slightly towards the viewer, head in the upper third with space above the hair, both hands inside the frame, same outfit and hairstyle in every image, isolated on a plain flat light-grey studio backdrop with no props and no shadows on it, so the background is easy to remove (save as a transparent PNG so the character stands in the scene). semi-realistic digital painting, Afrofuturist visual novel character art, waist-up, soft even front light with a thin cyan rim light, crisp detail, consistent character design
-
-- [ ] `assets/stories/neon-lagoon/characters/kite/shocked.png`
-
-  Kemi "Kite" Adeyemi, a 22-year-old Nigerian Yoruba woman with dark brown skin, a shaved undercut with short magenta-tipped locs on top, a glowing earpiece, a scratched waterproof courier jacket with reflective stripes, shocked expression, wide eyes, eyebrows raised, lips parted, one hand raised towards the chest. vertical 3:4 image, one person shown from the waist up, facing slightly towards the viewer, head in the upper third with space above the hair, both hands inside the frame, same outfit and hairstyle in every image, isolated on a plain flat light-grey studio backdrop with no props and no shadows on it, so the background is easy to remove (save as a transparent PNG so the character stands in the scene). semi-realistic digital painting, Afrofuturist visual novel character art, waist-up, soft even front light with a thin cyan rim light, crisp detail, consistent character design
-
 ### Seyi
 
 - [ ] `assets/stories/neon-lagoon/characters/seyi/normal.png`
@@ -223,6 +197,32 @@ After saving images, run `npm run assets`.
 - [ ] `assets/stories/neon-lagoon/characters/seyi/shocked.png`
 
   Seyi Danjuma, a 23-year-old Nigerian man with brown skin, a chrome cybernetic jaw implant along one side, a cocky air, purple-dyed short hair, wearing a purple racing jacket, shocked expression, wide eyes, eyebrows raised, lips parted, one hand raised towards the chest. vertical 3:4 image, one person shown from the waist up, facing slightly towards the viewer, head in the upper third with space above the hair, both hands inside the frame, same outfit and hairstyle in every image, isolated on a plain flat light-grey studio backdrop with no props and no shadows on it, so the background is easy to remove (save as a transparent PNG so the character stands in the scene). semi-realistic digital painting, Afrofuturist visual novel character art, waist-up, soft even front light with a thin cyan rim light, crisp detail, consistent character design
+
+### Kite
+
+- [ ] `assets/stories/neon-lagoon/characters/kite/normal.png`
+
+  Kemi "Kite" Adeyemi, a 22-year-old Nigerian Yoruba woman with dark brown skin, a shaved undercut with short magenta-tipped locs on top, a glowing earpiece, a scratched waterproof courier jacket with reflective stripes, neutral, composed expression, relaxed posture, arms loose at the sides, looking at the viewer. vertical 3:4 image, one person shown from the waist up, facing slightly towards the viewer, head in the upper third with space above the hair, both hands inside the frame, same outfit and hairstyle in every image, isolated on a plain flat light-grey studio backdrop with no props and no shadows on it, so the background is easy to remove (save as a transparent PNG so the character stands in the scene). semi-realistic digital painting, Afrofuturist visual novel character art, waist-up, soft even front light with a thin cyan rim light, crisp detail, consistent character design
+
+- [ ] `assets/stories/neon-lagoon/characters/kite/happy.png`
+
+  Kemi "Kite" Adeyemi, a 22-year-old Nigerian Yoruba woman with dark brown skin, a shaved undercut with short magenta-tipped locs on top, a glowing earpiece, a scratched waterproof courier jacket with reflective stripes, warm genuine smile, eyes slightly crinkled, open relaxed posture, looking at the viewer. vertical 3:4 image, one person shown from the waist up, facing slightly towards the viewer, head in the upper third with space above the hair, both hands inside the frame, same outfit and hairstyle in every image, isolated on a plain flat light-grey studio backdrop with no props and no shadows on it, so the background is easy to remove (save as a transparent PNG so the character stands in the scene). semi-realistic digital painting, Afrofuturist visual novel character art, waist-up, soft even front light with a thin cyan rim light, crisp detail, consistent character design
+
+- [ ] `assets/stories/neon-lagoon/characters/kite/sad.png`
+
+  Kemi "Kite" Adeyemi, a 22-year-old Nigerian Yoruba woman with dark brown skin, a shaved undercut with short magenta-tipped locs on top, a glowing earpiece, a scratched waterproof courier jacket with reflective stripes, sad expression, downcast eyes, slight frown, shoulders dropped, one hand holding the other arm. vertical 3:4 image, one person shown from the waist up, facing slightly towards the viewer, head in the upper third with space above the hair, both hands inside the frame, same outfit and hairstyle in every image, isolated on a plain flat light-grey studio backdrop with no props and no shadows on it, so the background is easy to remove (save as a transparent PNG so the character stands in the scene). semi-realistic digital painting, Afrofuturist visual novel character art, waist-up, soft even front light with a thin cyan rim light, crisp detail, consistent character design
+
+- [ ] `assets/stories/neon-lagoon/characters/kite/angry.png`
+
+  Kemi "Kite" Adeyemi, a 22-year-old Nigerian Yoruba woman with dark brown skin, a shaved undercut with short magenta-tipped locs on top, a glowing earpiece, a scratched waterproof courier jacket with reflective stripes, angry expression, furrowed brows, tight jaw, arms crossed, intense stare at the viewer. vertical 3:4 image, one person shown from the waist up, facing slightly towards the viewer, head in the upper third with space above the hair, both hands inside the frame, same outfit and hairstyle in every image, isolated on a plain flat light-grey studio backdrop with no props and no shadows on it, so the background is easy to remove (save as a transparent PNG so the character stands in the scene). semi-realistic digital painting, Afrofuturist visual novel character art, waist-up, soft even front light with a thin cyan rim light, crisp detail, consistent character design
+
+- [ ] `assets/stories/neon-lagoon/characters/kite/confused.png`
+
+  Kemi "Kite" Adeyemi, a 22-year-old Nigerian Yoruba woman with dark brown skin, a shaved undercut with short magenta-tipped locs on top, a glowing earpiece, a scratched waterproof courier jacket with reflective stripes, confused expression, one eyebrow raised, head slightly tilted, one hand raised a little, palm up. vertical 3:4 image, one person shown from the waist up, facing slightly towards the viewer, head in the upper third with space above the hair, both hands inside the frame, same outfit and hairstyle in every image, isolated on a plain flat light-grey studio backdrop with no props and no shadows on it, so the background is easy to remove (save as a transparent PNG so the character stands in the scene). semi-realistic digital painting, Afrofuturist visual novel character art, waist-up, soft even front light with a thin cyan rim light, crisp detail, consistent character design
+
+- [ ] `assets/stories/neon-lagoon/characters/kite/shocked.png`
+
+  Kemi "Kite" Adeyemi, a 22-year-old Nigerian Yoruba woman with dark brown skin, a shaved undercut with short magenta-tipped locs on top, a glowing earpiece, a scratched waterproof courier jacket with reflective stripes, shocked expression, wide eyes, eyebrows raised, lips parted, one hand raised towards the chest. vertical 3:4 image, one person shown from the waist up, facing slightly towards the viewer, head in the upper third with space above the hair, both hands inside the frame, same outfit and hairstyle in every image, isolated on a plain flat light-grey studio backdrop with no props and no shadows on it, so the background is easy to remove (save as a transparent PNG so the character stands in the scene). semi-realistic digital painting, Afrofuturist visual novel character art, waist-up, soft even front light with a thin cyan rim light, crisp detail, consistent character design
 
 ### ỌRỌ
 

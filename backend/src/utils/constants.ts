@@ -16,10 +16,10 @@ export const GEM_CONSTANTS = {
  * The server, never the app, decides how many gems a product is worth.
  */
 export const GEM_PRODUCTS: Record<string, { gems: number; bonus: number }> = {
-  'com.banorinc.storyloom.gems.small': { gems: 50, bonus: 0 },
-  'com.banorinc.storyloom.gems.medium': { gems: 120, bonus: 20 },
-  'com.banorinc.storyloom.gems.large': { gems: 300, bonus: 50 },
-  'com.banorinc.storyloom.gems.mega': { gems: 800, bonus: 150 },
+  'com.banorinc.elsewise.gems.small': { gems: 50, bonus: 0 },
+  'com.banorinc.elsewise.gems.medium': { gems: 120, bonus: 20 },
+  'com.banorinc.elsewise.gems.large': { gems: 300, bonus: 50 },
+  'com.banorinc.elsewise.gems.mega': { gems: 800, bonus: 150 },
 };
 
 export const SUBSCRIPTION_TIERS = {
