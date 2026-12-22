@@ -74,7 +74,7 @@ export const art: ArtManifest = {
       outfits: {
         ...part1.characters.ada.outfits,
         white_suit: `${ADA_BASE}, wearing a sharp white tailored trouser suit with gold buttons, a gold silk camisole underneath and nude pointed-toe heels`,
-        ankara_jumpsuit: `${ADA_BASE}, wearing a wide-leg ankara jumpsuit in a bold red and gold print with a wrap neckline and a thin gold belt, with gold heeled sandals`,
+        ankara_jumpsuit: `${ADA_BASE}, wearing a wide-leg ankara jumpsuit with a wrap V-neckline, short cap sleeves and a thin gold belt, the fabric a deep red ankara wax print covered in large interlocking gold rings outlined in black, with small white dots scattered between the rings, a completely different pattern from a coral top, with gold heeled sandals`,
         george_blouse: `${ADA_BASE}, wearing a wine-red Igbo george wrapper tied at the waist, a white lace blouse with short sleeves and a short coral bead necklace, with gold flat sandals`,
         ankara_gown: `${ADA_BASE}, wearing a full-skirted floor-length ankara ball gown in an emerald and gold print with an off-the-shoulder neckline, gold heels just showing at the hem`,
         coral_queen: `${ADA_BASE}, braids under a tall wine-coloured ichafu headtie, wearing an ivory lace blouse and matching wrapper, several layered strands of real red coral beads around her neck and coral bead bracelets, with gold heeled sandals`,
