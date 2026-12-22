@@ -69,7 +69,7 @@ test('chapter rewards pay once per ending and only for real endings', async () =
 test('a store purchase is credited exactly once (dev store)', async () => {
   const { token, gems } = await newPlayer();
   const proof = `dev-${randomUUID()}`;
-  const body = { platform: 'dev', productId: 'com.banorinc.storyloom.gems.medium', proof };
+  const body = { platform: 'dev', productId: 'com.banorinc.elsewise.gems.medium', proof };
   const a = await call('/purchases/gems', body, token);
   const b = await call('/purchases/gems', body, token);
   assert.equal(a.body.data.newBalance, gems + 140);

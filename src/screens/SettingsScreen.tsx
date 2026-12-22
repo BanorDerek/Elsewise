@@ -102,11 +102,11 @@ export default function SettingsScreen({ onClose }: Props) {
   const loadSavedSettings = async () => {
     try {
       const AsyncStorage = require('@react-native-async-storage/async-storage').default;
-      const savedNotifications = await AsyncStorage.getItem('@storyloom:notifications');
+      const savedNotifications = await AsyncStorage.getItem('@elsewise:notifications');
       if (savedNotifications !== null) {
         setNotifications(savedNotifications === 'true');
       }
-      const savedAutoDownload = await AsyncStorage.getItem('@storyloom:autoDownload');
+      const savedAutoDownload = await AsyncStorage.getItem('@elsewise:autoDownload');
       if (savedAutoDownload !== null) {
         setAutoDownload(savedAutoDownload === 'true');
       }
@@ -121,7 +121,7 @@ export default function SettingsScreen({ onClose }: Props) {
     setNotifications(value);
     try {
       const AsyncStorage = require('@react-native-async-storage/async-storage').default;
-      await AsyncStorage.setItem('@storyloom:notifications', String(value));
+      await AsyncStorage.setItem('@elsewise:notifications', String(value));
     } catch (error) {
       console.warn('Failed to save notification preference:', error);
     }
@@ -131,7 +131,7 @@ export default function SettingsScreen({ onClose }: Props) {
     setAutoDownload(value);
     try {
       const AsyncStorage = require('@react-native-async-storage/async-storage').default;
-      await AsyncStorage.setItem('@storyloom:autoDownload', String(value));
+      await AsyncStorage.setItem('@elsewise:autoDownload', String(value));
     } catch (error) {
       console.warn('Failed to save auto-download preference:', error);
     }

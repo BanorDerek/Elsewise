@@ -22,7 +22,7 @@ again when needed.
 1. Cloudflare → **R2 Object Storage** → **Manage API tokens** → **Create API
    token**: permission **Object Read & Write**, applied only to
    `storyloom-assets`.
-2. In the StoryLoom folder:
+2. In the Elsewise folder:
 
    ```
    cp .env.r2.example .env.r2

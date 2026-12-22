@@ -25,7 +25,7 @@ import { SHARED_ART } from '../assets/shared';
 import RemoteArtService from './RemoteArtService';
 import { STORY_SOUND, SoundCue, resolveSound } from '../sound';
 
-const SETTINGS_KEY = '@storyloom:sound';
+const SETTINGS_KEY = '@elsewise:sound';
 const FADE_SECONDS = 1.6;
 /** Ambience sits under the music. */
 const AMBIENCE_BASE = 0.55;

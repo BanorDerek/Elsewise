@@ -15,9 +15,9 @@
             <BuildableReference
                BuildableIdentifier = "primary"
                BlueprintIdentifier = "13B07F861A680F5B00A75B9A"
-               BuildableName = "StoryLoom.app"
-               BlueprintName = "StoryLoom"
-               ReferencedContainer = "container:StoryLoom.xcodeproj">
+               BuildableName = "Elsewise.app"
+               BlueprintName = "Elsewise"
+               ReferencedContainer = "container:Elsewise.xcodeproj">
             </BuildableReference>
          </BuildActionEntry>
       </BuildActionEntries>
@@ -33,9 +33,9 @@
             <BuildableReference
                BuildableIdentifier = "primary"
                BlueprintIdentifier = "00E356ED1AD99517003FC87E"
-               BuildableName = "StoryLoomTests.xctest"
-               BlueprintName = "StoryLoomTests"
-               ReferencedContainer = "container:StoryLoom.xcodeproj">
+               BuildableName = "ElsewiseTests.xctest"
+               BlueprintName = "ElsewiseTests"
+               ReferencedContainer = "container:Elsewise.xcodeproj">
             </BuildableReference>
          </TestableReference>
       </Testables>
@@ -55,9 +55,9 @@
          <BuildableReference
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "13B07F861A680F5B00A75B9A"
-            BuildableName = "StoryLoom.app"
-            BlueprintName = "StoryLoom"
-            ReferencedContainer = "container:StoryLoom.xcodeproj">
+            BuildableName = "Elsewise.app"
+            BlueprintName = "Elsewise"
+            ReferencedContainer = "container:Elsewise.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>
    </LaunchAction>
@@ -72,9 +72,9 @@
          <BuildableReference
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "13B07F861A680F5B00A75B9A"
-            BuildableName = "StoryLoom.app"
-            BlueprintName = "StoryLoom"
-            ReferencedContainer = "container:StoryLoom.xcodeproj">
+            BuildableName = "Elsewise.app"
+            BlueprintName = "Elsewise"
+            ReferencedContainer = "container:Elsewise.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>
    </ProfileAction>

@@ -17,10 +17,10 @@ import NetInfo from '@react-native-community/netinfo';
 import { API_URL, STARTING_GEMS } from '../config';
 import { UserData } from '../engine/types';
 
-const USER_DATA_KEY = 'storyloom:user:data';
-const PENDING_SPENDS_KEY = 'storyloom:user:pending-spends';
-const AUTH_TOKEN_KEY = 'storyloom:auth:token';
-const DEVICE_ID_KEY = 'storyloom:device:id';
+const USER_DATA_KEY = 'elsewise:user:data';
+const PENDING_SPENDS_KEY = 'elsewise:user:pending-spends';
+const AUTH_TOKEN_KEY = 'elsewise:auth:token';
+const DEVICE_ID_KEY = 'elsewise:device:id';
 
 interface ApiResponse<T> {
   success: boolean;
