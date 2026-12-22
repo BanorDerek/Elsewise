@@ -699,7 +699,7 @@ export const owambeSeason2 = defineStory(
               variants: [
                 {
                   condition: office(2),
-                  text: "A tall man in a navy suit, glasses, a leather folder held like a hymn book. Dapo, Mrs. Adebayo-Coker's nephew. Aunty Remi insisted her lawyer nephew draft your new lease. Free of charge, she said. Family, she said.",
+                  text: "A tall man in a navy suit, glasses, a leather folder held like a hymn book. Dapo, Mrs. Adebayo-Coker's nephew. You said no to her fifty million, so Mrs. Adebayo-Coker found another way to help: when you moved into the new office, she insisted her lawyer nephew draft your lease. Free of charge, she said. Family, she said. You could not refuse her twice.",
                 },
               ],
             },
