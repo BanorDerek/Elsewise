@@ -180,4 +180,18 @@ describe('Owambe Season 2 carries Part 1 over', () => {
     expect(e.getState().choicesMade).toEqual([]);
     expect(e.getCurrentSceneId()).toBe('dd1_title');
   });
+
+  it('does not ask when Part 1 is finished again with the same choices', async () => {
+    const storage = storageWith({});
+    const same = { stats: { business: 1, romanceKelechi: 9 }, endingScene: 'ow6_end_kelechi' };
+    await storage.setItem(FINISHED_KEY_PREFIX + 'owambe-season', JSON.stringify({ ...same, finishedAt: 'first' }));
+    const e = await StoryEngine.load(part2, storage);
+    while (!e.shouldShowChoices()) e.needsPovIntro() ? e.acknowledgePov() : e.advance();
+    e.choose(e.getAvailableChoices()[0].id);
+    const scene = e.getCurrentSceneId();
+    await storage.setItem(FINISHED_KEY_PREFIX + 'owambe-season', JSON.stringify({ ...same, finishedAt: 'second' }));
+    expect(await e.checkEarlierStory()).toBe('none');
+    expect(e.getCurrentSceneId()).toBe(scene);
+    expect(await e.checkEarlierStory()).toBe('none');
+  });
 });

@@ -135,6 +135,11 @@ async function carriedFromEarlierStory(
   }
 }
 
+function sameStats(a: Stats, b: Stats): boolean {
+  const keys = new Set([...Object.keys(a), ...Object.keys(b)]);
+  return [...keys].every((k) => (a[k] ?? 0) === (b[k] ?? 0));
+}
+
 /** Where the last finish of each story is kept: '@storyloom:finished:<storyId>'. */
 export const FINISHED_KEY_PREFIX = '@storyloom:finished:';
 type FinishedRecord = { stats: Stats; endingScene: string; finishedAt?: string };
@@ -283,7 +288,15 @@ export class StoryEngine {
   private async newerEarlierFinish(): Promise<{ stats: Stats; finishedAt: string } | null> {
     const latest = await carriedFromEarlierStory(this.story, this.storage);
     if (!latest) return null;
-    if (this.state.carriedStats && (this.state.carriedAt ?? '') === latest.finishedAt) return null;
+    const current = this.state.carriedStats;
+    if (current && (this.state.carriedAt ?? '') === latest.finishedAt) return null;
+    // Finished again, but it comes to exactly the same thing here: no need to
+    // ask or restart. Just note the newer finish.
+    if (current && sameStats(current, latest.stats)) {
+      this.state.carriedAt = latest.finishedAt;
+      this.changed();
+      return null;
+    }
     return latest;
   }
 
