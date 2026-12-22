@@ -117,7 +117,7 @@ After saving images, run `npm run assets`.
 
   Used in:
   - Ch 1 · ow_suya: “Surulere, ten o'clock. Smoke & Pepper is a narrow shop with a grill out front, glowing like a small sun. Da…”
-  - Ch 1 · ow_dance: “He dances terribly. Wonderfully terribly. A danfo driver honks his approval. An old woman selling oranges s…”
+  - Ch 1 · ow_dance: “He dances terribly. Wonderfully terribly. A danfo driver slows down, leans on his horn and shouts, "Chef Da…”
   - Ch 2 · ow2_damola: “Damola is waiting at the grill with two plates and a bottle of zobo.”
 
 - [ ] `assets/stories/owambe-season/backgrounds/tasting_room.png`
@@ -179,10 +179,10 @@ After saving images, run `npm run assets`.
   The same small Yaba event-planning office at night: desk lamp glow, laptop showing a seating chart, takeaway food containers, phone lit up on the desk, city lights through the window. vertical 9:16 phone-screen composition, no text, no logos, no watermark, keep the bottom third darker and less busy so dialogue text stays readable. warm romantic-comedy visual novel illustration, semi-realistic digital painting, golden-hour and festive lighting, rich Lagos colours (coral, gold, emerald), soft depth of field, cinematic
 
   Used in:
-  - Ch 1 · ow_evening: “9:12 p.m. The office smells of printer ink and cold puff-puff.”
+  - Ch 1 · ow_evening: “9 p.m. The office smells of printer ink and cold puff-puff.”
   - Ch 1 · ow_late: “Midnight. Chioma arrives with two plates of rice and a look that says she knows you ignored two men tonight.”
   - Ch 1 · ow_crisis_late: “You print every email. You put them in an envelope. You write SABOTAGE on the front in red marker, then fee…”
-  - Ch 2 · ow2_route: “That evening, your phone buzzes twice in a row.”
+  - Ch 2 · ow2_route: “That evening, back at the office, your phone buzzes.”
   - …and 6 more scenes
 
 - [ ] `assets/stories/owambe-season/backgrounds/yacht_party.png`
@@ -223,6 +223,10 @@ After saving images, run `npm run assets`.
 - [ ] `assets/stories/owambe-season/characters/chioma/shocked.png`
 
   Chioma, a 27-year-old Nigerian woman with deep brown skin, round face, short curly natural hair dyed copper at the tips, big personality, wearing a bright yellow blouse, small gold hoop earrings and a stack of colourful beaded bracelets on one wrist, shocked expression, wide eyes, eyebrows raised, lips parted, one hand raised towards the chest. vertical 3:4 image, one person shown from the waist up, facing slightly towards the viewer, head in the upper third with space above the hair, both hands inside the frame, same outfit and hairstyle in every image, isolated on a plain flat light-grey studio backdrop with no props and no shadows on it, so the background is easy to remove (save as a transparent PNG so the character stands in the scene). semi-realistic digital painting, visual novel character art, waist-up, bright soft even light with a warm rim light, crisp detail on face, fabric and jewellery, consistent character design
+
+- [ ] `assets/stories/owambe-season/characters/chioma/excited.png`
+
+  Chioma, a 27-year-old Nigerian woman with deep brown skin, round face, short curly natural hair dyed copper at the tips, big personality, wearing a bright yellow blouse, small gold hoop earrings and a stack of colourful beaded bracelets on one wrist, bursting with excitement, eyes wide and sparkling, a huge open-mouthed grin, eyebrows raised high, both fists clenched up near her chin like she has just been picked for the mission of her life. vertical 3:4 image, one person shown from the waist up, facing slightly towards the viewer, head in the upper third with space above the hair, both hands inside the frame, same outfit and hairstyle in every image, isolated on a plain flat light-grey studio backdrop with no props and no shadows on it, so the background is easy to remove (save as a transparent PNG so the character stands in the scene). semi-realistic digital painting, visual novel character art, waist-up, bright soft even light with a warm rim light, crisp detail on face, fabric and jewellery, consistent character design
 
 ### Ada
 

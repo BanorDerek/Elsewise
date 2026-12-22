@@ -140,7 +140,7 @@ export const chapter4: Scene[] = [
       n('That night, you tell Chioma. She is quiet for exactly two seconds.'),
       say(
         'chioma',
-        'happy',
+        'excited',
         'Ada. I have been preparing for this moment my entire life.',
       ),
       say(
