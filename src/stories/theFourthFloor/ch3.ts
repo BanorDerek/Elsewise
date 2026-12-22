@@ -319,13 +319,17 @@ export const chapter3: Scene[] = [
         'halima',
         'sad',
         'Zainab. They hit Epe two hours after you left. Six men. The catfish lady was gone already, thank God.',
+        { phone: true },
       ),
       say(
         'halima',
         'angry',
         'I told one person where we were meeting. One. My boss, the Deputy Director, because procedure says I have to.',
+        { phone: true },
       ),
-      say('halima', 'sad', "I've worked for that man for eleven years."),
+      say('halima', 'sad', "I've worked for that man for eleven years.", {
+        phone: true,
+      }),
       n(
         "Funmi saw his lanyard in a white Hilux. She told you an hour ago. You didn't want to believe it either.",
         { condition: is('sawLanyard', 1) },

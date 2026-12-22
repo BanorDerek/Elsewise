@@ -329,11 +329,13 @@ export const chapter2: Scene[] = [
         'professor',
         'shocked',
         "Amaka. There are men outside my office. Three of them. They've been there twenty minutes.",
+        { phone: true },
       ),
       say(
         'professor',
         'normal',
         'Listen to me. Whatever happens, the full moon is not in a museum anymore. It was sold in London last year to a company called Crescent Holdings. Find out who owns...',
+        { phone: true },
       ),
       n('The line goes dead.', { effect: 'glitch' }),
       n(

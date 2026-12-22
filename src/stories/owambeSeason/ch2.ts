@@ -82,6 +82,7 @@ export const chapter2: Scene[] = [
               'mummy',
               'normal',
               'I will send Sule, my security man, to sit on your stairs at night. Then do your job, Miss Nwosu, and catch them. And keep my daughter out of it.',
+              { phone: true },
             ),
           ],
           effects: { reputation: 1 },
@@ -563,6 +564,7 @@ export const chapter2: Scene[] = [
         },
       ),
       say('chioma', 'shocked', 'The camera, Ada! The camera caught someone!', {
+        phone: true,
         condition: is('stairCamera', 1),
       }),
       n(
@@ -584,7 +586,10 @@ export const chapter2: Scene[] = [
         'mummy',
         'angry',
         'A woman came up your stairs tonight. Sule nearly had her. Go and see him.',
-        { condition: all(not(is('stairCamera', 1)), is('mummyGuard', 1)) },
+        {
+          phone: true,
+          condition: all(not(is('stairCamera', 1)), is('mummyGuard', 1)),
+        },
       ),
       n(
         'By the time you reach the office, Sule is sitting on the bottom step, breathing hard. "Big gele, madam. I could not see her face. Red shoes, and the left one going click, click, click on the stairs. I caught her hand. She pulled, and this one broke."',
@@ -600,6 +605,7 @@ export const chapter2: Scene[] = [
         { condition: all(not(is('stairCamera', 1)), not(is('mummyGuard', 1))) },
       ),
       say('chioma', 'shocked', 'Ada. Somebody is on our stairs. Right now.', {
+        phone: true,
         condition: all(not(is('stairCamera', 1)), not(is('mummyGuard', 1))),
       }),
       n(

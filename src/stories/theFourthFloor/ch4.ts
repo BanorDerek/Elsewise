@@ -195,11 +195,13 @@ export const chapter4: Scene[] = [
         'obiano',
         'sad',
         "Zainab. I know you were at my beach house last night. I'm not calling about that.",
+        { phone: true },
       ),
       say(
         'obiano',
         'normal',
         'I want to make a deal. Come and see me. Alone. Today.',
+        { phone: true },
       ),
     ],
     [

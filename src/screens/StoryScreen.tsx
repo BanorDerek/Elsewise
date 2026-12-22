@@ -597,13 +597,14 @@ export default function StoryScreen({ storyId, onExit, onGemPurchase }: Props) {
         <View>
           {speaker && (
             <CharacterStage
-              key={`${speaker.id}:${scene.id}`}
+              key={`${speaker.id}:${scene.id}:${beat.phone ? 'phone' : 'here'}`}
               name={speaker.name}
               image={face?.source}
               cutout={face?.cutout}
               color={speakerColor}
               side={isYou ? 'right' : 'left'}
               compact={showChoices}
+              phone={beat.phone}
               alt={characterAlt(speaker.name, beat.expression)}
             />
           )}

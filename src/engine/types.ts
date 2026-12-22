@@ -54,6 +54,11 @@ export interface Beat {
   /** The beat is skipped when this fails. */
   condition?: Condition;
   effect?: BeatEffect;
+  /**
+   * The speaker is on the phone, not in the room. They show as a small
+   * call card instead of standing in the scene.
+   */
+  phone?: boolean;
 }
 
 export interface StatRequirement {
