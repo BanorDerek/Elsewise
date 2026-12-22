@@ -389,6 +389,29 @@ export const chapter3: Scene[] = [
               'I am going to think. That is the most anybody will get from me today. Including you.',
             ),
           ],
+          condition: office(1),
+          effects: { reputation: 1 },
+        },
+      ),
+      choice(
+        'ask_lease',
+        'Look Mrs. Adebayo-Coker in the eye. "Ma, did you know anything about this building?"',
+        'dd3_meeting_after',
+        {
+          then: [
+            say(
+              'ada',
+              'normal',
+              'Ma. Your nephew drafted my lease. Did you know anything about this building?',
+            ),
+            n('The room goes quiet. Even Dapo stops smiling.'),
+            say(
+              'mummy',
+              'normal',
+              'No. And I do not enjoy finding things out in my own parlour. I am going to think. That is the most anybody will get from me today.',
+            ),
+          ],
+          condition: office(2),
           effects: { reputation: 1 },
         },
       ),

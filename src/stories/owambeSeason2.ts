@@ -645,6 +645,14 @@ export const owambeSeason2 = defineStory(
           ),
           n(
             "The sign on the door says ADA & CO. EVENTS. The Co. used to be Chioma and a borrowed generator. Now it is Chioma and five new permanent staff: a receptionist, an accountant, two planners, and Sunday, the errand boy who can round up twenty loading boys in ten minutes whenever a truck needs offloading. Plus a coffee machine Chioma doesn't trust.",
+            {
+              variants: [
+                {
+                  condition: office(2),
+                  text: 'The sign on the door says ADA & CO. EVENTS. The Co. used to be Chioma and a borrowed generator. Now it is Chioma and four new permanent staff, paid for with every naira the wedding brought in: an accountant, two planners, and Sunday, the errand boy who can round up twenty loading boys in ten minutes whenever a truck needs offloading.',
+                },
+              ],
+            },
           ),
           n(
             'Six weeks since the wedding of the year. Your phone has not stopped ringing since.',
@@ -691,7 +699,7 @@ export const owambeSeason2 = defineStory(
               variants: [
                 {
                   condition: office(2),
-                  text: "A tall man in a navy suit, glasses, a leather folder held like a hymn book. Dapo, Mrs. Adebayo-Coker's nephew. Aunty Remi insisted her lawyer nephew draft your new lease. Free of charge, she said. Family, she said.",
+                  text: "A tall man in a navy suit, glasses, a leather folder held like a hymn book. Dapo, Mrs. Adebayo-Coker's nephew. You said no to her fifty million, so Mrs. Adebayo-Coker found another way to help: when you moved into the new office, she insisted her lawyer nephew draft your lease. Free of charge, she said. Family, she said. You could not refuse her twice.",
                 },
               ],
             },
@@ -793,6 +801,11 @@ export const owambeSeason2 = defineStory(
             },
           ),
         ],
+        {
+          backgroundVariants: [
+            { condition: office(2), background: 'yaba_bank_office' },
+          ],
+        },
       ),
 
       // ── Ada's heart ───────────────────────────────────────────────────────
