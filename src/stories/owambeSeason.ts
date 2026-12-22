@@ -1320,7 +1320,7 @@ export const owambeSeason = defineStory(
           say(
             'damola',
             'happy',
-            "You came. My sous-chef bet me you wouldn't. He now owes me two thousand naira and an apology.",
+            "You came. My sous-chef bet me you wouldn't. He now owes me 2k and an apology.",
           ),
           say('ada', 'normal', "I came for the marinade. Don't get excited."),
           n(
@@ -1422,7 +1422,7 @@ export const owambeSeason = defineStory(
           say('damola', 'shocked', 'What are you doing? The coals...'),
           say('ada', 'happy', 'The coals will survive one song, chef.'),
           n(
-            'He dances terribly. Wonderfully terribly. A danfo driver honks his approval. An old woman selling oranges shouts that you are both mad.',
+            'He dances terribly. Wonderfully terribly. A danfo driver honks his approval. An old woman selling oranges shouts, "Una two don craze!" (You two have gone mad!)',
           ),
           n(
             'When the song ends, he does not let go of your hand straight away. Neither do you.',
