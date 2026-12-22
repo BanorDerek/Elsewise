@@ -1,15 +1,23 @@
 // src/components/ChoiceTimer.tsx
 //
-// The countdown bar above a timed choice. It shrinks from full to empty and
-// turns red near the end. It pauses while the app is in the background.
-// When it runs out, onTimeout fires once.
+// The countdown for a timed choice: a round clock on its own solid badge,
+// so it reads on any picture. The gold ring empties as time runs out and
+// turns red in the last 3 seconds, with the seconds left in the middle.
+// It pauses while the app is in the background. When it runs out,
+// onTimeout fires once.
 
 import React, { useEffect, useRef, useState } from 'react';
 import { AppState, StyleSheet, View } from 'react-native';
-import { Timer } from 'lucide-react-native';
+import Svg, { Circle } from 'react-native-svg';
 import { Text } from './ui/Text';
 
 const TICK_MS = 100;
+const SIZE = 64;
+const STROKE = 6;
+const RADIUS = (SIZE - STROKE) / 2;
+const CIRCUMFERENCE = 2 * Math.PI * RADIUS;
+const GOLD = '#FFB547';
+const RED = '#FF5A5A';
 
 export default function ChoiceTimer({
   seconds,
@@ -50,52 +58,62 @@ export default function ChoiceTimer({
   }, [left, stopped, onTimeout]);
 
   const fraction = left / total;
-  const urgent = left <= 3000;
-  const color = urgent ? '#FF5A5A' : '#FFB547';
+  const color = left <= 3000 ? RED : GOLD;
 
   return (
     <View
-      style={styles.wrap}
+      style={styles.row}
       accessibilityElementsHidden
       importantForAccessibility="no-hide-descendants"
     >
-      <View style={styles.label}>
-        <Timer size={14} color={color} strokeWidth={2.6} />
-        <Text style={[styles.labelText, { color }]}>
-          {Math.ceil(left / 1000)}s · choose quickly
+      <View style={[styles.badge, { borderColor: color }]}>
+        <Svg width={SIZE} height={SIZE} style={styles.ring}>
+          <Circle
+            cx={SIZE / 2}
+            cy={SIZE / 2}
+            r={RADIUS}
+            stroke="rgba(255,255,255,0.15)"
+            strokeWidth={STROKE}
+            fill="none"
+          />
+          <Circle
+            cx={SIZE / 2}
+            cy={SIZE / 2}
+            r={RADIUS}
+            stroke={color}
+            strokeWidth={STROKE}
+            strokeLinecap="round"
+            fill="none"
+            strokeDasharray={`${CIRCUMFERENCE} ${CIRCUMFERENCE}`}
+            strokeDashoffset={CIRCUMFERENCE * (1 - fraction)}
+            transform={`rotate(-90 ${SIZE / 2} ${SIZE / 2})`}
+          />
+        </Svg>
+        <Text style={[styles.seconds, { color }]}>
+          {Math.ceil(left / 1000)}
         </Text>
-      </View>
-      <View style={styles.track}>
-        <View
-          style={[
-            styles.fill,
-            { width: `${fraction * 100}%`, backgroundColor: color },
-          ]}
-        />
       </View>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  // A dark pill behind the timer so it reads on any background picture.
-  wrap: {
-    marginHorizontal: 2,
-    paddingHorizontal: 14,
-    paddingVertical: 10,
-    gap: 8,
-    borderRadius: 16,
-    backgroundColor: 'rgba(11, 15, 20, 0.82)',
-    borderWidth: 1,
-    borderColor: 'rgba(255, 255, 255, 0.10)',
+  row: { alignItems: 'center', paddingBottom: 2 },
+  // A solid badge of its own, so the clock reads on any background.
+  badge: {
+    width: SIZE + 12,
+    height: SIZE + 12,
+    borderRadius: (SIZE + 12) / 2,
+    backgroundColor: '#0B0F14',
+    borderWidth: 2,
+    alignItems: 'center',
+    justifyContent: 'center',
+    shadowColor: '#000',
+    shadowOpacity: 0.5,
+    shadowRadius: 8,
+    shadowOffset: { width: 0, height: 3 },
+    elevation: 6,
   },
-  label: { flexDirection: 'row', alignItems: 'center', gap: 6 },
-  labelText: { fontSize: 14, fontWeight: '800', fontVariant: ['tabular-nums'] },
-  track: {
-    height: 8,
-    borderRadius: 4,
-    backgroundColor: 'rgba(255,255,255,0.16)',
-    overflow: 'hidden',
-  },
-  fill: { height: 8, borderRadius: 4 },
+  ring: { position: 'absolute', top: 4, left: 4 },
+  seconds: { fontSize: 26, fontWeight: '900', fontVariant: ['tabular-nums'] },
 });

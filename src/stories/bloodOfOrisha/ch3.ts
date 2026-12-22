@@ -469,7 +469,9 @@ export const chapter3: Scene[] = [
     'bo3_end',
     'folake_house',
     [
-      n("Folake's phone rings on the coffee table. No name. An Abuja number."),
+      n(
+        "Folake's phone rings on the coffee table. No name. A number she doesn't know.",
+      ),
       n(
         "She looks at it the way you'd look at a snake. Then she puts it on speaker.",
       ),
