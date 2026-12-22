@@ -5,7 +5,7 @@
 // where the player left it. Android's back button closes the top layer.
 
 import React, { useCallback, useEffect, useState } from 'react';
-import { BackHandler, Modal, SafeAreaView } from 'react-native';
+import { BackHandler, Modal, SafeAreaView, View } from 'react-native';
 import { ThemeProvider, useTheme } from './src/context/ThemeContext';
 import HomeScreen from './src/screens/HomeScreen';
 import StoryScreen from './src/screens/StoryScreen';
@@ -17,6 +17,7 @@ import { TabKey } from './src/components/Bottombar';
 import UserDataService from './src/services/UserDataService';
 import PurchaseService from './src/services/PurchaseService';
 import RemoteArtService from './src/services/RemoteArtService';
+import SplashOverlay from './src/components/SplashOverlay';
 
 type ModalKind = 'gems' | 'settings' | null;
 
@@ -93,7 +94,10 @@ function AppContent() {
 export default function App() {
   return (
     <ThemeProvider>
-      <AppContent />
+      <View style={{ flex: 1 }}>
+        <AppContent />
+        <SplashOverlay />
+      </View>
     </ThemeProvider>
   );
 }
