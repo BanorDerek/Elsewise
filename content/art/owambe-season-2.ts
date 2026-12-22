@@ -25,7 +25,11 @@ export const art: ArtManifest = {
   backgrounds: {
     ...part1.backgrounds,
     cover:
-      'Key art for a Lagos December romance sequel: a confident young Nigerian woman event planner with box braids in a sharp white trouser suit, standing in front of a giant glowing stage at a night-time celebrity wedding, fireworks over the Lagos lagoon behind her, and in the background a woman all in white watching from the shadows, clear space in the top third for a title',
+      'Key art for a Lagos December romance sequel: two best friends side by side in the foreground at a night-time celebrity wedding, ' +
+      'on the left a confident young Nigerian woman event planner with dark brown skin and box braids in a high sleek ponytail, wearing a bright white double-breasted cropped blazer with gold buttons and white flared trousers, holding a clipboard, ' +
+      'on the right her shorter, curvy best friend with deep brown skin, a round face and short curly natural hair dyed copper at the tips, in a gold sequin crop top and skirt, laughing with one hand on her hip, ' +
+      'behind them a giant glowing stage and fireworks over the Lagos lagoon, a very tall broad-shouldered man in a black suit with an earpiece standing guard a few steps behind the friend and glancing at her, ' +
+      'and far in the background a woman all in white watching from the shadows, clear space in the top third for a title',
     vi_office_morning:
       'A bright new event-planning office on the eleventh floor of a glass tower in Victoria Island, Lagos, in the morning: floor-to-ceiling windows over the lagoon, white desks with mood boards and fabric swatches, a small reception desk, a shiny coffee machine, gold lettering on the glass door, Christmas fairy lights taped to the window',
     vi_office_night:
