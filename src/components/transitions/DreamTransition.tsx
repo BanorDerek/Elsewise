@@ -3,6 +3,7 @@
 
 import React, { useEffect, useRef } from 'react';
 import { View, Animated, StyleSheet, Dimensions, Easing } from 'react-native';
+import { APP_NAME } from '../../brand';
 
 const { width: SCREEN_WIDTH, height: SCREEN_HEIGHT } = Dimensions.get('window');
 
@@ -56,7 +57,7 @@ export const DreamTransition: React.FC<Props> = ({
   onComplete,
   duration = 2500,
   colors = { primary: '#E8D5F5', secondary: '#D4A5F5', accent: '#F5E6FF' },
-  title = 'Story Loom',
+  title = APP_NAME,
   subtitle = 'A Dream Unfolds',
 }) => {
   const progress = useRef(new Animated.Value(0)).current;

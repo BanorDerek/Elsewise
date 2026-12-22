@@ -1,11 +1,11 @@
 {
   "name": "StoryLoom",
-  "displayName": "StoryLoom",
+  "displayName": "Elsewise",
   "react-native-google-mobile-ads": {
     "android_app_id": "ca-app-pub-3940256099942544~3347511713",
     "ios_app_id": "ca-app-pub-3940256099942544~1458002511",
     "delay_app_measurement_init": true,
-    "user_tracking_usage_description": "StoryLoom uses this to show ads that are more relevant to you when you choose to watch a video for free gems.",
+    "user_tracking_usage_description": "Elsewise uses this to show ads that are more relevant to you when you choose to watch a video for free gems.",
     "sk_ad_network_items": [
       "cstr6suwn9.skadnetwork",
       "4fzdc2evr5.skadnetwork",

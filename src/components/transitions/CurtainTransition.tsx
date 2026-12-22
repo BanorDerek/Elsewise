@@ -11,6 +11,7 @@ import { Animated, Easing, Image, Pressable, StyleSheet, View, useWindowDimensio
 import LinearGradient from 'react-native-linear-gradient';
 import { Text } from '../ui/Text';
 import { getUiImage } from '../../assets';
+import { APP_NAME } from '../../brand';
 
 type Props = {
   onComplete: () => void;
@@ -22,7 +23,7 @@ type Props = {
 
 const GOLD = '#F3D27A';
 
-export const CurtainTransition: React.FC<Props> = ({ onComplete, duration = 3200, title = 'StoryLoom', subtitle }) => {
+export const CurtainTransition: React.FC<Props> = ({ onComplete, duration = 3200, title = APP_NAME, subtitle }) => {
   const { width, height } = useWindowDimensions();
   const curtain = getUiImage('curtain');
   const titleIn = useRef(new Animated.Value(0)).current;

@@ -17,10 +17,10 @@
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <subviews>
                             <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" image="SplashLogo" translatesAutoresizingMaskIntoConstraints="NO" id="Lg0-Sp-1aS">
-                                <rect key="frame" x="87.5" y="233.5" width="200" height="200"/>
+                                <rect key="frame" x="-12.5" y="133.5" width="400" height="400"/>
                                 <constraints>
-                                    <constraint firstAttribute="width" constant="200" id="Lw0-Sp-2bW"/>
-                                    <constraint firstAttribute="height" constant="200" id="Lh0-Sp-3cH"/>
+                                    <constraint firstAttribute="width" constant="400" id="Lw0-Sp-2bW"/>
+                                    <constraint firstAttribute="height" constant="400" id="Lh0-Sp-3cH"/>
                                 </constraints>
                             </imageView>
                         </subviews>
@@ -38,6 +38,6 @@
         </scene>
     </scenes>
     <resources>
-        <image name="SplashLogo" width="200" height="200"/>
+        <image name="SplashLogo" width="400" height="400"/>
     </resources>
 </document>

@@ -5,6 +5,7 @@ import { Gem, Plus, Settings } from 'lucide-react-native';
 import { Text } from './ui/Text';
 import { useTheme } from '../context/ThemeContext';
 import { HIT, radius } from '../theme/tokens';
+import { APP_NAME } from '../brand';
 
 interface Props {
   gemBalance: number;
@@ -14,7 +15,7 @@ interface Props {
   title?: string;
 }
 
-export default function TopBar({ gemBalance, onGemPress, onSettingsPress, title = 'StoryLoom' }: Props) {
+export default function TopBar({ gemBalance, onGemPress, onSettingsPress, title = APP_NAME }: Props) {
   const { theme } = useTheme();
 
   return (
