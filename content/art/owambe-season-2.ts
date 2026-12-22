@@ -73,7 +73,7 @@ export const art: ArtManifest = {
       ...part1.characters.ada,
       outfits: {
         ...part1.characters.ada.outfits,
-        white_suit: `${ADA_BASE}, wearing a sharp white tailored trouser suit with gold buttons, a gold silk camisole underneath and nude pointed-toe heels`,
+        white_suit: `${ADA_BASE.replace('shoulder-length box braids with a few gold cuffs', 'box braids pulled up into a high sleek ponytail with gold cuffs')}, wearing a bright optic-white double-breasted blazer, cropped at the waist with strong structured shoulders and two rows of large round gold buttons, worn buttoned with nothing underneath and a deep V neckline, matching white flared trousers that pool over the shoes, a thin gold chain belt, and metallic gold pointed-toe heels`,
         ankara_jumpsuit: `${ADA_BASE}, wearing a wide-leg ankara jumpsuit with a wrap V-neckline, short cap sleeves and a thin gold belt, the fabric a deep red ankara wax print covered in large interlocking gold rings outlined in black, with small white dots scattered between the rings, a completely different pattern from a coral top, with gold heeled sandals`,
         george_blouse: `${ADA_BASE}, wearing a heavy wine-red Indian george wrapper with gold embroidered paisley motifs and small sequins, tied double at the waist the Igbo way and falling to the ankles, a white cord-lace blouse with short puffed sleeves and a round neckline, a short single-strand red coral bead necklace, and a small wine-red george clutch purse, with gold flat sandals`,
         ankara_gown: `${ADA_BASE}, wearing a full-skirted floor-length ankara ball gown in an emerald and gold print with an off-the-shoulder neckline, gold heels just showing at the hem`,
