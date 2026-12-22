@@ -630,7 +630,7 @@ async function build(story: Story) {
   const order = sceneOrder(story);
 
   const doc = new Document({
-    creator: 'StoryLoom',
+    creator: 'Elsewise',
     title: `${story.title} — Story Bible`,
     styles: {
       default: { document: { run: { font: FONT, size: 22 } } },

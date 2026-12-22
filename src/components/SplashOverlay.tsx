@@ -19,6 +19,7 @@ export default function SplashOverlay() {
 
   useEffect(() => {
     let cancelled = false;
+    let animation: Animated.CompositeAnimation | undefined;
     AccessibilityInfo.isReduceMotionEnabled()
       .catch(() => false)
       .then(reduceMotion => {
@@ -37,12 +38,14 @@ export default function SplashOverlay() {
           easing: Easing.out(Easing.quad),
           useNativeDriver: true,
         });
-        Animated.parallel([fade, grow]).start(() => {
+        animation = Animated.parallel([fade, grow]);
+        animation.start(() => {
           if (!cancelled) setDone(true);
         });
       });
     return () => {
       cancelled = true;
+      animation?.stop();
     };
   }, [opacity, scale]);
 
@@ -77,5 +80,5 @@ const styles = StyleSheet.create({
     zIndex: 100,
     elevation: 100,
   },
-  logo: { width: 200, height: 200 },
+  logo: { width: 400, height: 400 },
 });

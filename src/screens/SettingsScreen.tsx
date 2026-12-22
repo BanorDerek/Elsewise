@@ -7,6 +7,7 @@ import { useTheme } from '../context/ThemeContext';
 import RewardedAdService from '../services/RewardedAdService';
 import RemoteArtService from '../services/RemoteArtService';
 import SoundService, { SoundSettings } from '../services/SoundService';
+import { APP_NAME } from '../brand';
 
 type Props = {
   onClose: () => void;
@@ -274,7 +275,7 @@ export default function SettingsScreen({ onClose }: Props) {
         </View>
 
         <View style={styles.versionContainer}>
-          <Text style={[styles.versionText, { color: theme.textMuted }]}>StoryLoom v1.0.0</Text>
+          <Text style={[styles.versionText, { color: theme.textMuted }]}>{APP_NAME} v1.0.0</Text>
         </View>
       </ScrollView>
     </SafeAreaView>

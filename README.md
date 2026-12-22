@@ -1,4 +1,7 @@
-# StoryLoom
+# Elsewise
+
+The app readers see is called **Elsewise**. The project, repo, bundle id and
+native module are still named StoryLoom.
 
 Interactive stories set in Nigeria and its diaspora, in the style of "Choices".
 Each scene has a background, tap-to-continue narration, character face cards,

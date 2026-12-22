@@ -2,6 +2,7 @@
 import React, { useEffect, useRef } from 'react';
 import { View, Animated, StyleSheet, Dimensions, Easing } from 'react-native';
 import Svg, { Path, Circle, Defs, RadialGradient, Stop } from 'react-native-svg';
+import { APP_NAME } from '../../brand';
 
 const { width: SCREEN_WIDTH, height: SCREEN_HEIGHT } = Dimensions.get('window');
 
@@ -73,7 +74,7 @@ export const VortexTransition: React.FC<Props> = ({
   onComplete,
   duration = 2200,
   colors = { primary: '#C9A66B', secondary: '#F4E7D8', accent: '#E8C84A' },
-  title = 'Story Loom',
+  title = APP_NAME,
   subtitle = 'A New Chapter Begins',
 }) => {
   const progress = useRef(new Animated.Value(0)).current;
