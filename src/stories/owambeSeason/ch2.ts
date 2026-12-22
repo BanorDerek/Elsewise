@@ -66,6 +66,7 @@ export const chapter2: Scene[] = [
             ),
           ],
           effects: { composure: 1 },
+          set: { stairCamera: 1 },
         },
       ),
       choice(
@@ -544,7 +545,15 @@ export const chapter2: Scene[] = [
     'yaba_office_night',
     [
       n('Saturday, 1:14 a.m. Chioma wakes you with a phone call and a scream.'),
-      say('chioma', 'shocked', 'The camera, Ada! The camera caught someone!'),
+      say('chioma', 'shocked', 'The camera, Ada! The camera caught someone!', {
+        condition: is('stairCamera', 1),
+      }),
+      say(
+        'chioma',
+        'shocked',
+        "Ada! Mr. Okafor's camera! The one over his pharmacy door, the one that points at our stairs. It caught someone!",
+        { condition: not(is('stairCamera', 1)) },
+      ),
       n(
         'Grainy night footage. A woman climbing your stairs at 12:51 a.m. Huge gele hiding her face. Red-soled heels, and the left one has lost its heel tip: every step on the concrete gives a little metal click. She tries your door handle, takes a photo, leaves.',
       ),
