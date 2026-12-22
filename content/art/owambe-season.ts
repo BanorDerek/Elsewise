@@ -76,6 +76,10 @@ export const art: ArtManifest = {
     chioma: {
       look:
         'Chioma, a 27-year-old Nigerian woman with deep brown skin, round face, short curly natural hair dyed copper at the tips, big personality, wearing a bright yellow blouse, small gold hoop earrings and a stack of colourful beaded bracelets on one wrist',
+      extraExpressions: {
+        excited:
+          'bursting with excitement, eyes wide and sparkling, a huge open-mouthed grin, eyebrows raised high, both fists clenched up near her chin like she has just been picked for the mission of her life',
+      },
       outfits: {
         waitress:
           'Chioma, a 27-year-old Nigerian woman with deep brown skin, round face, big personality, wearing a straight shoulder-length black wig sitting slightly crooked, a black waitress uniform with a white collar and a small black earpiece',
