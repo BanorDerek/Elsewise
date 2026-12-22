@@ -98,6 +98,22 @@ export const chapter2: Scene[] = [
             ),
           ],
           effects: { reputation: 1, composure: 1 },
+          condition: not(is('toldTolani', 1)),
+        },
+      ),
+      choice(
+        'update_tolani',
+        'Send Tolani the photo. She is already in this with you.',
+        'ow2_market',
+        {
+          then: [
+            n('You send Tolani the photo. Her reply arrives in seconds.'),
+            n(
+              '"Again?? Ada, they came to your OFFICE? This is getting scary. Please, still don\'t tell Mummy."',
+            ),
+          ],
+          effects: { reputation: 1, composure: 1 },
+          condition: is('toldTolani', 1),
         },
       ),
     ],

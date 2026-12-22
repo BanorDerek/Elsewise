@@ -271,7 +271,7 @@ export default function StoryScreen({ storyId, onExit, onGemPurchase }: Props) {
         } else if (isGemChoice(choice)) {
           const cost = choice.gemCost ?? 0;
           if (UserDataService.getUserData().gems < cost) {
-            Alert.alert('💎 Not enough gems', `This choice costs ${cost} gems. You have ${UserDataService.getUserData().gems}.`, [
+            Alert.alert('Not enough gems', `This choice costs ${cost} gems. You have ${UserDataService.getUserData().gems}.`, [
               { text: 'Get more gems', onPress: onGemPurchase },
               { text: 'Cancel', style: 'cancel' },
             ]);
