@@ -109,6 +109,13 @@ export function freshState(story: Story, carried?: Stats): SaveState {
 async function carriedFromEarlierStory(story: Story, storage?: SaveStorage): Promise<Stats | null> {
   if (!story.continues || !storage) return null;
   try {
+    // The permanent record first: it survives replays and restarts.
+    const finishedRaw = await storage.getItem(FINISHED_KEY_PREFIX + story.continues.storyId);
+    if (finishedRaw) {
+      const f = JSON.parse(finishedRaw) as FinishedRecord;
+      return { ...story.continues.carry({ stats: f.stats ?? {}, endingScene: f.endingScene }), carried: 1 };
+    }
+    // Saves from before that record existed: a save that is sitting on its ending.
     const raw = await storage.getItem(SAVE_KEY_PREFIX + story.continues.storyId);
     if (!raw) return null;
     const earlier = JSON.parse(raw) as Partial<SaveState>;
@@ -118,6 +125,10 @@ async function carriedFromEarlierStory(story: Story, storage?: SaveStorage): Pro
     return null;
   }
 }
+
+/** Where the last finish of each story is kept: '@storyloom:finished:<storyId>'. */
+export const FINISHED_KEY_PREFIX = '@storyloom:finished:';
+type FinishedRecord = { stats: Stats; endingScene: string };
 
 function isUsableSave(story: Story, saved: Partial<SaveState> | null | undefined): saved is SaveState {
   return (
@@ -195,9 +206,29 @@ export class StoryEngine {
     if (!this.storage) return;
     try {
       await this.storage.setItem(SAVE_KEY_PREFIX + this.story.id, JSON.stringify(this.state));
+      // Remember a finished story for good, so a sequel can still read it
+      // after the reader replays or restarts this one.
+      if (this.state.completed) {
+        const finished: FinishedRecord = { stats: this.state.stats, endingScene: this.state.currentSceneId };
+        await this.storage.setItem(FINISHED_KEY_PREFIX + this.story.id, JSON.stringify(finished));
+      }
     } catch (e) {
       console.warn('[StoryEngine] could not save progress', e);
     }
+  }
+
+  /**
+   * A sequel that started without the earlier story's choices (the reader
+   * hadn't finished it yet) picks them up now, from a fresh start. Returns
+   * true if it did. Called after a restart.
+   */
+  async applyCarryOver(): Promise<boolean> {
+    if (this.state.carriedStats) return false;
+    const carried = await carriedFromEarlierStory(this.story, this.storage);
+    if (!carried) return false;
+    this.state = freshState(this.story, carried);
+    this.changed();
+    return true;
   }
 
   // ── read state ────────────────────────────────────────────────────────────

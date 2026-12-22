@@ -1,4 +1,8 @@
-import { StoryEngine, SAVE_KEY_PREFIX } from '../src/engine/StoryEngine';
+import {
+  StoryEngine,
+  SAVE_KEY_PREFIX,
+  FINISHED_KEY_PREFIX,
+} from '../src/engine/StoryEngine';
 import { STORIES_BY_ID } from '../src/stories';
 
 const part2 = STORIES_BY_ID['owambe-season-2'];
@@ -72,5 +76,43 @@ describe('Owambe Season 2 carries Part 1 over', () => {
       else e.advance();
     }
     expect(e.getCurrentSceneId()).toBe('dd1_recap1');
+  });
+
+  it('remembers a finished Part 1 even after it is replayed', async () => {
+    const storage = storageWith({});
+    await storage.setItem(
+      FINISHED_KEY_PREFIX + 'owambe-season',
+      JSON.stringify({ stats: { business: 2 }, endingScene: 'ow6_end_boss' }),
+    );
+    // Part 1's own save is back at the start (the reader replayed it).
+    await storage.setItem(
+      SAVE_KEY_PREFIX + 'owambe-season',
+      JSON.stringify({
+        storyId: 'owambe-season',
+        currentSceneId: 'ow_title',
+        completed: false,
+        stats: {},
+      }),
+    );
+    const s = (await StoryEngine.load(part2, storage)).getState().stats;
+    expect(s.carried).toBe(1);
+    expect(s.heart).toBe(3);
+    expect(s.office).toBe(2);
+  });
+
+  it('picks Part 1 up on restart if Part 2 was started first', async () => {
+    const storage = storageWith({});
+    const e = await StoryEngine.load(part2, storage);
+    expect(e.getState().stats.carried ?? 0).toBe(0);
+    // The reader goes back and finishes Part 1...
+    await storage.setItem(
+      FINISHED_KEY_PREFIX + 'owambe-season',
+      JSON.stringify({ stats: { business: 1 }, endingScene: 'ow6_end_damola' }),
+    );
+    // ...then restarts Part 2.
+    e.restart();
+    expect(await e.applyCarryOver()).toBe(true);
+    expect(e.getState().stats.heart).toBe(2);
+    expect(e.getState().stats.office).toBe(1);
   });
 });

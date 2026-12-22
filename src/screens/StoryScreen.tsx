@@ -317,6 +317,8 @@ export default function StoryScreen({ storyId, onExit, onGemPurchase }: Props) {
   const handleRestart = useCallback(async () => {
     if (!engine) return;
     engine.restart();
+    // A sequel started before Part 1 was finished picks up Part 1 now.
+    await engine.applyCarryOver();
     setShowSummary(false);
     setShowTransition(true);
     await ContinuePlayingService.refresh();
