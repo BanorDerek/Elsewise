@@ -25,6 +25,7 @@ import CharacterStage from '../components/CharacterStage';
 import WardrobePicker, { LookStage, WardrobeCard } from '../components/WardrobePicker';
 import { characterColor, choicePalette } from '../theme/storyColors';
 import { characterAlt, sceneAlt } from '../utils/a11y';
+import { STORIES_BY_ID } from '../stories';
 import { onArt } from '../theme/colors';
 import { radius } from '../theme/tokens';
 import { FlashEffect, GlitchEffect, ShakeEffect, PulseEffect, FadeEffect } from '../components/ScreenEffects';
@@ -151,6 +152,26 @@ export default function StoryScreen({ storyId, onExit, onGemPurchase }: Props) {
       if (bought.length) void UserDataService.rememberChoices(storyId, bought);
       setShowSummary(loaded.isCompleted() && loaded.isOnLastBeat());
       setLoading(false);
+
+      // A sequel: did the reader finish the earlier part again since starting this one?
+      if ((await loaded.checkEarlierStory()) === 'ask' && !cancelled) {
+        const earlier = data.continues ? STORIES_BY_ID[data.continues.storyId]?.title ?? 'the earlier part' : 'the earlier part';
+        Alert.alert(
+          'New choices from Part 1',
+          `You finished ${earlier} again since you started this story. Use your new choices here? This story will start again from the beginning, and your progress in it will be lost.`,
+          [
+            { text: 'Keep my progress', style: 'cancel', onPress: () => void loaded.declineEarlierUpdate() },
+            {
+              text: 'Use new choices',
+              onPress: async () => {
+                await loaded.acceptEarlierUpdate();
+                setShowSummary(false);
+                setShowTransition(true);
+              },
+            },
+          ],
+        );
+      }
     })();
 
     const unsubscribeGems = UserDataService.subscribe((user) => setGemBalance(user.gems));

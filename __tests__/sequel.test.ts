@@ -115,4 +115,69 @@ describe('Owambe Season 2 carries Part 1 over', () => {
     expect(e.getState().stats.heart).toBe(2);
     expect(e.getState().stats.office).toBe(1);
   });
+
+  it('asks when Part 1 is finished again after Part 2 is under way', async () => {
+    const storage = storageWith({});
+    await storage.setItem(
+      FINISHED_KEY_PREFIX + 'owambe-season',
+      JSON.stringify({
+        stats: { business: 1 },
+        endingScene: 'ow6_end_kelechi',
+        finishedAt: '2026-12-01T00:00:00Z',
+      }),
+    );
+    const e = await StoryEngine.load(part2, storage);
+    expect(e.getState().stats.heart).toBe(1);
+    expect(await e.checkEarlierStory()).toBe('none');
+
+    // Play into Part 2 until a choice is made.
+    while (!e.shouldShowChoices())
+      e.needsPovIntro() ? e.acknowledgePov() : e.advance();
+    e.choose(e.getAvailableChoices()[0].id);
+
+    // Part 1 replayed and finished with Damola.
+    await storage.setItem(
+      FINISHED_KEY_PREFIX + 'owambe-season',
+      JSON.stringify({
+        stats: { business: 2 },
+        endingScene: 'ow6_end_damola',
+        finishedAt: '2026-12-20T00:00:00Z',
+      }),
+    );
+    expect(await e.checkEarlierStory()).toBe('ask');
+
+    // Keep my progress: nothing changes, and the newer finish is thrown away.
+    await e.declineEarlierUpdate();
+    expect(e.getState().stats.heart).toBe(1);
+    expect(await e.checkEarlierStory()).toBe('none');
+  });
+
+  it('starts again with the new Part 1 choices when the reader agrees', async () => {
+    const storage = storageWith({});
+    await storage.setItem(
+      FINISHED_KEY_PREFIX + 'owambe-season',
+      JSON.stringify({
+        stats: { business: 1 },
+        endingScene: 'ow6_end_kelechi',
+        finishedAt: 'a',
+      }),
+    );
+    const e = await StoryEngine.load(part2, storage);
+    while (!e.shouldShowChoices())
+      e.needsPovIntro() ? e.acknowledgePov() : e.advance();
+    e.choose(e.getAvailableChoices()[0].id);
+    await storage.setItem(
+      FINISHED_KEY_PREFIX + 'owambe-season',
+      JSON.stringify({
+        stats: { business: 2 },
+        endingScene: 'ow6_end_damola',
+        finishedAt: 'b',
+      }),
+    );
+    expect(await e.checkEarlierStory()).toBe('ask');
+    await e.acceptEarlierUpdate();
+    expect(e.getState().stats.heart).toBe(2);
+    expect(e.getState().choicesMade).toEqual([]);
+    expect(e.getCurrentSceneId()).toBe('dd1_title');
+  });
 });
