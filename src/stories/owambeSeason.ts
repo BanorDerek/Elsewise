@@ -211,6 +211,13 @@ export const owambeSeason = defineStory(
         description: '1 Kelechi, 2 Damola, 3 her car',
       },
       {
+        id: 'stairCamera',
+        label: 'Put a camera on the office stairs',
+        color: '#888',
+        icon: 'mask',
+        hidden: true,
+      },
+      {
         id: 'toldTolani',
         label: 'Told Tolani about the sabotage',
         color: '#888',
