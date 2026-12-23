@@ -38,10 +38,10 @@ Characters, outfits and places from the earlier story reuse their existing pictu
 
 - [ ] `assets/stories/owambe-season-2/backgrounds/daniels_compound_day.png`
 
-  A family compound in a village outside Enugu, Nigeria, during preparations for a traditional wedding: red-earth courtyard, an old bungalow with green wooden shutters, two big mango trees, stacks of plastic chairs and canopy poles waiting to be set up, women carrying pots, bright afternoon sun. vertical 9:16 phone-screen composition, no text, no logos, no watermark, keep the bottom third darker and less busy so dialogue text stays readable. warm romantic-comedy visual novel illustration, semi-realistic digital painting, golden-hour and festive lighting, rich Lagos colours (coral, gold, emerald), soft depth of field, cinematic, festive December energy
+  A family compound in a village outside Enugu, Nigeria, during preparations for a traditional wedding: red-earth courtyard, a bungalow with aluminium sliding glass windows, two big mango trees, stacks of plastic chairs and canopy poles waiting to be set up, women carrying pots, bright afternoon sun. vertical 9:16 phone-screen composition, no text, no logos, no watermark, keep the bottom third darker and less busy so dialogue text stays readable. warm romantic-comedy visual novel illustration, semi-realistic digital painting, golden-hour and festive lighting, rich Lagos colours (coral, gold, emerald), soft depth of field, cinematic, festive December energy
 
   Used in:
-  - Ch 5 · dd5_compound: “Ngwo, outside Enugu. The Daniels compound: a red-earth courtyard, an old bungalow with green shutters, two…”
+  - Ch 5 · dd5_compound: “Ngwo, outside Enugu. The Daniels compound: a red-earth courtyard, a bungalow with sliding glass windows, tw…”
   - Ch 5 · dd5_kelechi: “At four o'clock, a car pulls into the compound. Then another. Then a bus.”
   - Ch 5 · dd5_kelechi_after: “At sunset, Kelechi finds you alone by the mango tree.”
   - Ch 5 · dd5_damola: “At three o'clock, your phone rings. The caterer. Madam Comfort, eight hundred plates, booked since September.”

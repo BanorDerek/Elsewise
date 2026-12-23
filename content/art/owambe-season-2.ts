@@ -59,7 +59,7 @@ export const art: ArtManifest = {
     enugu_road:
       'A long convoy of black SUVs and vans on the Lagos to Enugu highway in Nigeria during the day: green hills, roadside sellers with trays of fruit, a goat at the edge of the road, potholes, hazy harmattan sky',
     daniels_compound_day:
-      'A family compound in a village outside Enugu, Nigeria, during preparations for a traditional wedding: red-earth courtyard, an old bungalow with green wooden shutters, two big mango trees, stacks of plastic chairs and canopy poles waiting to be set up, women carrying pots, bright afternoon sun',
+      'A family compound in a village outside Enugu, Nigeria, during preparations for a traditional wedding: red-earth courtyard, a bungalow with aluminium sliding glass windows, two big mango trees, stacks of plastic chairs and canopy poles waiting to be set up, women carrying pots, bright afternoon sun',
     daniels_compound_night:
       'The same family compound outside Enugu at night during wedding preparations: twelve cooking fires glowing behind the house, smoke rising, fairy lights strung between the mango trees, rows of chairs in the courtyard, warm firelight and deep blue night sky',
     daniels_compound_dawn:
@@ -77,11 +77,20 @@ export const art: ArtManifest = {
       ...part1.characters.ada,
       outfits: {
         ...part1.characters.ada.outfits,
-        white_suit: `${ADA_BASE.replace('shoulder-length box braids with a few gold cuffs', 'box braids pulled up into a high sleek ponytail with gold cuffs')}, wearing a bright optic-white double-breasted blazer, cropped at the waist with strong structured shoulders and two rows of large round gold buttons, worn buttoned with nothing underneath and a deep V neckline, matching white flared trousers that pool over the shoes, a thin gold chain belt, and metallic gold pointed-toe heels`,
+        white_suit: `${ADA_BASE.replace(
+          'shoulder-length box braids with a few gold cuffs',
+          'box braids pulled up into a high sleek ponytail with gold cuffs',
+        )}, wearing a bright optic-white double-breasted blazer, cropped at the waist with strong structured shoulders and two rows of large round gold buttons, worn buttoned with nothing underneath and a deep V neckline, matching white flared trousers that pool over the shoes, a thin gold chain belt, and metallic gold pointed-toe heels`,
         ankara_jumpsuit: `${ADA_BASE}, wearing a wide-leg ankara jumpsuit with a wrap V-neckline, short cap sleeves and a thin gold belt, the fabric a deep red ankara wax print covered in large interlocking gold rings outlined in black, with small white dots scattered between the rings, a completely different pattern from a coral top, with gold heeled sandals`,
         george_blouse: `${ADA_BASE}, wearing a heavy wine-red Indian george wrapper with gold embroidered paisley motifs and small sequins, tied double at the waist the Igbo way and falling to the ankles, a white cord-lace blouse with short puffed sleeves and a round neckline, a short single-strand red coral bead necklace, and a small wine-red george clutch purse, with gold flat sandals`,
         ankara_gown: `${ADA_BASE}, wearing a full-skirted floor-length ankara ball gown in an emerald and gold print with an off-the-shoulder neckline, gold heels just showing at the hem`,
-        coral_queen: `${ADA_BASE.replace('shoulder-length box braids with a few gold cuffs', 'her braids fully hidden under a tall, sculpted wine-red ichafu headtie').replace('crescent-shaped gold hoop earrings, ', '')}, wearing a fitted ivory French lace blouse with a scalloped neckline and elbow-length sleeves, and a matching ankle-length ivory lace wrapper tied at the waist with a wine-red sash, several thick layered strands of real red coral beads around her neck, red coral drop earrings, coral bead bracelets stacked on both wrists, with gold heeled sandals`,
+        coral_queen: `${ADA_BASE.replace(
+          'shoulder-length box braids with a few gold cuffs',
+          'her braids fully hidden under a tall, sculpted wine-red ichafu headtie',
+        ).replace(
+          'crescent-shaped gold hoop earrings, ',
+          '',
+        )}, wearing a fitted ivory French lace blouse with a scalloped neckline and elbow-length sleeves, and a matching ankle-length ivory lace wrapper tied at the waist with a wine-red sash, several thick layered strands of real red coral beads around her neck, red coral drop earrings, coral bead bracelets stacked on both wrists, with gold heeled sandals`,
       },
     },
     chioma: {
