@@ -1,4 +1,4 @@
-# Owambe Season 2: Detty December — image prompts
+# Owambe Season, Part 2: Detty December — image prompts
 
 Backgrounds: 1080×1920 (9:16). Face cards: 900×1200 (3:4).
 Negative prompt: text, watermark, logo, extra fingers, distorted face, cartoon, blurry, lowres
@@ -24,7 +24,7 @@ Characters, outfits and places from the earlier story reuse their existing pictu
   Used in:
   - Ch 1 · dd1_title: “CHAPTER 1”
   - Ch 1 · dd1_route: “Lagos. December. The city is already dressed for the party.”
-  - Ch 1 · dd1_recap1: “Previously, on Owambe Season...”
+  - Ch 1 · dd1_recap1: “Previously, in Owambe Season, Part 1...”
   - Ch 1 · dd1_recap2: “And somewhere in all that, two men were waiting for an answer: Kelechi, the ex who came back from London, a…”
 
 - [ ] `assets/stories/owambe-season-2/backgrounds/daniels_compound_dawn.png`
@@ -45,7 +45,7 @@ Characters, outfits and places from the earlier story reuse their existing pictu
   - Ch 5 · dd5_kelechi: “At four o'clock, a car pulls into the compound. Then another. Then a bus.”
   - Ch 5 · dd5_kelechi_after: “At sunset, Kelechi finds you alone by the mango tree.”
   - Ch 5 · dd5_damola: “At three o'clock, your phone rings. The caterer. Madam Comfort, eight hundred plates, booked since September.”
-  - …and 1 more scenes
+  - …and 3 more scenes
 
 - [ ] `assets/stories/owambe-season-2/backgrounds/daniels_compound_night.png`
 
@@ -114,10 +114,10 @@ Characters, outfits and places from the earlier story reuse their existing pictu
 
   Used in:
   - Ch 1 · dd1_pitch: “A living room the size of a football pitch. Platinum plaques on the walls. A grand piano nobody plays.”
-  - Ch 1 · dd1_win: “JJ and Ifeoma go into the kitchen to talk. You can hear him say "forty million" twice and her say "no" once…”
-  - Ch 2 · dd2_title: “CHAPTER 2”
-  - Ch 2 · dd2_mother: “Monday. JJ's living room again. This time, there is a cooler of ugba on the marble floor, and a woman sitti…”
-  - …and 1 more scenes
+  - Ch 1 · dd1_question: “Then Ifeoma speaks for the first time since Simi arrived. Quietly. To both of you.”
+  - Ch 1 · dd1_door: “JJ and Ifeoma go into the kitchen to decide. Simi checks her lipstick in the black lid of the piano.”
+  - Ch 1 · dd1_win: “When JJ and Ifeoma come back, Ifeoma's eyes go straight to you. JJ is grinning before anybody speaks.”
+  - …and 5 more scenes
 
 - [ ] `assets/stories/owambe-season-2/backgrounds/kelechi_flat.png`
 
@@ -169,16 +169,18 @@ Characters, outfits and places from the earlier story reuse their existing pictu
   - Ch 1 · dd1_heart_route: “By noon, the pitch is on your laptop and Dapo is out of your hair. You need one hour of peace.”
   - Ch 1 · dd1_single: “Two messages you have been too busy to answer.”
   - Ch 1 · dd1_dress: “Three-thirty. Two outfits on the back of the door, both bought with money you actually had.”
-  - …and 10 more scenes
+  - …and 16 more scenes
 
 - [ ] `assets/stories/owambe-season-2/backgrounds/vi_office_night.png`
 
   The same glass event-planning office in Victoria Island late at night: only a desk lamp and a laptop screen glowing, papers spread on the floor, the dark lagoon and the lights of Lagos through the windows. vertical 9:16 phone-screen composition, no text, no logos, no watermark, keep the bottom third darker and less busy so dialogue text stays readable. warm romantic-comedy visual novel illustration, semi-realistic digital painting, golden-hour and festive lighting, rich Lagos colours (coral, gold, emerald), soft depth of field, cinematic, festive December energy
 
   Used in:
+  - Ch 2 · dd2_night: “Tuesday, 2:14 a.m. You are asleep on the office sofa, because the Daniels file is still open on your laptop…”
+  - Ch 2 · dd2_orchid: “11:40 p.m. Chioma has gone home to sleep in a real bed. Sunday has gone home. You are alone, rebuilding the…”
+  - Ch 2 · dd2_orchid_after: “When you finally open the door, there is nobody there. Just a white orchid in a white pot, on your doormat.”
   - Ch 3 · dd3_femi: “9 p.m. You find out why. Everybody in Lagos finds out why.”
-  - Ch 3 · dd3_end: “After Tolani leaves, Chioma comes out of the storeroom, where she has obviously been listening the whole time.”
-  - Ch 4 · dd4_cac: “2:40 a.m. The office. Chioma in your chair, you on the floor, the Corporate Affairs Commission website load…”
+  - …and 2 more scenes
 
 - [ ] `assets/stories/owambe-season-2/backgrounds/yaba_bank_office.png`
 
@@ -189,16 +191,18 @@ Characters, outfits and places from the earlier story reuse their existing pictu
   - Ch 1 · dd1_heart_route: “By noon, the pitch is on your laptop and Dapo is out of your hair. You need one hour of peace.”
   - Ch 1 · dd1_single: “Two messages you have been too busy to answer.”
   - Ch 1 · dd1_dress: “Three-thirty. Two outfits on the back of the door, both bought with money you actually had.”
-  - …and 10 more scenes
+  - …and 16 more scenes
 
 - [ ] `assets/stories/owambe-season-2/backgrounds/yaba_bank_office_night.png`
 
   The same small event-planning office in a Yaba plaza late at night: a desk lamp, a laptop glowing, empty takeaway packs, papers on the floor, street lights and a passing danfo bus outside the window. vertical 9:16 phone-screen composition, no text, no logos, no watermark, keep the bottom third darker and less busy so dialogue text stays readable. warm romantic-comedy visual novel illustration, semi-realistic digital painting, golden-hour and festive lighting, rich Lagos colours (coral, gold, emerald), soft depth of field, cinematic, festive December energy
 
   Used in:
+  - Ch 2 · dd2_night: “Tuesday, 2:14 a.m. You are asleep on the office sofa, because the Daniels file is still open on your laptop…”
+  - Ch 2 · dd2_orchid: “11:40 p.m. Chioma has gone home to sleep in a real bed. Sunday has gone home. You are alone, rebuilding the…”
+  - Ch 2 · dd2_orchid_after: “When you finally open the door, there is nobody there. Just a white orchid in a white pot, on your doormat.”
   - Ch 3 · dd3_femi: “9 p.m. You find out why. Everybody in Lagos finds out why.”
-  - Ch 3 · dd3_end: “After Tolani leaves, Chioma comes out of the storeroom, where she has obviously been listening the whole time.”
-  - Ch 4 · dd4_cac: “2:40 a.m. The office. Chioma in your chair, you on the floor, the Corporate Affairs Commission website load…”
+  - …and 2 more scenes
 
 ## Characters
 
@@ -332,6 +336,32 @@ Characters, outfits and places from the earlier story reuse their existing pictu
 
   Simi Lawson, a 33-year-old Nigerian Yoruba woman with brown skin, long sleek straight black hair with a centre parting, sharp cheekbones, deep-set heavy-lidded eyes, perfect make-up, pearl earrings, wearing an all-white silk blouse and wide white trousers, a cool polished smile, shocked expression, wide eyes, eyebrows raised, lips parted, one hand raised towards the chest. vertical 3:4 image, one person shown from the waist up, facing slightly towards the viewer, head in the upper third with space above the hair, both hands inside the frame, same outfit and hairstyle in every image, isolated on a plain flat light-grey studio backdrop with no props and no shadows on it, so the background is easy to remove (save as a transparent PNG so the character stands in the scene). semi-realistic digital painting, visual novel character art, waist-up, bright soft even light with a warm rim light, crisp detail on face, fabric and jewellery, consistent character design
 
+### Kunle
+
+- [ ] `assets/stories/owambe-season-2/characters/kunle/normal.png`
+
+  Kunle Ojo, a 40-year-old stocky Nigerian Yoruba man with dark brown skin, a trimmed goatee, wearing a black bucket hat, a black designer T-shirt, a gold chain and a smartwatch, holding two phones, a shrewd calculating face, neutral, composed expression, relaxed posture, arms loose at the sides, looking at the viewer. vertical 3:4 image, one person shown from the waist up, facing slightly towards the viewer, head in the upper third with space above the hair, both hands inside the frame, same outfit and hairstyle in every image, isolated on a plain flat light-grey studio backdrop with no props and no shadows on it, so the background is easy to remove (save as a transparent PNG so the character stands in the scene). semi-realistic digital painting, visual novel character art, waist-up, bright soft even light with a warm rim light, crisp detail on face, fabric and jewellery, consistent character design
+
+- [ ] `assets/stories/owambe-season-2/characters/kunle/happy.png`
+
+  Kunle Ojo, a 40-year-old stocky Nigerian Yoruba man with dark brown skin, a trimmed goatee, wearing a black bucket hat, a black designer T-shirt, a gold chain and a smartwatch, holding two phones, a shrewd calculating face, warm genuine smile, eyes slightly crinkled, open relaxed posture, looking at the viewer. vertical 3:4 image, one person shown from the waist up, facing slightly towards the viewer, head in the upper third with space above the hair, both hands inside the frame, same outfit and hairstyle in every image, isolated on a plain flat light-grey studio backdrop with no props and no shadows on it, so the background is easy to remove (save as a transparent PNG so the character stands in the scene). semi-realistic digital painting, visual novel character art, waist-up, bright soft even light with a warm rim light, crisp detail on face, fabric and jewellery, consistent character design
+
+- [ ] `assets/stories/owambe-season-2/characters/kunle/sad.png`
+
+  Kunle Ojo, a 40-year-old stocky Nigerian Yoruba man with dark brown skin, a trimmed goatee, wearing a black bucket hat, a black designer T-shirt, a gold chain and a smartwatch, holding two phones, a shrewd calculating face, sad expression, downcast eyes, slight frown, shoulders dropped, one hand holding the other arm. vertical 3:4 image, one person shown from the waist up, facing slightly towards the viewer, head in the upper third with space above the hair, both hands inside the frame, same outfit and hairstyle in every image, isolated on a plain flat light-grey studio backdrop with no props and no shadows on it, so the background is easy to remove (save as a transparent PNG so the character stands in the scene). semi-realistic digital painting, visual novel character art, waist-up, bright soft even light with a warm rim light, crisp detail on face, fabric and jewellery, consistent character design
+
+- [ ] `assets/stories/owambe-season-2/characters/kunle/angry.png`
+
+  Kunle Ojo, a 40-year-old stocky Nigerian Yoruba man with dark brown skin, a trimmed goatee, wearing a black bucket hat, a black designer T-shirt, a gold chain and a smartwatch, holding two phones, a shrewd calculating face, angry expression, furrowed brows, tight jaw, arms crossed, intense stare at the viewer. vertical 3:4 image, one person shown from the waist up, facing slightly towards the viewer, head in the upper third with space above the hair, both hands inside the frame, same outfit and hairstyle in every image, isolated on a plain flat light-grey studio backdrop with no props and no shadows on it, so the background is easy to remove (save as a transparent PNG so the character stands in the scene). semi-realistic digital painting, visual novel character art, waist-up, bright soft even light with a warm rim light, crisp detail on face, fabric and jewellery, consistent character design
+
+- [ ] `assets/stories/owambe-season-2/characters/kunle/confused.png`
+
+  Kunle Ojo, a 40-year-old stocky Nigerian Yoruba man with dark brown skin, a trimmed goatee, wearing a black bucket hat, a black designer T-shirt, a gold chain and a smartwatch, holding two phones, a shrewd calculating face, confused expression, one eyebrow raised, head slightly tilted, one hand raised a little, palm up. vertical 3:4 image, one person shown from the waist up, facing slightly towards the viewer, head in the upper third with space above the hair, both hands inside the frame, same outfit and hairstyle in every image, isolated on a plain flat light-grey studio backdrop with no props and no shadows on it, so the background is easy to remove (save as a transparent PNG so the character stands in the scene). semi-realistic digital painting, visual novel character art, waist-up, bright soft even light with a warm rim light, crisp detail on face, fabric and jewellery, consistent character design
+
+- [ ] `assets/stories/owambe-season-2/characters/kunle/shocked.png`
+
+  Kunle Ojo, a 40-year-old stocky Nigerian Yoruba man with dark brown skin, a trimmed goatee, wearing a black bucket hat, a black designer T-shirt, a gold chain and a smartwatch, holding two phones, a shrewd calculating face, shocked expression, wide eyes, eyebrows raised, lips parted, one hand raised towards the chest. vertical 3:4 image, one person shown from the waist up, facing slightly towards the viewer, head in the upper third with space above the hair, both hands inside the frame, same outfit and hairstyle in every image, isolated on a plain flat light-grey studio backdrop with no props and no shadows on it, so the background is easy to remove (save as a transparent PNG so the character stands in the scene). semi-realistic digital painting, visual novel character art, waist-up, bright soft even light with a warm rim light, crisp detail on face, fabric and jewellery, consistent character design
+
 ### Mrs. Daniels
 
 - [ ] `assets/stories/owambe-season-2/characters/mrsdaniels/normal.png`
@@ -358,6 +388,110 @@ Characters, outfits and places from the earlier story reuse their existing pictu
 
   Mrs. Ngozi Daniels, a 60-year-old Nigerian Igbo woman and retired headmistress with dark brown skin, a wine-coloured ichafu headtie, reading glasses, a george wrapper and a matching blouse, a single strand of coral beads, upright posture and a stern face, shocked expression, wide eyes, eyebrows raised, lips parted, one hand raised towards the chest. vertical 3:4 image, one person shown from the waist up, facing slightly towards the viewer, head in the upper third with space above the hair, both hands inside the frame, same outfit and hairstyle in every image, isolated on a plain flat light-grey studio backdrop with no props and no shadows on it, so the background is easy to remove (save as a transparent PNG so the character stands in the scene). semi-realistic digital painting, visual novel character art, waist-up, bright soft even light with a warm rim light, crisp detail on face, fabric and jewellery, consistent character design
 
+### Tobi
+
+- [ ] `assets/stories/owambe-season-2/characters/tobi/normal.png`
+
+  Tobi Ajayi, a 24-year-old slim Nigerian Yoruba woman with medium brown skin, short natural hair in a neat puff, small gold hoops, wearing a mustard shirt and black trousers with a lanyard and a clipboard, a sharp anxious face, neutral, composed expression, relaxed posture, arms loose at the sides, looking at the viewer. vertical 3:4 image, one person shown from the waist up, facing slightly towards the viewer, head in the upper third with space above the hair, both hands inside the frame, same outfit and hairstyle in every image, isolated on a plain flat light-grey studio backdrop with no props and no shadows on it, so the background is easy to remove (save as a transparent PNG so the character stands in the scene). semi-realistic digital painting, visual novel character art, waist-up, bright soft even light with a warm rim light, crisp detail on face, fabric and jewellery, consistent character design
+
+- [ ] `assets/stories/owambe-season-2/characters/tobi/happy.png`
+
+  Tobi Ajayi, a 24-year-old slim Nigerian Yoruba woman with medium brown skin, short natural hair in a neat puff, small gold hoops, wearing a mustard shirt and black trousers with a lanyard and a clipboard, a sharp anxious face, warm genuine smile, eyes slightly crinkled, open relaxed posture, looking at the viewer. vertical 3:4 image, one person shown from the waist up, facing slightly towards the viewer, head in the upper third with space above the hair, both hands inside the frame, same outfit and hairstyle in every image, isolated on a plain flat light-grey studio backdrop with no props and no shadows on it, so the background is easy to remove (save as a transparent PNG so the character stands in the scene). semi-realistic digital painting, visual novel character art, waist-up, bright soft even light with a warm rim light, crisp detail on face, fabric and jewellery, consistent character design
+
+- [ ] `assets/stories/owambe-season-2/characters/tobi/sad.png`
+
+  Tobi Ajayi, a 24-year-old slim Nigerian Yoruba woman with medium brown skin, short natural hair in a neat puff, small gold hoops, wearing a mustard shirt and black trousers with a lanyard and a clipboard, a sharp anxious face, sad expression, downcast eyes, slight frown, shoulders dropped, one hand holding the other arm. vertical 3:4 image, one person shown from the waist up, facing slightly towards the viewer, head in the upper third with space above the hair, both hands inside the frame, same outfit and hairstyle in every image, isolated on a plain flat light-grey studio backdrop with no props and no shadows on it, so the background is easy to remove (save as a transparent PNG so the character stands in the scene). semi-realistic digital painting, visual novel character art, waist-up, bright soft even light with a warm rim light, crisp detail on face, fabric and jewellery, consistent character design
+
+- [ ] `assets/stories/owambe-season-2/characters/tobi/angry.png`
+
+  Tobi Ajayi, a 24-year-old slim Nigerian Yoruba woman with medium brown skin, short natural hair in a neat puff, small gold hoops, wearing a mustard shirt and black trousers with a lanyard and a clipboard, a sharp anxious face, angry expression, furrowed brows, tight jaw, arms crossed, intense stare at the viewer. vertical 3:4 image, one person shown from the waist up, facing slightly towards the viewer, head in the upper third with space above the hair, both hands inside the frame, same outfit and hairstyle in every image, isolated on a plain flat light-grey studio backdrop with no props and no shadows on it, so the background is easy to remove (save as a transparent PNG so the character stands in the scene). semi-realistic digital painting, visual novel character art, waist-up, bright soft even light with a warm rim light, crisp detail on face, fabric and jewellery, consistent character design
+
+- [ ] `assets/stories/owambe-season-2/characters/tobi/confused.png`
+
+  Tobi Ajayi, a 24-year-old slim Nigerian Yoruba woman with medium brown skin, short natural hair in a neat puff, small gold hoops, wearing a mustard shirt and black trousers with a lanyard and a clipboard, a sharp anxious face, confused expression, one eyebrow raised, head slightly tilted, one hand raised a little, palm up. vertical 3:4 image, one person shown from the waist up, facing slightly towards the viewer, head in the upper third with space above the hair, both hands inside the frame, same outfit and hairstyle in every image, isolated on a plain flat light-grey studio backdrop with no props and no shadows on it, so the background is easy to remove (save as a transparent PNG so the character stands in the scene). semi-realistic digital painting, visual novel character art, waist-up, bright soft even light with a warm rim light, crisp detail on face, fabric and jewellery, consistent character design
+
+- [ ] `assets/stories/owambe-season-2/characters/tobi/shocked.png`
+
+  Tobi Ajayi, a 24-year-old slim Nigerian Yoruba woman with medium brown skin, short natural hair in a neat puff, small gold hoops, wearing a mustard shirt and black trousers with a lanyard and a clipboard, a sharp anxious face, shocked expression, wide eyes, eyebrows raised, lips parted, one hand raised towards the chest. vertical 3:4 image, one person shown from the waist up, facing slightly towards the viewer, head in the upper third with space above the hair, both hands inside the frame, same outfit and hairstyle in every image, isolated on a plain flat light-grey studio backdrop with no props and no shadows on it, so the background is easy to remove (save as a transparent PNG so the character stands in the scene). semi-realistic digital painting, visual novel character art, waist-up, bright soft even light with a warm rim light, crisp detail on face, fabric and jewellery, consistent character design
+
+### Sunday
+
+- [ ] `assets/stories/owambe-season-2/characters/sunday/normal.png`
+
+  Sunday, a 19-year-old lean Nigerian young man with dark skin, a low fade haircut, wearing a faded red football jersey, black joggers and slippers, a tape measure clipped to his waist, a cheeky confident grin, neutral, composed expression, relaxed posture, arms loose at the sides, looking at the viewer. vertical 3:4 image, one person shown from the waist up, facing slightly towards the viewer, head in the upper third with space above the hair, both hands inside the frame, same outfit and hairstyle in every image, isolated on a plain flat light-grey studio backdrop with no props and no shadows on it, so the background is easy to remove (save as a transparent PNG so the character stands in the scene). semi-realistic digital painting, visual novel character art, waist-up, bright soft even light with a warm rim light, crisp detail on face, fabric and jewellery, consistent character design
+
+- [ ] `assets/stories/owambe-season-2/characters/sunday/happy.png`
+
+  Sunday, a 19-year-old lean Nigerian young man with dark skin, a low fade haircut, wearing a faded red football jersey, black joggers and slippers, a tape measure clipped to his waist, a cheeky confident grin, warm genuine smile, eyes slightly crinkled, open relaxed posture, looking at the viewer. vertical 3:4 image, one person shown from the waist up, facing slightly towards the viewer, head in the upper third with space above the hair, both hands inside the frame, same outfit and hairstyle in every image, isolated on a plain flat light-grey studio backdrop with no props and no shadows on it, so the background is easy to remove (save as a transparent PNG so the character stands in the scene). semi-realistic digital painting, visual novel character art, waist-up, bright soft even light with a warm rim light, crisp detail on face, fabric and jewellery, consistent character design
+
+- [ ] `assets/stories/owambe-season-2/characters/sunday/sad.png`
+
+  Sunday, a 19-year-old lean Nigerian young man with dark skin, a low fade haircut, wearing a faded red football jersey, black joggers and slippers, a tape measure clipped to his waist, a cheeky confident grin, sad expression, downcast eyes, slight frown, shoulders dropped, one hand holding the other arm. vertical 3:4 image, one person shown from the waist up, facing slightly towards the viewer, head in the upper third with space above the hair, both hands inside the frame, same outfit and hairstyle in every image, isolated on a plain flat light-grey studio backdrop with no props and no shadows on it, so the background is easy to remove (save as a transparent PNG so the character stands in the scene). semi-realistic digital painting, visual novel character art, waist-up, bright soft even light with a warm rim light, crisp detail on face, fabric and jewellery, consistent character design
+
+- [ ] `assets/stories/owambe-season-2/characters/sunday/angry.png`
+
+  Sunday, a 19-year-old lean Nigerian young man with dark skin, a low fade haircut, wearing a faded red football jersey, black joggers and slippers, a tape measure clipped to his waist, a cheeky confident grin, angry expression, furrowed brows, tight jaw, arms crossed, intense stare at the viewer. vertical 3:4 image, one person shown from the waist up, facing slightly towards the viewer, head in the upper third with space above the hair, both hands inside the frame, same outfit and hairstyle in every image, isolated on a plain flat light-grey studio backdrop with no props and no shadows on it, so the background is easy to remove (save as a transparent PNG so the character stands in the scene). semi-realistic digital painting, visual novel character art, waist-up, bright soft even light with a warm rim light, crisp detail on face, fabric and jewellery, consistent character design
+
+- [ ] `assets/stories/owambe-season-2/characters/sunday/confused.png`
+
+  Sunday, a 19-year-old lean Nigerian young man with dark skin, a low fade haircut, wearing a faded red football jersey, black joggers and slippers, a tape measure clipped to his waist, a cheeky confident grin, confused expression, one eyebrow raised, head slightly tilted, one hand raised a little, palm up. vertical 3:4 image, one person shown from the waist up, facing slightly towards the viewer, head in the upper third with space above the hair, both hands inside the frame, same outfit and hairstyle in every image, isolated on a plain flat light-grey studio backdrop with no props and no shadows on it, so the background is easy to remove (save as a transparent PNG so the character stands in the scene). semi-realistic digital painting, visual novel character art, waist-up, bright soft even light with a warm rim light, crisp detail on face, fabric and jewellery, consistent character design
+
+- [ ] `assets/stories/owambe-season-2/characters/sunday/shocked.png`
+
+  Sunday, a 19-year-old lean Nigerian young man with dark skin, a low fade haircut, wearing a faded red football jersey, black joggers and slippers, a tape measure clipped to his waist, a cheeky confident grin, shocked expression, wide eyes, eyebrows raised, lips parted, one hand raised towards the chest. vertical 3:4 image, one person shown from the waist up, facing slightly towards the viewer, head in the upper third with space above the hair, both hands inside the frame, same outfit and hairstyle in every image, isolated on a plain flat light-grey studio backdrop with no props and no shadows on it, so the background is easy to remove (save as a transparent PNG so the character stands in the scene). semi-realistic digital painting, visual novel character art, waist-up, bright soft even light with a warm rim light, crisp detail on face, fabric and jewellery, consistent character design
+
+### Mama Uloma
+
+- [ ] `assets/stories/owambe-season-2/characters/uloma/normal.png`
+
+  Mrs. Uloma Kalu, a 60-year-old warm, round-faced Nigerian Igbo woman with medium brown skin, a navy-blue george wrapper with a matching blouse and a navy headtie, gold earrings, kind tired eyes, neutral, composed expression, relaxed posture, arms loose at the sides, looking at the viewer. vertical 3:4 image, one person shown from the waist up, facing slightly towards the viewer, head in the upper third with space above the hair, both hands inside the frame, same outfit and hairstyle in every image, isolated on a plain flat light-grey studio backdrop with no props and no shadows on it, so the background is easy to remove (save as a transparent PNG so the character stands in the scene). semi-realistic digital painting, visual novel character art, waist-up, bright soft even light with a warm rim light, crisp detail on face, fabric and jewellery, consistent character design
+
+- [ ] `assets/stories/owambe-season-2/characters/uloma/happy.png`
+
+  Mrs. Uloma Kalu, a 60-year-old warm, round-faced Nigerian Igbo woman with medium brown skin, a navy-blue george wrapper with a matching blouse and a navy headtie, gold earrings, kind tired eyes, warm genuine smile, eyes slightly crinkled, open relaxed posture, looking at the viewer. vertical 3:4 image, one person shown from the waist up, facing slightly towards the viewer, head in the upper third with space above the hair, both hands inside the frame, same outfit and hairstyle in every image, isolated on a plain flat light-grey studio backdrop with no props and no shadows on it, so the background is easy to remove (save as a transparent PNG so the character stands in the scene). semi-realistic digital painting, visual novel character art, waist-up, bright soft even light with a warm rim light, crisp detail on face, fabric and jewellery, consistent character design
+
+- [ ] `assets/stories/owambe-season-2/characters/uloma/sad.png`
+
+  Mrs. Uloma Kalu, a 60-year-old warm, round-faced Nigerian Igbo woman with medium brown skin, a navy-blue george wrapper with a matching blouse and a navy headtie, gold earrings, kind tired eyes, sad expression, downcast eyes, slight frown, shoulders dropped, one hand holding the other arm. vertical 3:4 image, one person shown from the waist up, facing slightly towards the viewer, head in the upper third with space above the hair, both hands inside the frame, same outfit and hairstyle in every image, isolated on a plain flat light-grey studio backdrop with no props and no shadows on it, so the background is easy to remove (save as a transparent PNG so the character stands in the scene). semi-realistic digital painting, visual novel character art, waist-up, bright soft even light with a warm rim light, crisp detail on face, fabric and jewellery, consistent character design
+
+- [ ] `assets/stories/owambe-season-2/characters/uloma/angry.png`
+
+  Mrs. Uloma Kalu, a 60-year-old warm, round-faced Nigerian Igbo woman with medium brown skin, a navy-blue george wrapper with a matching blouse and a navy headtie, gold earrings, kind tired eyes, angry expression, furrowed brows, tight jaw, arms crossed, intense stare at the viewer. vertical 3:4 image, one person shown from the waist up, facing slightly towards the viewer, head in the upper third with space above the hair, both hands inside the frame, same outfit and hairstyle in every image, isolated on a plain flat light-grey studio backdrop with no props and no shadows on it, so the background is easy to remove (save as a transparent PNG so the character stands in the scene). semi-realistic digital painting, visual novel character art, waist-up, bright soft even light with a warm rim light, crisp detail on face, fabric and jewellery, consistent character design
+
+- [ ] `assets/stories/owambe-season-2/characters/uloma/confused.png`
+
+  Mrs. Uloma Kalu, a 60-year-old warm, round-faced Nigerian Igbo woman with medium brown skin, a navy-blue george wrapper with a matching blouse and a navy headtie, gold earrings, kind tired eyes, confused expression, one eyebrow raised, head slightly tilted, one hand raised a little, palm up. vertical 3:4 image, one person shown from the waist up, facing slightly towards the viewer, head in the upper third with space above the hair, both hands inside the frame, same outfit and hairstyle in every image, isolated on a plain flat light-grey studio backdrop with no props and no shadows on it, so the background is easy to remove (save as a transparent PNG so the character stands in the scene). semi-realistic digital painting, visual novel character art, waist-up, bright soft even light with a warm rim light, crisp detail on face, fabric and jewellery, consistent character design
+
+- [ ] `assets/stories/owambe-season-2/characters/uloma/shocked.png`
+
+  Mrs. Uloma Kalu, a 60-year-old warm, round-faced Nigerian Igbo woman with medium brown skin, a navy-blue george wrapper with a matching blouse and a navy headtie, gold earrings, kind tired eyes, shocked expression, wide eyes, eyebrows raised, lips parted, one hand raised towards the chest. vertical 3:4 image, one person shown from the waist up, facing slightly towards the viewer, head in the upper third with space above the hair, both hands inside the frame, same outfit and hairstyle in every image, isolated on a plain flat light-grey studio backdrop with no props and no shadows on it, so the background is easy to remove (save as a transparent PNG so the character stands in the scene). semi-realistic digital painting, visual novel character art, waist-up, bright soft even light with a warm rim light, crisp detail on face, fabric and jewellery, consistent character design
+
+### Chief Kalu
+
+- [ ] `assets/stories/owambe-season-2/characters/chiefkalu/normal.png`
+
+  Chief Okechukwu Kalu, a 66-year-old tall Nigerian Igbo man with dark brown skin, grey hair and a grey beard, wearing a red Igbo chief cap and a black-and-gold isiagu shirt with a walking stick, a proud stern face, neutral, composed expression, relaxed posture, arms loose at the sides, looking at the viewer. vertical 3:4 image, one person shown from the waist up, facing slightly towards the viewer, head in the upper third with space above the hair, both hands inside the frame, same outfit and hairstyle in every image, isolated on a plain flat light-grey studio backdrop with no props and no shadows on it, so the background is easy to remove (save as a transparent PNG so the character stands in the scene). semi-realistic digital painting, visual novel character art, waist-up, bright soft even light with a warm rim light, crisp detail on face, fabric and jewellery, consistent character design
+
+- [ ] `assets/stories/owambe-season-2/characters/chiefkalu/happy.png`
+
+  Chief Okechukwu Kalu, a 66-year-old tall Nigerian Igbo man with dark brown skin, grey hair and a grey beard, wearing a red Igbo chief cap and a black-and-gold isiagu shirt with a walking stick, a proud stern face, warm genuine smile, eyes slightly crinkled, open relaxed posture, looking at the viewer. vertical 3:4 image, one person shown from the waist up, facing slightly towards the viewer, head in the upper third with space above the hair, both hands inside the frame, same outfit and hairstyle in every image, isolated on a plain flat light-grey studio backdrop with no props and no shadows on it, so the background is easy to remove (save as a transparent PNG so the character stands in the scene). semi-realistic digital painting, visual novel character art, waist-up, bright soft even light with a warm rim light, crisp detail on face, fabric and jewellery, consistent character design
+
+- [ ] `assets/stories/owambe-season-2/characters/chiefkalu/sad.png`
+
+  Chief Okechukwu Kalu, a 66-year-old tall Nigerian Igbo man with dark brown skin, grey hair and a grey beard, wearing a red Igbo chief cap and a black-and-gold isiagu shirt with a walking stick, a proud stern face, sad expression, downcast eyes, slight frown, shoulders dropped, one hand holding the other arm. vertical 3:4 image, one person shown from the waist up, facing slightly towards the viewer, head in the upper third with space above the hair, both hands inside the frame, same outfit and hairstyle in every image, isolated on a plain flat light-grey studio backdrop with no props and no shadows on it, so the background is easy to remove (save as a transparent PNG so the character stands in the scene). semi-realistic digital painting, visual novel character art, waist-up, bright soft even light with a warm rim light, crisp detail on face, fabric and jewellery, consistent character design
+
+- [ ] `assets/stories/owambe-season-2/characters/chiefkalu/angry.png`
+
+  Chief Okechukwu Kalu, a 66-year-old tall Nigerian Igbo man with dark brown skin, grey hair and a grey beard, wearing a red Igbo chief cap and a black-and-gold isiagu shirt with a walking stick, a proud stern face, angry expression, furrowed brows, tight jaw, arms crossed, intense stare at the viewer. vertical 3:4 image, one person shown from the waist up, facing slightly towards the viewer, head in the upper third with space above the hair, both hands inside the frame, same outfit and hairstyle in every image, isolated on a plain flat light-grey studio backdrop with no props and no shadows on it, so the background is easy to remove (save as a transparent PNG so the character stands in the scene). semi-realistic digital painting, visual novel character art, waist-up, bright soft even light with a warm rim light, crisp detail on face, fabric and jewellery, consistent character design
+
+- [ ] `assets/stories/owambe-season-2/characters/chiefkalu/confused.png`
+
+  Chief Okechukwu Kalu, a 66-year-old tall Nigerian Igbo man with dark brown skin, grey hair and a grey beard, wearing a red Igbo chief cap and a black-and-gold isiagu shirt with a walking stick, a proud stern face, confused expression, one eyebrow raised, head slightly tilted, one hand raised a little, palm up. vertical 3:4 image, one person shown from the waist up, facing slightly towards the viewer, head in the upper third with space above the hair, both hands inside the frame, same outfit and hairstyle in every image, isolated on a plain flat light-grey studio backdrop with no props and no shadows on it, so the background is easy to remove (save as a transparent PNG so the character stands in the scene). semi-realistic digital painting, visual novel character art, waist-up, bright soft even light with a warm rim light, crisp detail on face, fabric and jewellery, consistent character design
+
+- [ ] `assets/stories/owambe-season-2/characters/chiefkalu/shocked.png`
+
+  Chief Okechukwu Kalu, a 66-year-old tall Nigerian Igbo man with dark brown skin, grey hair and a grey beard, wearing a red Igbo chief cap and a black-and-gold isiagu shirt with a walking stick, a proud stern face, shocked expression, wide eyes, eyebrows raised, lips parted, one hand raised towards the chest. vertical 3:4 image, one person shown from the waist up, facing slightly towards the viewer, head in the upper third with space above the hair, both hands inside the frame, same outfit and hairstyle in every image, isolated on a plain flat light-grey studio backdrop with no props and no shadows on it, so the background is easy to remove (save as a transparent PNG so the character stands in the scene). semi-realistic digital painting, visual novel character art, waist-up, bright soft even light with a warm rim light, crisp detail on face, fabric and jewellery, consistent character design
+
 ### Femi
 
 - [ ] `assets/stories/owambe-season-2/characters/femi/normal.png`
@@ -383,6 +517,32 @@ Characters, outfits and places from the earlier story reuse their existing pictu
 - [ ] `assets/stories/owambe-season-2/characters/femi/shocked.png`
 
   Femi Adeyemi, a 30-year-old Nigerian Yoruba man with medium brown skin, a neat low haircut, round wire glasses, a kind tired face, wearing a plain white shirt with the sleeves rolled up, shocked expression, wide eyes, eyebrows raised, lips parted, one hand raised towards the chest. vertical 3:4 image, one person shown from the waist up, facing slightly towards the viewer, head in the upper third with space above the hair, both hands inside the frame, same outfit and hairstyle in every image, isolated on a plain flat light-grey studio backdrop with no props and no shadows on it, so the background is easy to remove (save as a transparent PNG so the character stands in the scene). semi-realistic digital painting, visual novel character art, waist-up, bright soft even light with a warm rim light, crisp detail on face, fabric and jewellery, consistent character design
+
+### Uncle Obinna
+
+- [ ] `assets/stories/owambe-season-2/characters/obinna/normal.png`
+
+  Obinna Daniels, a 70-year-old Nigerian Igbo elder with dark brown skin, white hair, a thin white moustache, wearing a red chieftaincy cap with an eagle feather, a white isiagu shirt and a george wrapper, holding a carved walking stick and an elephant-tusk horn, a dignified unsmiling face, neutral, composed expression, relaxed posture, arms loose at the sides, looking at the viewer. vertical 3:4 image, one person shown from the waist up, facing slightly towards the viewer, head in the upper third with space above the hair, both hands inside the frame, same outfit and hairstyle in every image, isolated on a plain flat light-grey studio backdrop with no props and no shadows on it, so the background is easy to remove (save as a transparent PNG so the character stands in the scene). semi-realistic digital painting, visual novel character art, waist-up, bright soft even light with a warm rim light, crisp detail on face, fabric and jewellery, consistent character design
+
+- [ ] `assets/stories/owambe-season-2/characters/obinna/happy.png`
+
+  Obinna Daniels, a 70-year-old Nigerian Igbo elder with dark brown skin, white hair, a thin white moustache, wearing a red chieftaincy cap with an eagle feather, a white isiagu shirt and a george wrapper, holding a carved walking stick and an elephant-tusk horn, a dignified unsmiling face, warm genuine smile, eyes slightly crinkled, open relaxed posture, looking at the viewer. vertical 3:4 image, one person shown from the waist up, facing slightly towards the viewer, head in the upper third with space above the hair, both hands inside the frame, same outfit and hairstyle in every image, isolated on a plain flat light-grey studio backdrop with no props and no shadows on it, so the background is easy to remove (save as a transparent PNG so the character stands in the scene). semi-realistic digital painting, visual novel character art, waist-up, bright soft even light with a warm rim light, crisp detail on face, fabric and jewellery, consistent character design
+
+- [ ] `assets/stories/owambe-season-2/characters/obinna/sad.png`
+
+  Obinna Daniels, a 70-year-old Nigerian Igbo elder with dark brown skin, white hair, a thin white moustache, wearing a red chieftaincy cap with an eagle feather, a white isiagu shirt and a george wrapper, holding a carved walking stick and an elephant-tusk horn, a dignified unsmiling face, sad expression, downcast eyes, slight frown, shoulders dropped, one hand holding the other arm. vertical 3:4 image, one person shown from the waist up, facing slightly towards the viewer, head in the upper third with space above the hair, both hands inside the frame, same outfit and hairstyle in every image, isolated on a plain flat light-grey studio backdrop with no props and no shadows on it, so the background is easy to remove (save as a transparent PNG so the character stands in the scene). semi-realistic digital painting, visual novel character art, waist-up, bright soft even light with a warm rim light, crisp detail on face, fabric and jewellery, consistent character design
+
+- [ ] `assets/stories/owambe-season-2/characters/obinna/angry.png`
+
+  Obinna Daniels, a 70-year-old Nigerian Igbo elder with dark brown skin, white hair, a thin white moustache, wearing a red chieftaincy cap with an eagle feather, a white isiagu shirt and a george wrapper, holding a carved walking stick and an elephant-tusk horn, a dignified unsmiling face, angry expression, furrowed brows, tight jaw, arms crossed, intense stare at the viewer. vertical 3:4 image, one person shown from the waist up, facing slightly towards the viewer, head in the upper third with space above the hair, both hands inside the frame, same outfit and hairstyle in every image, isolated on a plain flat light-grey studio backdrop with no props and no shadows on it, so the background is easy to remove (save as a transparent PNG so the character stands in the scene). semi-realistic digital painting, visual novel character art, waist-up, bright soft even light with a warm rim light, crisp detail on face, fabric and jewellery, consistent character design
+
+- [ ] `assets/stories/owambe-season-2/characters/obinna/confused.png`
+
+  Obinna Daniels, a 70-year-old Nigerian Igbo elder with dark brown skin, white hair, a thin white moustache, wearing a red chieftaincy cap with an eagle feather, a white isiagu shirt and a george wrapper, holding a carved walking stick and an elephant-tusk horn, a dignified unsmiling face, confused expression, one eyebrow raised, head slightly tilted, one hand raised a little, palm up. vertical 3:4 image, one person shown from the waist up, facing slightly towards the viewer, head in the upper third with space above the hair, both hands inside the frame, same outfit and hairstyle in every image, isolated on a plain flat light-grey studio backdrop with no props and no shadows on it, so the background is easy to remove (save as a transparent PNG so the character stands in the scene). semi-realistic digital painting, visual novel character art, waist-up, bright soft even light with a warm rim light, crisp detail on face, fabric and jewellery, consistent character design
+
+- [ ] `assets/stories/owambe-season-2/characters/obinna/shocked.png`
+
+  Obinna Daniels, a 70-year-old Nigerian Igbo elder with dark brown skin, white hair, a thin white moustache, wearing a red chieftaincy cap with an eagle feather, a white isiagu shirt and a george wrapper, holding a carved walking stick and an elephant-tusk horn, a dignified unsmiling face, shocked expression, wide eyes, eyebrows raised, lips parted, one hand raised towards the chest. vertical 3:4 image, one person shown from the waist up, facing slightly towards the viewer, head in the upper third with space above the hair, both hands inside the frame, same outfit and hairstyle in every image, isolated on a plain flat light-grey studio backdrop with no props and no shadows on it, so the background is easy to remove (save as a transparent PNG so the character stands in the scene). semi-realistic digital painting, visual novel character art, waist-up, bright soft even light with a warm rim light, crisp detail on face, fabric and jewellery, consistent character design
 
 ## Outfits
 

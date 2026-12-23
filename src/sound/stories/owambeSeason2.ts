@@ -1,4 +1,4 @@
-// src/sound/stories/owambeSeason2.ts — music for Owambe Season 2.
+// src/sound/stories/owambeSeason2.ts — music for Owambe Season, Part 2.
 //
 // Uses the same six tracks as Part 1: the files are shared (see
 // src/assets/shared.ts), so there is nothing new to make. A Part 2 version of

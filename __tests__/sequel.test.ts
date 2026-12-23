@@ -22,7 +22,7 @@ function storageWith(saves: Record<string, object>) {
   };
 }
 
-describe('Owambe Season 2 carries Part 1 over', () => {
+describe('Owambe Season, Part 2 carries Part 1 over', () => {
   it('reads a finished Part 1 save: Kelechi, Mummy invested', async () => {
     const storage = storageWith({
       'owambe-season': {

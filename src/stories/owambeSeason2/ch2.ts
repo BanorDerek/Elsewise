@@ -1,4 +1,4 @@
-// Owambe Season 2 — Chapter 2: The Two Mothers
+// Owambe Season, Part 2 — Chapter 2: The Two Mothers
 import { Scene } from '../../engine/types';
 import {
   branch,
@@ -7,13 +7,17 @@ import {
   is,
   atLeast,
   n,
+  not,
   say,
   scene,
   titleCard,
+  all,
 } from '../dsl';
 
 const office = (v: number) => is('office', v);
 const heart = (v: number) => is('heart', v);
+const lost = is('lostPitch', 1);
+const won = not(lost);
 const officeBg = {
   backgroundVariants: [
     { condition: office(2), background: 'yaba_bank_office' },
@@ -26,8 +30,129 @@ export const chapter2: Scene[] = [
     'jj_living_room',
     'CHAPTER 2',
     'THE TWO MOTHERS',
-    'dd2_mother',
+    'dd2_route',
     { pov: 'ada' },
+  ),
+
+  scene(
+    'dd2_route',
+    'jj_living_room',
+    [n('The weekend goes by in a blur of phone calls.')],
+    {
+      branches: [branch(lost, 'dd2_mother_lost')],
+      otherwise: 'dd2_mother',
+    },
+    { pov: 'ada' },
+  ),
+
+  // ── Lost the pitch: Mrs. Daniels comes to Ada ────────────────────────────
+  scene(
+    'dd2_mother_lost',
+    'vi_office_morning',
+    [
+      n(
+        'Monday, 10 a.m. Nobody in Lagos is calling Ada & Co. today. Then the door opens without a knock.',
+      ),
+      n(
+        "A woman in a wine-coloured headtie, sitting very straight before you have even offered her a chair. Mrs. Ngozi Daniels. Ifeoma's mother. Retired headmistress. Thirty-one years of making grown men stand outside the classroom.",
+      ),
+      n('Behind her, Ifeoma. She does not quite look at you.'),
+      say(
+        'mrsdaniels',
+        'normal',
+        'My daughter tells me two things about you, Miss Nwosu. The first is that you told that manager whatever he wanted to hear.',
+      ),
+      say(
+        'mrsdaniels',
+        'normal',
+        'The second is that you were the only person in that Banana Island house who knew that the wine comes last.',
+      ),
+      say(
+        'mrsdaniels',
+        'angry',
+        "That Simi girl can do whatever she likes in Lagos on New Year's Eve. My daughter will not be carried to a glass house like a parcel before her father's people have seen her. The Igba Nkwu is mine. In my compound. In Enugu. On the twenty-first. No sponsors. No cameras.",
+      ),
+      say(
+        'mrsdaniels',
+        'normal',
+        'I am offering you the job. I am also watching you. Both things are true.',
+      ),
+    ],
+    [
+      choice(
+        'sorry',
+        'Apologise to Ifeoma first, before you say one word about the job.',
+        'dd2_mother_after',
+        {
+          then: [
+            say(
+              'ada',
+              'sad',
+              'Ifeoma, I am sorry. You asked me a real question and I answered his. It will not happen again.',
+            ),
+            n(
+              'Ifeoma finally looks at you. Then she nods, once, like her mother.',
+            ),
+            say('ifeoma', 'normal', 'Then plan my wine, Ada.'),
+          ],
+          set: { mrsDaniels: 1 },
+          effects: { reputation: 1, composure: 1 },
+        },
+      ),
+      choice(
+        'igbo',
+        "Answer her in Igbo, and ask what Ifeoma's father would have wanted.",
+        'dd2_mother_after',
+        {
+          then: [
+            say(
+              'ada',
+              'normal',
+              "Nne, ndewo. What would Ifeoma's father have wanted?",
+            ),
+            n(
+              'Mrs. Daniels looks at you for a long moment. Then she answers you in Igbo, fast, testing you. You answer back. She nods, once.',
+            ),
+            say('mrsdaniels', 'happy', 'Nwosu. Where are your people from?'),
+            say('ada', 'happy', 'Nnewi, Ma.'),
+            say(
+              'mrsdaniels',
+              'happy',
+              'Hmm. Good. At least somebody in Lagos has been raised.',
+            ),
+          ],
+          set: { mrsDaniels: 1 },
+          effects: { reputation: 1 },
+        },
+      ),
+      gemChoice(
+        'empty_chair',
+        "Promise her an empty chair at the Igba Nkwu, with her husband's photograph.",
+        'dd2_mother_after',
+        15,
+        {
+          then: [
+            say(
+              'ada',
+              'normal',
+              'Ma, at the Igba Nkwu, there will be a chair beside you. His chair. With his photograph. Nobody sits there.',
+            ),
+            n(
+              'Mrs. Daniels does not cry. Headmistresses do not cry. She takes off her glasses and cleans them for a very long time.',
+            ),
+            say(
+              'mrsdaniels',
+              'sad',
+              'His name was Emeka. You will put his name on the chair.',
+            ),
+            say('ifeoma', 'sad', 'Thank you, Ada.'),
+          ],
+          set: { mrsDaniels: 1, emptyChair: 1 },
+          effects: { reputation: 2 },
+        },
+      ),
+    ],
+    officeBg,
   ),
 
   scene(
@@ -150,6 +275,14 @@ export const chapter2: Scene[] = [
     [
       n(
         "By the time the ugba cooler is empty, it is settled. Igba Nkwu in Enugu on December 21st. White wedding in Lagos on New Year's Eve, at the glass hall in Eko Atlantic.",
+        {
+          variants: [
+            {
+              condition: lost,
+              text: 'By the time Chioma has brought out the good cups, it is settled. You are planning the Igba Nkwu, in Enugu, on December 21st. Simi has the white wedding in Lagos on New Year\'s Eve. Mrs. Daniels says Simi\'s name the way other people say "malaria".',
+            },
+          ],
+        },
       ),
       say(
         'mrsdaniels',
@@ -158,8 +291,75 @@ export const chapter2: Scene[] = [
       ),
       say('ifeoma', 'normal', 'Mummy thinks everybody is selling something.'),
       say('mrsdaniels', 'normal', 'Everybody is.'),
+      say(
+        'mrsdaniels',
+        'normal',
+        'One more thing, Jaiye. Before the twenty-first, your people will come to my house to knock. Your father. Not your manager. Not your cameras. Your father.',
+        { condition: won },
+      ),
+      n(
+        'JJ opens his mouth. Nothing comes out. For the first time since you met him, JJ has no answer at all.',
+        { condition: won },
+      ),
+      say(
+        'mrsdaniels',
+        'normal',
+        "And before the twenty-first, Jaiye's people must come to my house to knock. His father. Not his manager. You know what that means, Nwosu.",
+        { condition: lost },
+      ),
+      say('ada', 'normal', "It means JJ's father has to come home, Ma.", {
+        condition: lost,
+      }),
+      n(
+        'Ifeoma looks at the floor. "His father has not spoken to him in six years," she says quietly.',
+        { condition: lost },
+      ),
+    ],
+    'dd2_night',
+    {
+      backgroundVariants: [
+        { condition: all(lost, office(2)), background: 'yaba_bank_office' },
+        { condition: lost, background: 'vi_office_morning' },
+      ],
+    },
+  ),
+
+  // ── 2:14 a.m. ────────────────────────────────────────────────────────────
+  scene(
+    'dd2_night',
+    'vi_office_night',
+    [
+      n(
+        'Tuesday, 2:14 a.m. You are asleep on the office sofa, because the Daniels file is still open on your laptop. Your phone buzzes. Then again. Then again.',
+        { effect: 'pulse' },
+      ),
+      n(
+        'Three emails. Bolu, your planner. Tobi, your other planner. And the accountant. Three resignations. Same wording. Same full stops. All sent in the same minute.',
+      ),
+      n(
+        'Nobody writes a resignation at 2:14 a.m. Somebody wrote these for them, and told them when to press "send".',
+      ),
+      n('At 2:16, your phone rings. Chioma.'),
+      say(
+        'chioma',
+        'angry',
+        'Ada. Are you seeing these emails? I was asleep. I was sleeping peacefully, Ada! Who sends a resignation at two in the morning? Only a coward. Or three cowards.',
+        { phone: true },
+      ),
+      say('ada', 'normal', 'Chioma. Simi.', { phone: true }),
+      say(
+        'chioma',
+        'angry',
+        'I know it is Simi. I am coming. I am wearing my wrapper and I am coming.',
+        { phone: true },
+      ),
     ],
     'dd2_office',
+    {
+      backgroundVariants: [
+        { condition: office(2), background: 'yaba_bank_office_night' },
+      ],
+    },
   ),
 
   scene(
@@ -167,19 +367,27 @@ export const chapter2: Scene[] = [
     'vi_office_morning',
     [
       n(
-        'Tuesday, 7 a.m. Three emails arrived at 2:14 in the morning. Both new planners and the accountant. Three resignations. Same wording, same full stops.',
+        'Tuesday, 7 a.m. Chioma arrived at 3 a.m. in her wrapper and has not stopped pacing since.',
       ),
       n(
-        'By eight, their LinkedIn profiles say the same thing: "Excited to join Ivory Events!"',
+        'By eight, all three LinkedIn profiles say the same thing: "Excited to join Ivory Events!"',
       ),
       say(
         'chioma',
         'angry',
         'Ada, they took the client files. The Bello wedding. The Okonjo anniversary. Everything from the shared drive.',
       ),
-      n('At nine, a fourth email. From Eko Atlantic.', { effect: 'pulse' }),
+      n('At nine, a fourth email.', { effect: 'pulse' }),
       n(
-        '"As requested by your office this morning, your booking for December 31st has been cancelled. The date has now been taken by another client."',
+        '"As requested by your office this morning, your booking for December 31st has been cancelled. The date has now been taken by another client." It is from Eko Atlantic.',
+        {
+          variants: [
+            {
+              condition: lost,
+              text: '"As requested by your office this morning, your order of 800 chairs and 12 canopies for December 21st has been cancelled. The stock has now been hired by another client." It is from the only big rental company in Enugu.',
+            },
+          ],
+        },
       ),
       say(
         'ada',
@@ -188,15 +396,136 @@ export const chapter2: Scene[] = [
       ),
       say('chioma', 'normal', 'Ada. Who is the other client?'),
       n(
-        'You call. The events manager is very sorry. Very, very sorry. The other client is Ivory Events.',
+        'You call. The manager is very sorry. Very, very sorry. The other client is Ivory Events.',
       ),
+      n(
+        "Simi does not need eight hundred chairs in Enugu. She has a white wedding in Lagos. She hired them so that you can't.",
+        { condition: lost },
+      ),
+      n(
+        'Then the office door opens. Sunday, the errand boy, with a crate of Fanta on his head and no idea that the world has ended.',
+      ),
+      say(
+        'sunday',
+        'happy',
+        'Good morning, Aunty Ada! Why everybody face be like funeral? (Why does everybody look like they are at a funeral?)',
+      ),
+      say(
+        'chioma',
+        'normal',
+        'Sunday. Bolu, Tobi and the accountant have gone to Ivory Events. Did they call you?',
+      ),
+      say(
+        'sunday',
+        'normal',
+        'Dem call me. One woman call me yesterday night. She say make I come Ivory, she go pay me double. I tell am say I get work. (They called me. A woman called me last night. She said I should come to Ivory and she would pay me double. I told her I already have a job.)',
+      ),
+      say(
+        'sunday',
+        'happy',
+        "Me? I no dey go anywhere. Who go carry your chairs? (Me? I'm not going anywhere. Who will carry your chairs?)",
+      ),
+      n('Chioma hugs him so hard he nearly drops the Fanta.'),
+      n(
+        'At ten, Tobi walks in. Hoodie. Red eyes. She does not look at anybody.',
+        {
+          effect: 'pulse',
+        },
+      ),
+      say('tobi', 'sad', 'I just came for my charger.'),
+      n(
+        'Her charger is in your top drawer. You know, because you lent her yours last week and she gave it back with a sticky note: "Thank you, boss!" with three hearts.',
+      ),
+    ],
+    [
+      choice(
+        'why',
+        'Give her the charger. Then ask her, quietly, why.',
+        'dd2_office_after',
+        {
+          then: [
+            n('You hand it over. You do not let go of it straight away.'),
+            say('ada', 'normal', 'Tobi. Why?'),
+            n('Tobi sits down on the floor. Just like that. Hoodie and all.'),
+            say(
+              'tobi',
+              'sad',
+              "They offered me three times my salary. Then a man called me. He said he knows the house in Ikorodu where my mother lives. He said Lagos is small, and girls who stay with Ada & Co. won't find work again.",
+            ),
+            say(
+              'tobi',
+              'sad',
+              'They wrote the email for me, Ma. They told me to send it at 2:14. I am sorry. I am so sorry.',
+            ),
+            say(
+              'ada',
+              'normal',
+              'Then stay. And we write everything down. The calls, the man, the time.',
+            ),
+            n(
+              'Tobi wipes her face with her sleeve and takes out her phone. "He called me at 8:40 on Sunday night. I saved the number."',
+            ),
+          ],
+          set: { tobiStays: 1 },
+          effects: { reputation: 1 },
+        },
+      ),
+      choice(
+        'match',
+        "Offer to match Ivory's money. Somehow.",
+        'dd2_office_after',
+        {
+          then: [
+            say(
+              'ada',
+              'normal',
+              "Whatever they're paying you, I'll match it. I'll find it.",
+            ),
+            n('Tobi looks at you as if you have said something very sad.'),
+            say('tobi', 'sad', "It's not the money, Ma. I'm sorry."),
+            n('She takes the charger and goes. She does not close the door.'),
+          ],
+          effects: { composure: -1 },
+        },
+      ),
+      choice(
+        'remember',
+        'Give her the charger and say only: "I\'ll remember this."',
+        'dd2_office_after',
+        {
+          then: [
+            say('ada', 'normal', "Here. I'll remember this, Tobi."),
+            n(
+              'Her hand shakes when she takes it. She opens her mouth, then shuts it. Then she is gone.',
+            ),
+            say('chioma', 'normal', 'That girl wanted to say something.'),
+          ],
+          effects: { composure: 1 },
+        },
+      ),
+    ],
+    officeBg,
+  ),
+
+  scene(
+    'dd2_office_after',
+    'vi_office_morning',
+    [
       n('By lunchtime, a message from the unknown number.', {
         effect: 'pulse',
       }),
       n(
         '"The venue was cancelled from your own company email. Check who still has your password. Regards."',
+        {
+          variants: [
+            {
+              condition: lost,
+              text: '"The chairs were cancelled from your own company email. Check who still has your password. Regards."',
+            },
+          ],
+        },
       ),
-      n('Whoever this is knew about the venue before you did.'),
+      n('Whoever this is knew about it before you did.'),
     ],
     [
       choice(
@@ -209,7 +538,7 @@ export const chapter2: Scene[] = [
               'You and Chioma change every password in the company. Email, drive, bank, Instagram. Chioma makes hers "Chiamaka123" out of spite.',
             ),
             n(
-              'In the email logs: a login at 8:51 this morning. From the account of Bolu, your former assistant. She resigned at 2:14 and kept the keys.',
+              'In the email logs: a login at 8:51 this morning. From the account of Bolu, your former planner. She resigned at 2:14 and kept the keys.',
             ),
             say(
               'chioma',
@@ -223,12 +552,20 @@ export const chapter2: Scene[] = [
       ),
       choice(
         'venue_first',
-        'No time. Find a new venue first; passwords can wait till tonight.',
+        'No time. Fix the booking first; passwords can wait till tonight.',
         'dd2_venue',
         {
           then: [
             n(
               "You put the text face down. A venue for six hundred people on New Year's Eve, in Lagos, in December. Passwords can wait.",
+              {
+                variants: [
+                  {
+                    condition: lost,
+                    text: 'You put the text face down. Eight hundred chairs in Enugu, in December. Passwords can wait.',
+                  },
+                ],
+              },
             ),
           ],
           effects: { reputation: 1 },
@@ -241,11 +578,33 @@ export const chapter2: Scene[] = [
   scene(
     'dd2_venue',
     'vi_office_morning',
+    [n('Tuesday afternoon.')],
+    {
+      branches: [branch(lost, 'dd2_chairs')],
+      otherwise: 'dd2_venue_call',
+    },
+    officeBg,
+  ),
+
+  scene(
+    'dd2_venue_call',
+    'vi_office_morning',
     [
-      n(
-        "New Year's Eve in Lagos. Every hall, every hotel, every beach with a generator has been booked since July.",
+      n("2 p.m. Your phone rings. Kunle, JJ's manager.", { effect: 'pulse' }),
+      say(
+        'kunle',
+        'normal',
+        'Ada. I hear you lost Eko Atlantic. I also hear Simi has a venue ready for the same night. I am a fair man, so: you have until 6 p.m. Venue by six, or I give the white wedding to Simi.',
+        { phone: true },
       ),
-      say('chioma', 'normal', 'So. Who do we call?'),
+      say('ada', 'normal', 'Kunle, JJ hired me.', { phone: true }),
+      say('kunle', 'normal', 'JJ signs what I put in front of him. Six p.m.', {
+        phone: true,
+      }),
+      n(
+        "New Year's Eve in Lagos. Every hall, every hotel, every beach with a generator has been booked since July. You have four hours.",
+      ),
+      say('chioma', 'normal', 'So. Who do we call? Quick, quick!'),
     ],
     [
       choice(
@@ -332,6 +691,111 @@ export const chapter2: Scene[] = [
         },
       ),
     ],
+    { ...officeBg, timer: 15 },
+  ),
+
+  // ── Lost path: the chairs ───────────────────────────────────────────────
+  scene(
+    'dd2_chairs',
+    'vi_office_morning',
+    [
+      n(
+        'Eight hundred chairs. Twelve canopies. In Enugu. In December, when every family from Lagos, Abuja and Houston is going home for Christmas, and every one of them is having a party.',
+      ),
+      n(
+        'Sunday is already on the floor with a notepad, drawing chairs. "Aunty, na chair we dey count or na leg?" (Aunty, are we counting chairs or legs?)',
+      ),
+      say('chioma', 'normal', 'So. Who do we call?'),
+    ],
+    [
+      choice(
+        'mummy',
+        'Call Mrs. Adebayo-Coker. She knows everybody, even in Enugu.',
+        'dd2_venue_done',
+        {
+          then: [
+            n(
+              'She answers on the first ring. She listens. She hangs up without a word. Fourteen minutes later, she calls back.',
+            ),
+            say(
+              'mummy',
+              'normal',
+              'The Catholic cathedral in Enugu has nine hundred chairs and a parish priest who went to school with my late husband. You will make a donation. A generous one.',
+              { phone: true },
+            ),
+            say('mummy', 'normal', 'Do not thank me. Win.', { phone: true }),
+          ],
+          set: { venue: 1 },
+          effects: { reputation: 1 },
+        },
+      ),
+      choice(
+        'kelechi',
+        "Call Kelechi. His mother knows every women's group in Enugu.",
+        'dd2_venue_done',
+        {
+          then: [
+            say(
+              'kelechi',
+              'happy',
+              "My mother's church women's group owns six hundred chairs and four canopies. They rent them out for funerals. They will be very happy to rent them out for a wedding. Give me one hour.",
+              { phone: true },
+            ),
+            n(
+              "He needs forty minutes. Sunday finds the other two hundred chairs at a hall in Ogui. Don't ask him how.",
+            ),
+          ],
+          condition: heart(1),
+          set: { venue: 2 },
+          effects: { romanceKelechi: 1 },
+        },
+      ),
+      choice(
+        'damola',
+        'Call Damola. Caterers always know who has chairs.',
+        'dd2_venue_done',
+        {
+          then: [
+            say(
+              'damola',
+              'happy',
+              'Chairs? Caterers always know who has chairs. My friend Obiora does parties in Enugu. He has five hundred. He will say no, then I will send him my stew, then he will say yes.',
+              { phone: true },
+            ),
+            n(
+              'Obiora says no at 3. Damola sends the stew at 4. Obiora says yes at 4:20. Sunday finds the other three hundred.',
+            ),
+          ],
+          condition: heart(2),
+          set: { venue: 3 },
+          effects: { romanceDamola: 1 },
+        },
+      ),
+      choice(
+        'sunday',
+        'Send Sunday. He says he has a cousin in Enugu with a truck.',
+        'dd2_venue_done',
+        {
+          then: [
+            say(
+              'sunday',
+              'happy',
+              'My cousin Ikenna get truck for Enugu. Him know every chair for Ogbete market. Give me two hours. (My cousin Ikenna has a truck in Enugu. He knows every chair in Ogbete market. Give me two hours.)',
+            ),
+            n(
+              'Two hours later, Sunday sends a photo: Ikenna, grinning, on top of a truck full of plastic chairs, eight hundred of them, in four colours.',
+            ),
+            say(
+              'chioma',
+              'happy',
+              'Four colours. Mrs. Daniels will kill us. But we have chairs.',
+            ),
+          ],
+          set: { venue: 4 },
+          effects: { reputation: 1 },
+        },
+      ),
+    ],
     officeBg,
   ),
 
@@ -339,14 +803,40 @@ export const chapter2: Scene[] = [
     'dd2_venue_done',
     'vi_office_morning',
     [
-      n('By six, you have a new venue, a new contract and a new headache.'),
+      n(
+        'At 5:51 p.m., you send Kunle the new venue and a signed contract. He replies with one word: "Fine." You have a new venue, a new contract and a new headache.',
+        {
+          variants: [
+            {
+              condition: lost,
+              text: 'By six, you have eight hundred chairs, a truck to Enugu on Thursday and a new headache.',
+            },
+          ],
+        },
+      ),
       n(
         "By seven, JJ's manager has sent you a link. Lagos Gist, the blog that nearly destroyed you in October, is back online.",
-        { effect: 'glitch' },
+        {
+          effect: 'glitch',
+          variants: [
+            {
+              condition: lost,
+              text: 'By seven, Ifeoma has sent you a link. Lagos Gist, the blog that nearly destroyed you in October, is back online.',
+            },
+          ],
+        },
       ),
       n('The banner says: "UNDER NEW MANAGEMENT. WATCH THIS SPACE."'),
       n(
         'And underneath, the first post: "Which overrated Yaba planner just lost her staff AND her venue in one day? Detty December don start!"',
+        {
+          variants: [
+            {
+              condition: lost,
+              text: 'And underneath, the first post: "Which overrated Yaba planner just lost her staff AND the JJ wedding in one week? Detty December don start!"',
+            },
+          ],
+        },
       ),
       say(
         'chioma',
@@ -359,12 +849,99 @@ export const chapter2: Scene[] = [
         "I don't know. But they know everything we did today. Today.",
       ),
       n(
-        "You hadn't changed the passwords yet when you found the venue. You change them tonight. Every single one.",
+        "You hadn't changed the passwords yet when you sorted the booking. You change them tonight. Every single one.",
         { condition: is('passwords', 0) },
       ),
     ],
-    'dd2_walk',
+    'dd2_orchid',
     officeBg,
+  ),
+
+  // ── The night visitor ───────────────────────────────────────────────────
+  scene(
+    'dd2_orchid',
+    'vi_office_night',
+    [
+      n(
+        '11:40 p.m. Chioma has gone home to sleep in a real bed. Sunday has gone home. You are alone, rebuilding the client files Bolu took, one by one.',
+      ),
+      n('Footsteps in the corridor outside.', { effect: 'pulse' }),
+      n(
+        'Slow ones. Heels. Not the security man, who wears slippers and sings. Whoever this is, is not singing.',
+      ),
+      n('The footsteps stop outside your door.'),
+    ],
+    [
+      choice('call_out', 'Call out: "Who is there?"', 'dd2_orchid_after', {
+        then: [
+          say('ada', 'normal', 'Who is there?'),
+          n('Nothing. Then, very slowly, the door handle turns. It is locked.'),
+          n(
+            'It turns again. Then the heels walk away, slowly, as if they have all the time in the world.',
+          ),
+        ],
+        effects: { composure: 1 },
+      }),
+      choice(
+        'lights',
+        'Switch off the light and stay very still.',
+        'dd2_orchid_after',
+        {
+          then: [
+            n('You switch off the lamp. You do not breathe.'),
+            n('The door handle turns. Slowly. It is locked.'),
+            n(
+              'Someone on the other side waits. You can feel them waiting. Then the heels walk away.',
+            ),
+          ],
+        },
+      ),
+      choice(
+        'record',
+        'Start recording on your phone, and walk to the door.',
+        'dd2_orchid_after',
+        {
+          then: [
+            n(
+              'You press record. You walk to the door. The handle turns just as you reach it.',
+            ),
+            n(
+              'By the time you get the lock open, the corridor is empty. On your phone: forty seconds of your own breathing, and the sound of heels.',
+            ),
+          ],
+          effects: { composure: 1 },
+        },
+      ),
+    ],
+    {
+      backgroundVariants: [
+        { condition: office(2), background: 'yaba_bank_office_night' },
+      ],
+    },
+  ),
+
+  scene(
+    'dd2_orchid_after',
+    'vi_office_night',
+    [
+      n(
+        'When you finally open the door, there is nobody there. Just a white orchid in a white pot, on your doormat.',
+        { effect: 'pulse' },
+      ),
+      n('A card, in silver ink: "Welcome to December. S."'),
+      n(
+        'You call the security man downstairs. He did not see anybody come in. He did not see anybody go out. He was watching football, but still.',
+      ),
+      n(
+        'You sleep on the office sofa again. With the orchid outside the door, where it belongs.',
+      ),
+    ],
+    'dd2_walk',
+    {
+      backgroundVariants: [
+        { condition: office(2), background: 'yaba_bank_office_night' },
+      ],
+    },
   ),
 
   // ── The walkthrough (Chioma) ─────────────────────────────────────────────
@@ -374,6 +951,14 @@ export const chapter2: Scene[] = [
     [
       n(
         "Wednesday night. The new venue. JJ's security team needs a walkthrough, and Ada needs to sleep, so it is you.",
+        {
+          variants: [
+            {
+              condition: lost,
+              text: "Wednesday night. Elegushi Beach, where Simi's team is building JJ's New Year's Eve stage. JJ's security has to check every planner going to the Enugu compound, including Mrs. Daniels' planner, so Tunde asked for a meeting. With you. Specifically.",
+            },
+          ],
+        },
       ),
       n('Also, it is Tunde.'),
       n(
@@ -470,6 +1055,14 @@ export const chapter2: Scene[] = [
         'tunde',
         'normal',
         "One more thing. Simi Lawson's people were here this afternoon. Two men with a tape measure. They said they were from the council.",
+        {
+          variants: [
+            {
+              condition: lost,
+              text: 'One more thing. When I dropped your security forms at your office this afternoon, there were two men measuring outside your door. With a tape measure. They said they were from the council.',
+            },
+          ],
+        },
       ),
       say(
         'chioma',
@@ -481,14 +1074,138 @@ export const chapter2: Scene[] = [
         'He hands you a photo on his phone: two men, a tape measure, and, at the edge of the frame, a white Range Rover.',
       ),
     ],
-    'dd2_heart_route',
+    'dd2_father',
+  ),
+
+  // ── JJ's father ─────────────────────────────────────────────────────────
+  scene(
+    'dd2_father',
+    'vi_office_morning',
+    [
+      n(
+        'Thursday, 1:12 a.m. A text from JJ. No greeting. Just a phone number and one word: "Daddy."',
+      ),
+      n('At 7 a.m., you call it.'),
+      say('chiefkalu', 'normal', 'Hello. Who is this?', { phone: true }),
+      say(
+        'ada',
+        'normal',
+        "Good morning, sir. My name is Ada Nwosu. I'm calling about your son's wedding.",
+        { phone: true },
+      ),
+      say('chiefkalu', 'angry', 'I have no son called JJ.', { phone: true }),
+      say('ada', 'normal', "Sir. I'm calling about Chijioke.", { phone: true }),
+      n(
+        'A long silence. You can hear a church choir rehearsing somewhere behind him.',
+      ),
+      say(
+        'chiefkalu',
+        'normal',
+        'Chijioke left the university his father paid for, to sing in nightclubs in Lagos. I told him that if he walked out of my gate, he would not walk back in. He walked. Six years.',
+        { phone: true },
+      ),
+      say(
+        'chiefkalu',
+        'normal',
+        "Now he wants me to carry wine and knock on a stranger's door, so he can put it on the internet.",
+        { phone: true },
+      ),
+      n('He hangs up.', { effect: 'shake' }),
+      n(
+        "No father, no knocking. No knocking, no bride price. No bride price, and Uncle Obinna will never let Ifeoma carry the wine. The whole Igba Nkwu rests on a man who won't stay on the phone.",
+      ),
+    ],
+    [
+      choice(
+        'letter',
+        'Ask Mrs. Daniels to write to him. One parent to another.',
+        'dd2_heart_route',
+        {
+          then: [
+            n(
+              'Mrs. Daniels listens, says "Hmm", and asks for paper. Real paper. She writes two pages in Igbo, in blue ink, and does not let you read them.',
+            ),
+            say(
+              'mrsdaniels',
+              'normal',
+              'I buried my husband. I will not let a living man hide from his own son. Send it by hand.',
+              { phone: true },
+            ),
+            n(
+              'Sunday takes the night bus to Enugu with the letter in a plastic folder inside his shirt.',
+            ),
+          ],
+          set: { fatherPlan: 1 },
+          effects: { reputation: 1 },
+        },
+      ),
+      choice(
+        'jj_calls',
+        'Tell JJ the truth: a planner cannot knock for him. He has to call his father himself.',
+        'dd2_heart_route',
+        {
+          then: [
+            say(
+              'ada',
+              'normal',
+              'JJ, I can book chairs. I can find canopies. I cannot knock for you. Call him.',
+              { phone: true },
+            ),
+            say(
+              'jj',
+              'sad',
+              "And say what? Sorry I became famous? He'll hang up.",
+              { phone: true },
+            ),
+            say(
+              'ada',
+              'normal',
+              "Then he hangs up. Then you call again. You're Chijioke Kalu. You've never in your life stopped at one no.",
+              { phone: true },
+            ),
+            n(
+              'There is a long pause. Then: "Okay." It is the quietest thing JJ has ever said.',
+            ),
+          ],
+          set: { fatherPlan: 2 },
+          effects: { composure: 1 },
+        },
+      ),
+      choice(
+        'uloma',
+        'Find his mother. Ifeoma says she still texts JJ every Sunday.',
+        'dd2_heart_route',
+        {
+          then: [
+            n(
+              'Ifeoma sends you a number. "Mama Uloma. She texts him every Sunday. He never replies."',
+            ),
+            say(
+              'uloma',
+              'sad',
+              'Every Sunday, I tell him the weather in Enugu. Six years. He has never answered. But he reads them. The phone tells me.',
+              { phone: true },
+            ),
+            say(
+              'uloma',
+              'normal',
+              'Leave his father to me. Thirty-five years of marriage. I know where all his doors are.',
+              { phone: true },
+            ),
+          ],
+          set: { fatherPlan: 3 },
+          effects: { reputation: 1 },
+        },
+      ),
+    ],
+    officeBg,
   ),
 
   // ── Ada's heart ─────────────────────────────────────────────────────────
   scene(
     'dd2_heart_route',
     'vi_office_morning',
-    [n('Thursday. Ada.')],
+    [n('Later that Thursday.')],
     {
       branches: [
         branch(heart(1), 'dd2_kelechi'),
@@ -540,7 +1257,7 @@ export const chapter2: Scene[] = [
       ),
       choice(
         'business',
-        'Tell her proudly about "this party business": JJ\'s wedding, in her own Enugu.',
+        'Tell her proudly about "this party business": an Igba Nkwu, in her own Enugu.',
         'dd2_end',
         {
           then: [
@@ -618,6 +1335,14 @@ export const chapter2: Scene[] = [
               'ada',
               'angry',
               'Damola, she is using you to get to me. She took my staff. She took my venue. Now she wants my... she wants you.',
+              {
+                variants: [
+                  {
+                    condition: lost,
+                    text: 'Damola, she is using you to get to me. She took my staff. She took my job. She took my chairs. Now she wants my... she wants you.',
+                  },
+                ],
+              },
             ),
             say(
               'damola',
@@ -690,15 +1415,15 @@ export const chapter2: Scene[] = [
       n('At midnight, the unknown number.', { effect: 'pulse' }),
       n('"Read it before Friday. Clause 14. Page 9. Regards."'),
       n(
-        'The folder Dapo left on Monday is still in your drawer. You open it. Page 9 is missing.',
+        'The folder Dapo left last Friday is still in your drawer. You open it. Page 9 is missing.',
         { condition: is('signedDapo', 0) },
       ),
       n(
-        "You signed Dapo's papers on Monday without reading them. You do not have a copy.",
+        "You signed Dapo's papers last Friday without reading them. You do not have a copy.",
         { condition: is('signedDapo', 1) },
       ),
       n(
-        'Dapo took his folder back on Monday, after Chioma started reading the small letters. Page 9 of what, exactly?',
+        'Dapo took his folder back last Friday, after Chioma started reading the small letters. Page 9 of what, exactly?',
         { condition: is('signedDapo', 2) },
       ),
     ],
