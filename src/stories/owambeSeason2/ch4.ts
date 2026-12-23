@@ -1,4 +1,4 @@
-// Owambe Season 2 — Chapter 4: Godmother
+// Owambe Season, Part 2 — Chapter 4: Godmother
 import { Scene } from '../../engine/types';
 import {
   choice,
@@ -499,7 +499,22 @@ export const chapter4: Scene[] = [
         'simi',
         'happy',
         "JJ's manager hired Ivory Events to produce the live stream. Sixty cameras, darling. Didn't anybody tell you? Every moment filmed. Every tear sponsored.",
+        {
+          variants: [
+            {
+              condition: is('lostPitch', 1),
+              text: "I'm JJ's planner, darling. Did you forget? And JJ's manager hired Ivory Events to stream Enugu too. Sixty cameras. Mrs. Daniels can ban me from her kitchen. She can't ban me from her son-in-law's contract.",
+            },
+            {
+              condition: is('enuguDeal', 1),
+              text: 'Kunle signed your little paper saying Enugu stays dark. Then the sponsors gave him a bigger paper. Bigger papers win, darling. Ivory Events is producing the live stream. Sixty cameras. Every tear sponsored.',
+            },
+          ],
+        },
       ),
+      say('ada', 'angry', 'He signed it. In front of Ifeoma.', {
+        condition: is('enuguDeal', 1),
+      }),
       n('The white door closes behind you very softly.'),
       n('In the car park, your phone buzzes. Not the unknown number. Chioma.'),
       n(

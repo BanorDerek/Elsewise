@@ -1,4 +1,4 @@
-// Owambe Season 2 — Chapter 5: Enugu
+// Owambe Season, Part 2 — Chapter 5: Enugu
 import { Scene } from '../../engine/types';
 import {
   branch,
@@ -28,6 +28,14 @@ export const chapter5: Scene[] = [
     [
       n(
         "Thursday. Six vehicles in a line on the Benin–Ore road: JJ's convoy, two vans of decorations, a bus of dancers and your car, with Chioma asleep with her mouth open.",
+        {
+          variants: [
+            {
+              condition: is('lostPitch', 1),
+              text: "Thursday. The Benin–Ore road. Ahead of you, JJ's convoy and three white Ivory Events vans. Behind them, your car, with Chioma asleep with her mouth open, and Sunday's cousin's truck of eight hundred chairs in four colours.",
+            },
+          ],
+        },
       ),
       n(
         'Eight hours. Potholes the size of swimming pools. A goat that refuses to cross the road and refuses not to cross the road.',
@@ -193,7 +201,7 @@ export const chapter5: Scene[] = [
       ),
       n('He says it as a joke. He is not laughing.'),
     ],
-    'dd5_chioma_dress',
+    'dd5_knock',
   ),
 
   scene(
@@ -275,7 +283,7 @@ export const chapter5: Scene[] = [
         "Ada. This woman is the first person in Nigeria who has ever corrected my seasoning and been right. I want to marry her. Don't tell her.",
       ),
     ],
-    'dd5_chioma_dress',
+    'dd5_knock',
   ),
 
   scene(
@@ -301,7 +309,7 @@ export const chapter5: Scene[] = [
       choice(
         'kelechi',
         'Tell Kelechi to come. You could use somebody who knows Enugu.',
-        'dd5_chioma_dress',
+        'dd5_knock',
         {
           then: [
             n(
@@ -315,7 +323,7 @@ export const chapter5: Scene[] = [
       choice(
         'damola',
         'Tell Damola to come. Forty women need one man to shout at.',
-        'dd5_chioma_dress',
+        'dd5_knock',
         {
           then: [
             n(
@@ -329,7 +337,7 @@ export const chapter5: Scene[] = [
       choice(
         'neither',
         'Tell them both no. You can do this. You are Ada Nwosu.',
-        'dd5_chioma_dress',
+        'dd5_knock',
         {
           then: [
             n(
@@ -340,6 +348,155 @@ export const chapter5: Scene[] = [
         },
       ),
     ],
+  ),
+
+  // ── The knocking ─────────────────────────────────────────────────────────
+  scene(
+    'dd5_knock',
+    'daniels_compound_day',
+    [
+      n(
+        'Friday, 10 a.m. Three cars stop at the gate of the Daniels compound. Nobody in the courtyard breathes.',
+        { effect: 'pulse' },
+      ),
+      n(
+        "Mrs. Daniels' letter worked. Or Sunday did: he sat outside Chief Kalu's gate in Independence Layout until the gate opened.",
+        { condition: is('fatherPlan', 1) },
+      ),
+      n(
+        'JJ called his father eleven times after you told him to. On the twelfth, his father picked up. They talked for two hours. JJ will not say what about.',
+        { condition: is('fatherPlan', 2) },
+      ),
+      n(
+        "Mama Uloma said she knew where all her husband's doors were. She was right.",
+        { condition: is('fatherPlan', 3) },
+      ),
+      n(
+        'Out of the first car: Chief Okechukwu Kalu, in a red cap and a black-and-gold isiagu, with a walking stick he does not need. Behind him, three of his kinsmen, and Mama Uloma in navy blue.',
+      ),
+      n(
+        "They carry what the groom's people carry when they come to knock: kola nuts, a keg of palm wine, two bottles of schnapps and crates of malt and beer.",
+      ),
+      n(
+        'JJ is standing by the mango tree in a borrowed white kaftan. Forty million followers. He looks about twelve years old.',
+      ),
+      say('jj', 'sad', 'Daddy.'),
+      say('chiefkalu', 'normal', 'Chijioke.'),
+      n('That is all. But Mama Uloma is already crying.'),
+      n(
+        "Inside, on the veranda, the Daniels umunna are waiting: Ifeoma's late father's brothers and cousins, in red caps, in a straight line of plastic chairs. In the middle, Uncle Obinna, Emeka's eldest brother, with a carved walking stick and an ivory horn.",
+      ),
+      n(
+        "Beside him is an empty chair with Emeka's photograph on it. Before he sits, Uncle Obinna touches the frame.",
+        { condition: is('emptyChair', 1) },
+      ),
+      n(
+        'Chief Kalu\'s eldest kinsman stands up and clears his throat. "We were walking past your compound," he says, "and we saw a beautiful flower. We have come to ask if we may pluck it." It is the oldest line in Igboland. Everybody knows it. Everybody still smiles.',
+      ),
+      n('Uncle Obinna does not smile.'),
+      say(
+        'obinna',
+        'normal',
+        "Before we talk about flowers. I hear this young man has not entered his father's house for six years. So I will ask his father myself. Okechukwu: is he your son? Or is he a stranger you met on the road this morning?",
+      ),
+      n(
+        'Silence. The kind of silence where you can hear a goat thinking. Every face on the veranda turns to Chief Kalu.',
+      ),
+    ],
+    [
+      choice(
+        'kneel',
+        'Catch JJ\'s eye across the courtyard, and mouth one word: "Kneel."',
+        'dd5_knock_after',
+        {
+          then: [
+            n(
+              'JJ sees you. For one second, he does not understand. Then he does.',
+            ),
+            n(
+              'He walks to the veranda in front of everybody and goes down on both knees in front of his father. In the red earth. In the white kaftan.',
+            ),
+            say(
+              'jj',
+              'sad',
+              'Daddy, I left your house badly. I am sorry. I did not come here for the cameras. I came here for you.',
+            ),
+            n(
+              "Chief Kalu looks down at him for a long time. Then he puts one hand on top of his son's head.",
+            ),
+            say(
+              'chiefkalu',
+              'sad',
+              'Get up, Chijioke. Your knees are not for the floor.',
+            ),
+            say(
+              'chiefkalu',
+              'normal',
+              'Obinna. He is my son. He has always been my son. I was only waiting for him to come home.',
+            ),
+          ],
+          effects: { reputation: 1 },
+        },
+      ),
+      choice(
+        'wait',
+        'Stay at the back. This is not your ceremony. Let the families speak.',
+        'dd5_knock_after',
+        {
+          then: [
+            n(
+              'You stay by the gate with your clipboard. A planner can book chairs. She cannot answer that question.',
+            ),
+            n("Mama Uloma puts her hand on her husband's arm. Very lightly."),
+            say(
+              'chiefkalu',
+              'normal',
+              'He is my son. He has always been my son. I was only waiting for him to come home.',
+            ),
+            n(
+              'JJ makes a sound you have never heard a grown man make. Ifeoma, watching from the window, puts her hand over her mouth.',
+            ),
+          ],
+          effects: { composure: 1 },
+        },
+      ),
+    ],
+  ),
+
+  scene(
+    'dd5_knock_after',
+    'daniels_compound_day',
+    [
+      n(
+        'Uncle Obinna breaks the kola nut himself, says the prayer in deep Igbo and passes the pieces down the line. The drinks are accepted. The knocking is done.',
+      ),
+      n(
+        'Normally the bride price is a different visit, weeks later. But it is December, and everybody here has a plane to catch, so the two families agree to settle it the same afternoon.',
+      ),
+      n(
+        "JJ's uncle reads out the list: wrappers and a headtie for Mrs. Daniels, tubers of yam, a goat, cartons of drinks, a box of clothes for the bride. Mrs. Daniels checks each item off on her own clipboard.",
+      ),
+      n(
+        'Then the money for the bride price, in an envelope. Uncle Obinna opens it, takes out one thousand-naira note and gives the rest back.',
+      ),
+      say(
+        'obinna',
+        'normal',
+        'We are not selling our daughter. We are taking a son.',
+      ),
+      n(
+        'On Sunday, Ifeoma will carry the wine. And nobody on this veranda will refuse it.',
+      ),
+      n('Later, JJ finds you behind the bungalow, sitting on a crate of malt.'),
+      say('jj', 'happy', 'Ada. My father said my name. My real name.'),
+      say('ada', 'happy', 'I heard, Chijioke.'),
+      say(
+        'jj',
+        'happy',
+        "Don't. Only my mother is allowed to call me that. And him. Now.",
+      ),
+    ],
+    'dd5_chioma_dress',
   ),
 
   // ── Chioma's night ────────────────────────────────────────────────────────

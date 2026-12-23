@@ -1,4 +1,4 @@
-// Owambe Season 2 — Chapter 6: Igba Nkwu
+// Owambe Season, Part 2 — Chapter 6: Igba Nkwu
 import { Scene } from '../../engine/types';
 import {
   all,
@@ -274,6 +274,9 @@ export const chapter6: Scene[] = [
         "The drums change. The crowd parts. Ifeoma comes out of her father's house in wine velvet and coral, carrying a small cup of palm wine in both hands.",
       ),
       n(
+        "On the veranda, Uncle Obinna sits in the middle of the Daniels umunna. Across the courtyard, in a red cap, Chief Kalu sits with his son's people, and Mama Uloma has not stopped smiling since Friday.",
+      ),
+      n(
         'By tradition, she must search the crowd and find her husband. By tradition, she is allowed to make him wait.',
       ),
       n(
@@ -357,6 +360,14 @@ export const chapter6: Scene[] = [
               'ada',
               'normal',
               'Good afternoon, everybody. I am Ada Nwosu. I planned this wedding. Please, all of you, keep your eyes on the bride. She has a cup to deliver.',
+              {
+                variants: [
+                  {
+                    condition: is('lostPitch', 1),
+                    text: 'Good afternoon, everybody. I am Ada Nwosu. I planned this Igba Nkwu. Please, all of you, keep your eyes on the bride. She has a cup to deliver.',
+                  },
+                ],
+              },
             ),
             n(
               'The crowd cheers. Somebody starts the drums again. The screen is still loading. Nobody is looking at it.',

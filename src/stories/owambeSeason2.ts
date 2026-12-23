@@ -1,6 +1,6 @@
 // src/stories/owambeSeason2.ts
 //
-// "Owambe Season 2: Detty December". Romantic comedy, Lagos and Enugu.
+// "Owambe Season, Part 2: Detty December". Romantic comedy, Lagos and Enugu.
 //
 // Ada & Co. is the most wanted planner in Lagos after the wedding of the
 // year. Afrobeats star JJ Kalu is marrying Nollywood actress Ifeoma Daniels:
@@ -26,6 +26,7 @@ import {
   titleCard,
   wardrobe,
   branch,
+  not,
 } from './dsl';
 import { chapter2 } from './owambeSeason2/ch2';
 import { chapter3 } from './owambeSeason2/ch3';
@@ -35,11 +36,12 @@ import { chapter6 } from './owambeSeason2/ch6';
 
 const office = (v: number) => is('office', v);
 const heart = (v: number) => is('heart', v);
+const lost = is('lostPitch', 1);
 
 export const owambeSeason2 = defineStory(
   {
     id: 'owambe-season-2',
-    title: 'Owambe Season 2: Detty December',
+    title: 'Owambe Season, Part 2: Detty December',
     tagline: 'New money. New rival. Same Ada.',
     synopsis:
       'After the wedding of the year, everybody in Lagos wants Ada & Co. Afrobeats star JJ Kalu is marrying Nollywood actress Ifeoma Daniels, ' +
@@ -93,7 +95,7 @@ export const owambeSeason2 = defineStory(
       type: 'dream',
       duration: 2400,
       colors: { primary: '#B71C3A', secondary: '#F9A825', accent: '#FFD54F' },
-      title: 'Owambe Season 2',
+      title: 'Owambe Season, Part 2',
     },
     // Reads the reader's Part 1 ending, if they finished it.
     continues: {
@@ -349,6 +351,36 @@ export const owambeSeason2 = defineStory(
         hidden: true,
         description: '1 back to Ada, 2 Mummy kept it',
       },
+      {
+        id: 'lostPitch',
+        label: 'Ada lost the JJ contract',
+        color: '#888',
+        icon: 'mask',
+        hidden: true,
+      },
+      {
+        id: 'enuguDeal',
+        label: 'Kunle signed: Enugu stays camera-free',
+        color: '#888',
+        icon: 'mask',
+        hidden: true,
+      },
+      {
+        id: 'tobiStays',
+        label: 'Tobi stayed',
+        color: '#888',
+        icon: 'mask',
+        hidden: true,
+      },
+      {
+        id: 'fatherPlan',
+        label: "How JJ's father was brought home",
+        color: '#888',
+        icon: 'mask',
+        hidden: true,
+        description:
+          "1 Mrs. Daniels' letter, 2 JJ called him, 3 his mother Uloma",
+      },
     ],
 
     characters: {
@@ -455,7 +487,7 @@ export const owambeSeason2 = defineStory(
       jj: {
         id: 'jj',
         name: 'JJ',
-        role: 'Jaiye "JJ" Kalu, 30. Afrobeats star. Forty million followers, zero patience.',
+        role: 'Jaiye "JJ" Kalu, 30, born Chijioke Kalu. Afrobeats star. Forty million followers, zero patience.',
       },
       ifeoma: {
         id: 'ifeoma',
@@ -494,6 +526,36 @@ export const owambeSeason2 = defineStory(
         id: 'femi',
         name: 'Femi',
         role: "Femi Adeyemi, 30. Tolani's husband. Quiet, kind, and hiding something.",
+      },
+      kunle: {
+        id: 'kunle',
+        name: 'Kunle',
+        role: "Kunle Ojo, 40. JJ's manager. Counts everything, trusts nothing.",
+      },
+      tobi: {
+        id: 'tobi',
+        name: 'Tobi',
+        role: 'Tobi Ajayi, 24. Ada & Co. coordinator. The best list-maker in Lagos.',
+      },
+      sunday: {
+        id: 'sunday',
+        name: 'Sunday',
+        role: 'Sunday, 19. The Ada & Co. errand boy. Carries chairs, fixes everything, fears nothing.',
+      },
+      chiefkalu: {
+        id: 'chiefkalu',
+        name: 'Chief Kalu',
+        role: "Chief Okechukwu Kalu, 66. JJ's father. A timber merchant and church elder in Enugu. He has not spoken to his son in six years.",
+      },
+      uloma: {
+        id: 'uloma',
+        name: 'Mama Uloma',
+        role: "Mrs. Uloma Kalu, 60. JJ's mother. Sends him a text every Sunday. He never replies.",
+      },
+      obinna: {
+        id: 'obinna',
+        name: 'Uncle Obinna',
+        role: "Obinna Daniels, 70. The eldest brother of Ifeoma's late father, Emeka. He speaks for the umunna.",
       },
     },
 
@@ -584,7 +646,7 @@ export const owambeSeason2 = defineStory(
         'dd1_recap1',
         'cover',
         [
-          n('Previously, on Owambe Season...'),
+          n('Previously, in Owambe Season, Part 1...'),
           n(
             "Ada Nwosu saved the wedding of the year. She caught the thief: Grace, Mrs. Adebayo-Coker's PA for twenty-two years. And Mrs. Adebayo-Coker offered to invest fifty million naira in Ada & Co.",
           ),
@@ -652,12 +714,12 @@ export const owambeSeason2 = defineStory(
             },
           ),
           n(
-            "The sign on the door says ADA & CO. EVENTS. The Co. used to be Chioma and a borrowed generator. Now it is Chioma and five new permanent staff: a receptionist, an accountant, two planners, and Sunday, the errand boy who can round up twenty loading boys in ten minutes whenever a truck needs offloading. Plus a coffee machine Chioma doesn't trust.",
+            "The sign on the door says ADA & CO. EVENTS. The Co. used to be Chioma and a borrowed generator. Now it is Chioma and five new permanent staff: a receptionist, an accountant, two planners, Bolu and Tobi, and Sunday, the errand boy who can round up twenty loading boys in ten minutes whenever a truck needs offloading. Plus a coffee machine Chioma doesn't trust.",
             {
               variants: [
                 {
                   condition: office(2),
-                  text: 'The sign on the door says ADA & CO. EVENTS. The Co. used to be Chioma and a borrowed generator. Now it is Chioma and four new permanent staff, paid for with every naira the wedding brought in: an accountant, two planners, and Sunday, the errand boy who can round up twenty loading boys in ten minutes whenever a truck needs offloading.',
+                  text: 'The sign on the door says ADA & CO. EVENTS. The Co. used to be Chioma and a borrowed generator. Now it is Chioma and four new permanent staff, paid for with every naira the wedding brought in: an accountant, two planners, Bolu and Tobi, and Sunday, the errand boy who can round up twenty loading boys in ten minutes whenever a truck needs offloading.',
                 },
               ],
             },
@@ -1268,13 +1330,22 @@ export const owambeSeason2 = defineStory(
             'My pitch is simple. A content wedding. Sixty cameras. Drones. A live stream to forty million fans. Every moment filmed, every tear sponsored. The wedding becomes the biggest show in Africa.',
           ),
           say('jj', 'happy', 'Forty million! You hear that, babe?'),
+          say(
+            'simi',
+            'happy',
+            'And the best part, darlings? You pay nothing. I have sponsors. A telecom, a bank and a cognac. Three hundred million naira, and they cover everything.',
+          ),
+          n(
+            "In the corner, a man in a bucket hat looks up from his phone for the first time. Kunle, JJ's manager. He has just heard the only number that matters to him.",
+          ),
+          say('kunle', 'happy', 'Three hundred million. Mm. Mm-hm.'),
           n('Ifeoma says nothing. She looks at you. Your turn.'),
         ],
         [
           choice(
             'ifeoma',
             'Turn to Ifeoma. "Tell me about your mother. And Enugu."',
-            'dd1_win',
+            'dd1_question',
             {
               then: [
                 say(
@@ -1304,7 +1375,7 @@ export const owambeSeason2 = defineStory(
           choice(
             'fans',
             'Out-pitch her: a concert-wedding with JJ performing his first dance live.',
-            'dd1_win',
+            'dd1_question',
             {
               then: [
                 say(
@@ -1324,7 +1395,7 @@ export const owambeSeason2 = defineStory(
           choice(
             'cameras_down',
             'Keep calm and turn her pitch around: cameras everywhere, except for the wine.',
-            'dd1_win',
+            'dd1_question',
             {
               then: [
                 say(
@@ -1349,7 +1420,7 @@ export const owambeSeason2 = defineStory(
           gemChoice(
             'mood_board',
             'Open the mood board you stayed up all night making for Ifeoma.',
-            'dd1_win',
+            'dd1_question',
             20,
             {
               then: [
@@ -1377,11 +1448,176 @@ export const owambeSeason2 = defineStory(
       ),
 
       scene(
+        'dd1_question',
+        'jj_living_room',
+        [
+          n(
+            'Then Ifeoma speaks for the first time since Simi arrived. Quietly. To both of you.',
+          ),
+          say(
+            'ifeoma',
+            'normal',
+            "My father's people have never met JJ. My father's elder brother, Uncle Obinna, speaks for our family now. What happens if he refuses the wine?",
+          ),
+          say(
+            'simi',
+            'happy',
+            'Then we film it, darling. A family drama, live. Conflict is content. The sponsors will love it.',
+          ),
+          n('JJ laughs. Ifeoma does not. Everybody looks at you.'),
+        ],
+        [
+          choice(
+            'order',
+            '"Then we do it in the right order: the knocking, the bride price, then the wine."',
+            'dd1_door',
+            {
+              then: [
+                say(
+                  'ada',
+                  'normal',
+                  "In an Igbo marriage, the wine comes last. First, the groom's father and his kinsmen come and knock: iku aka. Then they settle the bride price and the list with your father's kinsmen, your umunna. Only when your uncle has accepted all of that does the bride carry the wine. Do it in that order, and nobody can refuse it.",
+                ),
+                n(
+                  'Ifeoma looks at you as if you have handed her a glass of cold water.',
+                ),
+                say('jj', 'shocked', 'Wait. My father has to come?'),
+                say('ifeoma', 'normal', 'Your father has to come, Jaiye.'),
+                n(
+                  'JJ looks at the grand piano nobody plays. "My father and I have not spoken in six years," he says, to nobody.',
+                ),
+              ],
+              effects: { reputation: 1 },
+            },
+          ),
+          choice(
+            'ask_mother',
+            '"Then we ask your mother how your uncle likes to be approached. She knows him better than any planner."',
+            'dd1_door',
+            {
+              then: [
+                say(
+                  'ada',
+                  'normal',
+                  'Then we start with your mother. She knows your uncle better than any planner in Lagos. We do it his way, not ours.',
+                ),
+                say('ifeoma', 'happy', 'She will like that you asked.'),
+                say(
+                  'jj',
+                  'confused',
+                  'And my side? Do I need to bring... people?',
+                ),
+                say(
+                  'ifeoma',
+                  'normal',
+                  'We will talk about your father later, Jaiye.',
+                ),
+                n('JJ goes very quiet. For JJ, that is loud.'),
+              ],
+              effects: { composure: 1 },
+            },
+          ),
+        ],
+      ),
+
+      scene(
+        'dd1_door',
+        'jj_living_room',
+        [
+          n(
+            'JJ and Ifeoma go into the kitchen to decide. Simi checks her lipstick in the black lid of the piano.',
+          ),
+          n(
+            'A hand on your elbow. Kunle, the manager, steering you towards the window like a man who has done this a thousand times.',
+          ),
+          say(
+            'kunle',
+            'normal',
+            'Ada. Let me be honest, because I like you. JJ wants you. Ifeoma wants you. But I need three hundred million.',
+          ),
+          say(
+            'kunle',
+            'normal',
+            "So. Say yes to Simi's sponsors. Cameras everywhere, Enugu included. Ifeoma doesn't need the details until it's done. Do that, and I walk into that kitchen and the job is yours.",
+          ),
+          n(
+            "Through the kitchen door, you can hear Ifeoma's voice, low and certain. You cannot hear the words.",
+            { effect: 'pulse' },
+          ),
+        ],
+        [
+          choice(
+            'refuse',
+            '"No. I don\'t make promises behind the bride\'s back."',
+            'dd1_win',
+            {
+              then: [
+                say(
+                  'ada',
+                  'normal',
+                  'No, Kunle. Whatever I promise, I promise to her face.',
+                ),
+                say('kunle', 'normal', 'Your funeral.'),
+                n(
+                  'But when the kitchen door opens a minute later, he is the first one to look away.',
+                ),
+              ],
+              effects: { reputation: 1 },
+            },
+          ),
+          choice(
+            'counter',
+            'Counter-offer: the sponsors can have Lagos. Enugu stays dark. In writing, in front of her.',
+            'dd1_win',
+            {
+              then: [
+                say(
+                  'ada',
+                  'normal',
+                  'The sponsors can have the white wedding. Every logo, every camera, the wedding single at midnight. But Enugu stays dark. I will put that in writing, in front of Ifeoma.',
+                ),
+                n('Kunle does the maths on his face. You watch him do it.'),
+                say(
+                  'kunle',
+                  'normal',
+                  '...Lagos is where the money is anyway.',
+                ),
+              ],
+              statRequirement: { stat: 'composure', minValue: 2 },
+              set: { enuguDeal: 1 },
+              effects: { reputation: 2 },
+            },
+          ),
+          choice(
+            'promise',
+            '"Fine. Cameras everywhere. I\'ll handle Ifeoma."',
+            'dd1_lost',
+            {
+              then: [
+                say(
+                  'ada',
+                  'normal',
+                  'Fine. Cameras everywhere. I will handle Ifeoma.',
+                ),
+                n('Kunle smiles. It is the smile of a man who has just won.'),
+                n(
+                  'Behind you, the kitchen door is open. Ifeoma is standing in it. She has heard every word.',
+                  { effect: 'shake' },
+                ),
+                say('ifeoma', 'sad', 'You too, Ada?'),
+              ],
+              set: { lostPitch: 1 },
+            },
+          ),
+        ],
+      ),
+
+      scene(
         'dd1_win',
         'jj_living_room',
         [
           n(
-            'JJ and Ifeoma go into the kitchen to talk. You can hear him say "forty million" twice and her say "no" once. The "no" wins.',
+            "When JJ and Ifeoma come back, Ifeoma's eyes go straight to you. JJ is grinning before anybody speaks.",
           ),
           say(
             'ifeoma',
@@ -1407,6 +1643,36 @@ export const owambeSeason2 = defineStory(
       ),
 
       scene(
+        'dd1_lost',
+        'jj_living_room',
+        [
+          say('ifeoma', 'sad', 'Simi, at least you said it to my face.'),
+          n(
+            'She looks at JJ. JJ looks at the floor. Kunle looks at his phone, which is how you know it is finished.',
+          ),
+          say(
+            'jj',
+            'sad',
+            "Ada, my guy... I'm sorry. Sixty cameras, babe. It's decided.",
+          ),
+          say(
+            'simi',
+            'happy',
+            "Don't feel bad, darling. Small companies should start with small weddings.",
+          ),
+          n(
+            'She shakes your hand. Her hand is cold, though it is thirty-four degrees outside.',
+          ),
+          say('simi', 'normal', 'Give my regards to Mrs. Adebayo-Coker.'),
+          n(
+            'Regards. Of course, people say "regards". Everybody says "regards".',
+          ),
+          n("Don't they?"),
+        ],
+        'dd1_end',
+      ),
+
+      scene(
         'dd1_end',
         'banana_island_gate',
         [
@@ -1415,8 +1681,10 @@ export const owambeSeason2 = defineStory(
             'chioma',
             'happy',
             'We got the job, Oga Tunde. You will be seeing a lot more of Chiamaka.',
+            { condition: not(lost) },
           ),
           n('Tunde looks at Chioma. Then, very slightly, he nods.', {
+            condition: not(lost),
             variants: [
               {
                 condition: atLeast('romanceTunde', 2),
@@ -1424,12 +1692,37 @@ export const owambeSeason2 = defineStory(
               },
             ],
           }),
-          say('chioma', 'shocked', 'Ada. Did that wall just nod at me?'),
+          say('chioma', 'shocked', 'Ada. Did that wall just nod at me?', {
+            condition: not(lost),
+          }),
           n(
             'In the car, you let Chioma scream for one full minute. You have the biggest wedding in Nigeria.',
+            { condition: not(lost) },
           ),
           n(
             'At 9 p.m., JJ posts a story to forty million people: you and Chioma at his gate, captioned "WEDDING PLANNER SECURED 🔥 @adaandco". By ten, half of Lagos knows.',
+            { condition: not(lost) },
+          ),
+          say(
+            'chioma',
+            'sad',
+            'We did not get the job, Oga Tunde. You will not be seeing Chiamaka again.',
+            { condition: lost },
+          ),
+          n(
+            'Tunde looks at Chioma for a long moment. "That is a pity," he says. Then he opens the gate.',
+            { condition: lost },
+          ),
+          say('chioma', 'shocked', 'Ada. Did that wall just say "pity"?', {
+            condition: lost,
+          }),
+          n(
+            'In the car, nobody screams. Chioma holds your hand at every traffic light from Banana Island to the Third Mainland Bridge.',
+            { condition: lost },
+          ),
+          n(
+            'At 9 p.m., JJ posts a story to forty million people: Simi in white at his piano, captioned "WEDDING PLANNER SECURED 🔥 @ivoryevents". By ten, half of Lagos knows who did not get the job.',
+            { condition: lost },
           ),
           n(
             'At midnight, your phone buzzes. Same unknown number as this morning.',
@@ -1437,7 +1730,14 @@ export const owambeSeason2 = defineStory(
               effect: 'pulse',
             },
           ),
-          n('"Well done today. She will not stop. Regards."'),
+          n('"Well done today. She will not stop. Regards."', {
+            variants: [
+              {
+                condition: lost,
+                text: '"She will not stop. Not even now that she has won. Regards."',
+              },
+            ],
+          }),
           n(
             'She. Who is she? And who still knows your phone number well enough to send you two messages in one day?',
           ),

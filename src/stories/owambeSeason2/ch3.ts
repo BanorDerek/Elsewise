@@ -1,4 +1,4 @@
-// Owambe Season 2 — Chapter 3: Content
+// Owambe Season, Part 2 — Chapter 3: Content
 import { Scene } from '../../engine/types';
 import {
   choice,
@@ -9,7 +9,6 @@ import {
   say,
   scene,
   titleCard,
-  not,
 } from '../dsl';
 
 const office = (v: number) => is('office', v);
@@ -43,7 +42,15 @@ export const chapter3: Scene[] = [
       ),
       n(
         'Lagos Gist. A video. Ifeoma at her dress fitting last Thursday, alone in the mirror, crying.',
-        { effect: 'glitch' },
+        {
+          effect: 'glitch',
+          variants: [
+            {
+              condition: is('lostPitch', 1),
+              text: 'Lagos Gist. A video. Ifeoma at her Igba Nkwu fitting last Thursday, in the wine-red velvet her mother chose, alone in the mirror, crying.',
+            },
+          ],
+        },
       ),
       n(
         '"I don\'t know if I can do this. I don\'t know if I can do this without him."',
@@ -52,7 +59,15 @@ export const chapter3: Scene[] = [
         'The headline: "IFEOMA IN TEARS: IS THE JJ WEDDING OFF?" Nine million views by 6 a.m. Seventeen million by seven.',
       ),
       n(
-        "You know that video. Your team filmed it, for Ifeoma's private wedding album. It was on your shared drive.",
+        "You know that video. Your team filmed it, for Ifeoma's private wedding album. It never went online. It was on a memory card, in the top drawer of your desk.",
+        {
+          variants: [
+            {
+              condition: is('lostPitch', 1),
+              text: "You know that video. Your team filmed it, for Mrs. Daniels' family album. It never went online. It was on a memory card, in the top drawer of your desk.",
+            },
+          ],
+        },
       ),
       n('JJ calls. He is not shouting. That is worse.', { effect: 'pulse' }),
       say(
@@ -95,7 +110,7 @@ export const chapter3: Scene[] = [
       ),
       choice(
         'statement',
-        "Take the blame publicly. It came from Ada & Co.'s drive; own it.",
+        "Take the blame publicly. It came from Ada & Co.'s office; own it.",
         'dd3_leak_after',
         {
           then: [
@@ -150,10 +165,20 @@ export const chapter3: Scene[] = [
     'vi_office_morning',
     [
       n(
-        'Someone took that video from your drive. You need to know who, and you need proof.',
+        'Someone took that memory card out of your desk drawer. You need to know who, and you need proof.',
+      ),
+      say(
+        'tobi',
+        'sad',
+        'Ma... On Friday, Bolu called me. She asked where we keep the camera cards now. I told her. I thought she wanted to come back.',
+        { condition: is('tobiStays', 1) },
       ),
       n(
-        "Your email logs already point at Bolu: she logged in the morning after she resigned. But logs aren't proof she took the video.",
+        'Tobi is shaking. Chioma puts a hand on her shoulder. "You did not steal anything," she says. "The thief is the one who asked."',
+        { condition: is('tobiStays', 1) },
+      ),
+      n(
+        "Your email logs already point at Bolu: she logged in the morning after she resigned. But logs aren't proof she took a memory card out of a drawer.",
         {
           condition: is('passwords', 1),
         },
@@ -186,7 +211,7 @@ export const chapter3: Scene[] = [
         "You go through the building's camera footage, night by night. Tunde does not blink. You blink enough for both of you.",
       ),
       n(
-        '2:47 a.m., last Wednesday. A girl in a hoodie lets herself into your office with a keycard. Bolu. She is inside for nine minutes.',
+        '2:47 a.m., last Saturday. A girl in a hoodie lets herself into your office with a keycard. Bolu. She never gave hers back. She is inside for nine minutes, and she goes straight to your drawer.',
         { effect: 'pulse' },
       ),
       n(
@@ -343,7 +368,7 @@ export const chapter3: Scene[] = [
       say(
         'chioma',
         'normal',
-        'And the papers he brought on Monday, the ones in small letters? "Waiver of the founder\'s right of first refusal." If Ada had signed, she could not even match the offer.',
+        'And the papers he brought to your office that Friday, the ones in small letters? "Waiver of the founder\'s right of first refusal." If Ada had signed, she could not even match the offer.',
         {
           condition: office(1),
         },
@@ -572,6 +597,14 @@ export const chapter3: Scene[] = [
         'chioma',
         'normal',
         "Ada. Staff, venue, video, company, and now Tolani's husband. Everything that woman touches is ours.",
+        {
+          variants: [
+            {
+              condition: is('lostPitch', 1),
+              text: "Ada. Staff, the JJ job, our chairs, the video, the company, and now Tolani's husband. Everything that woman touches is ours.",
+            },
+          ],
+        },
       ),
       say(
         'ada',

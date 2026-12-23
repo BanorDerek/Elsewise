@@ -1,6 +1,6 @@
 // content/art/owambe-season-2.ts
 //
-// Owambe Season 2 reuses every picture from Part 1 (see src/assets/shared.ts):
+// Owambe Season, Part 2 reuses every picture from Part 1 (see src/assets/shared.ts):
 // returning characters keep their faces and outfits, and places like the
 // Ikoyi parlour keep their backgrounds. Only what is new is listed for you
 // to make; the Part 1 entries are included so the prompts stay identical.
@@ -133,6 +133,24 @@ export const art: ArtManifest = {
     },
     femi: {
       look: 'Femi Adeyemi, a 30-year-old Nigerian Yoruba man with medium brown skin, a neat low haircut, round wire glasses, a kind tired face, wearing a plain white shirt with the sleeves rolled up',
+    },
+    kunle: {
+      look: 'Kunle Ojo, a 40-year-old stocky Nigerian Yoruba man with dark brown skin, a trimmed goatee, wearing a black bucket hat, a black designer T-shirt, a gold chain and a smartwatch, holding two phones, a shrewd calculating face',
+    },
+    tobi: {
+      look: 'Tobi Ajayi, a 24-year-old slim Nigerian Yoruba woman with medium brown skin, short natural hair in a neat puff, small gold hoops, wearing a mustard shirt and black trousers with a lanyard and a clipboard, a sharp anxious face',
+    },
+    sunday: {
+      look: 'Sunday, a 19-year-old lean Nigerian young man with dark skin, a low fade haircut, wearing a faded red football jersey, black joggers and slippers, a tape measure clipped to his waist, a cheeky confident grin',
+    },
+    chiefkalu: {
+      look: 'Chief Okechukwu Kalu, a 66-year-old tall Nigerian Igbo man with dark brown skin, grey hair and a grey beard, wearing a red Igbo chief cap and a black-and-gold isiagu shirt with a walking stick, a proud stern face',
+    },
+    uloma: {
+      look: 'Mrs. Uloma Kalu, a 60-year-old warm, round-faced Nigerian Igbo woman with medium brown skin, a navy-blue george wrapper with a matching blouse and a navy headtie, gold earrings, kind tired eyes',
+    },
+    obinna: {
+      look: 'Obinna Daniels, a 70-year-old Nigerian Igbo elder with dark brown skin, white hair, a thin white moustache, wearing a red chieftaincy cap with an eagle feather, a white isiagu shirt and a george wrapper, holding a carved walking stick and an elephant-tusk horn, a dignified unsmiling face',
     },
   },
 };
