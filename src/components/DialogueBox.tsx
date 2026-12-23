@@ -31,6 +31,8 @@ type Props = {
   hideHint?: boolean;
   /** Overrides the hint text, e.g. "Tap to finish Chapter 2". */
   hint?: string;
+  /** Tighter padding and slightly smaller text, when choices need the room. */
+  dense?: boolean;
   onNext: () => void;
 };
 
@@ -38,7 +40,7 @@ const BUBBLE = '#FFFBF3';
 const INK = '#1C1A17';
 const INK_SOFT = '#6B645A';
 
-export default function DialogueBox({ beat, text, speakerName, isYou, color = '#0F766E', missingArtPath, hideHint, hint, onNext }: Props) {
+export default function DialogueBox({ beat, text, speakerName, isYou, color = '#0F766E', missingArtPath, hideHint, hint, dense, onNext }: Props) {
   const { theme } = useTheme();
   const isDialogue = beat.type === 'dialogue';
   const effect = beat.effect || 'none';
@@ -133,8 +135,8 @@ export default function DialogueBox({ beat, text, speakerName, isYou, color = '#
                 </View>
               </View>
             ) : null}
-            <View style={[styles.bubble, { borderColor: color }]}>
-              <Animated.Text maxFontSizeMultiplier={MAX_FONT_SCALE} style={styles.speech}>
+            <View style={[styles.bubble, dense && styles.bubbleDense, { borderColor: color }]}>
+              <Animated.Text maxFontSizeMultiplier={MAX_FONT_SCALE} style={[styles.speech, dense && styles.speechDense]}>
                 {text ?? beat.text}
               </Animated.Text>
               {__DEV__ && missingArtPath ? <Text style={styles.missingArt}>art missing: {missingArtPath}</Text> : null}
@@ -143,8 +145,8 @@ export default function DialogueBox({ beat, text, speakerName, isYou, color = '#
             </View>
           </View>
         ) : (
-          <View style={[styles.narration, { borderColor: effect === 'glitch' || effect === 'flash' ? theme.accent : 'rgba(255,255,255,0.14)' }]}>
-            <Animated.Text maxFontSizeMultiplier={MAX_FONT_SCALE} style={styles.narrationText}>
+          <View style={[styles.narration, dense && styles.narrationDense, { borderColor: effect === 'glitch' || effect === 'flash' ? theme.accent : 'rgba(255,255,255,0.14)' }]}>
+            <Animated.Text maxFontSizeMultiplier={MAX_FONT_SCALE} style={[styles.narrationText, dense && styles.speechDense]}>
               {text ?? beat.text}
             </Animated.Text>
             {__DEV__ && missingArtPath ? <Text style={styles.missingArt}>art missing: {missingArtPath}</Text> : null}
@@ -217,6 +219,9 @@ const styles = StyleSheet.create({
     overflow: 'hidden',
   },
   narrationText: { color: '#F3F5F7', fontSize: 17, lineHeight: 27, fontWeight: '400' },
+  bubbleDense: { paddingHorizontal: 18, paddingTop: 20, paddingBottom: 10 },
+  narrationDense: { paddingHorizontal: 18, paddingTop: 12, paddingBottom: 10 },
+  speechDense: { fontSize: 16, lineHeight: 22 },
 
   missingArt: { marginTop: 6, fontSize: 11, color: '#D13F3F' },
   hintRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'flex-end', gap: 2, marginTop: 8 },
