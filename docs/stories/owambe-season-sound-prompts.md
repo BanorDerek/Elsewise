@@ -13,7 +13,7 @@ Paste each prompt into the main prompt box of an AI music tool (for example Elev
 Soft, laid-back Afro-highlife background music for reading, gentle clean palm-wine guitar picking, light shaker, soft warm bass, relaxed and warm with a hint of playfulness, 90 bpm, quiet and low energy, no lead melody, no solos, no drops or build-ups, same energy from start to end, instrumental, no vocals, loopable
 ```
 
-Plays in backgrounds: `cover`, `yaba_office_morning`, `ikoyi_mansion_parlour`, `lagoon_pavilion_day`, `pavilion_car_park_day`, `tasting_room`, `fabric_market`; scenes: `ow2_girls`, `ow4_plan`.
+Plays in backgrounds: `cover`, `yaba_office_morning`, `ikoyi_mansion_parlour`, `lagoon_pavilion_day`, `pavilion_car_park_day`, `tasting_room`, `fabric_market`, `itoku_dye_pits`; scenes: `ow2_girls`, `ow4_plan`.
 
 ### `assets/stories/owambe-season/music/romance.mp3`
 

@@ -67,6 +67,10 @@ After saving images, run `npm run assets`.
   Used in:
   - Ch 1 · ow_ceremony: “By 2:15 p.m., the compound is a sea of coral and gold aso-ebi.”
 
+- [ ] `assets/stories/owambe-season/backgrounds/itoku_dye_pits.png`
+
+  The open-air adire dyers at Itoku market in Abeokuta, Nigeria, in late-morning sun: rows of deep clay dye pots set into the ground, long lengths of freshly dyed coral-pink lace hanging to dry on bamboo poles and lines, an older Yoruba woman dyer in a wrapper with dye-stained hands holding up a dripping length of coral lace, the rock of Olumo in the hazy distance. vertical 9:16 phone-screen composition, no text, no logos, no watermark, keep the bottom third darker and less busy so dialogue text stays readable. warm romantic-comedy visual novel illustration, semi-realistic digital painting, golden-hour and festive lighting, rich Lagos colours (coral, gold, emerald), soft depth of field, cinematic
+
 - [ ] `assets/stories/owambe-season/backgrounds/lagoon_pavilion_day.png`
 
   An empty luxury glass event pavilion on Victoria Island beside the lagoon during the day, white floors, high ceilings, sunlight on the water, staging and floor-plan markings for a wedding setup in progress. vertical 9:16 phone-screen composition, no text, no logos, no watermark, keep the bottom third darker and less busy so dialogue text stays readable. warm romantic-comedy visual novel illustration, semi-realistic digital painting, golden-hour and festive lighting, rich Lagos colours (coral, gold, emerald), soft depth of field, cinematic

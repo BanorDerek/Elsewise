@@ -26,16 +26,16 @@ const officeNightBg = {
 export const chapter3: Scene[] = [
   titleCard(
     'dd3_title',
-    'vi_office_morning',
+    'ada_bedroom_dawn',
     'CHAPTER 3',
     'CONTENT',
     'dd3_leak',
-    { pov: 'ada', ...officeBg },
+    { pov: 'ada' },
   ),
 
   scene(
     'dd3_leak',
-    'vi_office_morning',
+    'ada_bedroom_dawn',
     [
       n(
         'Monday, 6:02 a.m. Your phone is ringing so hard it is walking across the bedside table.',
@@ -86,22 +86,27 @@ export const chapter3: Scene[] = [
           then: [
             n(
               'Banana Island. You knock on the guest room door and say your name, and nothing else. After a long time, it opens.',
+              { background: 'jj_living_room' },
             ),
             say(
               'ifeoma',
               'sad',
               'I was crying because my father will not be there. That is all. That is all it was.',
+              { background: 'jj_living_room' },
             ),
             say(
               'ada',
               'normal',
               'Then say that. Not to Lagos Gist. To the people who love you.',
+              { background: 'jj_living_room' },
             ),
             n(
               'She records sixty seconds on her own phone. No make-up. No filter. "My father was supposed to carry the wine with me."',
+              { background: 'jj_living_room' },
             ),
             n(
               "By noon, it has more views than the leak. The comments are full of other people's fathers.",
+              { background: 'jj_living_room' },
             ),
           ],
           set: { leak: 1 },
@@ -157,7 +162,6 @@ export const chapter3: Scene[] = [
         },
       ),
     ],
-    officeBg,
   ),
 
   scene(
@@ -212,7 +216,9 @@ export const chapter3: Scene[] = [
       ),
       n(
         '2:47 a.m., last Saturday. A girl in a hoodie lets herself into your office with a keycard. Bolu. She never gave hers back. She is inside for nine minutes, and she goes straight to your drawer.',
-        { effect: 'pulse' },
+        {
+          effect: 'pulse',
+        },
       ),
       n(
         '2:58 a.m. Outside. Bolu hands something small to someone in a white Range Rover.',

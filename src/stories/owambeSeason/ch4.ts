@@ -200,15 +200,17 @@ export const chapter4: Scene[] = [
       ),
       n(
         'Then you see the eleventh wrist, by the cake, half hidden under a grey suit sleeve. Coral beads. A gold crown.',
+        { effect: 'pulse' },
+      ),
+      n(
+        'Look closer. The beads are freshly restrung, on new thread, and the bracelet sits tighter than the others: three beads short. The crown clasp is brand new, still shiny. Sule broke the old one on your stairs.',
         {
-          effect: 'pulse',
-          variants: [
-            {
-              condition: all(not(is('stairCamera', 1)), is('mummyGuard', 1)),
-              text: 'Then you see the eleventh wrist, by the cake, half hidden under a grey suit sleeve. Coral beads, freshly restrung, three short. A brand-new gold crown.',
-            },
-          ],
+          condition: all(not(is('stairCamera', 1)), is('mummyGuard', 1)),
         },
+      ),
+      n(
+        'She had it mended in a hurry. Of course she did. Tonight every woman in the family is wearing one; a wrist without a bracelet would stand out more than a broken one.',
+        { condition: all(not(is('stairCamera', 1)), is('mummyGuard', 1)) },
       ),
       say('chioma', 'shocked', "(whispering) Ada. It's Grace."),
       n(
@@ -221,7 +223,9 @@ export const chapter4: Scene[] = [
       ),
       n(
         'Grace crosses the marble floor towards the cake. Tap. Click. Tap. Click. The left heel. Metal on stone. The click from the stairs.',
-        { effect: 'pulse' },
+        {
+          effect: 'pulse',
+        },
       ),
       say(
         'chioma',

@@ -44,6 +44,8 @@ export const art: ArtManifest = {
       'The busy open kitchen of a stylish new Nigerian restaurant in Lekki called Smoke & Pepper during the lunch rush: steel counters, big pots of stew steaming, flames under a grill, chefs in black jackets, hanging copper pans, warm orange light',
     banana_island_gate:
       'The towering black iron gate of a celebrity mansion on Banana Island, Lagos, in the afternoon: high cream walls topped with lights, a security post, palm trees, a gleaming black SUV parked outside, hot sunlight',
+    ada_bedroom_dawn:
+      "Ada's small, tidy bedroom in her Yaba, Lagos flat before sunrise: a double bed with rumpled patterned sheets, a phone face up on the bedside table glowing bright with notifications, a ring light and a dressing table in the corner, a planner's whiteboard calendar on the wall covered in December dates, grey-blue pre-dawn light through thin curtains",
     jj_living_room:
       "The enormous living room of an Afrobeats superstar's mansion in Lagos: white marble floor, a white grand piano nobody plays, platinum record plaques on the walls, huge cream sofas, floor-to-ceiling windows onto a pool, a Christmas tree decorated in gold",
     lagos_beach_night:
