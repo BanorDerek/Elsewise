@@ -706,7 +706,13 @@ export const chapter5: Scene[] = [
       ),
       n(
         'A bank transfer on Thursday. Five hundred thousand naira. From D. ADEBAYO.',
-        { effect: 'pulse' },
+        {
+          closeup: {
+            item: 'dapo_transfer',
+            caption: 'A bank transfer on Thursday. ₦500,000. From D. ADEBAYO.',
+          },
+          effect: 'pulse',
+        },
       ),
       say('chioma', 'shocked', "Dapo? Mummy's Dapo? Folder Dapo?"),
       n(

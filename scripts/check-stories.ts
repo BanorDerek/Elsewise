@@ -36,6 +36,9 @@ for (const { story } of BUNDLED_STORIES) {
     for (const bg of used.backgrounds) {
       if (!art.backgrounds[bg]) errors.push(`${story.id}: background "${bg}" has no prompt in content/art/${story.id}.ts`);
     }
+    for (const item of used.items) {
+      if (!art.items?.[item]) errors.push(`${story.id}: close-up "${item}" has no prompt in content/art/${story.id}.ts`);
+    }
     for (const charId of Object.keys(used.faces)) {
       if (!art.characters[charId]) errors.push(`${story.id}: character "${charId}" has no prompt in content/art/${story.id}.ts`);
     }
@@ -46,6 +49,7 @@ for (const { story } of BUNDLED_STORIES) {
   // A sequel can use the earlier story's picture of the same thing.
   const exists = (rel: string) => hasImage(path.join(ownDir, rel)) || (!!sharedDir && hasImage(path.join(sharedDir, rel)));
   const missingBg = used.backgrounds.filter((bg) => !exists(path.join('backgrounds', bg)));
+  const missingItems = used.items.filter((k) => !exists(path.join('items', k)));
   const missingFaces: string[] = [];
   for (const [charId, exprs] of Object.entries(used.faces)) {
     const extras = Object.keys(art?.characters[charId]?.extraExpressions ?? {});
@@ -83,11 +87,13 @@ for (const { story } of BUNDLED_STORIES) {
   console.log(`  playable: ${playable.join(', ')}`);
   console.log(
     `  art: ${used.backgrounds.length - missingBg.length}/${used.backgrounds.length} backgrounds, ` +
-      `${missingFaces.length} face cards still to make`,
+      `${missingFaces.length} face cards still to make` +
+      (used.items.length ? `, close-ups ${used.items.length - missingItems.length}/${used.items.length}` : ''),
   );
   if (verbose) {
     missingBg.forEach((bg) => console.log(`    missing background: assets/stories/${story.id}/backgrounds/${bg}.png`));
     missingFaces.forEach((f) => console.log(`    missing face:       assets/stories/${story.id}/characters/${f}.png`));
+    missingItems.forEach((k) => console.log(`    missing close-up:   assets/stories/${story.id}/items/${k}.png`));
   }
   warnings.forEach((w) => console.log(`  ⚠ ${w}`));
   errors.forEach((e) => console.log(`  ✗ ${e}`));

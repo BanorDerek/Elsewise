@@ -31,7 +31,13 @@ export const chapter2: Scene[] = [
     'CHAPTER 2',
     'THE TWO MOTHERS',
     'dd2_route',
-    { pov: 'ada' },
+    {
+      pov: 'ada',
+      backgroundVariants: [
+        { condition: all(lost, office(2)), background: 'yaba_bank_office' },
+        { condition: lost, background: 'vi_office_morning' },
+      ],
+    },
   ),
 
   scene(
@@ -42,7 +48,13 @@ export const chapter2: Scene[] = [
       branches: [branch(lost, 'dd2_mother_lost')],
       otherwise: 'dd2_mother',
     },
-    { pov: 'ada' },
+    {
+      pov: 'ada',
+      backgroundVariants: [
+        { condition: all(lost, office(2)), background: 'yaba_bank_office' },
+        { condition: lost, background: 'vi_office_morning' },
+      ],
+    },
   ),
 
   // ── Lost the pitch: Mrs. Daniels comes to Ada ────────────────────────────
@@ -928,7 +940,12 @@ export const chapter2: Scene[] = [
         'When you finally open the door, there is nobody there. Just a white orchid in a white pot, on your doormat.',
         { effect: 'pulse' },
       ),
-      n('A card, in silver ink: "Welcome to December. S."'),
+      n('A card, in silver ink: "Welcome to December. S."', {
+        closeup: {
+          item: 'orchid_card',
+          caption: 'A white orchid on your doormat. "Welcome to December. S."',
+        },
+      }),
       n(
         'You call the security man downstairs. He did not see anybody come in. He did not see anybody go out. He was watching football, but still.',
       ),
@@ -1072,6 +1089,13 @@ export const chapter2: Scene[] = [
       say('tunde', 'normal', 'That is what I thought.'),
       n(
         'He hands you a photo on his phone: two men, a tape measure, and, at the edge of the frame, a white Range Rover.',
+        {
+          closeup: {
+            item: 'tape_measure_photo',
+            caption:
+              "Tunde's photo: two men with a tape measure. At the edge of the frame, a white Range Rover.",
+          },
+        },
       ),
     ],
     'dd2_father',

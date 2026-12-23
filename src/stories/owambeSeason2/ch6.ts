@@ -82,6 +82,12 @@ export const chapter6: Scene[] = [
       ),
       n(
         'She takes a folded envelope from the pocket of her shawl. The paper is old and soft. The handwriting on it is large and slanting, the handwriting on every birthday card Tolani ever got from her father.',
+        {
+          closeup: {
+            item: 'babatunde_letter',
+            caption: "Babatunde's letter, written the week Tolani was born.",
+          },
+        },
       ),
       n(
         '"Lagos, 14th March 1999. To my family, and to any court in Nigeria. Tolani Adebayo-Coker is my daughter in every way that matters, and in my will. Any man in this family who says otherwise can take it up with me in heaven. Babatunde Adebayo-Coker."',

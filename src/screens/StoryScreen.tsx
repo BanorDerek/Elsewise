@@ -11,7 +11,8 @@ import LinearGradient from 'react-native-linear-gradient';
 import { OutfitNotPaidError, PremiumChoiceNotPaidError, StoryEngine, isGemChoice } from '../engine/StoryEngine';
 import { asyncSaveStorage } from '../engine/storage';
 import { Story, StatDef, StoryTransition as TransitionConfig } from '../engine/types';
-import { getBackground, getFace, getFullLook, useArtVersion } from '../assets';
+import { getBackground, getFace, getFullLook, getItem, useArtVersion } from '../assets';
+import CloseupOverlay from '../components/CloseupOverlay';
 import RemoteArtService from '../services/RemoteArtService';
 import SoundService from '../services/SoundService';
 import DialogueBox from '../components/DialogueBox';
@@ -124,6 +125,8 @@ export default function StoryScreen({ storyId, onExit, onGemPurchase }: Props) {
   const [showLook, setShowLook] = useState(false);
   // Scenes whose full-screen character reveal the reader has already tapped past.
   const [revealsSeen, setRevealsSeen] = useState<string[]>([]);
+  // Clue close-ups ("scene:beat") the reader has already looked at.
+  const [closeupsSeen, setCloseupsSeen] = useState<string[]>([]);
   const wardrobeSceneId = engine?.isWardrobeOpen() ? engine.getCurrentSceneId() : null;
   useEffect(() => {
     setLookId(null);
@@ -446,7 +449,7 @@ export default function StoryScreen({ storyId, onExit, onGemPurchase }: Props) {
   const face = speaker ? getFace(story.id, speaker.artId ?? speaker.id, beat.expression, engine.getOutfit(speaker.id)) : null;
   const missingArt = speaker && (!face || face.missing) ? face?.expectedPath ?? `assets/stories/${story.id}/characters/${speaker.artId ?? speaker.id}/${beat.expression ?? 'normal'}.png` : background.missing ? background.expectedPath : undefined;
   const showWardrobe = engine.isWardrobeOpen();
-  const showChoices = engine.shouldShowChoices() || showWardrobe;
+  const showChoicesNow = engine.shouldShowChoices() || showWardrobe;
   const wardrobe = engine.getWardrobe();
   const wardrobeCards: WardrobeCard[] =
     showWardrobe && wardrobe
@@ -485,6 +488,13 @@ export default function StoryScreen({ storyId, onExit, onGemPurchase }: Props) {
   })();
   const showReveal =
     !!revealCard && !showTransition && !showPovCard && engine.isAtSceneStart() && !revealsSeen.includes(scene.id);
+  // A clue the reader has just spotted, full screen, once per line. Choices
+  // (and their timer) wait until it's closed. No picture yet: skip quietly.
+  const closeupKey = `${scene.id}:${beat.id}`;
+  const closeupImage = beat.closeup ? getItem(story.id, beat.closeup.item) : null;
+  const showCloseup =
+    !!closeupImage && !showTransition && !showPovCard && !showReveal && !closeupsSeen.includes(closeupKey);
+  const showChoices = showChoicesNow && !showCloseup;
   const chapter = engine.getChapter();
   const isYou = !!speaker && speaker.id === pov?.id;
   const speakerColor = speaker ? (isYou ? palette.fill : characterColor(speaker.id, palette.fill)) : palette.fill;
@@ -663,6 +673,15 @@ export default function StoryScreen({ storyId, onExit, onGemPurchase }: Props) {
           background={background.source}
           mode="continue"
           onClose={() => setRevealsSeen((seen) => [...seen, scene.id])}
+        />
+      )}
+      {showCloseup && closeupImage && beat.closeup && (
+        <CloseupOverlay
+          key={closeupKey}
+          image={closeupImage}
+          caption={beat.closeup.caption}
+          background={background.source}
+          onClose={() => setCloseupsSeen((seen) => [...seen, closeupKey])}
         />
       )}
       {lookCard && wardrobe && (

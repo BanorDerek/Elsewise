@@ -4,18 +4,30 @@
 // they feed `npm run stories:docs` (the Word docs and prompt sheets) and
 // `npm run stories:check` (which flags art a story uses but has no prompt for).
 
-export const STANDARD_EXPRESSIONS = ['normal', 'happy', 'sad', 'angry', 'confused', 'shocked'] as const;
+export const STANDARD_EXPRESSIONS = [
+  'normal',
+  'happy',
+  'sad',
+  'angry',
+  'confused',
+  'shocked',
+] as const;
 export type StandardExpression = (typeof STANDARD_EXPRESSIONS)[number];
 
 // Each expression comes with a small gesture so the half-body pose tells the
 // emotion too. Outfit, hair and framing stay the same as the "normal" image.
 export const EXPRESSION_PROMPTS: Record<StandardExpression, string> = {
-  normal: 'neutral, composed expression, relaxed posture, arms loose at the sides, looking at the viewer',
-  happy: 'warm genuine smile, eyes slightly crinkled, open relaxed posture, looking at the viewer',
+  normal:
+    'neutral, composed expression, relaxed posture, arms loose at the sides, looking at the viewer',
+  happy:
+    'warm genuine smile, eyes slightly crinkled, open relaxed posture, looking at the viewer',
   sad: 'sad expression, downcast eyes, slight frown, shoulders dropped, one hand holding the other arm',
-  angry: 'angry expression, furrowed brows, tight jaw, arms crossed, intense stare at the viewer',
-  confused: 'confused expression, one eyebrow raised, head slightly tilted, one hand raised a little, palm up',
-  shocked: 'shocked expression, wide eyes, eyebrows raised, lips parted, one hand raised towards the chest',
+  angry:
+    'angry expression, furrowed brows, tight jaw, arms crossed, intense stare at the viewer',
+  confused:
+    'confused expression, one eyebrow raised, head slightly tilted, one hand raised a little, palm up',
+  shocked:
+    'shocked expression, wide eyes, eyebrows raised, lips parted, one hand raised towards the chest',
 };
 
 export interface CharacterArt {
@@ -47,12 +59,30 @@ export interface ArtManifest {
   backgrounds: Record<string, string>;
   /** Character art folder -> description. */
   characters: Record<string, CharacterArt>;
+  /** Clue close-up key (items/<key>.png) -> what the object looks like. */
+  items?: Record<string, string>;
 }
 
 export const IMAGE_SPECS = {
-  background: { width: 1080, height: 1920, ratio: '9:16', format: 'PNG or JPG' },
-  face: { width: 900, height: 1200, ratio: '3:4', format: 'PNG (transparent background for a standing figure)' },
-  fullLook: { width: 1080, height: 1920, ratio: '9:16', format: 'PNG (transparent background)' },
+  background: {
+    width: 1080,
+    height: 1920,
+    ratio: '9:16',
+    format: 'PNG or JPG',
+  },
+  face: {
+    width: 900,
+    height: 1200,
+    ratio: '3:4',
+    format: 'PNG (transparent background for a standing figure)',
+  },
+  fullLook: {
+    width: 1080,
+    height: 1920,
+    ratio: '9:16',
+    format: 'PNG (transparent background)',
+  },
+  item: { width: 1200, height: 1200, ratio: '1:1', format: 'PNG or JPG' },
 };
 
 export const FACE_FRAMING =
@@ -73,25 +103,55 @@ export const BACKGROUND_FRAMING =
   'vertical 9:16 phone-screen composition, no text, no logos, no watermark, ' +
   'keep the bottom third darker and less busy so dialogue text stays readable';
 
+// Clue close-ups fill the middle of the screen over the blurred scene.
+export const ITEM_FRAMING =
+  'square 1:1 image, a detailed close-up of one object in the centre, filling most of the frame, sharp focus on the object, ' +
+  'softly blurred dark background, dramatic but natural light that picks out the details, no people unless described, ' +
+  'no text, no logos, no watermark';
+
+// Not the story's background style: a clue can be night CCTV or a phone screen.
+export const ITEM_STYLE =
+  'semi-realistic digital painting, visual novel illustration, cinematic lighting, crisp detail, consistent with the story art';
+
+export function itemPrompt(art: ArtManifest, key: string): string {
+  return `${art.items?.[key] ?? key}. ${ITEM_FRAMING}. ${ITEM_STYLE}`;
+}
+
 export function backgroundPrompt(art: ArtManifest, key: string): string {
   return `${art.backgrounds[key]}. ${BACKGROUND_FRAMING}. ${art.backgroundStyle}`;
 }
 
 /** Full-length look for the wardrobe picker. outfit 'default' (or none) = their usual clothes. */
-export function fullLookPrompt(art: ArtManifest, characterId: string, outfit?: string): string {
+export function fullLookPrompt(
+  art: ArtManifest,
+  characterId: string,
+  outfit?: string,
+): string {
   const base = art.characters[characterId];
-  const look = outfit && outfit !== 'default' ? base.outfits?.[outfit] ?? base.look : base.look;
+  const look =
+    outfit && outfit !== 'default'
+      ? base.outfits?.[outfit] ?? base.look
+      : base.look;
   const style = art.characterStyle.replace(/waist-up,\s*/g, 'full-length, ');
   return `${look}. ${FULL_LOOK_FRAMING}. ${style}`;
 }
 
-export function facePrompt(art: ArtManifest, characterId: string, expression: string, outfit?: string): string {
+export function facePrompt(
+  art: ArtManifest,
+  characterId: string,
+  expression: string,
+  outfit?: string,
+): string {
   const base = art.characters[characterId];
-  const c = outfit ? { ...base, look: base.outfits?.[outfit] ?? base.look } : base;
+  const c = outfit
+    ? { ...base, look: base.outfits?.[outfit] ?? base.look }
+    : base;
   const expr =
     c.expressionOverrides?.[expression] ??
     c.extraExpressions?.[expression] ??
     (EXPRESSION_PROMPTS as Record<string, string>)[expression] ??
     `${expression} expression`;
-  return `${c.look}, ${expr}. ${c.framing ?? FACE_FRAMING}. ${art.characterStyle}`;
+  return `${c.look}, ${expr}. ${c.framing ?? FACE_FRAMING}. ${
+    art.characterStyle
+  }`;
 }

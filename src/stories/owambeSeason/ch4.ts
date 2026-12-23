@@ -202,6 +202,11 @@ export const chapter4: Scene[] = [
         'Then you see the eleventh wrist, by the cake, half hidden under a grey suit sleeve. Coral beads. A gold crown.',
         {
           effect: 'pulse',
+          closeup: {
+            item: 'coral_bracelet',
+            caption:
+              'The eleventh wrist. Coral beads. A gold crown. The bracelet from the stairs.',
+          },
           variants: [
             {
               condition: all(not(is('stairCamera', 1)), is('mummyGuard', 1)),
@@ -221,7 +226,14 @@ export const chapter4: Scene[] = [
       ),
       n(
         'Grace crosses the marble floor towards the cake. Tap. Click. Tap. Click. The left heel. Metal on stone. The click from the stairs.',
-        { effect: 'pulse' },
+        {
+          closeup: {
+            item: 'red_heel',
+            caption:
+              'The left heel, missing its tip. The click from the stairs.',
+          },
+          effect: 'pulse',
+        },
       ),
       say(
         'chioma',

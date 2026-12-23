@@ -33,6 +33,8 @@ type BeatOpts = {
   variants?: TextVariant[];
   /** The speaker is on the phone, not in the room. */
   phone?: boolean;
+  /** Show a clue full screen: items/<item>.png with a caption. */
+  closeup?: { item: string; caption: string };
 };
 
 type BeatInput = Omit<Beat, 'id'>;

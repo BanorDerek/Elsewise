@@ -13,6 +13,7 @@
 //   assets/stories/<storyId>/backgrounds/<key>.png|jpg|webp
 //   assets/stories/<storyId>/characters/<id>/<expression>.png
 //   assets/stories/<storyId>/characters/<id>/<outfit>/<expression>.png
+//   assets/stories/<storyId>/items/<key>.png   (clue close-ups)
 //   assets/stories/<storyId>/music/<key>.mp3        (looping music)
 //   assets/stories/<storyId>/ambience/<key>.mp3     (looping background sound)
 // (or another folder with --from <dir>). Sound files are uploaded as they
@@ -102,6 +103,10 @@ function collect(storyId) {
     const key = f.replace(IMAGE, '');
     jobs.push({ kind: 'background', key, file: path.join(dir, 'backgrounds', f), remoteBase: `stories/${storyId}/backgrounds/${key}` });
   }
+  for (const f of listImages(path.join(dir, 'items'))) {
+    const key = f.replace(IMAGE, '');
+    jobs.push({ kind: 'item', key, file: path.join(dir, 'items', f), remoteBase: `stories/${storyId}/items/${key}` });
+  }
   const charDir = path.join(dir, 'characters');
   for (const charId of listDirs(charDir)) {
     const sets = [[charId, path.join(charDir, charId)]];
@@ -138,8 +143,10 @@ async function toWebp(job) {
   const meta = await img.metadata();
   const stats = await img.stats();
   const cutout = job.kind === 'face' && !!meta.hasAlpha && !stats.isOpaque;
-  // Backgrounds and full-length wardrobe looks are tall 9:16 images; face cards are 3:4.
-  const max = job.kind === 'background' || job.expr === 'full' ? MAX_BACKGROUND : MAX_CHARACTER;
+  // Backgrounds and full-length wardrobe looks are tall 9:16 images; face cards are 3:4;
+  // clue close-ups are square.
+  const max =
+    job.kind === 'item' ? { width: 1200, height: 1200 } : job.kind === 'background' || job.expr === 'full' ? MAX_BACKGROUND : MAX_CHARACTER;
   const buffer = await img
     .resize({ ...max, fit: 'inside', withoutEnlargement: true })
     .webp({ quality: QUALITY, alphaQuality: 90, effort: 5, smartSubsample: true })
@@ -277,6 +284,7 @@ async function main() {
       entry.totalBytes += out.buffer.length;
       const item = { path: out.path, bytes: out.buffer.length };
       if (job.kind === 'background') entry.backgrounds[job.key] = item;
+      else if (job.kind === 'item') (entry.items ??= {})[job.key] = item;
       else if (audio) (entry[job.kind] ??= {})[job.key] = item;
       else (entry.faces[job.setId] ??= {})[job.expr] = out.cutout ? { ...item, cutout: true } : item;
 

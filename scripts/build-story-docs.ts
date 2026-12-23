@@ -42,6 +42,7 @@ import {
   IMAGE_SPECS,
   STANDARD_EXPRESSIONS,
   backgroundPrompt,
+  itemPrompt,
   facePrompt,
   fullLookPrompt,
 } from '../content/art/types';
@@ -458,6 +459,19 @@ function artGuide(story: Story, art: ArtManifest): (Paragraph | Table)[] {
       ...whereUsed(story, key).map((u) => runs([{ text: 'Used in  ', bold: true, color: MUTED, size: 17 }, { text: u, color: MUTED, size: 17 }], 30)),
     );
   }
+  if (used.items.length) {
+    out.push(h2('Close-ups'));
+    out.push(p(`Clue pictures shown full screen over the blurred scene. ${IMAGE_SPECS.item.width}×${IMAGE_SPECS.item.height} (${IMAGE_SPECS.item.ratio}).`, { color: MUTED }));
+    for (const key of used.items) {
+      const done = imageExists(story.id, `items/${key}`);
+      out.push(
+        h3(`${done ? '✓ ' : ''}${key}`),
+        runs([{ text: `Save as: assets/stories/${story.id}/items/${key}.png${done ? '   (already added)' : ''}`, color: MUTED, size: 18 }], 60),
+        p(itemPrompt(art, key)),
+        ...itemUses(story, key).map((u) => runs([{ text: 'Shown in  ', bold: true, color: MUTED, size: 17 }, { text: u, color: MUTED, size: 17 }], 30)),
+      );
+    }
+  }
   out.push(h2('Characters'));
   for (const { charId, expressions } of faceList(story, art)) {
     if (inheritedChar(story, art, charId)) continue;
@@ -574,6 +588,20 @@ function promptSheet(story: Story, art: ArtManifest): string {
     const uses = whereUsed(story, key);
     if (uses.length) lines.push('  Used in:', ...uses.map((u) => `  - ${u}`), '');
   }
+  if (used.items.length) {
+    lines.push(
+      '## Close-ups',
+      '',
+      `Clue pictures that fill the screen over the blurred scene when the reader spots something. ${IMAGE_SPECS.item.width}×${IMAGE_SPECS.item.height} (${IMAGE_SPECS.item.ratio}). Until one exists, the scene just goes on without it.`,
+      '',
+    );
+    for (const key of used.items) {
+      const done = imageExists(story.id, `items/${key}`);
+      lines.push(`- [${done ? 'x' : ' '}] \`assets/stories/${story.id}/items/${key}.png\``, '', `  ${itemPrompt(art, key)}`, '');
+      const uses = itemUses(story, key);
+      if (uses.length) lines.push('  Shown in:', ...uses.map((u) => `  - ${u}`), '');
+    }
+  }
   lines.push('## Characters', '');
   for (const { charId, expressions } of faceList(story, art)) {
     if (inheritedChar(story, art, charId)) continue;
@@ -614,6 +642,15 @@ function promptSheet(story: Story, art: ArtManifest): string {
     }
   }
   return lines.join('\n');
+}
+
+/** Scenes that show a close-up, with its caption. */
+function itemUses(story: Story, key: string): string[] {
+  const out: string[] = [];
+  for (const scene of Object.values(story.scenes)) {
+    for (const b of scene.beats) if (b.closeup?.item === key) out.push(`${scene.id}: "${b.closeup.caption}"`);
+  }
+  return out;
 }
 
 function safeFileName(title: string): string {

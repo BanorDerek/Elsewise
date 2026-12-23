@@ -44,6 +44,8 @@ export const art: ArtManifest = {
       'The busy open kitchen of a stylish new Nigerian restaurant in Lekki called Smoke & Pepper during the lunch rush: steel counters, big pots of stew steaming, flames under a grill, chefs in black jackets, hanging copper pans, warm orange light',
     banana_island_gate:
       'The towering black iron gate of a celebrity mansion on Banana Island, Lagos, in the afternoon: high cream walls topped with lights, a security post, palm trees, a gleaming black SUV parked outside, hot sunlight',
+    ada_bedroom_dawn:
+      "Ada's small, tidy bedroom in her Yaba, Lagos flat before sunrise: a double bed with rumpled patterned sheets, a phone face up on the bedside table glowing bright with notifications, a ring light and a dressing table in the corner, a planner's whiteboard calendar on the wall covered in December dates, grey-blue pre-dawn light through thin curtains",
     jj_living_room:
       "The enormous living room of an Afrobeats superstar's mansion in Lagos: white marble floor, a white grand piano nobody plays, platinum record plaques on the walls, huge cream sofas, floor-to-ceiling windows onto a pool, a Christmas tree decorated in gold",
     lagos_beach_night:
@@ -152,5 +154,17 @@ export const art: ArtManifest = {
     obinna: {
       look: 'Obinna Daniels, a 70-year-old Nigerian Igbo elder with dark brown skin, white hair, a thin white moustache, wearing a red chieftaincy cap with an eagle feather, a white isiagu shirt and a george wrapper, holding a carved walking stick and an elephant-tusk horn, a dignified unsmiling face',
     },
+  },
+  items: {
+    orchid_card:
+      'A single white orchid in a glossy white pot sitting on a plain doormat outside a closed office door at night, a small white card tucked into the pot with a short line of elegant silver handwriting, a thin strip of light under the door',
+    tape_measure_photo:
+      'A slightly grainy phone photo taken from a distance at dusk: two Nigerian men in plain polo shirts holding a long yellow tape measure across a sandy beachfront event space by a lagoon, and at the very edge of the frame, partly cut off, the front of a white Range Rover',
+    bolu_drawer:
+      'Black-and-white CCTV still from a ceiling camera inside a small office at night: a young woman in a dark hoodie with the hood up, crouching at a desk and pulling open its top drawer, her face half hidden, a timestamp-style bar at the top of the frame with no readable text',
+    dapo_transfer:
+      'A cracked phone screen held in a hand at night, showing a Nigerian mobile banking app transaction receipt with a large naira amount and a green success tick, the details small and unreadable, the glow of the screen lighting the fingers',
+    babatunde_letter:
+      "An old, soft, folded letter on cream paper being held open in a woman's hands, large slanting handwriting in faded blue ink filling the page, too small to read, the folds worn from years in a pocket, warm lantern light",
   },
 };

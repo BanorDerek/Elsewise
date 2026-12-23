@@ -67,6 +67,10 @@ After saving images, run `npm run assets`.
   Used in:
   - Ch 1 · ow_ceremony: “By 2:15 p.m., the compound is a sea of coral and gold aso-ebi.”
 
+- [ ] `assets/stories/owambe-season/backgrounds/itoku_dye_pits.png`
+
+  The open-air adire dyers at Itoku market in Abeokuta, Nigeria, in late-morning sun: rows of deep clay dye pots set into the ground, long lengths of freshly dyed coral-pink lace hanging to dry on bamboo poles and lines, an older Yoruba woman dyer in a wrapper with dye-stained hands holding up a dripping length of coral lace, the rock of Olumo in the hazy distance. vertical 9:16 phone-screen composition, no text, no logos, no watermark, keep the bottom third darker and less busy so dialogue text stays readable. warm romantic-comedy visual novel illustration, semi-realistic digital painting, golden-hour and festive lighting, rich Lagos colours (coral, gold, emerald), soft depth of field, cinematic
+
 - [ ] `assets/stories/owambe-season/backgrounds/lagoon_pavilion_day.png`
 
   An empty luxury glass event pavilion on Victoria Island beside the lagoon during the day, white floors, high ceilings, sunlight on the water, staging and floor-plan markings for a wedding setup in progress. vertical 9:16 phone-screen composition, no text, no logos, no watermark, keep the bottom third darker and less busy so dialogue text stays readable. warm romantic-comedy visual novel illustration, semi-realistic digital painting, golden-hour and festive lighting, rich Lagos colours (coral, gold, emerald), soft depth of field, cinematic
@@ -195,6 +199,41 @@ After saving images, run `npm run assets`.
   - Ch 3 · ow3_tolani: “Later, Tolani finds you at the rail, tipsy, her robe slipping off one shoulder.”
   - Ch 3 · ow3_dance: “The DJ plays the song. You know the song. Everyone at every Lagos party knows the song.”
   - …and 2 more scenes
+
+## Close-ups
+
+Clue pictures that fill the screen over the blurred scene when the reader spots something. 1200×1200 (1:1). Until one exists, the scene just goes on without it.
+
+- [ ] `assets/stories/owambe-season/items/broken_bracelet.png`
+
+  Close-up of a man's open dark brown palm holding three loose round red coral beads and a small broken gold clasp shaped like a royal crown, a snapped piece of thread between the beads, dim stairwell light at night. square 1:1 image, a detailed close-up of one object in the centre, filling most of the frame, sharp focus on the object, softly blurred dark background, dramatic but natural light that picks out the details, no people unless described, no text, no logos, no watermark. semi-realistic digital painting, visual novel illustration, cinematic lighting, crisp detail, consistent with the story art
+
+  Shown in:
+  - ow2_end: "Three coral beads and a gold crown clasp, in Sule's palm."
+
+- [ ] `assets/stories/owambe-season/items/coral_bracelet.png`
+
+  Close-up of a woman's dark brown wrist wearing a bracelet of polished round red coral beads strung close together, fastened with a small gold clasp shaped like a royal crown, the crown clearly visible on top of the wrist, warm light catching the gold. square 1:1 image, a detailed close-up of one object in the centre, filling most of the frame, sharp focus on the object, softly blurred dark background, dramatic but natural light that picks out the details, no people unless described, no text, no logos, no watermark. semi-realistic digital painting, visual novel illustration, cinematic lighting, crisp detail, consistent with the story art
+
+  Shown in:
+  - ow2_end: "Coral beads. A gold clasp shaped like a crown."
+  - ow2_end: "Coral beads. A gold clasp shaped like a crown."
+  - ow4_party: "The eleventh wrist. Coral beads. A gold crown. The bracelet from the stairs."
+
+- [ ] `assets/stories/owambe-season/items/red_heel.png`
+
+  Close-up of one elegant black high-heeled shoe with a glossy red sole, seen from the side and slightly below on a grey concrete stair step at night, the metal pin of the heel showing where the rubber heel tip has broken off, cold blue-grey night light like security-camera footage. square 1:1 image, a detailed close-up of one object in the centre, filling most of the frame, sharp focus on the object, softly blurred dark background, dramatic but natural light that picks out the details, no people unless described, no text, no logos, no watermark. semi-realistic digital painting, visual novel illustration, cinematic lighting, crisp detail, consistent with the story art
+
+  Shown in:
+  - ow2_end: "Red soles. The left heel has lost its tip."
+  - ow4_party: "The left heel, missing its tip. The click from the stairs."
+
+- [ ] `assets/stories/owambe-season/items/salmon_order_email.png`
+
+  A phone screen held in a hand, showing a fabric order email in a plain email app: the word "Coral" struck through in red and the word "Salmon" typed beside it, a sender address at the top, a small stack of folded coral and salmon-pink aso-ebi lace fabric blurred behind the phone. square 1:1 image, a detailed close-up of one object in the centre, filling most of the frame, sharp focus on the object, softly blurred dark background, dramatic but natural light that picks out the details, no people unless described, no text, no logos, no watermark. semi-realistic digital painting, visual novel illustration, cinematic lighting, crisp detail, consistent with the story art
+
+  Shown in:
+  - ow2_market: "The order email: "Coral" crossed out, "salmon" typed in. From an address one letter off."
 
 ## Characters
 

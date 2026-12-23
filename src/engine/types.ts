@@ -59,6 +59,14 @@ export interface Beat {
    * call card instead of standing in the scene.
    */
   phone?: boolean;
+  /**
+   * A clue the reader should take a good look at, e.g. the bracelet in the
+   * footage. The scene blurs and items/<item>.png fills the screen with the
+   * caption under it; a tap goes back to the line. Use the same item key
+   * again when the reader spots the match, so they see the same picture.
+   * Skipped quietly until the picture has been made.
+   */
+  closeup?: { item: string; caption: string };
 }
 
 export interface StatRequirement {

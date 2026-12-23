@@ -139,6 +139,10 @@ export function validateStory(story: Story): ValidationResult {
         if (!beat.speakerId) err(`${bw} is dialogue with no speaker`);
         else if (!story.characters[beat.speakerId]) err(`${bw} speaker "${beat.speakerId}" is not a character`);
       }
+      if (beat.closeup) {
+        if (!/^[a-z0-9_]+$/.test(beat.closeup.item)) err(`${bw} close-up item "${beat.closeup.item}" must be lower_snake_case`);
+        if (!beat.closeup.caption.trim()) err(`${bw} close-up has no caption`);
+      }
     });
     if (scene.beats.length && scene.beats.every((b) => b.condition)) {
       warn(`${where} has a condition on every beat; it could show nothing`);
@@ -237,7 +241,10 @@ export function artUsedBy(story: Story): {
   outfits: Record<string, string[]>;
   /** artId → outfit ids picked in a wardrobe moment ('default' = usual clothes). Each needs a full-length image. */
   wardrobeLooks: Record<string, string[]>;
+  /** Clue close-up keys (items/<key>.png). */
+  items: string[];
 } {
+  const items = new Set<string>();
   const backgrounds = new Set<string>([story.coverImage]);
   const faces: Record<string, Set<string>> = {};
   for (const scene of Object.values(story.scenes)) {
@@ -245,6 +252,7 @@ export function artUsedBy(story: Story): {
     for (const v of scene.backgroundVariants ?? []) backgrounds.add(v.background);
     for (const beat of scene.beats) {
       if (beat.background) backgrounds.add(beat.background);
+      if (beat.closeup) items.add(beat.closeup.item);
       if (beat.type === 'dialogue' && beat.speakerId) {
         const artId = story.characters[beat.speakerId]?.artId ?? beat.speakerId;
         (faces[artId] ??= new Set()).add(beat.expression ?? 'normal');
@@ -271,5 +279,6 @@ export function artUsedBy(story: Story): {
     faces: Object.fromEntries(Object.entries(faces).map(([k, v]) => [k, [...v].sort()])),
     outfits,
     wardrobeLooks: Object.fromEntries(Object.entries(looks).map(([k, v]) => [k, [...v].sort()])),
+    items: [...items].sort(),
   };
 }

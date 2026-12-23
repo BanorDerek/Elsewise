@@ -7,6 +7,7 @@
 // Drop art into:
 //   assets/stories/<storyId>/backgrounds/<backgroundKey>.(png|jpg|jpeg|webp)
 //   assets/stories/<storyId>/characters/<characterId>/<expression>.(png|jpg|jpeg|webp)
+//   assets/stories/<storyId>/items/<itemKey>.(png|jpg|jpeg|webp)   (clue close-ups)
 // then run:  npm run assets
 // (npm start / ios / android run it for you).
 //
@@ -134,11 +135,13 @@ function build() {
 
   let backgroundCount = 0;
   let faceCount = 0;
+  let itemCount = 0;
   const lines = [];
 
   for (const storyId of stories) {
     const bgDir = path.join(STORIES_DIR, storyId, 'backgrounds');
     const charDir = path.join(STORIES_DIR, storyId, 'characters');
+    const itemDir = path.join(STORIES_DIR, storyId, 'items');
     const seen = new Set();
 
     lines.push(`  '${storyId}': {`);
@@ -187,6 +190,12 @@ function build() {
     }
     lines.push('    },');
     lines.push(`    cutouts: ${JSON.stringify(cutouts)},`);
+    lines.push('    items: {');
+    for (const file of listImages(itemDir)) {
+      lines.push(`      ${JSON.stringify(keyOf(file))}: ${req(path.join(itemDir, file))},`);
+      itemCount++;
+    }
+    lines.push('    },');
     lines.push('  },');
   }
 
@@ -210,7 +219,7 @@ ${ui.join('\n')}
   const previous = fs.existsSync(OUT) ? fs.readFileSync(OUT, 'utf8') : '';
   if (previous !== out) fs.writeFileSync(OUT, out);
   console.log(
-    `asset registry: ${stories.length} stories, ${backgroundCount} backgrounds, ${faceCount} face cards` +
+    `asset registry: ${stories.length} stories, ${backgroundCount} backgrounds, ${faceCount} face cards, ${itemCount} close-ups` +
       (previous === out ? ' (unchanged)' : ' (updated)'),
   );
   if (unreadable.length) {

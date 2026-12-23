@@ -17,6 +17,8 @@ export interface StoryArtManifest {
   backgrounds: Record<string, ArtFile>;
   /** faces["<characterId>"] or faces["<characterId>/<outfit>"][expression] */
   faces: Record<string, Record<string, ArtFile>>;
+  /** Clue close-ups by key. */
+  items?: Record<string, ArtFile>;
   /** Looping music by key (MP3). */
   music?: Record<string, ArtFile>;
   /** Looping ambience by key (MP3). */
@@ -35,6 +37,7 @@ export function storyFiles(story: StoryArtManifest | undefined): ArtFile[] {
   return [
     ...Object.values(story.backgrounds),
     ...faces,
+    ...Object.values(story.items ?? {}),
     ...Object.values(story.music ?? {}),
     ...Object.values(story.ambience ?? {}),
   ];

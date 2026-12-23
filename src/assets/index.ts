@@ -82,6 +82,18 @@ export function getFullLook(storyId: string, artId: string, outfit?: string): { 
   return exactFace(storyId, setId, 'full');
 }
 
+/**
+ * A clue close-up (items/<key>.png), e.g. the bracelet the reader just
+ * spotted. Null until the picture has been made, so the scene simply goes on.
+ */
+export function getItem(storyId: string, key: string): ImageSourcePropType | null {
+  const remote = RemoteArt.item(storyId, key);
+  if (remote) return { uri: remote.uri };
+  const bundled = ASSETS[storyId]?.items?.[key];
+  if (bundled) return bundled;
+  return SHARED_ART[storyId] ? getItem(SHARED_ART[storyId], key) : null;
+}
+
 /** Cover for story lists: a remote URL, or a bundled background key. */
 export function getCover(storyId: string, coverImage: string | undefined): ResolvedImage {
   if (coverImage && /^https?:\/\//.test(coverImage)) {

@@ -7,7 +7,8 @@ export const art: ArtManifest = {
     'warm romantic-comedy visual novel illustration, semi-realistic digital painting, golden-hour and festive lighting, rich Lagos colours (coral, gold, emerald), soft depth of field, cinematic',
   characterStyle:
     'semi-realistic digital painting, visual novel character art, waist-up, bright soft even light with a warm rim light, crisp detail on face, fabric and jewellery, consistent character design',
-  negative: 'text, watermark, logo, extra fingers, distorted face, cartoon, blurry, lowres',
+  negative:
+    'text, watermark, logo, extra fingers, distorted face, cartoon, blurry, lowres',
   backgrounds: {
     cover:
       'Key art for a Lagos wedding romance: a confident young Nigerian woman event planner in a bold coral ankara jumpsuit standing at the centre of a lavish owambe party at night, guests in coral and gold aso-ebi with tall geles behind her, fairy lights, canopies and a lagoon glittering in the background, clear space in the top third for a title',
@@ -53,13 +54,14 @@ export const art: ArtManifest = {
       'Inside an empty glass lagoon-side event pavilion in Lagos during a rainstorm, before the guests arrive: rows of white chairs set out on a pale marble floor, staff in casual clothes hurriedly putting up a flower arch on a small wooden stage and covering flower arrangements with plastic sheeting, string lights overhead, rain streaming down the glass walls and roof, palm trees and the Lagos skyline outside',
     yacht_party:
       'A white yacht leaving Lekki marina at pink sunset, forty young women in matching rhinestone robes dancing on deck, champagne, the Lagos skyline behind',
+    itoku_dye_pits:
+      'The open-air adire dyers at Itoku market in Abeokuta, Nigeria, in late-morning sun: rows of deep clay dye pots set into the ground, long lengths of freshly dyed coral-pink lace hanging to dry on bamboo poles and lines, an older Yoruba woman dyer in a wrapper with dye-stained hands holding up a dripping length of coral lace, the rock of Olumo in the hazy distance',
     ada_flat_mirror:
       'A small stylish bedroom in a Yaba, Lagos flat at dawn: a tall standing mirror, three outfits hanging on the wardrobe door (a black dress with a gold belt, gold lace with a gele, an emerald silk gown), a dressing table with makeup and a ring light, soft pink morning light through the curtains',
   },
   characters: {
     ada: {
-      look:
-        'Ada Nwosu, a 29-year-old Nigerian Igbo woman with dark brown skin, shoulder-length box braids with a few gold cuffs, expressive eyes, small gold hoop earrings, wearing a bold coral ankara top',
+      look: 'Ada Nwosu, a 29-year-old Nigerian Igbo woman with dark brown skin, shoulder-length box braids with a few gold cuffs, expressive eyes, small gold hoop earrings, wearing a bold coral ankara top',
       outfits: {
         ankara:
           'Ada Nwosu, a 29-year-old Nigerian Igbo woman with dark brown skin, shoulder-length box braids with a few gold cuffs, expressive eyes, crescent-shaped gold hoop earrings, a gold watch on her left wrist and a thin gold chain bracelet on her right wrist, wearing a tailored two-piece ankara outfit in a bold royal blue and orange fan print: an asymmetric one-shoulder peplum top with big puffed elbow-length sleeves, and matching slim ankle-length trousers, with gold strappy heeled sandals',
@@ -74,8 +76,7 @@ export const art: ArtManifest = {
       },
     },
     chioma: {
-      look:
-        'Chioma, a 27-year-old Nigerian woman with deep brown skin, round face, short curly natural hair dyed copper at the tips, big personality, wearing a bright yellow blouse, small gold hoop earrings and a stack of colourful beaded bracelets on one wrist',
+      look: 'Chioma, a 27-year-old Nigerian woman with deep brown skin, round face, short curly natural hair dyed copper at the tips, big personality, wearing a bright yellow blouse, small gold hoop earrings and a stack of colourful beaded bracelets on one wrist',
       extraExpressions: {
         excited:
           'bursting with excitement, eyes wide and sparkling, a huge open-mouthed grin, eyebrows raised high, both fists clenched up near her chin like she has just been picked for the mission of her life',
@@ -86,20 +87,16 @@ export const art: ArtManifest = {
       },
     },
     kelechi: {
-      look:
-        'Kelechi Okafor, a 31-year-old Nigerian man with medium brown skin, neat low-cut hair and a trimmed beard, gentle eyes, wearing a tailored navy suit with an open collar, London polish',
+      look: 'Kelechi Okafor, a 31-year-old Nigerian man with medium brown skin, neat low-cut hair and a trimmed beard, gentle eyes, wearing a tailored navy suit with an open collar, London polish',
     },
     damola: {
-      look:
-        'Damola Bankole, a 32-year-old Nigerian Yoruba man with dark skin, short twists, strong eyebrows, a small burn scar on his knuckles, wearing a black chef\'s jacket with the sleeves rolled up',
+      look: "Damola Bankole, a 32-year-old Nigerian Yoruba man with dark skin, short twists, strong eyebrows, a small burn scar on his knuckles, wearing a black chef's jacket with the sleeves rolled up",
     },
     mummy: {
-      look:
-        'Mrs. Remi Adebayo-Coker, a 58-year-old elegant Nigerian Yoruba matriarch with light brown skin, an immaculate tall gele in gold, heavy coral bead necklace, diamond earrings, regal and intimidating',
+      look: 'Mrs. Remi Adebayo-Coker, a 58-year-old elegant Nigerian Yoruba matriarch with light brown skin, an immaculate tall gele in gold, heavy coral bead necklace, diamond earrings, regal and intimidating',
     },
     tolani: {
-      look:
-        'Tolani Adebayo-Coker, a 27-year-old glamorous Nigerian bride-to-be with light brown skin, long sleek straight hair, flawless glam makeup, wearing a chic blush-pink silk two-piece, bubbly',
+      look: 'Tolani Adebayo-Coker, a 27-year-old glamorous Nigerian bride-to-be with light brown skin, long sleek straight hair, flawless glam makeup, wearing a chic blush-pink silk two-piece, bubbly',
       outfits: {
         bride:
           'Tolani Adebayo-Coker, a 27-year-old glamorous Nigerian woman with light brown skin, long sleek straight hair, flawless glam makeup, wearing an ivory lace wedding gown with a long sheer veil and a dramatic cathedral-length train spreading across the floor behind her',
@@ -108,12 +105,20 @@ export const art: ArtManifest = {
       },
     },
     bisola: {
-      look:
-        'Aunty Bisola, a glamorous Nigerian Yoruba woman in her fifties with brown skin, a big gold gele headtie, a shimmering gold kaftan, oversized designer sunglasses worn indoors, heavy gold jewellery, an air full of opinions',
+      look: 'Aunty Bisola, a glamorous Nigerian Yoruba woman in her fifties with brown skin, a big gold gele headtie, a shimmering gold kaftan, oversized designer sunglasses worn indoors, heavy gold jewellery, an air full of opinions',
     },
     grace: {
-      look:
-        'Grace Oyebanji, a 54-year-old Nigerian woman personal assistant with dark brown skin, short neat relaxed hair, reading glasses on a beaded chain, a modest navy skirt suit, a small gold brooch',
+      look: 'Grace Oyebanji, a 54-year-old Nigerian woman personal assistant with dark brown skin, short neat relaxed hair, reading glasses on a beaded chain, a modest navy skirt suit, a small gold brooch',
     },
+  },
+  items: {
+    salmon_order_email:
+      'A phone screen held in a hand, showing a fabric order email in a plain email app: the word "Coral" struck through in red and the word "Salmon" typed beside it, a sender address at the top, a small stack of folded coral and salmon-pink aso-ebi lace fabric blurred behind the phone',
+    red_heel:
+      'Close-up of one elegant black high-heeled shoe with a glossy red sole, seen from the side and slightly below on a grey concrete stair step at night, the metal pin of the heel showing where the rubber heel tip has broken off, cold blue-grey night light like security-camera footage',
+    coral_bracelet:
+      "Close-up of a woman's dark brown wrist wearing a bracelet of polished round red coral beads strung close together, fastened with a small gold clasp shaped like a royal crown, the crown clearly visible on top of the wrist, warm light catching the gold",
+    broken_bracelet:
+      "Close-up of a man's open dark brown palm holding three loose round red coral beads and a small broken gold clasp shaped like a royal crown, a snapped piece of thread between the beads, dim stairwell light at night",
   },
 };

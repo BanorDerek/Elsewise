@@ -144,6 +144,11 @@ class RemoteArtServiceImpl {
     return this.resolve(this.manifest?.stories[storyId]?.backgrounds[key]);
   }
 
+  /** A clue close-up from items/. */
+  item(storyId: string, key: string): RemoteImage | null {
+    return this.resolve(this.manifest?.stories[storyId]?.items?.[key]);
+  }
+
   /** setId is "<characterId>" or "<characterId>/<outfit>". */
   face(storyId: string, setId: string, expression: string): RemoteImage | null {
     return this.resolve(this.manifest?.stories[storyId]?.faces[setId]?.[expression]);

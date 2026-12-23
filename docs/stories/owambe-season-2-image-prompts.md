@@ -9,6 +9,14 @@ Characters, outfits and places from the earlier story reuse their existing pictu
 
 ## Backgrounds
 
+- [ ] `assets/stories/owambe-season-2/backgrounds/ada_bedroom_dawn.png`
+
+  Ada's small, tidy bedroom in her Yaba, Lagos flat before sunrise: a double bed with rumpled patterned sheets, a phone face up on the bedside table glowing bright with notifications, a ring light and a dressing table in the corner, a planner's whiteboard calendar on the wall covered in December dates, grey-blue pre-dawn light through thin curtains. vertical 9:16 phone-screen composition, no text, no logos, no watermark, keep the bottom third darker and less busy so dialogue text stays readable. warm romantic-comedy visual novel illustration, semi-realistic digital painting, golden-hour and festive lighting, rich Lagos colours (coral, gold, emerald), soft depth of field, cinematic, festive December energy
+
+  Used in:
+  - Ch 3 · dd3_title: “CHAPTER 3”
+  - Ch 3 · dd3_leak: “Monday, 6:02 a.m. Your phone is ringing so hard it is walking across the bedside table.”
+
 - [ ] `assets/stories/owambe-season-2/backgrounds/banana_island_gate.png`
 
   The towering black iron gate of a celebrity mansion on Banana Island, Lagos, in the afternoon: high cream walls topped with lights, a security post, palm trees, a gleaming black SUV parked outside, hot sunlight. vertical 9:16 phone-screen composition, no text, no logos, no watermark, keep the bottom third darker and less busy so dialogue text stays readable. warm romantic-comedy visual novel illustration, semi-realistic digital painting, golden-hour and festive lighting, rich Lagos colours (coral, gold, emerald), soft depth of field, cinematic, festive December energy
@@ -203,6 +211,45 @@ Characters, outfits and places from the earlier story reuse their existing pictu
   - Ch 2 · dd2_orchid_after: “When you finally open the door, there is nobody there. Just a white orchid in a white pot, on your doormat.”
   - Ch 3 · dd3_femi: “9 p.m. You find out why. Everybody in Lagos finds out why.”
   - …and 2 more scenes
+
+## Close-ups
+
+Clue pictures that fill the screen over the blurred scene when the reader spots something. 1200×1200 (1:1). Until one exists, the scene just goes on without it.
+
+- [ ] `assets/stories/owambe-season-2/items/babatunde_letter.png`
+
+  An old, soft, folded letter on cream paper being held open in a woman's hands, large slanting handwriting in faded blue ink filling the page, too small to read, the folds worn from years in a pocket, warm lantern light. square 1:1 image, a detailed close-up of one object in the centre, filling most of the frame, sharp focus on the object, softly blurred dark background, dramatic but natural light that picks out the details, no people unless described, no text, no logos, no watermark. semi-realistic digital painting, visual novel illustration, cinematic lighting, crisp detail, consistent with the story art
+
+  Shown in:
+  - dd6_dawn: "Babatunde's letter, written the week Tolani was born."
+
+- [ ] `assets/stories/owambe-season-2/items/bolu_drawer.png`
+
+  Black-and-white CCTV still from a ceiling camera inside a small office at night: a young woman in a dark hoodie with the hood up, crouching at a desk and pulling open its top drawer, her face half hidden, a timestamp-style bar at the top of the frame with no readable text. square 1:1 image, a detailed close-up of one object in the centre, filling most of the frame, sharp focus on the object, softly blurred dark background, dramatic but natural light that picks out the details, no people unless described, no text, no logos, no watermark. semi-realistic digital painting, visual novel illustration, cinematic lighting, crisp detail, consistent with the story art
+
+  Shown in:
+  - dd3_van: "2:47 a.m. Bolu, in a hoodie, at your desk drawer."
+
+- [ ] `assets/stories/owambe-season-2/items/dapo_transfer.png`
+
+  A cracked phone screen held in a hand at night, showing a Nigerian mobile banking app transaction receipt with a large naira amount and a green success tick, the details small and unreadable, the glow of the screen lighting the fingers. square 1:1 image, a detailed close-up of one object in the centre, filling most of the frame, sharp focus on the object, softly blurred dark background, dramatic but natural light that picks out the details, no people unless described, no text, no logos, no watermark. semi-realistic digital painting, visual novel illustration, cinematic lighting, crisp detail, consistent with the story art
+
+  Shown in:
+  - dd5_dapo: "A bank transfer on Thursday. ₦500,000. From D. ADEBAYO."
+
+- [ ] `assets/stories/owambe-season-2/items/orchid_card.png`
+
+  A single white orchid in a glossy white pot sitting on a plain doormat outside a closed office door at night, a small white card tucked into the pot with a short line of elegant silver handwriting, a thin strip of light under the door. square 1:1 image, a detailed close-up of one object in the centre, filling most of the frame, sharp focus on the object, softly blurred dark background, dramatic but natural light that picks out the details, no people unless described, no text, no logos, no watermark. semi-realistic digital painting, visual novel illustration, cinematic lighting, crisp detail, consistent with the story art
+
+  Shown in:
+  - dd2_orchid_after: "A white orchid on your doormat. "Welcome to December. S.""
+
+- [ ] `assets/stories/owambe-season-2/items/tape_measure_photo.png`
+
+  A slightly grainy phone photo taken from a distance at dusk: two Nigerian men in plain polo shirts holding a long yellow tape measure across a sandy beachfront event space by a lagoon, and at the very edge of the frame, partly cut off, the front of a white Range Rover. square 1:1 image, a detailed close-up of one object in the centre, filling most of the frame, sharp focus on the object, softly blurred dark background, dramatic but natural light that picks out the details, no people unless described, no text, no logos, no watermark. semi-realistic digital painting, visual novel illustration, cinematic lighting, crisp detail, consistent with the story art
+
+  Shown in:
+  - dd2_walk_after: "Tunde's photo: two men with a tape measure. At the edge of the frame, a white Range Rover."
 
 ## Characters
 
