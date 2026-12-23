@@ -15,6 +15,7 @@ import { getBackground, getFace, getFullLook, useArtVersion } from '../assets';
 import RemoteArtService from '../services/RemoteArtService';
 import SoundService from '../services/SoundService';
 import DialogueBox from '../components/DialogueBox';
+import ChoiceTimer from '../components/ChoiceTimer';
 import ChoiceList from '../components/ChoiceList';
 import EndingSummaryScreen from '../components/EndingSummaryScreen';
 import StatPopup, { StatPopupData } from '../components/StatPopup';
@@ -128,6 +129,11 @@ export default function StoryScreen({ storyId, onExit, onGemPurchase }: Props) {
   const [bottomBox, setBottomBox] = useState(0);
   const [bottomContent, setBottomContent] = useState(0);
   const bottomOverflows = bottomContent > bottomBox + 1;
+  // When a line and its choices don't fit, the portrait steps aside and the
+  // text and buttons tighten, for that line only.
+  const [denseFor, setDenseFor] = useState<string | null>(null);
+  // The clock stops for good once the gem store opens, so nobody is rushed into paying.
+  const [timerStoppedFor, setTimerStoppedFor] = useState<string | null>(null);
   const wardrobeSceneId = engine?.isWardrobeOpen() ? engine.getCurrentSceneId() : null;
   useEffect(() => {
     setLookId(null);
@@ -451,6 +457,8 @@ export default function StoryScreen({ storyId, onExit, onGemPurchase }: Props) {
   const missingArt = speaker && (!face || face.missing) ? face?.expectedPath ?? `assets/stories/${story.id}/characters/${speaker.artId ?? speaker.id}/${beat.expression ?? 'normal'}.png` : background.missing ? background.expectedPath : undefined;
   const showWardrobe = engine.isWardrobeOpen();
   const showChoices = engine.shouldShowChoices() || showWardrobe;
+  const dense = showChoices && denseFor === beatKey;
+  const timer = timersOn && !showWardrobe ? scene.timer : undefined;
   const wardrobe = engine.getWardrobe();
   const wardrobeCards: WardrobeCard[] =
     showWardrobe && wardrobe
@@ -599,7 +607,7 @@ export default function StoryScreen({ storyId, onExit, onGemPurchase }: Props) {
 
         <LinearGradient colors={['rgba(11,15,20,0)', 'rgba(11,15,20,0.6)']} style={styles.bottomShade} pointerEvents="none" />
         <View style={styles.bottom}>
-          {speaker && (
+          {speaker && !dense && (
             <CharacterStage
               key={`${speaker.id}:${scene.id}:${beat.phone ? 'phone' : 'here'}`}
               name={speaker.name}
@@ -612,6 +620,10 @@ export default function StoryScreen({ storyId, onExit, onGemPurchase }: Props) {
               alt={characterAlt(speaker.name, beat.expression)}
             />
           )}
+          {/* The clock is pinned above the text, so scrolling can never hide it. */}
+          {showChoices && timer ? (
+            <ChoiceTimer key={scene.id} seconds={timer} onTimeout={handleTimeout} stopped={busy || timerStoppedFor === scene.id} small={dense} />
+          ) : null}
           {/* A long line plus long choices can be taller than the screen: then the
               text and choices scroll, and open scrolled to the choices, so the
               last choice can never be pushed off screen. */}
@@ -624,6 +636,7 @@ export default function StoryScreen({ storyId, onExit, onGemPurchase }: Props) {
             onLayout={(e) => setBottomBox(e.nativeEvent.layout.height)}
             onContentSizeChange={(_w, h) => {
               setBottomContent(h);
+              if (showChoices && !dense && bottomBox > 0 && h > bottomBox + 1) setDenseFor(beatKey);
               if (showChoices) bottomScroll.current?.scrollToEnd({ animated: false });
             }}
           >
@@ -637,6 +650,7 @@ export default function StoryScreen({ storyId, onExit, onGemPurchase }: Props) {
             missingArtPath={missingArt}
             hideHint={showChoices}
             hint={endHint}
+            dense={dense}
             onNext={showChoices ? () => {} : handleNext}
           />
           {showWardrobe && wardrobe ? (
@@ -663,11 +677,13 @@ export default function StoryScreen({ storyId, onExit, onGemPurchase }: Props) {
               isOwned={(c) => UserDataService.ownsChoice(storyId, scene.id, c.id)}
               stats={stats}
               statDefs={story.stats}
-              onGemPurchasePress={onGemPurchase}
+              onGemPurchasePress={() => {
+                setTimerStoppedFor(scene.id);
+                onGemPurchase?.();
+              }}
               disabled={busy}
               palette={palette}
-              timer={timersOn ? scene.timer : undefined}
-              onTimeout={handleTimeout}
+              dense={dense}
               key={`${scene.id}`}
             />
           )}

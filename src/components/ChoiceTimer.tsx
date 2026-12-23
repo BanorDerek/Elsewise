@@ -12,10 +12,10 @@ import Svg, { Circle } from 'react-native-svg';
 import { Text } from './ui/Text';
 
 const TICK_MS = 100;
-const SIZE = 64;
+const FULL = 64;
+const SMALL = 46;
 const STROKE = 6;
-const RADIUS = (SIZE - STROKE) / 2;
-const CIRCUMFERENCE = 2 * Math.PI * RADIUS;
+
 const GOLD = '#FFB547';
 const RED = '#FF5A5A';
 
@@ -23,11 +23,14 @@ export default function ChoiceTimer({
   seconds,
   onTimeout,
   stopped,
+  small,
 }: {
   seconds: number;
   onTimeout: () => void;
   /** Stop counting (e.g. the reader already chose, or opened the gem store). */
   stopped?: boolean;
+  /** A smaller clock, when the screen is short on room. */
+  small?: boolean;
 }) {
   const total = seconds * 1000;
   const [left, setLeft] = useState(total);
@@ -57,6 +60,9 @@ export default function ChoiceTimer({
     }
   }, [left, stopped, onTimeout]);
 
+  const SIZE = small ? SMALL : FULL;
+  const RADIUS = (SIZE - STROKE) / 2;
+  const CIRCUMFERENCE = 2 * Math.PI * RADIUS;
   const fraction = left / total;
   const color = left <= 3000 ? RED : GOLD;
 
@@ -66,7 +72,17 @@ export default function ChoiceTimer({
       accessibilityElementsHidden
       importantForAccessibility="no-hide-descendants"
     >
-      <View style={[styles.badge, { borderColor: color }]}>
+      <View
+        style={[
+          styles.badge,
+          {
+            width: SIZE + 12,
+            height: SIZE + 12,
+            borderRadius: (SIZE + 12) / 2,
+            borderColor: color,
+          },
+        ]}
+      >
         <Svg width={SIZE} height={SIZE} style={styles.ring}>
           <Circle
             cx={SIZE / 2}
@@ -89,7 +105,7 @@ export default function ChoiceTimer({
             transform={`rotate(-90 ${SIZE / 2} ${SIZE / 2})`}
           />
         </Svg>
-        <Text style={[styles.seconds, { color }]}>
+        <Text style={[styles.seconds, small && styles.secondsSmall, { color }]}>
           {Math.ceil(left / 1000)}
         </Text>
       </View>
@@ -101,9 +117,6 @@ const styles = StyleSheet.create({
   row: { alignItems: 'center', paddingBottom: 2 },
   // A solid badge of its own, so the clock reads on any background.
   badge: {
-    width: SIZE + 12,
-    height: SIZE + 12,
-    borderRadius: (SIZE + 12) / 2,
     backgroundColor: '#0B0F14',
     borderWidth: 2,
     alignItems: 'center',
@@ -116,4 +129,5 @@ const styles = StyleSheet.create({
   },
   ring: { position: 'absolute', top: 4, left: 4 },
   seconds: { fontSize: 26, fontWeight: '900', fontVariant: ['tabular-nums'] },
+  secondsSmall: { fontSize: 20 },
 });

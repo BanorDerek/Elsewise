@@ -32,6 +32,8 @@ interface ChoiceListProps {
   /** The story's own colours for its choice buttons. */
   palette?: ChoicePalette;
   /** Timed choice: seconds to choose. Leave out for no countdown. */
+  /** Tighter buttons, when the screen is short on room. */
+  dense?: boolean;
   timer?: number;
   /** Called once when the countdown runs out. */
   onTimeout?: () => void;
@@ -61,7 +63,9 @@ function ChoiceItem({
   onGemPurchasePress,
   disabled,
   palette,
+  dense,
 }: {
+  dense?: boolean;
   owned?: boolean;
   choice: Choice;
   index: number;
@@ -113,7 +117,7 @@ function ChoiceItem({
   const face = (
     <View style={styles.row}>
       {locked && <Lock size={17} color="#E5E7EB" strokeWidth={2.4} />}
-      <Text style={[styles.text, { color: textColor }]}>{choice.text}</Text>
+      <Text style={[styles.text, dense && styles.textDense, { color: textColor }]}>{choice.text}</Text>
       {isPremium && !owned && (
         <View style={styles.price}>
           <Gem size={14} color="#FFC85C" strokeWidth={2.6} />
@@ -151,11 +155,11 @@ function ChoiceItem({
         <View style={[styles.edge, { backgroundColor: isPremium ? PREMIUM_CHOICE.edge : edge }]} />
         <Animated.View style={{ transform: [{ translateY: sink }] }}>
           {isPremium ? (
-            <GradientView colors={[PREMIUM_CHOICE.from, PREMIUM_CHOICE.to]} start={{ x: 0, y: 0 }} end={{ x: 0, y: 1 }} style={styles.face}>
+            <GradientView colors={[PREMIUM_CHOICE.from, PREMIUM_CHOICE.to]} start={{ x: 0, y: 0 }} end={{ x: 0, y: 1 }} style={[styles.face, dense && styles.faceDense]}>
               {face}
             </GradientView>
           ) : (
-            <View style={[styles.face, { backgroundColor: fill }, statBadge && !locked && statDef ? { borderWidth: 2, borderColor: statDef.color } : null]}>
+            <View style={[styles.face, dense && styles.faceDense, { backgroundColor: fill }, statBadge && !locked && statDef ? { borderWidth: 2, borderColor: statDef.color } : null]}>
               <View style={styles.highlight} />
               {face}
             </View>
@@ -198,6 +202,7 @@ export default function ChoiceList({
   palette = choicePalette(),
   timer,
   onTimeout,
+  dense,
 }: ChoiceListProps) {
   // Opening the gem store stops the clock, so nobody is rushed into paying.
   const [timerStopped, setTimerStopped] = useState(false);
@@ -210,8 +215,8 @@ export default function ChoiceList({
   const labels = Object.fromEntries(statDefs.map((d) => [d.id, d.label]));
   const defs = Object.fromEntries(statDefs.map((d) => [d.id, d]));
   return (
-    <View style={styles.container}>
-      {timer && onTimeout ? <ChoiceTimer seconds={timer} onTimeout={onTimeout} stopped={disabled || timerStopped} /> : null}
+    <View style={[styles.container, dense && styles.containerDense]}>
+      {timer && onTimeout ? <ChoiceTimer seconds={timer} onTimeout={onTimeout} stopped={disabled || timerStopped} small={dense} /> : null}
       {choices.map((choice, i) => (
         <ChoiceItem
           key={choice.id}
@@ -226,6 +231,7 @@ export default function ChoiceList({
           onGemPurchasePress={openGems}
           disabled={disabled}
           palette={palette}
+          dense={dense}
         />
       ))}
     </View>
@@ -234,6 +240,9 @@ export default function ChoiceList({
 
 const styles = StyleSheet.create({
   container: { paddingHorizontal: 16, paddingTop: 4, paddingBottom: 18, gap: 12 },
+  containerDense: { paddingBottom: 10, gap: 8 },
+  faceDense: { minHeight: 46, paddingHorizontal: 16, paddingVertical: 10 },
+  textDense: { fontSize: 15, lineHeight: 20 },
   wrap: { paddingBottom: EDGE },
   dim: { opacity: 0.6 },
   edge: { position: 'absolute', left: 0, right: 0, bottom: 0, top: EDGE, borderRadius: 20 },
