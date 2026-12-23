@@ -43,6 +43,7 @@ export const owambeSeasonSound: StorySound = {
     pavilion_car_park_day: 'main_theme',
     tasting_room: 'main_theme',
     fabric_market: 'main_theme',
+    itoku_dye_pits: 'main_theme',
     hotel_rooftop_night: 'romance',
     suya_shop_night: 'romance',
     ceremony_night_carpark: 'romance',

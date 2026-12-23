@@ -9,6 +9,14 @@ Characters, outfits and places from the earlier story reuse their existing pictu
 
 ## Backgrounds
 
+- [ ] `assets/stories/owambe-season-2/backgrounds/ada_bedroom_dawn.png`
+
+  Ada's small, tidy bedroom in her Yaba, Lagos flat before sunrise: a double bed with rumpled patterned sheets, a phone face up on the bedside table glowing bright with notifications, a ring light and a dressing table in the corner, a planner's whiteboard calendar on the wall covered in December dates, grey-blue pre-dawn light through thin curtains. vertical 9:16 phone-screen composition, no text, no logos, no watermark, keep the bottom third darker and less busy so dialogue text stays readable. warm romantic-comedy visual novel illustration, semi-realistic digital painting, golden-hour and festive lighting, rich Lagos colours (coral, gold, emerald), soft depth of field, cinematic, festive December energy
+
+  Used in:
+  - Ch 3 · dd3_title: “CHAPTER 3”
+  - Ch 3 · dd3_leak: “Monday, 6:02 a.m. Your phone is ringing so hard it is walking across the bedside table.”
+
 - [ ] `assets/stories/owambe-season-2/backgrounds/banana_island_gate.png`
 
   The towering black iron gate of a celebrity mansion on Banana Island, Lagos, in the afternoon: high cream walls topped with lights, a security post, palm trees, a gleaming black SUV parked outside, hot sunlight. vertical 9:16 phone-screen composition, no text, no logos, no watermark, keep the bottom third darker and less busy so dialogue text stays readable. warm romantic-comedy visual novel illustration, semi-realistic digital painting, golden-hour and festive lighting, rich Lagos colours (coral, gold, emerald), soft depth of field, cinematic, festive December energy

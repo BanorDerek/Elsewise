@@ -15,6 +15,7 @@ export const owambeSeason2Sound: StorySound = {
     yaba_bank_office: 'main_theme',
     vi_office_night: 'tension',
     yaba_bank_office_night: 'tension',
+    ada_bedroom_dawn: 'tension',
     kelechi_flat: 'romance',
     smoke_pepper_lekki: 'romance',
     banana_island_gate: 'main_theme',

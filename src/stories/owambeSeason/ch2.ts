@@ -177,16 +177,21 @@ export const chapter2: Scene[] = [
           then: [
             n(
               'Three hours on the Lagos–Abeokuta expressway with one thousand two hundred yards of lace in the boot and Chioma praying in three languages.',
+              { background: 'itoku_dye_pits' },
             ),
             n(
               'Mama Iyabo dips the first yard, holds it up to the light, and the salmon is gone. Coral. Perfect coral.',
+              { background: 'itoku_dye_pits' },
             ),
             say(
               'chioma',
               'happy',
               'Ada. Ada! She has done it! God bless Abeokuta!',
+              { background: 'itoku_dye_pits' },
             ),
-            n('She charges you double for the stress. Worth it.'),
+            n('She charges you double for the stress. Worth it.', {
+              background: 'itoku_dye_pits',
+            }),
           ],
           effects: { composure: 2 },
         },
@@ -569,11 +574,15 @@ export const chapter2: Scene[] = [
       }),
       n(
         'Grainy night footage. A woman climbing your stairs at 12:51 a.m. Huge gele hiding her face. Red-soled heels, and the left one has lost its heel tip: every step on the concrete gives a little metal click. She tries your door handle, takes a photo, leaves.',
-        { condition: is('stairCamera', 1) },
+        {
+          condition: is('stairCamera', 1),
+        },
       ),
       n(
         'You zoom in on her wrist. A coral-bead bracelet with a gold clasp shaped like a crown.',
-        { condition: is('stairCamera', 1) },
+        {
+          condition: is('stairCamera', 1),
+        },
       ),
       // Mummy's guard on the stairs: he nearly catches her.
       n(
@@ -597,7 +606,9 @@ export const chapter2: Scene[] = [
       ),
       n(
         'He opens his palm. Three coral beads and a gold clasp shaped like a crown.',
-        { condition: all(not(is('stairCamera', 1)), is('mummyGuard', 1)) },
+        {
+          condition: all(not(is('stairCamera', 1)), is('mummyGuard', 1)),
+        },
       ),
       // Nobody set a watch: Chioma is sleeping at the office with her broom.
       n(
@@ -614,7 +625,9 @@ export const chapter2: Scene[] = [
       ),
       n(
         "A hand tries the door handle. On the wrist, inches from Chioma's eye: a coral-bead bracelet with a gold clasp shaped like a crown. Then a phone flash under the door, and the footsteps go back down. Click. Click. Click.",
-        { condition: all(not(is('stairCamera', 1)), not(is('mummyGuard', 1))) },
+        {
+          condition: all(not(is('stairCamera', 1)), not(is('mummyGuard', 1))),
+        },
       ),
       n(
         "You've seen that crown before. The Adebayo-Coker family crest. Every woman in the family wore one at the introduction ceremony.",

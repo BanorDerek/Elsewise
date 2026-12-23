@@ -31,7 +31,13 @@ export const chapter2: Scene[] = [
     'CHAPTER 2',
     'THE TWO MOTHERS',
     'dd2_route',
-    { pov: 'ada' },
+    {
+      pov: 'ada',
+      backgroundVariants: [
+        { condition: all(lost, office(2)), background: 'yaba_bank_office' },
+        { condition: lost, background: 'vi_office_morning' },
+      ],
+    },
   ),
 
   scene(
@@ -42,7 +48,13 @@ export const chapter2: Scene[] = [
       branches: [branch(lost, 'dd2_mother_lost')],
       otherwise: 'dd2_mother',
     },
-    { pov: 'ada' },
+    {
+      pov: 'ada',
+      backgroundVariants: [
+        { condition: all(lost, office(2)), background: 'yaba_bank_office' },
+        { condition: lost, background: 'vi_office_morning' },
+      ],
+    },
   ),
 
   // ── Lost the pitch: Mrs. Daniels comes to Ada ────────────────────────────
