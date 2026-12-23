@@ -35,9 +35,9 @@ export const art: ArtManifest = {
     vi_office_night:
       'The same glass event-planning office in Victoria Island late at night: only a desk lamp and a laptop screen glowing, papers spread on the floor, the dark lagoon and the lights of Lagos through the windows',
     yaba_bank_office:
-      'A modest but proud two-room event-planning office on the second floor above a bank in Yaba, Lagos, in the morning: a real wooden door with a nameplate, second-hand desks, mood boards and fabric swatches on the walls, a whiteboard full of wedding dates, December paper decorations, busy Yaba street below the window',
+      'A modest but proud two-room event-planning office on the second floor of a busy shopping plaza in Yaba, Lagos, in the morning: a real wooden door with a nameplate, second-hand desks, mood boards and fabric swatches on the walls, a whiteboard full of wedding dates, December paper decorations, busy Yaba street below the window',
     yaba_bank_office_night:
-      'The same small event-planning office above a bank in Yaba late at night: a desk lamp, a laptop glowing, empty takeaway packs, papers on the floor, street lights and a passing danfo bus outside the window',
+      'The same small event-planning office in a Yaba plaza late at night: a desk lamp, a laptop glowing, empty takeaway packs, papers on the floor, street lights and a passing danfo bus outside the window',
     kelechi_flat:
       "A stylish modern apartment in Ikoyi, Lagos, at lunchtime: open-plan kitchen with a frying pan of slightly burnt plantain on the hob, a small dining table for two, a balcony door open onto palm trees and the lagoon, a man's navy jacket hanging on a chair",
     smoke_pepper_lekki:

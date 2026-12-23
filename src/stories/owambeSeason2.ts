@@ -172,7 +172,7 @@ export const owambeSeason2 = defineStory(
         icon: 'mask',
         hidden: true,
         description:
-          "1 Victoria Island (Mummy's money), 2 above the bank in Yaba",
+          "1 Victoria Island (Mummy's money), 2 a plaza office in Yaba",
       },
       {
         id: 'partner',
@@ -638,7 +638,7 @@ export const owambeSeason2 = defineStory(
               variants: [
                 {
                   condition: office(2),
-                  text: 'Yaba. Second floor, above First Bank. Two rooms, a real door with a real lock, and a generator that belongs to someone else for once.',
+                  text: 'Yaba. Second floor of a plaza on Herbert Macaulay Way, above a pharmacy and a phone shop. Two rooms, a real door with a real lock, and a landlord who actually picks up when you call.',
                 },
               ],
             },
