@@ -167,7 +167,7 @@ Characters, outfits and places from the earlier story reuse their existing pictu
   Used in:
   - Ch 1 · dd1_open: “Victoria Island. Eleventh floor. Glass from the floor to the ceiling, the lagoon shining below like a promise.”
   - Ch 1 · dd1_heart_route: “By noon, the pitch is on your laptop and Dapo is out of your hair. You need one hour of peace.”
-  - Ch 1 · dd1_single: “Your phone buzzes twice in one minute.”
+  - Ch 1 · dd1_single: “Two messages you have been too busy to answer.”
   - Ch 1 · dd1_dress: “Three-thirty. Two outfits on the back of the door, both bought with money you actually had.”
   - …and 12 more scenes
 
@@ -180,18 +180,18 @@ Characters, outfits and places from the earlier story reuse their existing pictu
 
 - [ ] `assets/stories/owambe-season-2/backgrounds/yaba_bank_office.png`
 
-  A modest but proud two-room event-planning office on the second floor above a bank in Yaba, Lagos, in the morning: a real wooden door with a nameplate, second-hand desks, mood boards and fabric swatches on the walls, a whiteboard full of wedding dates, December paper decorations, busy Yaba street below the window. vertical 9:16 phone-screen composition, no text, no logos, no watermark, keep the bottom third darker and less busy so dialogue text stays readable. warm romantic-comedy visual novel illustration, semi-realistic digital painting, golden-hour and festive lighting, rich Lagos colours (coral, gold, emerald), soft depth of field, cinematic, festive December energy
+  A modest but proud two-room event-planning office on the second floor of a busy shopping plaza in Yaba, Lagos, in the morning: a real wooden door with a nameplate, second-hand desks, mood boards and fabric swatches on the walls, a whiteboard full of wedding dates, December paper decorations, busy Yaba street below the window. vertical 9:16 phone-screen composition, no text, no logos, no watermark, keep the bottom third darker and less busy so dialogue text stays readable. warm romantic-comedy visual novel illustration, semi-realistic digital painting, golden-hour and festive lighting, rich Lagos colours (coral, gold, emerald), soft depth of field, cinematic, festive December energy
 
   Used in:
+  - Ch 1 · dd1_open: “Victoria Island. Eleventh floor. Glass from the floor to the ceiling, the lagoon shining below like a promise.”
   - Ch 1 · dd1_heart_route: “By noon, the pitch is on your laptop and Dapo is out of your hair. You need one hour of peace.”
-  - Ch 1 · dd1_single: “Your phone buzzes twice in one minute.”
+  - Ch 1 · dd1_single: “Two messages you have been too busy to answer.”
   - Ch 1 · dd1_dress: “Three-thirty. Two outfits on the back of the door, both bought with money you actually had.”
-  - Ch 2 · dd2_office: “Tuesday, 7 a.m. Three emails arrived at 2:14 in the morning. Three of your four new staff. Three resignatio…”
-  - …and 11 more scenes
+  - …and 12 more scenes
 
 - [ ] `assets/stories/owambe-season-2/backgrounds/yaba_bank_office_night.png`
 
-  The same small event-planning office above a bank in Yaba late at night: a desk lamp, a laptop glowing, empty takeaway packs, papers on the floor, street lights and a passing danfo bus outside the window. vertical 9:16 phone-screen composition, no text, no logos, no watermark, keep the bottom third darker and less busy so dialogue text stays readable. warm romantic-comedy visual novel illustration, semi-realistic digital painting, golden-hour and festive lighting, rich Lagos colours (coral, gold, emerald), soft depth of field, cinematic, festive December energy
+  The same small event-planning office in a Yaba plaza late at night: a desk lamp, a laptop glowing, empty takeaway packs, papers on the floor, street lights and a passing danfo bus outside the window. vertical 9:16 phone-screen composition, no text, no logos, no watermark, keep the bottom third darker and less busy so dialogue text stays readable. warm romantic-comedy visual novel illustration, semi-realistic digital painting, golden-hour and festive lighting, rich Lagos colours (coral, gold, emerald), soft depth of field, cinematic, festive December energy
 
   Used in:
   - Ch 4 · dd4_cac: “2:40 a.m. The office. Chioma in your chair, you on the floor, the Corporate Affairs Commission website load…”
