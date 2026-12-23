@@ -228,6 +228,13 @@ Clue pictures that fill the screen over the blurred scene when the reader spots 
   - ow2_end: "Red soles. The left heel has lost its tip."
   - ow4_party: "The left heel, missing its tip. The click from the stairs."
 
+- [ ] `assets/stories/owambe-season/items/restrung_bracelet.png`
+
+  Close-up of a woman's dark brown wrist, half under the cuff of a grey suit sleeve, wearing a bracelet of polished round red coral beads that sits a little tight, strung on bright new thread, with a shiny brand-new small gold clasp shaped like a royal crown, warm party light catching the gold. square 1:1 image, a detailed close-up of one object in the centre, filling most of the frame, sharp focus on the object, softly blurred dark background, dramatic but natural light that picks out the details, no people unless described, no text, no logos, no watermark. semi-realistic digital painting, visual novel illustration, cinematic lighting, crisp detail, consistent with the story art
+
+  Shown in:
+  - ow4_party: "Restrung on new thread. Three beads short. A brand-new crown clasp."
+
 - [ ] `assets/stories/owambe-season/items/salmon_order_email.png`
 
   A phone screen held in a hand, showing a fabric order email in a plain email app: the word "Coral" struck through in red and the word "Salmon" typed beside it, a sender address at the top, a small stack of folded coral and salmon-pink aso-ebi lace fabric blurred behind the phone. square 1:1 image, a detailed close-up of one object in the centre, filling most of the frame, sharp focus on the object, softly blurred dark background, dramatic but natural light that picks out the details, no people unless described, no text, no logos, no watermark. semi-realistic digital painting, visual novel illustration, cinematic lighting, crisp detail, consistent with the story art

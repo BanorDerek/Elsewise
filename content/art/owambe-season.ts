@@ -118,6 +118,8 @@ export const art: ArtManifest = {
       'Close-up of one elegant black high-heeled shoe with a glossy red sole, seen from the side and slightly below on a grey concrete stair step at night, the metal pin of the heel showing where the rubber heel tip has broken off, cold blue-grey night light like security-camera footage',
     coral_bracelet:
       "Close-up of a woman's dark brown wrist wearing a bracelet of polished round red coral beads strung close together, fastened with a small gold clasp shaped like a royal crown, the crown clearly visible on top of the wrist, warm light catching the gold",
+    restrung_bracelet:
+      "Close-up of a woman's dark brown wrist, half under the cuff of a grey suit sleeve, wearing a bracelet of polished round red coral beads that sits a little tight, strung on bright new thread, with a shiny brand-new small gold clasp shaped like a royal crown, warm party light catching the gold",
     broken_bracelet:
       "Close-up of a man's open dark brown palm holding three loose round red coral beads and a small broken gold clasp shaped like a royal crown, a snapped piece of thread between the beads, dim stairwell light at night",
   },
