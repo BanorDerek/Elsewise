@@ -243,6 +243,7 @@ export const chapter5: Scene[] = [
             ),
           ],
           effects: { romanceDamola: 2 },
+          statRequirement: { stat: 'romanceDamola', minValue: 4 },
         },
       ),
       choice(

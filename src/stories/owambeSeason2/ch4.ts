@@ -414,7 +414,12 @@ export const chapter4: Scene[] = [
       say(
         'simi',
         'normal',
-        'My mother kept copies of everything for twenty-two years. Every letter. Every bank statement. Every secret in that house. On the twenty-first, Mama Remi gives me what I ask for, or Lagos Gist publishes her whole life.',
+        'My mother kept copies of everything for twenty-two years. Every letter. Every bank statement. Every secret in that house.',
+      ),
+      say(
+        'simi',
+        'happy',
+        'On the twenty-first, Mama Remi gives me what I ask for. Or Lagos Gist publishes her whole life.',
       ),
     ],
     [

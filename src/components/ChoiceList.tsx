@@ -173,7 +173,7 @@ function ChoiceItem({
       {check && (
         <Text style={[styles.note, { color: req.met ? statDef?.color ?? theme.success : '#F3F5F7' }]}>
           {req.met
-            ? `✓ Your ${statLabel ?? check.stat} (${req.current}) is enough. Needs ${req.required}`
+            ? `✓ ${statLabel ?? check.stat} ${req.current} · needs ${req.required}`
             : `🔒 ${statLabel ?? check.stat} ${req.current}/${req.required} needed`}
         </Text>
       )}

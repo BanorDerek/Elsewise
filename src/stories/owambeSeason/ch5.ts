@@ -40,13 +40,21 @@ export const chapter5: Scene[] = [
         'call_kelechi',
         'Call Kelechi. "You said you were a contracts lawyer."',
         'ow5_open',
-        { effects: { romanceKelechi: 2 }, set: { openedBy: 1 } },
+        {
+          effects: { romanceKelechi: 2 },
+          set: { openedBy: 1 },
+          statRequirement: { stat: 'romanceKelechi', minValue: 3 },
+        },
       ),
       choice(
         'call_damola',
         'Call Damola. His cousin is a locksmith in Mushin.',
         'ow5_open',
-        { effects: { romanceDamola: 2 }, set: { openedBy: 2 } },
+        {
+          effects: { romanceDamola: 2 },
+          set: { openedBy: 2 },
+          statRequirement: { stat: 'romanceDamola', minValue: 3 },
+        },
       ),
       choice(
         'chioma_chief',

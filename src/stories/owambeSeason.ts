@@ -1560,13 +1560,22 @@ export const owambeSeason = defineStory(
           ),
           choice(
             'tell_tolani',
-            'Text Tolani: "We need to talk. Privately."',
+            'Call Tolani. Tell her quietly what you found.',
             'ow_crisis',
             {
               then: [
-                n('Your phone buzzes back before you have even put it down.'),
-                n(
-                  'Tolani: "I knew it. I KNEW it. Don\'t tell Mummy yet. She\'ll cancel the whole wedding."',
+                n('It is past midnight. She picks up on the first ring.'),
+                say(
+                  'ada',
+                  'normal',
+                  "Tolani, it's Ada. The last planner didn't mess up. Somebody cancelled her vendors on purpose, from an email one letter off your family's.",
+                  { phone: true },
+                ),
+                say(
+                  'tolani',
+                  'shocked',
+                  "I knew it. I KNEW it. Don't tell Mummy yet. She'll cancel the whole wedding.",
+                  { phone: true },
                 ),
               ],
               set: { foundSabotage: 1, toldTolani: 1 },
@@ -1616,13 +1625,21 @@ export const owambeSeason = defineStory(
             'ask_kelechi',
             "Call Kelechi. Femi's family has connections everywhere.",
             'ow_ceremony',
-            { set: { helpFrom: 2 }, effects: { romanceKelechi: 1 } },
+            {
+              set: { helpFrom: 2 },
+              effects: { romanceKelechi: 1 },
+              statRequirement: { stat: 'romanceKelechi', minValue: 2 },
+            },
           ),
           choice(
             'ask_damola',
             'Call Damola. He knows every vendor between Yaba and Epe.',
             'ow_ceremony',
-            { set: { helpFrom: 3 }, effects: { romanceDamola: 1 } },
+            {
+              set: { helpFrom: 3 },
+              effects: { romanceDamola: 1 },
+              statRequirement: { stat: 'romanceDamola', minValue: 2 },
+            },
           ),
           gemChoice(
             'legend_band',
