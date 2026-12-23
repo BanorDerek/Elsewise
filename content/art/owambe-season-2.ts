@@ -92,6 +92,14 @@ export const art: ArtManifest = {
         gold_two_piece: `${CHIOMA}, wearing a gold sequin crop top and a matching gold sequin midi skirt, big gold hoop earrings and gold strappy heels`,
       },
     },
+    tolani: {
+      ...part1.characters.tolani,
+      outfits: {
+        ...part1.characters.tolani.outfits,
+        heartbroken:
+          'Tolani Adebayo-Coker, a 27-year-old Nigerian woman with light brown skin, her long sleek straight hair pulled back into a careless low bun, no makeup at all, eyes red and swollen from crying, oversized black designer sunglasses pushed up on top of her head, wearing an oversized plain black hoodie with the sleeves pulled over her hands, a thin gold wedding band and a large diamond engagement ring',
+      },
+    },
     jj: {
       look: 'Jaiye "JJ" Kalu, a 30-year-old Nigerian Afrobeats superstar with dark brown skin, short dreadlocks dyed blonde at the tips, diamond stud earrings, a thin moustache, a playful grin, wearing an oversized cream designer tracksuit and a heavy gold chain',
     },

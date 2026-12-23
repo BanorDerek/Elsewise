@@ -169,13 +169,15 @@ Characters, outfits and places from the earlier story reuse their existing pictu
   - Ch 1 · dd1_heart_route: “By noon, the pitch is on your laptop and Dapo is out of your hair. You need one hour of peace.”
   - Ch 1 · dd1_single: “Two messages you have been too busy to answer.”
   - Ch 1 · dd1_dress: “Three-thirty. Two outfits on the back of the door, both bought with money you actually had.”
-  - …and 12 more scenes
+  - …and 10 more scenes
 
 - [ ] `assets/stories/owambe-season-2/backgrounds/vi_office_night.png`
 
   The same glass event-planning office in Victoria Island late at night: only a desk lamp and a laptop screen glowing, papers spread on the floor, the dark lagoon and the lights of Lagos through the windows. vertical 9:16 phone-screen composition, no text, no logos, no watermark, keep the bottom third darker and less busy so dialogue text stays readable. warm romantic-comedy visual novel illustration, semi-realistic digital painting, golden-hour and festive lighting, rich Lagos colours (coral, gold, emerald), soft depth of field, cinematic, festive December energy
 
   Used in:
+  - Ch 3 · dd3_femi: “9 p.m. You find out why. Everybody in Lagos finds out why.”
+  - Ch 3 · dd3_end: “After Tolani leaves, Chioma comes out of the storeroom, where she has obviously been listening the whole time.”
   - Ch 4 · dd4_cac: “2:40 a.m. The office. Chioma in your chair, you on the floor, the Corporate Affairs Commission website load…”
 
 - [ ] `assets/stories/owambe-season-2/backgrounds/yaba_bank_office.png`
@@ -187,13 +189,15 @@ Characters, outfits and places from the earlier story reuse their existing pictu
   - Ch 1 · dd1_heart_route: “By noon, the pitch is on your laptop and Dapo is out of your hair. You need one hour of peace.”
   - Ch 1 · dd1_single: “Two messages you have been too busy to answer.”
   - Ch 1 · dd1_dress: “Three-thirty. Two outfits on the back of the door, both bought with money you actually had.”
-  - …and 12 more scenes
+  - …and 10 more scenes
 
 - [ ] `assets/stories/owambe-season-2/backgrounds/yaba_bank_office_night.png`
 
   The same small event-planning office in a Yaba plaza late at night: a desk lamp, a laptop glowing, empty takeaway packs, papers on the floor, street lights and a passing danfo bus outside the window. vertical 9:16 phone-screen composition, no text, no logos, no watermark, keep the bottom third darker and less busy so dialogue text stays readable. warm romantic-comedy visual novel illustration, semi-realistic digital painting, golden-hour and festive lighting, rich Lagos colours (coral, gold, emerald), soft depth of field, cinematic, festive December energy
 
   Used in:
+  - Ch 3 · dd3_femi: “9 p.m. You find out why. Everybody in Lagos finds out why.”
+  - Ch 3 · dd3_end: “After Tolani leaves, Chioma comes out of the storeroom, where she has obviously been listening the whole time.”
   - Ch 4 · dd4_cac: “2:40 a.m. The office. Chioma in your chair, you on the floor, the Corporate Affairs Commission website load…”
 
 ## Characters
@@ -579,6 +583,34 @@ _A gold sequin crop top and matching skirt. Subtle as a generator at 2 a.m._
 - [ ] `assets/stories/owambe-season-2/characters/chioma/gold_two_piece/shocked.png`
 
   Chioma, a 27-year-old Nigerian woman with deep brown skin, round face, short curly natural hair dyed copper at the tips, big personality, small gold hoop earrings, wearing a gold sequin crop top and a matching gold sequin midi skirt, big gold hoop earrings and gold strappy heels, shocked expression, wide eyes, eyebrows raised, lips parted, one hand raised towards the chest. vertical 3:4 image, one person shown from the waist up, facing slightly towards the viewer, head in the upper third with space above the hair, both hands inside the frame, same outfit and hairstyle in every image, isolated on a plain flat light-grey studio backdrop with no props and no shadows on it, so the background is easy to remove (save as a transparent PNG so the character stands in the scene). semi-realistic digital painting, visual novel character art, waist-up, bright soft even light with a warm rim light, crisp detail on face, fabric and jewellery, consistent character design
+
+### Tolani: Black hoodie, no makeup
+
+_The night the Femi photos go up: an old black hoodie, no makeup, sunglasses at night._
+
+- [ ] `assets/stories/owambe-season-2/characters/tolani/heartbroken/normal.png`
+
+  Tolani Adebayo-Coker, a 27-year-old Nigerian woman with light brown skin, her long sleek straight hair pulled back into a careless low bun, no makeup at all, eyes red and swollen from crying, oversized black designer sunglasses pushed up on top of her head, wearing an oversized plain black hoodie with the sleeves pulled over her hands, a thin gold wedding band and a large diamond engagement ring, neutral, composed expression, relaxed posture, arms loose at the sides, looking at the viewer. vertical 3:4 image, one person shown from the waist up, facing slightly towards the viewer, head in the upper third with space above the hair, both hands inside the frame, same outfit and hairstyle in every image, isolated on a plain flat light-grey studio backdrop with no props and no shadows on it, so the background is easy to remove (save as a transparent PNG so the character stands in the scene). semi-realistic digital painting, visual novel character art, waist-up, bright soft even light with a warm rim light, crisp detail on face, fabric and jewellery, consistent character design
+
+- [ ] `assets/stories/owambe-season-2/characters/tolani/heartbroken/happy.png`
+
+  Tolani Adebayo-Coker, a 27-year-old Nigerian woman with light brown skin, her long sleek straight hair pulled back into a careless low bun, no makeup at all, eyes red and swollen from crying, oversized black designer sunglasses pushed up on top of her head, wearing an oversized plain black hoodie with the sleeves pulled over her hands, a thin gold wedding band and a large diamond engagement ring, warm genuine smile, eyes slightly crinkled, open relaxed posture, looking at the viewer. vertical 3:4 image, one person shown from the waist up, facing slightly towards the viewer, head in the upper third with space above the hair, both hands inside the frame, same outfit and hairstyle in every image, isolated on a plain flat light-grey studio backdrop with no props and no shadows on it, so the background is easy to remove (save as a transparent PNG so the character stands in the scene). semi-realistic digital painting, visual novel character art, waist-up, bright soft even light with a warm rim light, crisp detail on face, fabric and jewellery, consistent character design
+
+- [ ] `assets/stories/owambe-season-2/characters/tolani/heartbroken/sad.png`
+
+  Tolani Adebayo-Coker, a 27-year-old Nigerian woman with light brown skin, her long sleek straight hair pulled back into a careless low bun, no makeup at all, eyes red and swollen from crying, oversized black designer sunglasses pushed up on top of her head, wearing an oversized plain black hoodie with the sleeves pulled over her hands, a thin gold wedding band and a large diamond engagement ring, sad expression, downcast eyes, slight frown, shoulders dropped, one hand holding the other arm. vertical 3:4 image, one person shown from the waist up, facing slightly towards the viewer, head in the upper third with space above the hair, both hands inside the frame, same outfit and hairstyle in every image, isolated on a plain flat light-grey studio backdrop with no props and no shadows on it, so the background is easy to remove (save as a transparent PNG so the character stands in the scene). semi-realistic digital painting, visual novel character art, waist-up, bright soft even light with a warm rim light, crisp detail on face, fabric and jewellery, consistent character design
+
+- [ ] `assets/stories/owambe-season-2/characters/tolani/heartbroken/angry.png`
+
+  Tolani Adebayo-Coker, a 27-year-old Nigerian woman with light brown skin, her long sleek straight hair pulled back into a careless low bun, no makeup at all, eyes red and swollen from crying, oversized black designer sunglasses pushed up on top of her head, wearing an oversized plain black hoodie with the sleeves pulled over her hands, a thin gold wedding band and a large diamond engagement ring, angry expression, furrowed brows, tight jaw, arms crossed, intense stare at the viewer. vertical 3:4 image, one person shown from the waist up, facing slightly towards the viewer, head in the upper third with space above the hair, both hands inside the frame, same outfit and hairstyle in every image, isolated on a plain flat light-grey studio backdrop with no props and no shadows on it, so the background is easy to remove (save as a transparent PNG so the character stands in the scene). semi-realistic digital painting, visual novel character art, waist-up, bright soft even light with a warm rim light, crisp detail on face, fabric and jewellery, consistent character design
+
+- [ ] `assets/stories/owambe-season-2/characters/tolani/heartbroken/confused.png`
+
+  Tolani Adebayo-Coker, a 27-year-old Nigerian woman with light brown skin, her long sleek straight hair pulled back into a careless low bun, no makeup at all, eyes red and swollen from crying, oversized black designer sunglasses pushed up on top of her head, wearing an oversized plain black hoodie with the sleeves pulled over her hands, a thin gold wedding band and a large diamond engagement ring, confused expression, one eyebrow raised, head slightly tilted, one hand raised a little, palm up. vertical 3:4 image, one person shown from the waist up, facing slightly towards the viewer, head in the upper third with space above the hair, both hands inside the frame, same outfit and hairstyle in every image, isolated on a plain flat light-grey studio backdrop with no props and no shadows on it, so the background is easy to remove (save as a transparent PNG so the character stands in the scene). semi-realistic digital painting, visual novel character art, waist-up, bright soft even light with a warm rim light, crisp detail on face, fabric and jewellery, consistent character design
+
+- [ ] `assets/stories/owambe-season-2/characters/tolani/heartbroken/shocked.png`
+
+  Tolani Adebayo-Coker, a 27-year-old Nigerian woman with light brown skin, her long sleek straight hair pulled back into a careless low bun, no makeup at all, eyes red and swollen from crying, oversized black designer sunglasses pushed up on top of her head, wearing an oversized plain black hoodie with the sleeves pulled over her hands, a thin gold wedding band and a large diamond engagement ring, shocked expression, wide eyes, eyebrows raised, lips parted, one hand raised towards the chest. vertical 3:4 image, one person shown from the waist up, facing slightly towards the viewer, head in the upper third with space above the hair, both hands inside the frame, same outfit and hairstyle in every image, isolated on a plain flat light-grey studio backdrop with no props and no shadows on it, so the background is easy to remove (save as a transparent PNG so the character stands in the scene). semi-realistic digital painting, visual novel character art, waist-up, bright soft even light with a warm rim light, crisp detail on face, fabric and jewellery, consistent character design
 
 ### Ifeoma: Igba Nkwu attire
 
