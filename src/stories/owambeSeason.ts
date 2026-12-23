@@ -128,6 +128,14 @@ export const owambeSeason = defineStory(
         description: 'How well Ada keeps her head when everything is on fire.',
       },
       {
+        id: 'peacocks',
+        label: 'What Ada said about the peacocks',
+        color: '#888',
+        icon: 'mask',
+        hidden: true,
+        description: '1 promised them, 2 talked them out of it',
+      },
+      {
         id: 'bigPitch',
         label: 'Made the big pitch',
         color: '#888',
@@ -659,13 +667,14 @@ export const owambeSeason = defineStory(
                 ),
               ],
               effects: { reputation: 1, composure: -1 },
+              set: { peacocks: 1 },
             },
           ),
           choice(
             'be_honest',
             'Be honest: peacocks in this heat are a disaster. Offer something better.',
             'ow_hired',
-            { effects: { reputation: 1, composure: 1 } },
+            { effects: { reputation: 1, composure: 1 }, set: { peacocks: 2 } },
           ),
           gemChoice(
             'big_pitch',
@@ -690,7 +699,11 @@ export const owambeSeason = defineStory(
                   text: "You describe it: canoes lit like lanterns, a thousand drones drawing the couple's names over the water, highlife rolling across the lagoon. Tolani is holding her mother's arm. Her mother is not shaking her off.",
                 },
                 {
-                  condition: atLeast('composure', 1),
+                  condition: is('peacocks', 1),
+                  text: 'She lets the silence sit until Tolani stops clapping. Then she takes off her reading glasses.',
+                },
+                {
+                  condition: is('peacocks', 2),
                   text: 'You tell her the truth, kindly: the birds will panic, the guests will sweat, and the photos will be chaos. Then you tell her what you would do instead. She listens. All the way to the end.',
                 },
               ],
@@ -700,6 +713,14 @@ export const owambeSeason = defineStory(
             'mummy',
             'normal',
             'The last planner told me yes to everything. Then she lost the band, the canopies and the cake in one week.',
+            {
+              variants: [
+                {
+                  condition: is('peacocks', 1),
+                  text: 'The last planner also told me yes to everything. Then she lost the band, the canopies and the cake in one week. I am hiring you because there are three weeks left and nobody else will touch this wedding. Not because of the peacocks. And there will be no peacocks.',
+                },
+              ],
+            },
           ),
           say(
             'mummy',
@@ -758,7 +779,13 @@ export const owambeSeason = defineStory(
             'damola',
             'happy',
             'So you are the one who said no to the peacocks.',
-            { condition: is('bigPitch', 0) },
+            { condition: is('peacocks', 2) },
+          ),
+          say(
+            'damola',
+            'happy',
+            'So you are the one who said yes to the peacocks. I hear Madam killed them in one sentence.',
+            { condition: is('peacocks', 1) },
           ),
           say(
             'damola',
