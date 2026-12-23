@@ -4,7 +4,7 @@
 // unlocks, art) comes from the story data and the asset registry.
 
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { View, Pressable, StyleSheet, SafeAreaView, ImageBackground, Alert, Animated, Image, ImageSourcePropType, AccessibilityInfo } from 'react-native';
+import { View, Pressable, StyleSheet, SafeAreaView, ImageBackground, Alert, Animated, Image, ImageSourcePropType, AccessibilityInfo, ScrollView } from 'react-native';
 import { Text } from '../components/ui/Text';
 import { Gem, ArrowLeft, X, ListOrdered, Volume2, VolumeX } from 'lucide-react-native';
 import LinearGradient from 'react-native-linear-gradient';
@@ -124,6 +124,10 @@ export default function StoryScreen({ storyId, onExit, onGemPurchase }: Props) {
   const [showLook, setShowLook] = useState(false);
   // Scenes whose full-screen character reveal the reader has already tapped past.
   const [revealsSeen, setRevealsSeen] = useState<string[]>([]);
+  const bottomScroll = useRef<ScrollView>(null);
+  const [bottomBox, setBottomBox] = useState(0);
+  const [bottomContent, setBottomContent] = useState(0);
+  const bottomOverflows = bottomContent > bottomBox + 1;
   const wardrobeSceneId = engine?.isWardrobeOpen() ? engine.getCurrentSceneId() : null;
   useEffect(() => {
     setLookId(null);
@@ -594,7 +598,7 @@ export default function StoryScreen({ storyId, onExit, onGemPurchase }: Props) {
         <View style={styles.flexFill} />
 
         <LinearGradient colors={['rgba(11,15,20,0)', 'rgba(11,15,20,0.6)']} style={styles.bottomShade} pointerEvents="none" />
-        <View>
+        <View style={styles.bottom}>
           {speaker && (
             <CharacterStage
               key={`${speaker.id}:${scene.id}:${beat.phone ? 'phone' : 'here'}`}
@@ -608,6 +612,21 @@ export default function StoryScreen({ storyId, onExit, onGemPurchase }: Props) {
               alt={characterAlt(speaker.name, beat.expression)}
             />
           )}
+          {/* A long line plus long choices can be taller than the screen: then the
+              text and choices scroll, and open scrolled to the choices, so the
+              last choice can never be pushed off screen. */}
+          <ScrollView
+            ref={bottomScroll}
+            style={styles.bottomScroll}
+            contentContainerStyle={styles.bottomScrollContent}
+            scrollEnabled={bottomOverflows}
+            showsVerticalScrollIndicator={bottomOverflows}
+            onLayout={(e) => setBottomBox(e.nativeEvent.layout.height)}
+            onContentSizeChange={(_w, h) => {
+              setBottomContent(h);
+              if (showChoices) bottomScroll.current?.scrollToEnd({ animated: false });
+            }}
+          >
           <DialogueBox
             key={beatKey}
             beat={beat}
@@ -652,6 +671,7 @@ export default function StoryScreen({ storyId, onExit, onGemPurchase }: Props) {
               key={`${scene.id}`}
             />
           )}
+          </ScrollView>
         </View>
       </SafeAreaView>
       {chapterSheet}
@@ -761,6 +781,9 @@ const styles = StyleSheet.create({
   background: { flex: 1 },
   overlay: { flex: 1 },
   flexFill: { flex: 1 },
+  bottom: { flexShrink: 1 },
+  bottomScroll: { flexGrow: 0, flexShrink: 1 },
+  bottomScrollContent: { flexGrow: 1, justifyContent: 'flex-end' },
   srOnly: { position: 'absolute', width: 1, height: 1, opacity: 0 },
   lookBase: { backgroundColor: '#0B0F14' },
   lookTint: { backgroundColor: 'rgba(11,15,20,0.4)' },
