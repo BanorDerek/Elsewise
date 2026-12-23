@@ -79,7 +79,7 @@ export const chapter5: Scene[] = [
     'daniels_compound_day',
     [
       n(
-        'Ngwo, outside Enugu. The Daniels compound: a red-earth courtyard, an old bungalow with green shutters, two mango trees, and eight hundred chairs that have not arrived yet.',
+        'Ngwo, outside Enugu. The Daniels compound: a red-earth courtyard, a bungalow with sliding glass windows, two mango trees, and eight hundred chairs that have not arrived yet.',
       ),
       n(
         'Mrs. Daniels meets you at the gate with a clipboard of her own. Of course she has a clipboard.',
