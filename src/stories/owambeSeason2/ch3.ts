@@ -18,6 +18,11 @@ const officeBg = {
     { condition: office(2), background: 'yaba_bank_office' },
   ],
 };
+const officeNightBg = {
+  backgroundVariants: [
+    { condition: office(2), background: 'yaba_bank_office_night' },
+  ],
+};
 
 export const chapter3: Scene[] = [
   titleCard(
@@ -483,7 +488,7 @@ export const chapter3: Scene[] = [
 
   scene(
     'dd3_femi',
-    'vi_office_morning',
+    'vi_office_night',
     [
       n('9 p.m. You find out why. Everybody in Lagos finds out why.'),
       n(
@@ -553,12 +558,12 @@ export const chapter3: Scene[] = [
         },
       ),
     ],
-    officeBg,
+    { ...officeNightBg, wear: { tolani: 'heartbroken' } },
   ),
 
   scene(
     'dd3_end',
-    'vi_office_morning',
+    'vi_office_night',
     [
       n(
         'After Tolani leaves, Chioma comes out of the storeroom, where she has obviously been listening the whole time.',
@@ -572,6 +577,14 @@ export const chapter3: Scene[] = [
         'ada',
         'normal',
         "Not ours. Mrs. Adebayo-Coker's. Look at it, Chioma. The company she invested in. The daughter she loves. Her nephew. All of it is hers.",
+        {
+          variants: [
+            {
+              condition: office(2),
+              text: "Not ours. Mrs. Adebayo-Coker's. Look at it, Chioma. The girl she tried to invest in. The daughter she loves. Her nephew. All of it is hers.",
+            },
+          ],
+        },
       ),
       say('chioma', 'shocked', 'So this is not about you at all?'),
       say(
@@ -582,6 +595,6 @@ export const chapter3: Scene[] = [
       n('Neither of you sleeps.'),
     ],
     { chapterEnd: 'dd4_title' },
-    officeBg,
+    officeNightBg,
   ),
 ];

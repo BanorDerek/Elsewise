@@ -422,7 +422,15 @@ export const owambeSeason2 = defineStory(
       tolani: {
         id: 'tolani',
         name: 'Tolani',
-        role: 'Tolani Adebayo-Coker, 27. The bride from Part 1. Three months married to Femi.',
+        role: 'Tolani Adebayo-Coker, 27. The bride from Part 1. Barely two months married to Femi.',
+        outfits: {
+          heartbroken: {
+            id: 'heartbroken',
+            name: 'Black hoodie, no makeup',
+            description:
+              'The night the Femi photos go up: an old black hoodie, no makeup, sunglasses at night.',
+          },
+        },
       },
       kelechi: {
         id: 'kelechi',
