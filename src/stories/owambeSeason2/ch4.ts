@@ -36,7 +36,7 @@ export const chapter4: Scene[] = [
         "Tuesday, 12:40 a.m. Lekki. You and Chioma, in Chioma's cousin's Corolla, because Femi knows your car.",
       ),
       n(
-        "At 12:55, Femi's grey Camry pulls into the lounge car park. He sits in it for six minutes before he gets out. A man walking to his own execution.",
+        "At 12:55, Femi's black Mercedes pulls into the lounge car park. He sits in it for six minutes before he gets out. A man walking to his own execution.",
       ),
       n(
         'Inside, through the glass: a low sofa, blue light, a woman in white. Simi.',
@@ -222,7 +222,7 @@ export const chapter4: Scene[] = [
       say(
         'mummy',
         'sad',
-        "I know where it came from. After Grace left, I had my accountant go through twenty-two years of this house's books. He finished on Monday.",
+        "I know where it came from. After Grace left, I had my accountant go through twenty-eight years of this house's books. He finished on Monday.",
       ),
       n(
         "Two drivers and a night guard on the household payroll for nine years. Not one of them exists. Their salaries went to accounts belonging to Grace's relatives.",
@@ -403,7 +403,7 @@ export const chapter4: Scene[] = [
       say(
         'simi',
         'normal',
-        'Twenty-two years. Mama Remi paid for my degree, and then she threw my mother out like a dirty plate. Because of you.',
+        'Twenty-eight years. Mama Remi paid for my degree, and then she threw my mother out like a dirty plate. Because of you.',
       ),
       say('ada', 'normal', 'Your mother stole from that house for nine years.'),
       say(
@@ -414,7 +414,7 @@ export const chapter4: Scene[] = [
       say(
         'simi',
         'normal',
-        'My mother kept copies of everything for twenty-two years. Every letter. Every bank statement. Every secret in that house.',
+        'My mother kept copies of everything for twenty-eight years. Every letter. Every bank statement. Every secret in that house.',
       ),
       say(
         'simi',

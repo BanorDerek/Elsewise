@@ -423,7 +423,7 @@ export const chapter4: Scene[] = [
             say(
               'ada',
               'normal',
-              "Tomorrow, I'll talk to Grace. Alone. She has worked for that family for twenty-two years. She deserves one chance to tell the truth.",
+              "Tomorrow, I'll talk to Grace. Alone. She has worked for that family for twenty-eight years. She deserves one chance to tell the truth.",
             ),
             say('chioma', 'angry', 'She deserves one chance to go to prison.'),
             say('chioma', 'sad', '...But okay. One chance.'),

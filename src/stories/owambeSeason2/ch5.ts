@@ -38,6 +38,14 @@ export const chapter5: Scene[] = [
         },
       ),
       n(
+        'In the back seat, Tobi has the run sheet on her knees and a highlighter in her mouth. She has checked the chair count three times since Ore.',
+        { condition: is('tobiStays', 1) },
+      ),
+      n(
+        'In the back seat, Funke, the freelance coordinator, is on her second phone call to the canopy man since Ore. She is good at this.',
+        { condition: is('tobiStays', 0) },
+      ),
+      n(
         'Eight hours. Potholes the size of swimming pools. A goat that refuses to cross the road and refuses not to cross the road.',
       ),
       n('Somewhere past Onitsha, your phone buzzes. The unknown number.', {
@@ -68,7 +76,7 @@ export const chapter5: Scene[] = [
       ),
       choice(
         'wait',
-        "It's from Grace. Probably. Grace lied to everybody for twenty-two years. Wait and see.",
+        "It's from Grace. Probably. Grace lied to everybody for twenty-eight years. Wait and see.",
         'dd5_compound',
         {
           then: [
@@ -780,7 +788,7 @@ export const chapter5: Scene[] = [
       say(
         'femi',
         'sad',
-        'In September, she called me. Her mother kept copies of everything from your house for twenty-two years. Simi showed me one letter. Only one. She said if I paid her, the rest stayed in her drawer.',
+        'In September, she called me. Her mother kept copies of everything from your house for twenty-eight years. Simi showed me one letter. Only one. She said if I paid her, the rest stayed in her drawer.',
       ),
       say(
         'femi',

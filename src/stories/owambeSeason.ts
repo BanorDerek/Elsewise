@@ -420,7 +420,7 @@ export const owambeSeason = defineStory(
       grace: {
         id: 'grace',
         name: 'Grace',
-        role: "Grace Oyebanji, 54. Mrs. Adebayo-Coker's personal assistant for twenty-two years. Handles all the invoices.",
+        role: "Grace Oyebanji, 54. Mrs. Adebayo-Coker's personal assistant for twenty-eight years. Handles all the invoices.",
       },
     },
 
@@ -499,7 +499,7 @@ export const owambeSeason = defineStory(
         name: 'The Invoice Thief',
         icon: '🧾',
         description:
-          'Twenty-two years of loyalty, eighty million naira, one fake generator invoice.',
+          'Twenty-eight years of loyalty, nine million naira, one fake generator invoice.',
         condition: atLeast('graceMethod', 1),
       },
       {

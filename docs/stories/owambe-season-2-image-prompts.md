@@ -95,10 +95,10 @@ Characters, outfits and places from the earlier story reuse their existing pictu
 
   Used in:
   - Ch 6 · dd6_ceremony: “Noon. Eight hundred guests in wine and gold. The atilogwu dancers flying. Palm wine in calabashes. Four dru…”
-  - Ch 6 · dd6_search: “The drums change. The crowd parts. Ifeoma comes out of her father's house in wine velvet and coral, carryin…”
+  - Ch 6 · dd6_search: “The drums change. Eight hundred people go quiet at once. The crowd parts, and every head turns to the door…”
+  - Ch 6 · dd6_bride: “Ifeoma comes out in wine velvet and coral, carrying a small cup of palm wine in both hands.”
   - Ch 6 · dd6_simi: “The Ivory logo on the screen becomes another one: LAGOS GIST. LIVE.”
-  - Ch 6 · dd6_grace: “And then, at the compound gate, a small woman in a plain grey dress and a headscarf. Older than you remembe…”
-  - …and 1 more scenes
+  - …and 2 more scenes
 
 - [ ] `assets/stories/owambe-season-2/backgrounds/ikoyi_garden_morning.png`
 

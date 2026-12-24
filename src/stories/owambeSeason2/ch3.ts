@@ -212,26 +212,29 @@ export const chapter3: Scene[] = [
         "11 p.m. The back of JJ's security van, parked outside your office building. Six screens. One very serious man. One bag of suya.",
       ),
       n(
-        "You go through the building's camera footage, night by night. Tunde does not blink. You blink enough for both of you.",
+        'The building manager would not give his camera footage to a wedding planner. He gave it to Tunde in four minutes. Security men talk to security men.',
       ),
       n(
-        '2:47 a.m., last Saturday. A girl in a hoodie lets herself into your office with a keycard. Bolu. She never gave hers back. She is inside for nine minutes, and she goes straight to your drawer.',
+        'You go through it night by night: the camera over the gate, the camera in the stairwell, the camera in the corridor outside your door. Tunde does not blink. You blink enough for both of you.',
+      ),
+      n(
+        '2:47 a.m., last Saturday. The corridor camera. A girl lets herself into your office with a keycard. Bolu. She never gave hers back. Nine minutes later, she comes out with something small in her hand.',
         {
           effect: 'pulse',
         },
       ),
       n(
-        '2:58 a.m. Outside. Bolu hands something small to someone in a white Range Rover.',
+        '2:58 a.m. The gate camera. Bolu hands it to someone in a white Range Rover.',
       ),
       say(
         'tunde',
         'normal',
-        'Same Range Rover as the beach. I ran the plate. It belongs to Ivory Events.',
+        'Same Range Rover as in my photo. I ran the plate. It belongs to Ivory Events.',
       ),
       say(
         'chioma',
         'angry',
-        'That small girl. And to think I taught her how to tie a gele.',
+        'Bolu. She always said she wanted a Range Rover. I did not know she meant a ride in one.',
       ),
       n('It is 1 a.m. The suya is finished. Neither of you moves to go home.'),
     ],
