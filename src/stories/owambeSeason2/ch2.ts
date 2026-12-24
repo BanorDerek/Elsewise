@@ -420,7 +420,7 @@ export const chapter2: Scene[] = [
       say(
         'sunday',
         'happy',
-        'Good morning, Aunty Ada! Why everybody face be like funeral? (Why does everybody look like they are at a funeral?)',
+        'Good morning, Aunty Ada! Why everybody face be like funeral?',
       ),
       say(
         'chioma',
@@ -430,14 +430,22 @@ export const chapter2: Scene[] = [
       say(
         'sunday',
         'normal',
-        'Dem call me. One woman call me yesterday night. She say make I come Ivory, she go pay me double. I tell am say I get work. (They called me. A woman called me last night. She said I should come to Ivory and she would pay me double. I told her I already have a job.)',
+        'Omo, dem call me o. I first think say na scam, but dem call again. I reason the thing well well, the pattern no just clear. So I decline. I dey comfortable where I dey. E no easy to see good people like una.',
       ),
       say(
         'sunday',
         'happy',
-        "Me? I no dey go anywhere. Who go carry your chairs? (Me? I'm not going anywhere. Who will carry your chairs?)",
+        'Besides, na my area be this. And Aunty Chioma still dey owe me one plate of rice. I no fit comot before she pay.',
       ),
-      n('Chioma hugs him so hard he nearly drops the Fanta.'),
+      say(
+        'chioma',
+        'shocked',
+        'Sunday! The office is on fire and you are calculating rice?',
+      ),
+      say('sunday', 'happy', 'Fire no dey cancel debt, Aunty.'),
+      n(
+        'Chioma hugs him so hard he nearly drops the Fanta. Then she promises him two plates. With meat.',
+      ),
       n(
         'At ten, Tobi walks in. Hoodie. Red eyes. She does not look at anybody.',
         {
@@ -717,7 +725,7 @@ export const chapter2: Scene[] = [
         'Eight hundred chairs. Twelve canopies. In Enugu. In December, when every family from Lagos, Abuja and Houston is going home for Christmas, and every one of them is having a party.',
       ),
       n(
-        'Sunday is already on the floor with a notepad, drawing chairs. "Aunty, na chair we dey count or na leg?" (Aunty, are we counting chairs or legs?)',
+        'Sunday is already on the floor with a notepad, drawing chairs. "Aunty, na chair we dey count or na leg?"',
       ),
       say('chioma', 'normal', 'So. Who do we call?'),
     ],
@@ -796,7 +804,7 @@ export const chapter2: Scene[] = [
             say(
               'sunday',
               'happy',
-              'My cousin Ikenna get truck for Enugu. Him know every chair for Ogbete market. Give me two hours. (My cousin Ikenna has a truck in Enugu. He knows every chair in Ogbete market. Give me two hours.)',
+              'My cousin Ikenna get truck for Enugu. Him know every chair for Ogbete market. Give me two hours.',
             ),
             n(
               'Two hours later, Sunday sends a photo: Ikenna, grinning, on top of a truck full of plastic chairs, eight hundred of them, in four colours.',
