@@ -467,12 +467,12 @@ export const chapter2: Scene[] = [
       say(
         'tobi',
         'sad',
-        "Then I couldn't sleep. At six this morning, I called them back and told them I take back my word. I don't want their money.",
+        "Then I couldn't sleep. At six this morning, I called Ivory and declined.",
       ),
       say(
         'tobi',
         'normal',
-        "Ma, in this Lagos, it is not easy to find a boss who teaches you, who asks if you've eaten, who calls your mother when you're sick. You taught me everything I know about this work. Not everything is about money.",
+        "Ma, I am sorry. In this Lagos, it is not easy to find a boss who cares about how you grow in your work, and about you too. Who tells you to go home and rest when you're tired. Who notices when you're not well. You taught me everything I know about this work. Not everything is about money.",
       ),
       n('She looks at the floor.'),
       say(
