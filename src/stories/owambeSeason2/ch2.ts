@@ -382,7 +382,7 @@ export const chapter2: Scene[] = [
         'Tuesday, 7 a.m. Chioma arrived at 3 a.m. in her wrapper and has not stopped pacing since.',
       ),
       n(
-        'By eight, all three LinkedIn profiles say the same thing: "Excited to join Ivory Events!"',
+        "By eight, Bolu's and the accountant's LinkedIn profiles say the same thing: \"Excited to join Ivory Events!\" Tobi's says nothing at all.",
       ),
       say(
         'chioma',
@@ -447,43 +447,63 @@ export const chapter2: Scene[] = [
         'Chioma hugs him so hard he nearly drops the Fanta. Then she promises him two plates. With meat.',
       ),
       n(
-        'At ten, Tobi walks in. Hoodie. Red eyes. She does not look at anybody.',
-        {
-          effect: 'pulse',
-        },
+        'At ten, there is a knock. A small one. Nobody at Ada & Co. knocks; they just walk in. Chioma opens the door.',
+        { effect: 'pulse' },
       ),
-      say('tobi', 'sad', 'I just came for my charger.'),
       n(
-        'Her charger is in your top drawer. You know, because you lent her yours last week and she gave it back with a sticky note: "Thank you, boss!" with three hearts.',
+        'Tobi. Hoodie. Red eyes. She stays on the doormat, as if the office floor might not let her in.',
+      ),
+      say('chioma', 'angry', 'Ehen? You forgot something at your new job?'),
+      say(
+        'tobi',
+        'sad',
+        'Ma, please. I came to apologise. Not to collect anything. Just to say it to your face.',
+      ),
+      say(
+        'tobi',
+        'sad',
+        'They called me on Sunday night and offered me three times my salary. My landlord wants the balance of my rent before January, and I was short. I said yes before I even finished thinking. They wrote the email for me. They told me to send it at 2:14, so I did.',
+      ),
+      say(
+        'tobi',
+        'sad',
+        "Then I couldn't sleep. At six this morning, I called them back and told them I take back my word. I don't want their money.",
+      ),
+      say(
+        'tobi',
+        'normal',
+        "Ma, in this Lagos, it is not easy to find a boss who teaches you, who asks if you've eaten, who calls your mother when you're sick. You taught me everything I know about this work. Not everything is about money.",
+      ),
+      n('She looks at the floor.'),
+      say(
+        'tobi',
+        'sad',
+        "I know I don't have a job here any more. I just didn't want you to think I'm like them.",
       ),
     ],
     [
       choice(
-        'why',
-        'Give her the charger. Then ask her, quietly, why.',
+        'welcome_back',
+        'Bring her inside. "Your desk is still your desk."',
         'dd2_office_after',
         {
           then: [
-            n('You hand it over. You do not let go of it straight away.'),
-            say('ada', 'normal', 'Tobi. Why?'),
-            n('Tobi sits down on the floor. Just like that. Hoodie and all.'),
             say(
-              'tobi',
-              'sad',
-              "They offered me three times my salary. Then a man called me. He said he knows the house in Ikorodu where my mother lives. He said Lagos is small, and girls who stay with Ada & Co. won't find work again.",
+              'ada',
+              'normal',
+              'Tobi. Come inside. Your desk is still your desk.',
             ),
-            say(
-              'tobi',
-              'sad',
-              'They wrote the email for me, Ma. They told me to send it at 2:14. I am sorry. I am so sorry.',
+            n(
+              'Tobi stares at you. Then she cries properly, the way people only cry when they have been holding it in since 2:14 a.m.',
             ),
             say(
               'ada',
               'normal',
-              'Then stay. And we write everything down. The calls, the man, the time.',
+              'And next time your landlord is pressing you, you come to me first. We will find the money together. Okay?',
             ),
+            say('tobi', 'happy', 'Okay, Ma. Thank you, Ma.'),
             n(
-              'Tobi wipes her face with her sleeve and takes out her phone. "He called me at 8:40 on Sunday night. I saved the number."',
+              'Chioma folds her arms for exactly four seconds. Then she pulls Tobi in by the hoodie and hugs her too.',
             ),
           ],
           set: { tobiStays: 1 },
@@ -491,36 +511,44 @@ export const chapter2: Scene[] = [
         },
       ),
       choice(
-        'match',
-        "Offer to match Ivory's money. Somehow.",
+        'probation',
+        'Take her back, but make it clear: trust is earned again.',
         'dd2_office_after',
         {
           then: [
             say(
               'ada',
               'normal',
-              "Whatever they're paying you, I'll match it. I'll find it.",
+              "You can come back, Tobi. I'm glad you called them back. But you sent that email. So for now, you don't touch the client files or the passwords. You earn it again.",
             ),
-            n('Tobi looks at you as if you have said something very sad.'),
-            say('tobi', 'sad', "It's not the money, Ma. I'm sorry."),
-            n('She takes the charger and goes. She does not close the door.'),
+            say('tobi', 'normal', "That's fair, Ma. I'll earn it. I promise."),
+            n(
+              'She takes off her hoodie, hangs it on her old chair and asks Sunday where the stapler went. Just like that, she is back.',
+            ),
           ],
-          effects: { composure: -1 },
+          set: { tobiStays: 1 },
+          effects: { composure: 1 },
         },
       ),
       choice(
-        'remember',
-        'Give her the charger and say only: "I\'ll remember this."',
+        'let_go',
+        'Thank her for coming. But the answer is no.',
         'dd2_office_after',
         {
           then: [
-            say('ada', 'normal', "Here. I'll remember this, Tobi."),
-            n(
-              'Her hand shakes when she takes it. She opens her mouth, then shuts it. Then she is gone.',
+            say(
+              'ada',
+              'sad',
+              "Thank you for coming to say it to my face, Tobi. That took courage. But I can't have anyone here who says yes to Simi first and thinks about it later. Not this December.",
             ),
-            say('chioma', 'normal', 'That girl wanted to say something.'),
+            n('Tobi nods. She does not argue. That is somehow worse.'),
+            say('tobi', 'sad', 'I understand, Ma. I am sorry.'),
+            n(
+              'She goes. Chioma watches the door for a long time after it closes.',
+            ),
+            say('chioma', 'normal', 'That girl was telling the truth, Ada.'),
           ],
-          effects: { composure: 1 },
+          effects: { composure: -1 },
         },
       ),
     ],
