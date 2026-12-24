@@ -33,7 +33,7 @@ export const chapter3: Scene[] = [
       say(
         'grace',
         'happy',
-        "Grace Oyebanji. I have been Madam's personal assistant for twenty-two years. I handle all the invoices. Anything you need paid, you send to me.",
+        "Grace Oyebanji. I have been Madam's personal assistant for twenty-eight years. I handle all the invoices. Anything you need paid, you send to me.",
       ),
       say(
         'grace',
@@ -47,7 +47,7 @@ export const chapter3: Scene[] = [
     [
       choice(
         'give_list',
-        "Send her the list. She's been with the family twenty-two years.",
+        "Send her the list. She's been with the family twenty-eight years.",
         'ow3_yacht',
         {
           then: [

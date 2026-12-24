@@ -119,7 +119,7 @@ export const chapter5: Scene[] = [
       say(
         'mummy',
         'sad',
-        "Twenty-two years. I paid for her son's university. I was godmother to her daughter.",
+        "Twenty-eight years. I paid for her son's university. I was godmother to her daughter.",
       ),
     ],
     'ow5_exposed',
@@ -140,7 +140,7 @@ export const chapter5: Scene[] = [
       say(
         'grace',
         'angry',
-        "You think she'll believe a girl from Yaba over me? Twenty-two years, Ada.",
+        "You think she'll believe a girl from Yaba over me? Twenty-eight years, Ada.",
       ),
       n(
         'No shame. No tears. She is not going to confess. In your bag, very faintly, the call beeps twice: someone else has joined it.',
@@ -149,7 +149,7 @@ export const chapter5: Scene[] = [
       say(
         'grace',
         'angry',
-        "Because I have run this house for twenty-two years, and she still introduces me as 'my PA.' Do you know what a PA earns, Ada? Do you know what a hospital costs?",
+        "Because I have run this house for twenty-eight years, and she still introduces me as 'my PA.' Do you know what a PA earns, Ada? Do you know what a hospital costs?",
       ),
       n(
         'Behind you, the study door opens. Tolani, her phone still at her ear. "Chioma added me to the call," she says quietly. "I heard every word, Aunty Grace."',
@@ -176,7 +176,7 @@ export const chapter5: Scene[] = [
       n(
         'She reads every page. Slowly. Grace stands by the door the whole time, her face going from grey to white.',
       ),
-      say('mummy', 'sad', 'Twenty-two years.'),
+      say('mummy', 'sad', 'Twenty-eight years.'),
     ],
     'ow5_exposed',
   ),

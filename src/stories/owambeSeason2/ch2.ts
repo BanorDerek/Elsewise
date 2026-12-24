@@ -451,7 +451,7 @@ export const chapter2: Scene[] = [
         { effect: 'pulse' },
       ),
       n(
-        'Tobi. Hoodie. Red eyes. She stays on the doormat, as if the office floor might not let her in.',
+        'Tobi. Red eyes. She stays on the doormat, as if the office floor might not let her in.',
       ),
       say('chioma', 'angry', 'Ehen? You forgot something at your new job?'),
       say(
@@ -503,7 +503,7 @@ export const chapter2: Scene[] = [
             ),
             say('tobi', 'happy', 'Okay, Ma. Thank you, Ma.'),
             n(
-              'Chioma folds her arms for exactly four seconds. Then she pulls Tobi in by the hoodie and hugs her too.',
+              'Chioma folds her arms for exactly four seconds. Then she pulls Tobi in and hugs her too.',
             ),
           ],
           set: { tobiStays: 1 },
@@ -523,7 +523,7 @@ export const chapter2: Scene[] = [
             ),
             say('tobi', 'normal', "That's fair, Ma. I'll earn it. I promise."),
             n(
-              'She takes off her hoodie, hangs it on her old chair and asks Sunday where the stapler went. Just like that, she is back.',
+              'She sits down at her old desk and asks Sunday where the stapler went. Just like that, she is back.',
             ),
           ],
           set: { tobiStays: 1 },
@@ -559,6 +559,10 @@ export const chapter2: Scene[] = [
     'dd2_office_after',
     'vi_office_morning',
     [
+      n(
+        'Chioma looks at the empty desks. "Ada, December does not wait. We need hands." By eleven, she has called Funke, a freelance coordinator she trained with. Funke can start on Thursday, for the rest of December. She is not Tobi. She is what you have.',
+        { condition: is('tobiStays', 0) },
+      ),
       n('By lunchtime, a message from the unknown number.', {
         effect: 'pulse',
       }),
@@ -916,6 +920,14 @@ export const chapter2: Scene[] = [
     [
       n(
         '11:40 p.m. Chioma has gone home to sleep in a real bed. Sunday has gone home. You are alone, rebuilding the client files Bolu took, one by one.',
+        {
+          variants: [
+            {
+              condition: is('tobiStays', 1),
+              text: '11:40 p.m. Chioma has gone home to sleep in a real bed. Tobi and Sunday have gone home too; Tobi tried to stay, and you sent her home. You are alone, rebuilding the client files Bolu took, one by one.',
+            },
+          ],
+        },
       ),
       n('Footsteps in the corridor outside.', { effect: 'pulse' }),
       n(
@@ -1142,7 +1154,7 @@ export const chapter2: Scene[] = [
       say(
         'ada',
         'normal',
-        "Good morning, sir. My name is Ada Nwosu. I'm calling about your son's wedding.",
+        "Good morning, sir. My name is Ada Nwosu. I'm calling about your son JJ's wedding.",
         { phone: true },
       ),
       say('chiefkalu', 'angry', 'I have no son called JJ.', { phone: true }),

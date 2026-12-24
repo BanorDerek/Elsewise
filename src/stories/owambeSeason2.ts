@@ -482,7 +482,7 @@ export const owambeSeason2 = defineStory(
       grace: {
         id: 'grace',
         name: 'Grace',
-        role: "Grace Oyebanji. Mrs. Adebayo-Coker's PA for twenty-two years, until Ada exposed her.",
+        role: "Grace Oyebanji. Mrs. Adebayo-Coker's PA for twenty-eight years, until Ada exposed her.",
       },
       jj: {
         id: 'jj',
@@ -648,7 +648,7 @@ export const owambeSeason2 = defineStory(
         [
           n('Previously, in Owambe Season, Part 1...'),
           n(
-            "Ada Nwosu saved the wedding of the year. She caught the thief: Grace, Mrs. Adebayo-Coker's PA for twenty-two years. And Mrs. Adebayo-Coker offered to invest fifty million naira in Ada & Co.",
+            "Ada Nwosu saved the wedding of the year. She caught the thief: Grace, Mrs. Adebayo-Coker's PA for twenty-eight years. And Mrs. Adebayo-Coker offered to invest fifty million naira in Ada & Co.",
           ),
         ],
         [

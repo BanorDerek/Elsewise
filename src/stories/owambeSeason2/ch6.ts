@@ -142,6 +142,16 @@ export const chapter6: Scene[] = [
       n(
         '8 a.m. Eight hundred guests by noon. Sixty cameras already being lifted onto cranes by Ivory Events staff in white T-shirts.',
       ),
+      n(
+        'Tobi is at the gate with the guest list and a megaphone she has not needed yet. Sunday is on a ladder, fixing a canopy that was fine.',
+        {
+          condition: is('tobiStays', 1),
+        },
+      ),
+      n(
+        'Funke is at the gate with the guest list. Sunday is on a ladder, fixing a canopy that was fine.',
+        { condition: is('tobiStays', 0) },
+      ),
       say(
         'chioma',
         'normal',
@@ -256,14 +266,7 @@ export const chapter6: Scene[] = [
         },
       ),
     ],
-    {
-      reveal: {
-        character: 'ifeoma',
-        outfit: 'igba_nkwu',
-        caption: 'Ifeoma Daniels, the bride',
-      },
-      change: { ifeoma: 'igba_nkwu' },
-    },
+    { change: { ifeoma: 'igba_nkwu' } },
   ),
 
   scene(
@@ -271,7 +274,19 @@ export const chapter6: Scene[] = [
     'igba_nkwu_day',
     [
       n(
-        "The drums change. The crowd parts. Ifeoma comes out of her father's house in wine velvet and coral, carrying a small cup of palm wine in both hands.",
+        "The drums change. Eight hundred people go quiet at once. The crowd parts, and every head turns to the door of her father's house.",
+      ),
+    ],
+    'dd6_bride',
+  ),
+
+  // The bride's full look shows here, as she walks out, not before.
+  scene(
+    'dd6_bride',
+    'igba_nkwu_day',
+    [
+      n(
+        'Ifeoma comes out in wine velvet and coral, carrying a small cup of palm wine in both hands.',
       ),
       n(
         "On the veranda, Uncle Obinna sits in the middle of the Daniels umunna. Across the courtyard, in a red cap, Chief Kalu sits with his son's people, and Mama Uloma has not stopped smiling since Friday.",
@@ -318,6 +333,13 @@ export const chapter6: Scene[] = [
       ),
     ],
     'dd6_simi',
+    {
+      reveal: {
+        character: 'ifeoma',
+        outfit: 'igba_nkwu',
+        caption: 'Ifeoma Daniels, the bride',
+      },
+    },
   ),
 
   // ── Simi ─────────────────────────────────────────────────────────────────
@@ -337,7 +359,7 @@ export const chapter6: Scene[] = [
         'Sorry, sorry, one minute! Before our beautiful bride gives her cup, the people at home deserve to know something. About the woman who planned this wedding. And about the woman who paid for her company.',
       ),
       n(
-        "On the screen behind her, a scanned letter begins to load, line by line. Twenty-two years old. In Grace's typing.",
+        "On the screen behind her, a scanned letter begins to load, line by line. Twenty-seven years old. In Grace's typing.",
       ),
       n(
         'Eight hundred people go silent. Mrs. Adebayo-Coker, in the second row, does not move.',
@@ -676,7 +698,7 @@ export const chapter6: Scene[] = [
       say(
         'grace',
         'normal',
-        'Because you are the only person who ever caught me. Twenty-two years, and a girl from Yaba with a borrowed laptop caught me. I thought, if anybody can catch my daughter before she falls, it is that one.',
+        'Because you are the only person who ever caught me. Twenty-eight years, and a girl from Yaba with a borrowed laptop caught me. I thought, if anybody can catch my daughter before she falls, it is that one.',
       ),
       n('The taxi arrives. She gets in. Then she winds down the window.'),
       say(
