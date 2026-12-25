@@ -21,15 +21,20 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
     reactNativeDelegate = delegate
     reactNativeFactory = factory
 
-    window = UIWindow(frame: UIScreen.main.bounds)
-
-    factory.startReactNative(
-      withModuleName: "Elsewise",
-      in: window,
-      launchOptions: launchOptions
-    )
-
+    // iOS 27 requires scenes: SceneDelegate creates the window and starts
+    // React Native in it, so no window is made here.
     return true
+  }
+
+  // Every window comes from SceneDelegate (also named in Info.plist).
+  func application(
+    _ application: UIApplication,
+    configurationForConnecting connectingSceneSession: UISceneSession,
+    options: UIScene.ConnectionOptions
+  ) -> UISceneConfiguration {
+    let configuration = UISceneConfiguration(name: "Default Configuration", sessionRole: connectingSceneSession.role)
+    configuration.delegateClass = SceneDelegate.self
+    return configuration
   }
 }
 
