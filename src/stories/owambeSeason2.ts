@@ -100,22 +100,17 @@ export const owambeSeason2 = defineStory(
     // Reads the reader's Part 1 ending, if they finished it.
     continues: {
       storyId: 'owambe-season',
-      carry: ({ stats, endingScene }) => ({
-        office: stats.business === 1 ? 1 : 2,
-        partner: 1, // Chioma is a partner in Part 2 either way
-        heart:
-          endingScene === 'ow6_end_kelechi'
-            ? 1
-            : endingScene === 'ow6_end_damola'
-            ? 2
-            : 3,
-        romanceKelechi: Math.min(stats.romanceKelechi ?? 0, 6),
-        romanceDamola: Math.min(stats.romanceDamola ?? 0, 6),
-        reputation: Math.min(stats.reputation ?? 0, 6),
-        composure: Math.min(stats.composure ?? 0, 4),
-        drones: stats.bigPitch === 1 ? 1 : 0,
-        stormPlan: stats.plan ?? 0,
-      }),
+      carry: {
+        office: { ifStat: 'business', equals: 1, then: 1, else: 2 },
+        partner: { value: 1 }, // Chioma is a partner in Part 2 either way
+        heart: { ending: { ow6_end_kelechi: 1, ow6_end_damola: 2 }, else: 3 },
+        romanceKelechi: { from: 'romanceKelechi', max: 6 },
+        romanceDamola: { from: 'romanceDamola', max: 6 },
+        reputation: { from: 'reputation', max: 6 },
+        composure: { from: 'composure', max: 4 },
+        drones: { ifStat: 'bigPitch', equals: 1, then: 1, else: 0 },
+        stormPlan: { from: 'plan' },
+      },
     },
 
     stats: [

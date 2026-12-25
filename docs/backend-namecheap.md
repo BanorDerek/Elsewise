@@ -39,7 +39,7 @@ npm install
 npm run package
 ```
 
-That makes `backend/elsewise-api.zip` (the compiled API, the migrations and the stories).
+That makes `backend/elsewise-api.zip` (the compiled API, the migrations, the stories and their starting catalog settings).
 
 Make a JWT secret and keep the window open, you'll paste it in step 4:
 
@@ -122,6 +122,31 @@ values are baked in at build time.
 New migrations run by themselves on restart, because `AUTO_MIGRATE` is `true`.
 Run `npm run stories:export` every time a story changes, so the server knows the
 real gem prices.
+
+## Stories: how they reach readers
+
+- Every story in the repo goes up with each deploy. On restart the server
+  publishes a new version of any story whose text changed, and readers' apps
+  download it in the background.
+- A brand-new story arrives **hidden** and **free**. Release it, set it to
+  free or paid and set its price in the dashboard (or, until the dashboard is
+  in, with SQL in phpPgAdmin).
+- Deploys never change a story's group, price, order or visibility after it
+  first arrives. `backend/catalog.defaults.json` only sets where a story starts.
+- Owambe Season Part 1 is built into the app. Every other story, Part 2
+  included, starts free (for beta testers). Make any of them paid in the dashboard.
+
+### Selling a story for real money (not used yet)
+
+Paid stories are unlocked with gems, and readers buy gems with real money, so
+no story needs its own store product. If you ever want a "Buy for $X" button
+on one story, create a **non-consumable** product
+(App Store Connect) / **one-time product** (Google Play Console) with the
+story's product id, e.g. `com.banorinc.elsewise.story.owambe_season_2`, then
+set that id on the story. The button appears only on stories that have one.
+Story product ids must start with `com.banorinc.elsewise.story.`. Readers who
+reinstall or change phones get their stories back with **Settings → Restore
+purchases**.
 
 ## When you outgrow it
 

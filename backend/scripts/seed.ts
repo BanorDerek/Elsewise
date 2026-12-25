@@ -6,7 +6,7 @@ import { seedStories } from '../src/db/setup';
 
 console.log('🌱 Seeding stories...');
 seedStories()
-  .then((n) => console.log(`✅ Seeded ${n} stories`))
+  .then((n) => console.log(`✅ ${n} stories got a new version`))
   .catch((e) => {
     console.error(e);
     process.exitCode = 1;

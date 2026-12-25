@@ -29,6 +29,7 @@ jest.mock('react-native-iap', () => ({
   fetchProducts: jest.fn(async () => []),
   requestPurchase: jest.fn(),
   finishTransaction: jest.fn(),
+  getAvailablePurchases: jest.fn(async () => []),
   purchaseUpdatedListener: jest.fn(() => ({ remove: jest.fn() })),
   purchaseErrorListener: jest.fn(() => ({ remove: jest.fn() })),
 }));
@@ -92,6 +93,13 @@ jest.mock('react-native-file-access', () => {
     statDir: jest.fn(async (p) =>
       [...files.keys()].filter((k) => k.startsWith(`${p}/`)).map((k) => ({ filename: k, path: k, size: 4, type: 'file', lastModified: 0 })),
     ),
+    writeFile: jest.fn(async (p, data) => {
+      files.set(p, data);
+    }),
+    readFile: jest.fn(async (p) => {
+      if (!files.has(p)) throw new Error(`No such file: ${p}`);
+      return files.get(p);
+    }),
     __files: files,
   };
   return { __esModule: true, FileSystem, Dirs: { CacheDir: '/cache', DocumentDir: '/docs' } };

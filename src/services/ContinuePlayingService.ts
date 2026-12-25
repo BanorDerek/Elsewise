@@ -39,7 +39,7 @@ class ContinuePlayingService {
         }
         if (save.completed || (save.history?.length ?? 0) < 2) continue;
         const metadata = StoryStorageService.getMetadata(save.storyId);
-        const story = StoryStorageService.getBundleStory(save.storyId);
+        const story = StoryStorageService.getLoadedStory(save.storyId);
         if (!metadata) continue;
         const engine = story ? new StoryEngine(story, save) : null;
         const progressPercent = engine ? engine.getProgressPercent() : 10;

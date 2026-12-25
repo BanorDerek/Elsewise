@@ -286,12 +286,46 @@ export interface Story {
    */
   continues?: {
     storyId: string;
-    carry: (earlier: { stats: Stats; endingScene: string }) => Stats;
+    /**
+     * How each starting stat is worked out from the earlier story. Plain
+     * data, so a downloaded story carries its own rules.
+     */
+    carry: Record<string, CarryRule>;
   };
+  /** Engine version this story needs (stamped by stories:export). */
+  engine?: number;
+  /** Music and ambience map. Downloaded stories bring their own. */
+  sound?: import('../sound/types').StorySound;
   transition?: StoryTransition;
 }
 
 export type Stats = Record<string, number>;
+
+/** One starting stat for a sequel, worked out from the earlier story. */
+export type CarryRule =
+  /** A fixed value. */
+  | { value: number }
+  /** Copy a stat (missing counts as 0), optionally capped. */
+  | { from: string; max?: number; min?: number }
+  /** One value if a stat equals something, another if not. */
+  | { ifStat: string; equals: number; then: number; else: number }
+  /** By the scene the earlier story ended on. */
+  | { ending: Record<string, number>; else: number };
+
+export function applyCarryRules(rules: Record<string, CarryRule>, earlier: { stats: Stats; endingScene: string }): Stats {
+  const out: Stats = {};
+  for (const [stat, rule] of Object.entries(rules)) {
+    if ('value' in rule) out[stat] = rule.value;
+    else if ('from' in rule) {
+      let v = earlier.stats[rule.from] ?? 0;
+      if (rule.max !== undefined) v = Math.min(v, rule.max);
+      if (rule.min !== undefined) v = Math.max(v, rule.min);
+      out[stat] = v;
+    } else if ('ifStat' in rule) out[stat] = (earlier.stats[rule.ifStat] ?? 0) === rule.equals ? rule.then : rule.else;
+    else out[stat] = rule.ending[earlier.endingScene] ?? rule.else;
+  }
+  return out;
+}
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Save state and summaries
@@ -412,6 +446,20 @@ export interface StoryMetadata {
   genre: string[];
   matureContent: boolean;
   isDownloaded: boolean;
+  /** builtin: inside the app. free: download it. paid: unlock, then download. */
+  group: 'builtin' | 'free' | 'paid';
+  /** For paid stories: has this reader unlocked it? Always true otherwise. */
+  owned: boolean;
+  /** Paid stories: gems to unlock (null if gems can't be used). */
+  gemPrice: number | null;
+  /** Paid stories: App Store / Google Play product (null if not sold there). */
+  productId: string | null;
+  /** The server's newest version of the story. */
+  contentVersion: number;
+  /** The version saved on this phone, if it's downloaded. */
+  downloadedVersion?: number;
+  featured: boolean;
+  sortOrder: number;
 }
 
 export interface UserData {

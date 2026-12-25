@@ -14,6 +14,7 @@
 // until the app has shown "Now playing as …" and called acknowledgePov().
 
 import {
+  applyCarryRules,
   Beat,
   ChapterDef,
   ChapterProgress,
@@ -117,7 +118,7 @@ async function carriedFromEarlierStory(
     if (finishedRaw) {
       const f = JSON.parse(finishedRaw) as FinishedRecord;
       return {
-        stats: { ...story.continues.carry({ stats: f.stats ?? {}, endingScene: f.endingScene }), carried: 1 },
+        stats: { ...applyCarryRules(story.continues.carry, { stats: f.stats ?? {}, endingScene: f.endingScene }), carried: 1 },
         finishedAt: f.finishedAt ?? '',
       };
     }
@@ -127,7 +128,7 @@ async function carriedFromEarlierStory(
     const earlier = JSON.parse(raw) as Partial<SaveState>;
     if (!earlier.completed || !earlier.currentSceneId) return null;
     return {
-      stats: { ...story.continues.carry({ stats: earlier.stats ?? {}, endingScene: earlier.currentSceneId }), carried: 1 },
+      stats: { ...applyCarryRules(story.continues.carry, { stats: earlier.stats ?? {}, endingScene: earlier.currentSceneId }), carried: 1 },
       finishedAt: earlier.updatedAt ?? '',
     };
   } catch {

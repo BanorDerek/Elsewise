@@ -26,7 +26,6 @@ import CharacterStage from '../components/CharacterStage';
 import WardrobePicker, { LookStage, WardrobeCard } from '../components/WardrobePicker';
 import { characterColor, choicePalette } from '../theme/storyColors';
 import { characterAlt, sceneAlt } from '../utils/a11y';
-import { STORIES_BY_ID } from '../stories';
 import { onArt } from '../theme/colors';
 import { radius } from '../theme/tokens';
 import { FlashEffect, GlitchEffect, ShakeEffect, PulseEffect, FadeEffect } from '../components/ScreenEffects';
@@ -35,7 +34,6 @@ import StoryStorageService from '../services/StoryStorageService';
 import UserDataService from '../services/UserDataService';
 import ContinuePlayingService from '../services/ContinuePlayingService';
 import { timedChoicesEnabled } from '../services/TimedChoicesSetting';
-import { StoryAccessChecker } from '../utils/StoryAccessChecker';
 import { useTheme } from '../context/ThemeContext';
 
 type Props = {
@@ -162,15 +160,9 @@ export default function StoryScreen({ storyId, onExit, onGemPurchase }: Props) {
       if (cancelled) return;
       setGemBalance(UserDataService.getUserData().gems);
 
-      const access = await StoryAccessChecker.checkAccess(storyId);
-      if (!access.canPlay) {
-        Alert.alert('Cannot play story', access.reason, [{ text: 'OK', onPress: onExit }]);
-        setLoading(false);
-        return;
-      }
       const data = await StoryStorageService.getStory(storyId);
       if (!data) {
-        Alert.alert('Error', 'Could not load story content.', [{ text: 'OK', onPress: onExit }]);
+        Alert.alert('Story not on this phone', 'Download it from the library first.', [{ text: 'OK', onPress: onExit }]);
         setLoading(false);
         return;
       }
@@ -189,7 +181,7 @@ export default function StoryScreen({ storyId, onExit, onGemPurchase }: Props) {
 
       // A sequel: did the reader finish the earlier part again since starting this one?
       if ((await loaded.checkEarlierStory()) === 'ask' && !cancelled) {
-        const earlier = data.continues ? STORIES_BY_ID[data.continues.storyId]?.title ?? 'the earlier part' : 'the earlier part';
+        const earlier = (data.continues && StoryStorageService.getMetadata(data.continues.storyId)?.title) || 'the earlier part';
         Alert.alert(
           'New choices from Part 1',
           `You finished ${earlier} again since you started this story. Use your new choices here? This story will start again from the beginning, and your progress in it will be lost.`,

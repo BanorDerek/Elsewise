@@ -1,5 +1,5 @@
 import { validateStory } from '../src/engine/validateStory';
-import { STORIES_BY_ID } from '../src/stories';
+import { STORIES_BY_ID } from '../src/stories/all';
 
 const STORIES = Object.values(STORIES_BY_ID);
 import { Story } from '../src/engine/types';

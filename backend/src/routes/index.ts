@@ -7,6 +7,7 @@ import gemRoutes from './gemRoutes';
 import purchaseRoutes from './purchaseRoutes';
 import syncRoutes from './syncRoutes';
 import adRoutes from './adRoutes';
+import catalogRoutes from './catalogRoutes';
 
 const router = Router();
 
@@ -17,5 +18,6 @@ router.use('/gems', gemRoutes);
 router.use('/purchases', purchaseRoutes);
 router.use('/sync', syncRoutes);
 router.use('/ads', adRoutes);
+router.use('/catalog', catalogRoutes);
 
 export default router;

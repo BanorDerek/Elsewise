@@ -3,7 +3,7 @@ import {
   SAVE_KEY_PREFIX,
   FINISHED_KEY_PREFIX,
 } from '../src/engine/StoryEngine';
-import { STORIES_BY_ID } from '../src/stories';
+import { STORIES_BY_ID } from '../src/stories/all';
 
 const part2 = STORIES_BY_ID['owambe-season-2'];
 

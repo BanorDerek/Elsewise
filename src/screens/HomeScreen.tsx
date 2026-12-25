@@ -1,16 +1,13 @@
 // src/screens/HomeScreen.tsx
 import React, { useCallback, useEffect, useState } from 'react';
-import { ActivityIndicator, Alert, Pressable, SafeAreaView, ScrollView, StyleSheet, View } from 'react-native';
-import { BookMarked, Crown, Download, Gem, Play, Radio, Sparkles } from 'lucide-react-native';
+import { ActivityIndicator, Pressable, SafeAreaView, ScrollView, StyleSheet, View } from 'react-native';
+import { Check, Download, Gem, Lock, Play } from 'lucide-react-native';
 import { Text } from '../components/ui/Text';
 import StoryCover from '../components/ui/StoryCover';
 import StoryStorageService from '../services/StoryStorageService';
 import UserDataService from '../services/UserDataService';
 import ContinuePlayingService, { ContinueEntry } from '../services/ContinuePlayingService';
-import { StoryAccessChecker, StoryAccessStatus } from '../utils/StoryAccessChecker';
 import { StoryMetadata } from '../engine/types';
-import { FEATURED_STORY_ID } from '../stories';
-import StoryDownloadModal from '../components/StoryDownloadModal';
 import FeaturedStoryHero from '../components/FeaturedStoryHero';
 import TopBar from '../components/TopBar';
 import BottomTabBar, { TabKey } from '../components/Bottombar';
@@ -34,13 +31,14 @@ type StorySection = { key: string; title: string; data: StoryMetadata[] };
 type Badge = { label: string; Icon: typeof Gem; color: string; bg: string };
 
 function getStatusBadge(story: StoryMetadata, theme: ThemeColors): Badge | null {
-  if (story.accessType === 'base') return null; // included with the app: no badge needed
-  if (story.isDownloaded) return { label: 'Saved', Icon: Download, color: theme.textPrimary, bg: theme.scrimStrong };
-  if (story.accessType === 'premium') return { label: `${story.price}`, Icon: Gem, color: theme.premium, bg: theme.scrimStrong };
-  if (story.accessType === 'subscription') return { label: story.subscriptionTier, Icon: Crown, color: theme.subscription, bg: theme.scrimStrong };
-  if (story.accessType === 'free') return { label: 'Free', Icon: Download, color: theme.free, bg: theme.scrimStrong };
-  if (story.accessType === 'live') return { label: 'Live', Icon: Radio, color: theme.live, bg: theme.scrimStrong };
-  return { label: 'New', Icon: Sparkles, color: theme.accent, bg: theme.scrimStrong };
+  if (story.group === 'builtin') return null; // included with the app: no badge needed
+  if (story.isDownloaded) return { label: 'On your phone', Icon: Check, color: theme.textPrimary, bg: theme.scrimStrong };
+  if (story.group === 'paid' && !story.owned) {
+    return story.gemPrice !== null
+      ? { label: `${story.gemPrice}`, Icon: Gem, color: theme.premium, bg: theme.scrimStrong }
+      : { label: 'Unlock', Icon: Lock, color: theme.premium, bg: theme.scrimStrong };
+  }
+  return { label: story.group === 'paid' ? 'Yours' : 'Free', Icon: Download, color: theme.free, bg: theme.scrimStrong };
 }
 
 // ── story card ──────────────────────────────────────────────────────────────
@@ -122,12 +120,6 @@ export default function HomeScreen({ onSelectStory, activeTab, onTabPress, onGem
   const [continueEntries, setContinueEntries] = useState<ContinueEntry[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [gemBalance, setGemBalance] = useState(0);
-  const [selectedStory, setSelectedStory] = useState<StoryMetadata | null>(null);
-  const [showDownloadModal, setShowDownloadModal] = useState(false);
-  const [isDownloading, setIsDownloading] = useState(false);
-  const [isPurchasing, setIsPurchasing] = useState(false);
-  const [accessStatus, setAccessStatus] = useState<StoryAccessStatus>(StoryAccessStatus.NOT_AVAILABLE);
-
   const loadStories = useCallback(async () => {
     setIsLoading(true);
     await StoryStorageService.initialize();
@@ -135,7 +127,8 @@ export default function HomeScreen({ onSelectStory, activeTab, onTabPress, onGem
     setGemBalance(UserDataService.getUserData().gems);
 
     const allStories = StoryStorageService.getAllMetadata();
-    setFeaturedStory(allStories.find((s) => s.id === FEATURED_STORY_ID) ?? null);
+    const featuredId = StoryStorageService.featuredStoryId();
+    setFeaturedStory(allStories.find((s) => s.id === featuredId) ?? null);
     setSections(organizeStoriesByType(allStories));
     setContinueEntries(await ContinuePlayingService.getInProgressStories());
     setIsLoading(false);
@@ -143,66 +136,21 @@ export default function HomeScreen({ onSelectStory, activeTab, onTabPress, onGem
 
   useEffect(() => {
     void loadStories();
-    const unsubscribe = UserDataService.subscribe((user) => setGemBalance(user.gems));
-    return unsubscribe;
+    const offUser = UserDataService.subscribe((user) => setGemBalance(user.gems));
+    // The list updates as the server answers, stories download or unlock.
+    const offLibrary = StoryStorageService.subscribe(() => {
+      const allStories = StoryStorageService.getAllMetadata();
+      const featuredId = StoryStorageService.featuredStoryId();
+      setFeaturedStory(allStories.find((s) => s.id === featuredId) ?? null);
+      setSections(organizeStoriesByType(allStories));
+    });
+    return () => {
+      offUser();
+      offLibrary();
+    };
   }, [loadStories]);
 
-  const handleStoryPress = async (story: StoryMetadata) => {
-    const access = await StoryAccessChecker.checkAccess(story.id);
-    if (access.canPlay) {
-      onSelectStory(story.id);
-    } else if (access.needsPurchase || access.needsDownload || access.needsSubscription) {
-      setSelectedStory(story);
-      setAccessStatus(access.status);
-      setShowDownloadModal(true);
-    } else {
-      Alert.alert('Not available', access.reason || 'This story is not available.', [{ text: 'OK' }]);
-    }
-  };
-
-  const handleDownload = async () => {
-    if (!selectedStory) return;
-    setIsDownloading(true);
-    try {
-      const storyData = await StoryStorageService.getStory(selectedStory.id);
-      if (!storyData) {
-        Alert.alert('Error', 'Could not retrieve story content. Please check your connection and try again.');
-        setIsDownloading(false);
-        return;
-      }
-      const success = await StoryStorageService.downloadStory(selectedStory.id, storyData);
-      if (success) {
-        await loadStories();
-        setShowDownloadModal(false);
-        const access = await StoryAccessChecker.checkAccess(selectedStory.id);
-        if (access.canPlay) onSelectStory(selectedStory.id);
-      } else {
-        Alert.alert('Error', 'Failed to download story.');
-      }
-    } catch (error) {
-      console.warn('Download failed:', error);
-      Alert.alert('Error', 'Failed to download story.');
-    }
-    setIsDownloading(false);
-  };
-
-  const handlePurchase = async () => {
-    if (!selectedStory) return;
-    setIsPurchasing(true);
-    try {
-      const success = await UserDataService.purchaseStory(selectedStory.id, selectedStory.price);
-      if (success) {
-        setGemBalance(UserDataService.getUserData().gems);
-        await handleDownload();
-        await loadStories();
-      } else {
-        Alert.alert('Error', 'Failed to purchase story.');
-      }
-    } catch {
-      Alert.alert('Error', 'Failed to purchase story.');
-    }
-    setIsPurchasing(false);
-  };
+  const handleStoryPress = (story: StoryMetadata) => onSelectStory(story.id);
 
   if (isLoading) {
     return (
@@ -251,35 +199,18 @@ export default function HomeScreen({ onSelectStory, activeTab, onTabPress, onGem
 
       <BottomTabBar activeTab={activeTab} onTabPress={onTabPress} />
 
-      <StoryDownloadModal
-        visible={showDownloadModal}
-        metadata={selectedStory}
-        accessStatus={accessStatus}
-        gemBalance={gemBalance}
-        isDownloading={isDownloading}
-        isPurchasing={isPurchasing}
-        onDownload={handleDownload}
-        onPurchase={handlePurchase}
-        onCancel={() => {
-          setShowDownloadModal(false);
-          setSelectedStory(null);
-        }}
-      />
     </SafeAreaView>
   );
 }
 
 function organizeStoriesByType(allStories: StoryMetadata[]): StorySection[] {
-  const configs: Omit<StorySection, 'data'>[] = [
-    { key: 'base', title: 'All stories' },
-    { key: 'free', title: 'Free to download' },
-    { key: 'premium', title: 'Premium' },
-    { key: 'subscription', title: 'With a subscription' },
-    { key: 'live', title: 'Live' },
+  const sections: StorySection[] = [
+    { key: 'phone', title: 'On your phone', data: allStories.filter((s) => s.isDownloaded) },
+    { key: 'free', title: 'Free to download', data: allStories.filter((s) => !s.isDownloaded && s.group !== 'paid') },
+    { key: 'paid', title: 'Unlock', data: allStories.filter((s) => !s.isDownloaded && s.group === 'paid' && !s.owned) },
+    { key: 'owned', title: 'Yours to download', data: allStories.filter((s) => !s.isDownloaded && s.group === 'paid' && s.owned) },
   ];
-  return configs
-    .map((c) => ({ ...c, data: allStories.filter((s) => s.accessType === c.key) }))
-    .filter((s) => s.data.length > 0);
+  return sections.filter((s) => s.data.length > 0);
 }
 
 const styles = StyleSheet.create({

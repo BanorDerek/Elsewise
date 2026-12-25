@@ -3,7 +3,20 @@ import ReactTestRenderer, { act } from 'react-test-renderer';
 import { Text } from 'react-native';
 import StoryScreen from '../src/screens/StoryScreen';
 import { ThemeProvider } from '../src/context/ThemeContext';
-import { BUNDLED_STORIES } from '../src/stories';
+import { ALL_STORIES as BUNDLED_STORIES } from '../src/stories/all';
+import StoryStorageService from '../src/services/StoryStorageService';
+import { PAID, startFakeServer } from './helpers/fakeServer';
+
+// Every story but the built-in one is downloaded first, the way readers get it.
+beforeAll(async () => {
+  const server = startFakeServer({ gems: 1000 });
+  await StoryStorageService.initialize();
+  await StoryStorageService.unlockWithGems(PAID);
+  for (const { story } of BUNDLED_STORIES) {
+    if (!StoryStorageService.isBuiltin(story.id)) expect(await StoryStorageService.download(story.id)).toEqual({ ok: true });
+  }
+  expect(server.calls.filter((c) => c.endsWith('/content'))).toHaveLength(BUNDLED_STORIES.length - 1);
+});
 
 const allText = (r: ReactTestRenderer.ReactTestRenderer) =>
   r.root.findAllByType(Text).map((t) => [].concat(t.props.children).join('')).join(' | ');

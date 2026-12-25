@@ -60,7 +60,50 @@
     "title": "Owambe Season, Part 2"
   },
   "continues": {
-    "storyId": "owambe-season"
+    "storyId": "owambe-season",
+    "carry": {
+      "office": {
+        "ifStat": "business",
+        "equals": 1,
+        "then": 1,
+        "else": 2
+      },
+      "partner": {
+        "value": 1
+      },
+      "heart": {
+        "ending": {
+          "ow6_end_kelechi": 1,
+          "ow6_end_damola": 2
+        },
+        "else": 3
+      },
+      "romanceKelechi": {
+        "from": "romanceKelechi",
+        "max": 6
+      },
+      "romanceDamola": {
+        "from": "romanceDamola",
+        "max": 6
+      },
+      "reputation": {
+        "from": "reputation",
+        "max": 6
+      },
+      "composure": {
+        "from": "composure",
+        "max": 4
+      },
+      "drones": {
+        "ifStat": "bigPitch",
+        "equals": 1,
+        "then": 1,
+        "else": 0
+      },
+      "stormPlan": {
+        "from": "plan"
+      }
+    }
   },
   "stats": [
     {
@@ -10477,5 +10520,70 @@
       "endingId": "queen-of-december",
       "chapter": 6
     }
-  }
+  },
+  "sound": {
+    "music": {
+      "main_theme": {
+        "prompt": "Soft, laid-back Afro-highlife background music for reading, gentle clean palm-wine guitar picking, light shaker, soft warm bass, relaxed and warm with a hint of playfulness, 90 bpm, quiet and low energy, no lead melody, no solos, no drops or build-ups, same energy from start to end, instrumental, no vocals, loopable"
+      },
+      "romance": {
+        "prompt": "Calm, warm Afro-soul background music for reading, soft Rhodes piano chords, gentle nylon guitar, very light brushed percussion, tender and intimate, 72 bpm, quiet and mellow, no lead melody, no build-ups, same energy from start to end, instrumental, no vocals, loopable"
+      },
+      "tension": {
+        "prompt": "Quiet, curious suspense underscore for reading, soft plucked strings, low muted talking drum pulse, light ticking shaker, sneaky but gentle, never scary, 85 bpm, sparse and low in the background, no lead melody, no stabs or hits, no build-ups, same energy from start to end, instrumental, no vocals, loopable"
+      },
+      "party": {
+        "prompt": "Background Nigerian owambe party groove heard from across the hall, soft juju-highlife band, light talking drum, gentle agogo bell, mellow guitars, warm and festive but relaxed, 105 bpm, kept low in the mix, no lead melody, no horn solos, no build-ups, same energy from start to end, instrumental, no vocals, loopable"
+      },
+      "tender": {
+        "prompt": "Gentle, emotional background music for reading, soft solo piano with a light string pad and quiet kora, hopeful and warm, 66 bpm, very calm, no big swells, no lead melody, same energy from start to end, instrumental, no vocals, loopable"
+      },
+      "triumph": {
+        "prompt": "Warm, uplifting celebration underscore for reading, soft highlife guitar, light talking drum, gentle string pad, proud and happy but calm, 95 bpm, kept low in the background, no lead melody, no big crescendo, no build-ups, same energy from start to end, instrumental, no vocals, loopable"
+      }
+    },
+    "musicByBackground": {
+      "cover": "main_theme",
+      "vi_office_morning": "main_theme",
+      "yaba_bank_office": "main_theme",
+      "vi_office_night": "tension",
+      "yaba_bank_office_night": "tension",
+      "ada_bedroom_dawn": "tension",
+      "kelechi_flat": "romance",
+      "smoke_pepper_lekki": "romance",
+      "banana_island_gate": "main_theme",
+      "jj_living_room": "main_theme",
+      "lagos_beach_night": "romance",
+      "security_van_night": "tension",
+      "lekki_lounge_night": "tension",
+      "ikoyi_garden_morning": "tender",
+      "ikoyi_mansion_parlour": "tension",
+      "ivory_office": "tension",
+      "enugu_road": "main_theme",
+      "daniels_compound_day": "main_theme",
+      "daniels_compound_night": "party",
+      "daniels_compound_dawn": "tender",
+      "enugu_rooftop_night": "romance",
+      "enugu_clinic_night": "tender",
+      "igba_nkwu_day": "party"
+    },
+    "musicByScene": {
+      "dd1_pitch": "tension",
+      "dd1_win": "triumph",
+      "dd2_mother": "tension",
+      "dd3_leak": "tension",
+      "dd3_femi": "tender",
+      "dd4_cac": "tension",
+      "dd5_prado": "tension",
+      "dd5_femi": "tender",
+      "dd6_simi": "tension",
+      "dd6_grace": "tender",
+      "dd6_wine": "triumph",
+      "dd6_kelechi": "romance",
+      "dd6_damola": "romance",
+      "dd6_boss": "triumph"
+    },
+    "defaultMusic": "main_theme"
+  },
+  "engine": 1
 }

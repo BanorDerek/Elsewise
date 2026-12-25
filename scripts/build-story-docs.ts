@@ -30,7 +30,7 @@ import {
   TextRun,
   WidthType,
 } from 'docx';
-import { BUNDLED_STORIES } from '../src/stories';
+import { ALL_STORIES as BUNDLED_STORIES } from '../src/stories/all';
 import { artUsedBy } from '../src/engine/validateStory';
 import { Choice, Condition, Scene, Story } from '../src/engine/types';
 import { ART } from '../content/art';

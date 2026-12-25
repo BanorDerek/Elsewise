@@ -7,7 +7,7 @@
 
 import fs from 'fs';
 import path from 'path';
-import { BUNDLED_STORIES } from '../src/stories';
+import { ALL_STORIES as BUNDLED_STORIES } from '../src/stories/all';
 import { artUsedBy, validateStory } from '../src/engine/validateStory';
 import { ART } from '../content/art';
 import { STANDARD_EXPRESSIONS } from '../content/art/types';

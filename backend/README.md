@@ -20,6 +20,18 @@ Before `seed`, export the stories from the app folder with
 `npm run stories:export`. That writes `backend/stories/<id>.json`, which the
 server uses to price premium choices and check chapter endings.
 
+## Stories
+
+The app ships with Owambe Season Part 1 and downloads every other story from
+here. `GET /api/catalog` lists published stories (group `builtin`, `free` or
+`paid`, version, price, and whether this reader owns it).
+`GET /api/catalog/:id/content` returns the newest version, for paid stories
+only to readers who unlocked them. `POST /api/catalog/:id/unlock` unlocks with
+gems; `POST /api/catalog/purchase` unlocks with a verified store purchase (and
+restores one). On every start with `AUTO_MIGRATE=true`, stories whose text
+changed get a new published version; group, price and visibility are never
+overwritten. See `catalog.defaults.json` for where a new story starts.
+
 ## How gems work
 
 - New players sign in anonymously with their install id (`POST /api/auth/device`) and start with 100 gems.

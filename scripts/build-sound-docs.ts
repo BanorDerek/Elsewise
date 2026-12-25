@@ -4,7 +4,7 @@
 
 import fs from 'fs';
 import path from 'path';
-import { BUNDLED_STORIES } from '../src/stories';
+import { ALL_STORIES as BUNDLED_STORIES } from '../src/stories/all';
 import { STORY_SOUND, StorySound } from '../src/sound';
 import { SHARED_ART } from '../src/assets/shared';
 

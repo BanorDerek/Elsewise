@@ -1,4 +1,4 @@
-import { BUNDLED_STORIES } from '../src/stories';
+import { ALL_STORIES as BUNDLED_STORIES } from '../src/stories/all';
 import { validateStory } from '../src/engine/validateStory';
 import { StoryEngine, isGemChoice } from '../src/engine/StoryEngine';
 import { Story } from '../src/engine/types';

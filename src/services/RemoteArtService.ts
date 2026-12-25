@@ -231,12 +231,16 @@ class RemoteArtServiceImpl {
   }
 
   /** Settings → Auto-Download: save every story's art, on Wi-Fi only. */
+  /** The stories whose art Auto-Download saves: the library sets this to the stories on the phone. */
+  autoDownloadStories: (() => string[]) | null = null;
+
   private async autoDownloadIfWanted() {
     try {
       if ((await AsyncStorage.getItem(AUTO_DOWNLOAD_KEY)) !== 'true') return;
       const net = await NetInfo.fetch();
       if (net.type !== 'wifi') return;
-      for (const storyId of Object.keys(this.manifest?.stories ?? {})) await this.downloadStory(storyId);
+      const ids = this.autoDownloadStories?.() ?? Object.keys(this.manifest?.stories ?? {});
+      for (const storyId of ids) await this.downloadStory(storyId);
     } catch {
       // Best effort; stories still download when opened.
     }

@@ -1,0 +1,10 @@
+{
+  "_comment": "Settings a story starts with the first time it reaches the server. After that, change them in the dashboard; deploys never overwrite them. A story not listed here starts hidden and free.",
+  "owambe-season": { "group": "builtin", "status": "published", "sortOrder": 10, "featured": true },
+  "owambe-season-2": { "group": "free", "status": "published", "sortOrder": 20 },
+  "blood-of-orisha": { "group": "free", "status": "published", "sortOrder": 30 },
+  "the-fourth-floor": { "group": "free", "status": "published", "sortOrder": 40 },
+  "harmattan-homecoming": { "group": "free", "status": "published", "sortOrder": 50 },
+  "neon-lagoon": { "group": "free", "status": "published", "sortOrder": 60 },
+  "the-bronze-job": { "group": "free", "status": "published", "sortOrder": 70 }
+}
