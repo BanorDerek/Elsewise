@@ -1,9 +1,12 @@
 // backend/test/catalog.smoke.test.ts
 //
 // The story catalog against a running server (development mode, with
-// IAP_DEV_PURCHASES=true and the default catalog: owambe-season-2 is paid,
-// 150 gems). The store-purchase test runs only when some story has a store
-// product id set (none do by default):
+// IAP_DEV_PURCHASES=true). By default every story is free, so the paid-story
+// tests need owambe-season-2 made paid at 150 gems first (as the dashboard
+// would), e.g. in psql:
+//   UPDATE stories SET store_group = 'paid', gem_price = 150 WHERE id = 'owambe-season-2';
+// The store-purchase test also needs a store product id on it. Tests whose
+// setup is missing are skipped, not failed:
 //   BASE_URL=http://localhost:3000/api npx tsx --test test/catalog.smoke.test.ts
 
 import { test } from 'node:test';
@@ -22,6 +25,11 @@ async function call(path: string, body?: unknown, token?: string) {
   return { status: res.status, body: (await res.json().catch(() => null)) as any };
 }
 
+async function paidSetUp(): Promise<boolean> {
+  const s = (await call('/catalog')).body.data.stories.find((x: any) => x.id === PAID);
+  return s?.group === 'paid' && s.gemPrice === 150;
+}
+
 async function newPlayer() {
   const r = await call('/auth/device', { deviceId: `dev-${randomUUID()}` });
   return { token: r.body.data.token as string, gems: r.body.data.user.gems as number };
@@ -32,22 +40,26 @@ test('the catalog lists published stories with their group and version', async (
   assert.equal(r.status, 200);
   const byId = Object.fromEntries(r.body.data.stories.map((s: any) => [s.id, s]));
   assert.equal(byId['owambe-season'].group, 'builtin');
-  assert.equal(byId[PAID].group, 'paid');
-  assert.equal(byId[PAID].owned, false);
+  assert.equal(byId[PAID].owned, byId[PAID].group !== 'paid');
   assert.ok(byId['neon-lagoon'].version >= 1);
 });
 
-test('free stories download without an account; paid ones need unlocking', async () => {
+test('free stories download without an account', async () => {
   const free = await call('/catalog/neon-lagoon/content');
   assert.equal(free.status, 200);
   assert.equal(free.body.data.story.id, 'neon-lagoon');
+});
+
+test('paid stories need unlocking', async (t) => {
+  if (!(await paidSetUp())) return t.skip('owambe-season-2 is not paid at 150 gems');
   assert.equal((await call(`/catalog/${PAID}/content`)).status, 401);
   const { token } = await newPlayer();
   assert.equal((await call(`/catalog/${PAID}/content`, undefined, token)).status, 403);
   assert.equal((await call(`/stories/${PAID}/full`, undefined, token)).status, 403);
 });
 
-test('unlocking with gems charges once and opens the download', async () => {
+test('unlocking with gems charges once and opens the download', async (t) => {
+  if (!(await paidSetUp())) return t.skip('owambe-season-2 is not paid at 150 gems');
   const { token, gems } = await newPlayer();
   const short = await call(`/catalog/${PAID}/unlock`, {}, token);
   assert.equal(short.status, 400);
@@ -69,7 +81,7 @@ test('unlocking with gems charges once and opens the download', async () => {
 test('a store purchase unlocks the story, and replaying it is harmless', async (t) => {
   const { token, gems } = await newPlayer();
   const sold = (await call('/catalog', undefined, token)).body.data.stories.find((s: any) => s.productId);
-  if (!sold) return t.skip('no story is sold for real money');
+  if (!sold || sold.group !== 'paid') return t.skip('no paid story is sold for real money');
   const PAID = sold.id as string;
   const PRODUCT = sold.productId as string;
   const proof = `dev-${randomUUID()}`;

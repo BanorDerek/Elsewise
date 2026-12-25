@@ -56,8 +56,8 @@ ALTER TABLE store_transactions ADD COLUMN IF NOT EXISTS story_id VARCHAR(50);
 -- the dashboard; later deploys never overwrite these settings.
 UPDATE stories SET status = 'published';
 UPDATE stories SET store_group = 'builtin', sort_order = 10, featured = TRUE WHERE id = 'owambe-season';
--- Paid stories are unlocked with gems only for now (no store product).
-UPDATE stories SET store_group = 'paid', gem_price = 150, sort_order = 20 WHERE id = 'owambe-season-2';
+-- Part 2 starts free so beta testers can read it; make it paid in the dashboard.
+UPDATE stories SET sort_order = 20 WHERE id = 'owambe-season-2';
 UPDATE stories SET sort_order = 30 WHERE id = 'blood-of-orisha';
 UPDATE stories SET sort_order = 40 WHERE id = 'the-fourth-floor';
 UPDATE stories SET sort_order = 50 WHERE id = 'harmattan-homecoming';

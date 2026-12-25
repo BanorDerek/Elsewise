@@ -133,7 +133,8 @@ real gem prices.
   in, with SQL in phpPgAdmin).
 - Deploys never change a story's group, price, order or visibility after it
   first arrives. `backend/catalog.defaults.json` only sets where a story starts.
-- Owambe Season Part 1 is built into the app. Part 2 starts paid: 150 gems.
+- Owambe Season Part 1 is built into the app. Every other story, Part 2
+  included, starts free (for beta testers). Make any of them paid in the dashboard.
 
 ### Selling a story for real money (not used yet)
 
