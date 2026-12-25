@@ -6,7 +6,7 @@
 // first scene. Without the picture, the title shows on black and fades out
 // like a film opening. Tap anywhere to skip.
 
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Animated, Easing, Image, Pressable, StyleSheet, View, useWindowDimensions } from 'react-native';
 import LinearGradient from 'react-native-linear-gradient';
 import { Text } from '../ui/Text';
@@ -38,7 +38,19 @@ export const CurtainTransition: React.FC<Props> = ({ onComplete, duration = 3200
 
   const openDuration = curtain ? 1800 : 900;
 
+  // The curtain picture can take a moment to decode. Until it has, a solid
+  // stage-black cover hides the scene, so the chapter never shows early.
+  // The curtain only starts moving once the picture is on screen (or after
+  // a second, if it never loads).
+  const [ready, setReady] = useState(!curtain);
   useEffect(() => {
+    if (ready) return;
+    const t = setTimeout(() => setReady(true), 1000);
+    return () => clearTimeout(t);
+  }, [ready]);
+
+  useEffect(() => {
+    if (!ready) return;
     const hold = Math.max(500, duration - 700 - openDuration);
     const anim = Animated.sequence([
       Animated.timing(titleIn, { toValue: 1, duration: 700, easing: Easing.out(Easing.cubic), useNativeDriver: true }),
@@ -51,7 +63,7 @@ export const CurtainTransition: React.FC<Props> = ({ onComplete, duration = 3200
     anim.start(({ finished }) => finished && finish());
     return () => anim.stop();
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [ready]);
 
   const skip = () => {
     titleIn.stopAnimation();
@@ -99,10 +111,20 @@ export const CurtainTransition: React.FC<Props> = ({ onComplete, duration = 3200
     const gather = open.interpolate({ inputRange: [0, 1], outputRange: [1, 0.8] });
     const fadeEnd = open.interpolate({ inputRange: [0, 0.92, 1], outputRange: [1, 1, 0] });
     const picture = (offset: number) => (
-      <Image source={curtain} resizeMode="cover" style={{ position: 'absolute', top: 0, left: offset, width, height }} />
+      <Image
+        source={curtain}
+        resizeMode="cover"
+        fadeDuration={0}
+        onLoad={() => setReady(true)}
+        onError={() => setReady(true)}
+        style={{ position: 'absolute', top: 0, left: offset, width, height }}
+      />
     );
+    // The solid cover vanishes the instant the curtain starts to part.
+    const coverOpacity = open.interpolate({ inputRange: [0, 0.02], outputRange: [1, 0], extrapolate: 'clamp' });
     stage = (
       <Animated.View style={[StyleSheet.absoluteFill, { opacity: fadeEnd }]} pointerEvents="none">
+        <Animated.View style={[StyleSheet.absoluteFill, styles.black, { opacity: coverOpacity }]} />
         <Animated.View
           style={[
             styles.half,
