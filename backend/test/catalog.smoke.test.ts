@@ -1,0 +1,81 @@
+// backend/test/catalog.smoke.test.ts
+//
+// The story catalog against a running server (development mode, with
+// IAP_DEV_PURCHASES=true and the default catalog: owambe-season-2 is paid,
+// 150 gems or the store product below):
+//   BASE_URL=http://localhost:3000/api npx tsx --test test/catalog.smoke.test.ts
+
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { randomUUID } from 'node:crypto';
+
+const BASE = process.env.BASE_URL ?? 'http://localhost:3000/api';
+const PAID = 'owambe-season-2';
+const PRODUCT = 'com.banorinc.elsewise.story.owambe_season_2';
+
+async function call(path: string, body?: unknown, token?: string) {
+  const res = await fetch(`${BASE}${path}`, {
+    method: body ? 'POST' : 'GET',
+    headers: { 'Content-Type': 'application/json', ...(token ? { Authorization: `Bearer ${token}` } : {}) },
+    body: body ? JSON.stringify(body) : undefined,
+  });
+  return { status: res.status, body: (await res.json().catch(() => null)) as any };
+}
+
+async function newPlayer() {
+  const r = await call('/auth/device', { deviceId: `dev-${randomUUID()}` });
+  return { token: r.body.data.token as string, gems: r.body.data.user.gems as number };
+}
+
+test('the catalog lists published stories with their group and version', async () => {
+  const r = await call('/catalog');
+  assert.equal(r.status, 200);
+  const byId = Object.fromEntries(r.body.data.stories.map((s: any) => [s.id, s]));
+  assert.equal(byId['owambe-season'].group, 'builtin');
+  assert.equal(byId[PAID].group, 'paid');
+  assert.equal(byId[PAID].owned, false);
+  assert.ok(byId['neon-lagoon'].version >= 1);
+});
+
+test('free stories download without an account; paid ones need unlocking', async () => {
+  const free = await call('/catalog/neon-lagoon/content');
+  assert.equal(free.status, 200);
+  assert.equal(free.body.data.story.id, 'neon-lagoon');
+  assert.equal((await call(`/catalog/${PAID}/content`)).status, 401);
+  const { token } = await newPlayer();
+  assert.equal((await call(`/catalog/${PAID}/content`, undefined, token)).status, 403);
+  assert.equal((await call(`/stories/${PAID}/full`, undefined, token)).status, 403);
+});
+
+test('unlocking with gems charges once and opens the download', async () => {
+  const { token, gems } = await newPlayer();
+  const short = await call(`/catalog/${PAID}/unlock`, {}, token);
+  assert.equal(short.status, 400);
+  assert.equal(short.body.error.code, 'insufficient_gems');
+  const bought = await call('/purchases/gems', { platform: 'dev', productId: 'com.banorinc.elsewise.gems.medium', proof: `dev-${randomUUID()}` }, token);
+  const rich = bought.body.data.newBalance;
+  assert.equal(rich, gems + 140);
+  const a = await call(`/catalog/${PAID}/unlock`, {}, token);
+  const b = await call(`/catalog/${PAID}/unlock`, {}, token);
+  assert.equal(a.body.data.newBalance, rich - 150);
+  assert.equal(b.body.data.gemsSpent, 0);
+  assert.equal(b.body.data.newBalance, rich - 150);
+  const content = await call(`/catalog/${PAID}/content`, undefined, token);
+  assert.equal(content.status, 200);
+  const listed = await call('/catalog', undefined, token);
+  assert.equal(listed.body.data.stories.find((s: any) => s.id === PAID).owned, true);
+});
+
+test('a store purchase unlocks the story, and replaying it is harmless', async () => {
+  const { token, gems } = await newPlayer();
+  const proof = `dev-${randomUUID()}`;
+  const a = await call('/catalog/purchase', { platform: 'dev', productId: PRODUCT, proof }, token);
+  const b = await call('/catalog/purchase', { platform: 'dev', productId: PRODUCT, proof }, token);
+  assert.equal(a.body.data.storyId, PAID);
+  assert.equal(a.body.data.duplicate, false);
+  assert.equal(b.body.data.duplicate, true);
+  assert.equal((await call(`/catalog/${PAID}/content`, undefined, token)).status, 200);
+  assert.equal((await call('/gems/balance', undefined, token)).body.data.balance, gems);
+  const bogus = await call('/catalog/purchase', { platform: 'dev', productId: 'com.example.nothing', proof }, token);
+  assert.equal(bogus.status, 404);
+});

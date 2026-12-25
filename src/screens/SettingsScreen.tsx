@@ -2,7 +2,11 @@
 import React, { useState, useEffect } from 'react';
 import { View, StyleSheet, SafeAreaView, ScrollView, TouchableOpacity, Switch, ActivityIndicator } from 'react-native';
 import { Text } from '../components/ui/Text';
-import { X, Moon, Bell, Download, Shield, HelpCircle, Sun, SlidersHorizontal, HardDrive, Music, Timer } from 'lucide-react-native';
+import { X, Moon, Bell, Download, Shield, HelpCircle, Sun, SlidersHorizontal, HardDrive, Music, Timer, BookOpen, RotateCcw } from 'lucide-react-native';
+import { Alert } from 'react-native';
+import StoryStorageService from '../services/StoryStorageService';
+import PurchaseService from '../services/PurchaseService';
+import { formatSize } from '../components/StorySheet';
 import { setTimedChoicesEnabled, timedChoicesEnabled } from '../services/TimedChoicesSetting';
 import { useTheme } from '../context/ThemeContext';
 import RewardedAdService from '../services/RewardedAdService';
@@ -90,6 +94,34 @@ export default function SettingsScreen({ onClose }: Props) {
   useEffect(() => {
     RemoteArtService.savedBytes().then(setArtBytes).catch(() => setArtBytes(0));
   }, []);
+
+  const [savedStories, setSavedStories] = useState<{ id: string; title: string; size: number }[]>([]);
+  const [restoring, setRestoring] = useState(false);
+  useEffect(() => {
+    const read = () =>
+      setSavedStories(
+        StoryStorageService.savedStoryIds().map((id) => ({
+          id,
+          title: StoryStorageService.getMetadata(id)?.title ?? id,
+          size: StoryStorageService.savedSize(id),
+        })),
+      );
+    read();
+    return StoryStorageService.subscribe(read);
+  }, []);
+
+  const removeStory = (id: string, title: string) =>
+    Alert.alert(`Remove ${title}?`, 'Your progress is kept, and you can download it again any time.', [
+      { text: 'Cancel', style: 'cancel' },
+      { text: 'Remove', style: 'destructive', onPress: () => void StoryStorageService.remove(id) },
+    ]);
+
+  const restore = async () => {
+    setRestoring(true);
+    const n = await PurchaseService.restoreStories();
+    setRestoring(false);
+    Alert.alert('Restore purchases', n ? `${n} ${n === 1 ? 'story' : 'stories'} unlocked again.` : 'No story purchases were found for this store account.');
+  };
 
   const clearArt = async () => {
     await RemoteArtService.clearSaved();
@@ -234,7 +266,7 @@ export default function SettingsScreen({ onClose }: Props) {
           <SettingItem
             icon={Download}
             title="Auto-Download"
-            subtitle="Save every story's art on Wi-Fi, for offline reading"
+            subtitle="Save the pictures and music for your downloaded stories on Wi-Fi"
             rightElement={
               <Switch
                 value={autoDownload}
@@ -266,7 +298,50 @@ export default function SettingsScreen({ onClose }: Props) {
         </View>
 
         <View style={[styles.section, { backgroundColor: theme.surface, borderColor: theme.border }]}>
+          <Text style={[styles.sectionTitle, { color: theme.textMuted }]}>Downloaded stories</Text>
+          {savedStories.length === 0 && (
+            <Text style={[styles.menuText, styles.emptyNote, { color: theme.textMuted }]}>
+              Stories you download appear here. You can remove one to free up space and download it again later.
+            </Text>
+          )}
+          {savedStories.map((s) => (
+            <SettingItem
+              key={s.id}
+              icon={BookOpen}
+              title={s.title}
+              subtitle={formatSize(s.size) || 'On this phone'}
+              rightElement={
+                <TouchableOpacity
+                  accessibilityRole="button"
+                  accessibilityLabel={`Remove ${s.title} from this phone`}
+                  onPress={() => removeStory(s.id, s.title)}
+                  style={[styles.clearButton, { borderColor: theme.border }]}
+                >
+                  <Text style={[styles.clearText, { color: theme.textPrimary }]}>Remove</Text>
+                </TouchableOpacity>
+              }
+              theme={theme}
+            />
+          ))}
+        </View>
+
+        <View style={[styles.section, { backgroundColor: theme.surface, borderColor: theme.border }]}>
           <Text style={[styles.sectionTitle, { color: theme.textMuted }]}>Account</Text>
+
+          <TouchableOpacity
+            accessibilityRole="button"
+            accessibilityLabel="Restore purchases"
+            accessibilityHint="Unlocks stories you bought in the store on another phone"
+            disabled={restoring}
+            onPress={restore}
+            style={[styles.menuItem, { borderTopColor: theme.border }]}
+          >
+            <View style={styles.menuLeft}>
+              <RotateCcw size={18} color={theme.textSecondary} strokeWidth={2} />
+              <Text style={[styles.menuText, { color: theme.textPrimary }]}>{restoring ? 'Restoring…' : 'Restore purchases'}</Text>
+            </View>
+            {restoring ? <ActivityIndicator size="small" color={theme.accent} /> : <Text style={[styles.menuArrow, { color: theme.textMuted }]}>›</Text>}
+          </TouchableOpacity>
 
           {adPrivacy && (
             <TouchableOpacity
@@ -331,6 +406,7 @@ const styles = StyleSheet.create({
   },
   bars: { flexDirection: 'row', alignItems: 'flex-end', gap: 5, height: 30 },
   bar: { width: 9, borderRadius: 3 },
+  emptyNote: { paddingHorizontal: 16, paddingVertical: 12, fontSize: 14, lineHeight: 20 },
   clearButton: {
     borderWidth: 1,
     borderRadius: 999,

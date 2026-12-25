@@ -23,7 +23,13 @@ import {
 } from 'react-native-audio-api';
 import { SHARED_ART } from '../assets/shared';
 import RemoteArtService from './RemoteArtService';
-import { STORY_SOUND, SoundCue, resolveSound } from '../sound';
+import { STORY_SOUND, SoundCue, StorySound, resolveSound } from '../sound';
+import StoryStorageService from './StoryStorageService';
+
+/** A downloaded story brings its own sound map; built-in ones have theirs in the app. */
+function soundFor(storyId: string): StorySound | undefined {
+  return StoryStorageService.getLoadedStory(storyId)?.sound ?? STORY_SOUND[storyId];
+}
 
 const SETTINGS_KEY = '@elsewise:sound';
 const FADE_SECONDS = 1.6;
@@ -218,7 +224,7 @@ class SoundServiceImpl {
   update(storyId: string, sceneId: string, background: string) {
     if (storyId !== this.storyId) return;
     const cue: SoundCue = resolveSound(
-      STORY_SOUND[storyId],
+      soundFor(storyId),
       sceneId,
       background,
     );
@@ -271,7 +277,7 @@ class SoundServiceImpl {
     key: string,
     buffer: AudioBuffer,
   ): Playing {
-    const level = STORY_SOUND[this.storyId ?? '']?.[layer]?.[key]?.level ?? 1;
+    const level = soundFor(this.storyId ?? '')?.[layer]?.[key]?.level ?? 1;
     const gain = ctx.createGain();
     gain.gain.setValueAtTime(0, ctx.currentTime);
     gain.gain.linearRampToValueAtTime(

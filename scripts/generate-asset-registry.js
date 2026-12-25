@@ -10,6 +10,9 @@
 // then run:  npm run assets
 // (npm start / ios / android run it for you).
 //
+// Only built-in stories (src/stories/builtin.json) are bundled; the others'
+// art comes from R2 (`npm run art:upload`). ALL_ART=1 npm run assets bundles all.
+//
 // Missing art never crashes the app: it falls back to a placeholder and, in
 // development builds, shows the file name it was looking for.
 
@@ -128,8 +131,16 @@ function req(file) {
 }
 
 function build() {
+  // Only built-in stories' art goes inside the app; every other story's art
+  // downloads from R2 with the story. ALL_ART=1 bundles everything, for trying
+  // out new art on a simulator before it's uploaded.
+  const builtin = new Set(JSON.parse(fs.readFileSync(path.join(ROOT, 'src', 'stories', 'builtin.json'), 'utf8')));
   const stories = fs.existsSync(STORIES_DIR)
-    ? fs.readdirSync(STORIES_DIR).filter((d) => fs.statSync(path.join(STORIES_DIR, d)).isDirectory()).sort()
+    ? fs
+        .readdirSync(STORIES_DIR)
+        .filter((d) => fs.statSync(path.join(STORIES_DIR, d)).isDirectory())
+        .filter((d) => process.env.ALL_ART === '1' || builtin.has(d))
+        .sort()
     : [];
 
   let backgroundCount = 0;

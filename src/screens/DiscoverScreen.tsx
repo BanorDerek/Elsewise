@@ -41,7 +41,12 @@ export default function DiscoverScreen({ onSelectStory, activeTab, onTabPress, o
       setStories(StoryStorageService.getAllMetadata());
       setIsLoading(false);
     })();
-    return UserDataService.subscribe((u) => setGemBalance(u.gems));
+    const offUser = UserDataService.subscribe((u) => setGemBalance(u.gems));
+    const offLibrary = StoryStorageService.subscribe(() => setStories(StoryStorageService.getAllMetadata()));
+    return () => {
+      offUser();
+      offLibrary();
+    };
   }, []);
 
   const genres = useMemo(() => {

@@ -18,6 +18,8 @@ import UserDataService from './src/services/UserDataService';
 import PurchaseService from './src/services/PurchaseService';
 import RemoteArtService from './src/services/RemoteArtService';
 import SplashOverlay from './src/components/SplashOverlay';
+import StorySheet from './src/components/StorySheet';
+import StoryStorageService from './src/services/StoryStorageService';
 
 type ModalKind = 'gems' | 'settings' | null;
 
@@ -26,10 +28,13 @@ function AppContent() {
   const [activeTab, setActiveTab] = useState<TabKey>('home');
   const [storyId, setStoryId] = useState<string | null>(null);
   const [modal, setModal] = useState<ModalKind>(null);
+  // A story that isn't on the phone yet: the sheet to download or unlock it.
+  const [sheetStoryId, setSheetStoryId] = useState<string | null>(null);
 
   useEffect(() => {
     void UserDataService.initialize();
     void RemoteArtService.initialize();
+    void StoryStorageService.initialize();
     // Starting the store connection early lets it hand back any purchase
     // that was paid for but not yet credited (e.g. the app was closed mid-purchase).
     void PurchaseService.start();
@@ -42,11 +47,23 @@ function AppContent() {
   const openSettings = useCallback(() => setModal('settings'), []);
   const closeModal = useCallback(() => setModal(null), []);
   const exitStory = useCallback(() => setStoryId(null), []);
+  const openStory = useCallback((id: string) => {
+    if (StoryStorageService.getLoadedStory(id)) setStoryId(id);
+    else setSheetStoryId(id);
+  }, []);
+  const playFromSheet = useCallback((id: string) => {
+    setSheetStoryId(null);
+    setStoryId(id);
+  }, []);
 
   useEffect(() => {
     const sub = BackHandler.addEventListener('hardwareBackPress', () => {
       if (modal) {
         setModal(null);
+        return true;
+      }
+      if (sheetStoryId) {
+        setSheetStoryId(null);
         return true;
       }
       if (storyId) {
@@ -60,7 +77,7 @@ function AppContent() {
       return false;
     });
     return () => sub.remove();
-  }, [modal, storyId, activeTab]);
+  }, [modal, sheetStoryId, storyId, activeTab]);
 
   const tabProps = {
     activeTab,
@@ -75,12 +92,21 @@ function AppContent() {
         <StoryScreen storyId={storyId} onExit={exitStory} onGemPurchase={openGems} />
       ) : (
         <>
-          {activeTab === 'home' && <HomeScreen onSelectStory={setStoryId} {...tabProps} />}
-          {activeTab === 'shelf' && <DiscoverScreen onSelectStory={setStoryId} {...tabProps} />}
+          {activeTab === 'home' && <HomeScreen onSelectStory={openStory} {...tabProps} />}
+          {activeTab === 'shelf' && <DiscoverScreen onSelectStory={openStory} {...tabProps} />}
           {activeTab === 'profile' && <ProfileScreen {...tabProps} />}
         </>
       )}
 
+      <StorySheet
+        storyId={sheetStoryId}
+        onClose={() => setSheetStoryId(null)}
+        onPlay={playFromSheet}
+        onGetGems={() => {
+          setSheetStoryId(null);
+          openGems();
+        }}
+      />
       <Modal visible={modal === 'gems'} animationType="slide" presentationStyle="pageSheet" onRequestClose={closeModal}>
         <GemPurchaseScreen onClose={closeModal} />
       </Modal>

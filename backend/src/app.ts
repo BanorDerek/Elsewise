@@ -66,7 +66,7 @@ const PORT = config.port;
 async function start() {
   if (process.env.AUTO_MIGRATE === 'true') {
     await runMigrations();
-    console.log(`🌱 Stories in catalog: ${await seedStories(() => {})}`);
+    console.log(`🌱 Stories updated: ${await seedStories()}`);
   }
   app.listen(PORT, () => {
     console.log(`🚀 Server running on port ${PORT}`);

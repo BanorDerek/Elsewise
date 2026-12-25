@@ -1,6 +1,6 @@
 // src/services/PurchaseService.ts
 //
-// Buying gems through the App Store / Google Play.
+// Buying gems and paid stories through the App Store / Google Play.
 //
 //   1. The store sells the pack and gives us a signed proof
 //      (iOS: StoreKit 2 JWS, Android: purchase token).
@@ -9,6 +9,9 @@
 //   3. Only then do we "finish" the transaction with the store. If the app
 //      dies in between, the store hands the purchase back on next launch and
 //      we try again; the server never credits the same transaction twice.
+//
+// Gem packs are consumable. A story is bought once and kept (non-consumable),
+// so "Restore purchases" can unlock it again on a new phone.
 
 import { Platform } from 'react-native';
 import {
@@ -16,6 +19,7 @@ import {
   endConnection,
   fetchProducts,
   finishTransaction,
+  getAvailablePurchases,
   initConnection,
   purchaseErrorListener,
   purchaseUpdatedListener,
@@ -25,6 +29,10 @@ import {
 } from 'react-native-iap';
 import { DEV_PURCHASES, GEM_PACKAGES } from '../config';
 import UserDataService from './UserDataService';
+import StoryStorageService from './StoryStorageService';
+
+const STORY_PRODUCT_PREFIX = 'com.banorinc.elsewise.story.';
+const isStoryProduct = (productId: string) => productId.startsWith(STORY_PRODUCT_PREFIX);
 
 export interface GemPack {
   productId: string;
@@ -37,6 +45,7 @@ export interface GemPack {
 
 export type PurchaseOutcome =
   | { status: 'success'; gemsAdded: number; balance: number }
+  | { status: 'unlocked'; storyId: string }
   | { status: 'cancelled' }
   | { status: 'pending' }
   | { status: 'error'; message: string };
@@ -94,15 +103,55 @@ class PurchaseService {
     }
   }
 
-  /** Starts a purchase and resolves once the server has credited the gems (or it failed). */
+  /** The store's price for a paid story, e.g. "₦1,500" or "$2.99". Null if the store doesn't have it. */
+  async storyPrice(productId: string): Promise<string | null> {
+    if (DEV_PURCHASES) return 'Test price';
+    await this.start();
+    if (!this.connected) return null;
+    try {
+      const products = (await fetchProducts({ skus: [productId], type: 'in-app' })) ?? [];
+      return products.find((p) => p.id === productId)?.displayPrice ?? null;
+    } catch (e) {
+      console.warn('[Purchases] could not load story price', e);
+      return null;
+    }
+  }
+
+  /**
+   * Settings → Restore purchases: unlocks, on this account, every story this
+   * App Store / Google Play account has bought. Returns how many.
+   */
+  async restoreStories(): Promise<number> {
+    if (DEV_PURCHASES) return 0;
+    await this.start();
+    if (!this.connected) return 0;
+    let restored = 0;
+    try {
+      const purchases = (await getAvailablePurchases()) ?? [];
+      for (const purchase of purchases) {
+        if (!isStoryProduct(purchase.productId) || !purchase.purchaseToken) continue;
+        const outcome = await this.verifyStoryWithServer(Platform.OS === 'ios' ? 'ios' : 'android', purchase.productId, purchase.purchaseToken);
+        if (outcome.status === 'unlocked') {
+          restored++;
+          await finishTransaction({ purchase, isConsumable: false }).catch(() => {});
+        }
+      }
+    } catch (e) {
+      console.warn('[Purchases] restore failed', e);
+    }
+    return restored;
+  }
+
+  /** Starts a purchase and resolves once the server has credited the gems or unlocked the story (or it failed). */
   async buy(productId: string): Promise<PurchaseOutcome> {
     if (DEV_PURCHASES) {
-      return this.verifyWithServer('dev', productId, `dev-${Date.now()}-${Math.random().toString(36).slice(2)}`);
+      const proof = `dev-${Date.now()}-${Math.random().toString(36).slice(2)}`;
+      return isStoryProduct(productId) ? this.verifyStoryWithServer('dev', productId, proof) : this.verifyWithServer('dev', productId, proof);
     }
     await this.start();
     if (!this.connected) return { status: 'error', message: 'The store is not available right now.' };
     if (!(await UserDataService.ensureSignedIn())) {
-      return { status: 'error', message: 'You need to be online to buy gems.' };
+      return { status: 'error', message: 'You need to be online to buy this.' };
     }
     return new Promise<PurchaseOutcome>((resolve) => {
       this.waiting.set(productId, resolve);
@@ -129,10 +178,13 @@ class PurchaseService {
       return;
     }
     const platform = Platform.OS === 'ios' ? 'ios' : 'android';
-    const outcome = await this.verifyWithServer(platform, purchase.productId, proof);
-    if (outcome.status === 'success') {
+    const story = isStoryProduct(purchase.productId);
+    const outcome = story
+      ? await this.verifyStoryWithServer(platform, purchase.productId, proof)
+      : await this.verifyWithServer(platform, purchase.productId, proof);
+    if (outcome.status === 'success' || outcome.status === 'unlocked') {
       try {
-        await finishTransaction({ purchase, isConsumable: true });
+        await finishTransaction({ purchase, isConsumable: !story });
       } catch (e) {
         // Safe to ignore: the store will replay it and the server won't double-credit.
         console.warn('[Purchases] finishTransaction failed', e);
@@ -148,6 +200,23 @@ class PurchaseService {
       productId,
       error.code === ErrorCode.UserCancelled ? { status: 'cancelled' } : { status: 'error', message: error.message },
     );
+  }
+
+  private async verifyStoryWithServer(platform: 'ios' | 'android' | 'dev', productId: string, proof: string): Promise<PurchaseOutcome> {
+    const res = await UserDataService.authedFetch<{ storyId: string }>('/catalog/purchase', {
+      method: 'POST',
+      body: JSON.stringify({ platform, productId, proof }),
+    });
+    if (!res.ok || !res.body?.data?.storyId) {
+      return {
+        status: 'error',
+        message:
+          res.body?.error?.message ??
+          "We couldn't confirm this purchase yet. If you were charged, the story unlocks automatically the next time you open the app.",
+      };
+    }
+    await StoryStorageService.markOwned(res.body.data.storyId);
+    return { status: 'unlocked', storyId: res.body.data.storyId };
   }
 
   private async verifyWithServer(platform: 'ios' | 'android' | 'dev', productId: string, proof: string): Promise<PurchaseOutcome> {

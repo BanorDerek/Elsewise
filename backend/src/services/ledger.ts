@@ -146,6 +146,64 @@ export const Ledger = {
     });
   },
 
+  /**
+   * Unlock a paid story with gems. The price comes from the catalog, the
+   * story is recorded as owned and the gems are taken in one transaction, so
+   * a reader is never charged twice or charged without getting the story.
+   */
+  unlockStoryWithGems(userId: string, storyId: string, price: number): Promise<LedgerResult & { owned?: boolean }> {
+    return withTransaction(async (c) => {
+      const balance = await balanceOf(c, userId);
+      if (balance === null) return { ok: false, reason: 'user_not_found', balance: 0 };
+      const owned = await c.query('SELECT 1 FROM purchases WHERE user_id = $1 AND story_id = $2', [userId, storyId]);
+      if (owned.rowCount) return { ok: true, balance, duplicate: true, owned: true };
+      const result = await applyMovement(c, {
+        userId,
+        amount: -price,
+        reason: 'story_unlock',
+        idempotencyKey: `unlock:${storyId}`,
+        storyId,
+      });
+      if (!result.ok) return result;
+      await c.query(
+        `INSERT INTO purchases (user_id, story_id, price, source, reference) VALUES ($1, $2, $3, 'gems', NULL)
+         ON CONFLICT (user_id, story_id) DO NOTHING`,
+        [userId, storyId, price],
+      );
+      return { ...result, owned: true };
+    });
+  },
+
+  /**
+   * Unlock a story from a verified store purchase, once per store
+   * transaction. A restored purchase on a new phone unlocks it for that
+   * reader too.
+   */
+  unlockStoryFromStore(args: {
+    userId: string;
+    storyId: string;
+    platform: 'ios' | 'android' | 'dev';
+    storeTransactionId: string;
+    productId: string;
+    environment?: string;
+  }): Promise<{ owned: true; duplicate: boolean }> {
+    return withTransaction(async (c) => {
+      const inserted = await c.query(
+        `INSERT INTO store_transactions (user_id, platform, store_transaction_id, product_id, gems, environment, story_id)
+         VALUES ($1, $2, $3, $4, 0, $5, $6)
+         ON CONFLICT (platform, store_transaction_id) DO NOTHING
+         RETURNING user_id`,
+        [args.userId, args.platform, args.storeTransactionId, args.productId, args.environment ?? null, args.storyId],
+      );
+      const added = await c.query(
+        `INSERT INTO purchases (user_id, story_id, price, source, reference) VALUES ($1, $2, 0, 'store', $3)
+         ON CONFLICT (user_id, story_id) DO NOTHING RETURNING user_id`,
+        [args.userId, args.storyId, `${args.platform}:${args.storeTransactionId}`],
+      );
+      return { owned: true, duplicate: !inserted.rowCount && !added.rowCount };
+    });
+  },
+
   /** One reward per user, story and ending. */
   claimChapterReward(userId: string, storyId: string, endingId: string, gems: number): Promise<LedgerResult> {
     return withTransaction(async (c) => {
