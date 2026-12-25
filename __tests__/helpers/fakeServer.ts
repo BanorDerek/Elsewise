@@ -10,6 +10,7 @@ export function startFakeServer(opts: { gems?: number } = {}) {
   let gems = opts.gems ?? 100;
   let online = true;
   const owned = new Set<string>();
+  const hidden = new Set<string>();
   const versions: Record<string, number> = {};
   const group = (id: string) =>
     id === 'owambe-season' ? 'builtin' : id === PAID ? 'paid' : 'free';
@@ -37,33 +38,40 @@ export function startFakeServer(opts: { gems?: number } = {}) {
       return reply(200, {
         success: true,
         data: {
-          stories: ALL_STORIES.map(({ story }, i) => ({
-            id: story.id,
-            title: story.title,
-            tagline: story.tagline,
-            synopsis: story.synopsis,
-            coverImage: story.coverImage,
-            group: group(story.id),
-            gemPrice: group(story.id) === 'paid' ? 150 : null,
-            productId: null,
-            version: versions[story.id] ?? 1,
-            sizeBytes: 1000,
-            chapters: story.chapters.length,
-            estimatedPlayTime: story.estimatedPlayTime,
-            genre: story.genre,
-            matureContent: false,
-            featured: i === 0,
-            sortOrder: i,
-            continuesFrom: null,
-            minEngine: 1,
-            owned: group(story.id) !== 'paid' || owned.has(story.id),
-          })),
+          stories: ALL_STORIES.filter(({ story }) => !hidden.has(story.id)).map(
+            ({ story }, i) => ({
+              id: story.id,
+              title: story.title,
+              tagline: story.tagline,
+              synopsis: story.synopsis,
+              coverImage: story.coverImage,
+              group: group(story.id),
+              gemPrice: group(story.id) === 'paid' ? 150 : null,
+              productId: null,
+              version: versions[story.id] ?? 1,
+              sizeBytes: 1000,
+              chapters: story.chapters.length,
+              estimatedPlayTime: story.estimatedPlayTime,
+              genre: story.genre,
+              matureContent: false,
+              featured: i === 0,
+              sortOrder: i,
+              continuesFrom: null,
+              minEngine: 1,
+              owned: group(story.id) !== 'paid' || owned.has(story.id),
+            }),
+          ),
         },
       });
     }
     const content = /^\/catalog\/([a-z0-9-]+)\/content$/.exec(path);
     if (content) {
       const id = content[1];
+      if (hidden.has(id))
+        return reply(404, {
+          success: false,
+          error: { message: 'Story not found' },
+        });
       if (group(id) === 'paid' && !owned.has(id))
         return reply(403, {
           success: false,
@@ -100,6 +108,8 @@ export function startFakeServer(opts: { gems?: number } = {}) {
     calls,
     setGems: (n: number) => (gems = n),
     setOnline: (v: boolean) => (online = v),
+    hide: (id: string) => hidden.add(id),
+    show: (id: string) => hidden.delete(id),
     bump: (id: string) => (versions[id] = (versions[id] ?? 1) + 1),
   };
 }
