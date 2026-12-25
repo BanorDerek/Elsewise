@@ -9,7 +9,9 @@
     "migrate": "tsx scripts/migrate.ts",
     "seed": "tsx scripts/seed.ts",
     "typecheck": "tsc --noEmit",
-    "test:smoke": "tsx --test test/economy.smoke.test.ts"
+    "test:smoke": "tsx --test test/economy.smoke.test.ts",
+    "package": "npm run build && rm -f elsewise-api.zip && zip -rq elsewise-api.zip dist migrations stories package.json package-lock.json && echo 'Made elsewise-api.zip'",
+    "test:memory": "tsx --test test/memoryStore.test.ts"
   },
   "keywords": [
     "elsewise",

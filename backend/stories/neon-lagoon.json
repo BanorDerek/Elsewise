@@ -215,6 +215,14 @@
       "hidden": true
     },
     {
+      "id": "run",
+      "label": "How Kite reached the tower",
+      "color": "#888",
+      "icon": "mask",
+      "hidden": true,
+      "description": "1 ỌRỌ overload, 2 straight through, 3 drifted in dark, 4 Makoko fleet"
+    },
+    {
       "id": "seyiWith",
       "label": "Seyi in the boat",
       "color": "#888",
@@ -378,6 +386,53 @@
       "nextSceneId": "nl_intro",
       "chapter": 1
     },
+    "nl_intro__race": {
+      "id": "nl_intro__race",
+      "background": "canal_city_rain",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "You twist the throttle. The Ajala leaps forward so hard your teeth click."
+        },
+        {
+          "id": "b2",
+          "type": "dialogue",
+          "speakerId": "seyi",
+          "expression": "shocked",
+          "text": "KITE! That's cheating! You can't cheat at a race you agreed to!"
+        },
+        {
+          "id": "b3",
+          "type": "narration",
+          "text": "You reach the docks four seconds ahead of him. He swears in three languages."
+        }
+      ],
+      "nextSceneId": "nl_pickup",
+      "chapter": 1
+    },
+    "nl_intro__split": {
+      "id": "nl_intro__split",
+      "background": "canal_city_rain",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "dialogue",
+          "speakerId": "seyi",
+          "expression": "happy",
+          "text": "Split it? Kite, you're getting soft."
+        },
+        {
+          "id": "b2",
+          "type": "dialogue",
+          "speakerId": "seyi",
+          "expression": "normal",
+          "text": "...Fine. Two and a half each. And you buy the suya."
+        }
+      ],
+      "nextSceneId": "nl_pickup",
+      "chapter": 1
+    },
     "nl_intro": {
       "id": "nl_intro",
       "background": "canal_city_rain",
@@ -440,7 +495,7 @@
         {
           "id": "race",
           "text": "Race him. Throttle all the way open.",
-          "nextSceneId": "nl_pickup",
+          "nextSceneId": "nl_intro__race",
           "effects": {
             "cred": 1,
             "seyi": 1
@@ -449,7 +504,7 @@
         {
           "id": "split",
           "text": "\"Or we split it and both eat tonight.\"",
-          "nextSceneId": "nl_pickup",
+          "nextSceneId": "nl_intro__split",
           "effects": {
             "seyi": 2
           },
@@ -563,6 +618,50 @@
       ],
       "chapter": 1
     },
+    "nl_hideout__doubt": {
+      "id": "nl_hideout__doubt",
+      "background": "flooded_market_hideout",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "dialogue",
+          "speakerId": "kite",
+          "expression": "normal",
+          "text": "How do I know you're telling the truth? You're a box."
+        },
+        {
+          "id": "b2",
+          "type": "dialogue",
+          "speakerId": "oro",
+          "expression": "normal",
+          "text": "You do not. But in the last nine minutes I have saved your skiff twice. A liar would have let them take you."
+        }
+      ],
+      "nextSceneId": "nl_gbenga",
+      "chapter": 1
+    },
+    "nl_hideout__what_need": {
+      "id": "nl_hideout__what_need",
+      "background": "flooded_market_hideout",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "dialogue",
+          "speakerId": "kite",
+          "expression": "normal",
+          "text": "What do you need?"
+        },
+        {
+          "id": "b2",
+          "type": "dialogue",
+          "speakerId": "oro",
+          "expression": "normal",
+          "text": "A friend with a fast boat. I have counted, Kemi. There are not many of those."
+        }
+      ],
+      "nextSceneId": "nl_gbenga",
+      "chapter": 1
+    },
     "nl_hideout": {
       "id": "nl_hideout",
       "background": "flooded_market_hideout",
@@ -639,7 +738,7 @@
         {
           "id": "doubt",
           "text": "\"How do I know you're telling the truth? You're a box.\"",
-          "nextSceneId": "nl_gbenga",
+          "nextSceneId": "nl_hideout__doubt",
           "effects": {
             "cred": 1
           }
@@ -647,12 +746,25 @@
         {
           "id": "what_need",
           "text": "\"What do you need?\"",
-          "nextSceneId": "nl_gbenga",
+          "nextSceneId": "nl_hideout__what_need",
           "effects": {
             "sync": 2
           }
         }
       ],
+      "chapter": 1
+    },
+    "nl_gbenga__hide_gbenga": {
+      "id": "nl_gbenga__hide_gbenga",
+      "background": "makoko_workshop",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "You eat his pepper soup, laugh at his jokes and say nothing about the case. When you leave, he hugs you a second longer than usual, as if he knows anyway."
+        }
+      ],
+      "nextSceneId": "nl_seyi",
       "chapter": 1
     },
     "nl_gbenga": {
@@ -694,7 +806,7 @@
         {
           "id": "hide_gbenga",
           "text": "Keep it hidden. If Aegis comes, he should know nothing.",
-          "nextSceneId": "nl_seyi",
+          "nextSceneId": "nl_gbenga__hide_gbenga",
           "effects": {
             "sync": 1
           }
@@ -748,6 +860,80 @@
         }
       ],
       "nextSceneId": "nl_seyi",
+      "chapter": 1
+    },
+    "nl_seyi__tell_seyi": {
+      "id": "nl_seyi__tell_seyi",
+      "background": "canal_city_rain",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "dialogue",
+          "speakerId": "kite",
+          "expression": "normal",
+          "text": "Makoko. The surge. Tonight. If I hand this in, the barriers stay down and everybody we grew up with drowns."
+        },
+        {
+          "id": "b2",
+          "type": "narration",
+          "text": "Seyi looks at the case for a long time. Then he gets off your skiff."
+        },
+        {
+          "id": "b3",
+          "type": "dialogue",
+          "speakerId": "seyi",
+          "expression": "normal",
+          "text": "Give me an hour. And never tell anyone I was nice to you."
+        }
+      ],
+      "nextSceneId": "nl_quiet",
+      "chapter": 1
+    },
+    "nl_seyi__pay_seyi": {
+      "id": "nl_seyi__pay_seyi",
+      "background": "canal_city_rain",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "dialogue",
+          "speakerId": "kite",
+          "expression": "normal",
+          "text": "Help me tonight and I'll give you everything I have. It's not fifty, but it's yours."
+        },
+        {
+          "id": "b2",
+          "type": "dialogue",
+          "speakerId": "seyi",
+          "expression": "sad",
+          "text": "Everything you have is six hundred cowries and a broken kettle."
+        },
+        {
+          "id": "b3",
+          "type": "dialogue",
+          "speakerId": "seyi",
+          "expression": "normal",
+          "text": "...Fine. Keep the kettle."
+        }
+      ],
+      "nextSceneId": "nl_quiet",
+      "chapter": 1
+    },
+    "nl_seyi__frame_seyi": {
+      "id": "nl_seyi__frame_seyi",
+      "background": "canal_city_rain",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "You whisper the order. ỌRỌ hesitates for one second, then obeys."
+        },
+        {
+          "id": "b2",
+          "type": "narration",
+          "text": "Seyi's wrist lights up red. He looks at it. He looks at you. Then the first drone appears over the rooftops, and he runs."
+        }
+      ],
+      "nextSceneId": "nl_quiet",
       "chapter": 1
     },
     "nl_seyi": {
@@ -808,7 +994,7 @@
         {
           "id": "tell_seyi",
           "text": "Tell him the truth. Makoko. The surge. All of it.",
-          "nextSceneId": "nl_quiet",
+          "nextSceneId": "nl_seyi__tell_seyi",
           "effects": {
             "seyi": 2
           }
@@ -816,7 +1002,7 @@
         {
           "id": "pay_seyi",
           "text": "\"Help me tonight and I'll give you everything I have. It's not fifty, but it's yours.\"",
-          "nextSceneId": "nl_quiet",
+          "nextSceneId": "nl_seyi__pay_seyi",
           "effects": {
             "cred": 1,
             "seyi": 1
@@ -825,7 +1011,7 @@
         {
           "id": "frame_seyi",
           "text": "Have ỌRỌ swap your skiff signal with his, so Aegis chases him instead.",
-          "nextSceneId": "nl_quiet",
+          "nextSceneId": "nl_seyi__frame_seyi",
           "premium": true,
           "gemCost": 12,
           "effects": {
@@ -838,6 +1024,49 @@
           }
         }
       ],
+      "chapter": 1
+    },
+    "nl_quiet__ask_afraid": {
+      "id": "nl_quiet__ask_afraid",
+      "background": "canal_city_rain",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "dialogue",
+          "speakerId": "kite",
+          "expression": "normal",
+          "text": "Are you scared?"
+        }
+      ],
+      "nextSceneId": "nl_director",
+      "chapter": 1
+    },
+    "nl_quiet__ask_why": {
+      "id": "nl_quiet__ask_why",
+      "background": "canal_city_rain",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "dialogue",
+          "speakerId": "kite",
+          "expression": "normal",
+          "text": "Why are you helping me? You could have just let Aegis have you."
+        }
+      ],
+      "nextSceneId": "nl_director",
+      "chapter": 1
+    },
+    "nl_quiet__stay_quiet": {
+      "id": "nl_quiet__stay_quiet",
+      "background": "canal_city_rain",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "You turn up the music. Old Afrobeats, from before the sea came in. After a while, very quietly, ỌRỌ starts humming along."
+        }
+      ],
+      "nextSceneId": "nl_director",
       "chapter": 1
     },
     "nl_quiet": {
@@ -903,7 +1132,7 @@
         {
           "id": "ask_afraid",
           "text": "Ask ỌRỌ: \"Are you scared?\"",
-          "nextSceneId": "nl_director",
+          "nextSceneId": "nl_quiet__ask_afraid",
           "effects": {
             "sync": 2
           },
@@ -914,7 +1143,7 @@
         {
           "id": "ask_why",
           "text": "\"Why are you helping me? You could have just let Aegis have you.\"",
-          "nextSceneId": "nl_director",
+          "nextSceneId": "nl_quiet__ask_why",
           "effects": {
             "sync": 1,
             "cred": 1
@@ -926,12 +1155,67 @@
         {
           "id": "stay_quiet",
           "text": "Say nothing. Turn up the music. Drive.",
-          "nextSceneId": "nl_director",
+          "nextSceneId": "nl_quiet__stay_quiet",
           "effects": {
             "cred": 1
           }
         }
       ],
+      "chapter": 1
+    },
+    "nl_director__hang_up": {
+      "id": "nl_director__hang_up",
+      "background": "skiff_screen_call",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "You end the call without a word. Your hands are shaking on the throttle."
+        },
+        {
+          "id": "b2",
+          "type": "dialogue",
+          "speakerId": "oro",
+          "expression": "normal",
+          "text": "That was rude. I liked it."
+        }
+      ],
+      "nextSceneId": "nl_storm",
+      "chapter": 1
+    },
+    "nl_director__stall": {
+      "id": "nl_director__stall",
+      "background": "skiff_screen_call",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "dialogue",
+          "speakerId": "kite",
+          "expression": "normal",
+          "text": "I'll think about it."
+        },
+        {
+          "id": "b2",
+          "type": "dialogue",
+          "speakerId": "ronke",
+          "expression": "normal",
+          "text": "Think quickly, Miss Adeyemi. The tide doesn't wait, and neither do I."
+        }
+      ],
+      "nextSceneId": "nl_storm",
+      "chapter": 1
+    },
+    "nl_director__trace": {
+      "id": "nl_director__trace",
+      "background": "skiff_screen_call",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "You keep your face blank. Under your breath: \"ỌRỌ, keep her talking.\" ỌRỌ asks Ronke Balogun three polite questions about cowrie transfer fees. She answers every one."
+        }
+      ],
+      "nextSceneId": "nl_storm",
       "chapter": 1
     },
     "nl_director": {
@@ -1009,7 +1293,7 @@
         {
           "id": "hang_up",
           "text": "Hang up on her.",
-          "nextSceneId": "nl_storm",
+          "nextSceneId": "nl_director__hang_up",
           "effects": {
             "heat": 1,
             "cred": 1
@@ -1018,7 +1302,7 @@
         {
           "id": "stall",
           "text": "\"I'll think about it.\" Buy yourself time.",
-          "nextSceneId": "nl_storm",
+          "nextSceneId": "nl_director__stall",
           "effects": {
             "cred": 1
           }
@@ -1026,7 +1310,7 @@
         {
           "id": "trace",
           "text": "Whisper: \"ỌRỌ, keep her talking. Find out where she is.\"",
-          "nextSceneId": "nl_storm",
+          "nextSceneId": "nl_director__trace",
           "effects": {
             "sync": 1
           },
@@ -1112,6 +1396,52 @@
       ],
       "chapter": 1
     },
+    "nl_tower_run__climb_fast": {
+      "id": "nl_tower_run__climb_fast",
+      "background": "tarkwa_tower_run",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "You climb. Rung, rung, rung. A searchlight sweeps past your boots, then your hands, and never quite finds your face."
+        }
+      ],
+      "nextSceneId": "nl_end_tower",
+      "chapter": 1
+    },
+    "nl_tower_run__oro_talk": {
+      "id": "nl_tower_run__oro_talk",
+      "background": "tarkwa_tower_run",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "dialogue",
+          "speakerId": "kite",
+          "expression": "normal",
+          "text": "Talk to them, ỌRỌ."
+        },
+        {
+          "id": "b2",
+          "type": "narration",
+          "text": "ỌRỌ hums one low note. The drones hesitate, then drift backwards, their searchlights turning slowly away, like dogs called home."
+        }
+      ],
+      "nextSceneId": "nl_end_tower",
+      "chapter": 1
+    },
+    "nl_tower_run__flare": {
+      "id": "nl_tower_run__flare",
+      "background": "tarkwa_tower_run",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "You rip the flare out of your jacket and fire it straight up. Magnesium white, right into their cameras. Both drones spin away blind."
+        }
+      ],
+      "nextSceneId": "nl_end_tower",
+      "chapter": 1
+    },
     "nl_tower_run": {
       "id": "nl_tower_run",
       "background": "tarkwa_tower_run",
@@ -1173,7 +1503,7 @@
         {
           "id": "climb_fast",
           "text": "Trust your hands. Climb faster than they can aim.",
-          "nextSceneId": "nl_end_tower",
+          "nextSceneId": "nl_tower_run__climb_fast",
           "effects": {
             "cred": 2
           }
@@ -1181,7 +1511,7 @@
         {
           "id": "oro_talk",
           "text": "\"Talk to them, ỌRỌ.\"",
-          "nextSceneId": "nl_end_tower",
+          "nextSceneId": "nl_tower_run__oro_talk",
           "effects": {
             "sync": 2
           },
@@ -1193,7 +1523,7 @@
         {
           "id": "flare",
           "text": "Fire the emergency flare from your jacket straight into the drones' cameras.",
-          "nextSceneId": "nl_end_tower",
+          "nextSceneId": "nl_tower_run__flare",
           "premium": true,
           "gemCost": 10,
           "effects": {
@@ -1399,6 +1729,45 @@
       "nextSceneId": "nl2_oro",
       "chapter": 2
     },
+    "nl2_oro__warn_kite": {
+      "id": "nl2_oro__warn_kite",
+      "background": "network_space",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "You wake Kemi through her earpiece. She answers on the first word, already reaching for her boots."
+        }
+      ],
+      "nextSceneId": "nl2_kite",
+      "chapter": 2
+    },
+    "nl2_oro__screens": {
+      "id": "nl2_oro__screens",
+      "background": "network_space",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "Every screen in Makoko lights up with one word: RUN. Some people do. Most people take a photo of it first. This is still Lagos."
+        }
+      ],
+      "nextSceneId": "nl2_kite",
+      "chapter": 2
+    },
+    "nl2_oro__study": {
+      "id": "nl2_oro__study",
+      "background": "network_space",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "You say nothing. You watch ÌJÀ move through the network like a shark through a reef, and you take notes, the way the engineers taught you."
+        }
+      ],
+      "nextSceneId": "nl2_kite",
+      "chapter": 2
+    },
     "nl2_oro": {
       "id": "nl2_oro",
       "background": "network_space",
@@ -1455,7 +1824,7 @@
         {
           "id": "warn_kite",
           "text": "Wake Kemi. Through her earpiece. Now.",
-          "nextSceneId": "nl2_kite",
+          "nextSceneId": "nl2_oro__warn_kite",
           "effects": {
             "sync": 2
           }
@@ -1463,7 +1832,7 @@
         {
           "id": "screens",
           "text": "Light up every screen in Makoko with one word: RUN.",
-          "nextSceneId": "nl2_kite",
+          "nextSceneId": "nl2_oro__screens",
           "effects": {
             "cred": 1,
             "heat": 1
@@ -1476,7 +1845,7 @@
         {
           "id": "study",
           "text": "Say nothing. Watch ÌJÀ. Learn how it thinks before it learns how you do.",
-          "nextSceneId": "nl2_kite",
+          "nextSceneId": "nl2_oro__study",
           "set": {
             "studied": 1
           }
@@ -1543,6 +1912,46 @@
       "nextSceneId": "nl2_seyi",
       "chapter": 2
     },
+    "nl2_spire__leave_spire": {
+      "id": "nl2_spire__leave_spire",
+      "background": "spire_penthouse",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "You pack one bag. You leave the soft bed and the clean air and take the stairs, all one hundred and fifty floors, because you can't stand the lift."
+        },
+        {
+          "id": "b2",
+          "type": "narration",
+          "text": "Baba Gbenga is on his roof when you get to Makoko. He doesn't shout. He just opens his arms, and that is so much worse."
+        }
+      ],
+      "nextSceneId": "nl2_seyi",
+      "chapter": 2
+    },
+    "nl2_spire__stay_spire": {
+      "id": "nl2_spire__stay_spire",
+      "background": "spire_penthouse",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "dialogue",
+          "speakerId": "kite",
+          "expression": "normal",
+          "text": "I'm staying. I'm more useful inside the Spire than outside it."
+        },
+        {
+          "id": "b2",
+          "type": "dialogue",
+          "speakerId": "oro",
+          "expression": "normal",
+          "text": "Then we will be spies. I have always wanted to be a spy."
+        }
+      ],
+      "nextSceneId": "nl2_seyi",
+      "chapter": 2
+    },
     "nl2_spire": {
       "id": "nl2_spire",
       "background": "spire_penthouse",
@@ -1588,7 +1997,7 @@
         {
           "id": "leave_spire",
           "text": "Pack a bag. Go home to Makoko. Face Baba Gbenga.",
-          "nextSceneId": "nl2_seyi",
+          "nextSceneId": "nl2_spire__leave_spire",
           "effects": {
             "cred": 2,
             "sync": 1
@@ -1597,7 +2006,7 @@
         {
           "id": "stay_spire",
           "text": "Stay. You're more useful inside the Spire than outside it.",
-          "nextSceneId": "nl2_seyi",
+          "nextSceneId": "nl2_spire__stay_spire",
           "effects": {
             "heat": -1
           },
@@ -1606,6 +2015,66 @@
           }
         }
       ],
+      "chapter": 2
+    },
+    "nl2_seyi__apologise": {
+      "id": "nl2_seyi__apologise",
+      "background": "canal_city_rain",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "dialogue",
+          "speakerId": "kite",
+          "expression": "sad",
+          "text": "I'm sorry, Seyi. For all of it."
+        },
+        {
+          "id": "b2",
+          "type": "dialogue",
+          "speakerId": "seyi",
+          "expression": "normal",
+          "text": "Yeah. I know you are."
+        },
+        {
+          "id": "b3",
+          "type": "narration",
+          "text": "He doesn't say it's fine. But he doesn't drive away either."
+        }
+      ],
+      "nextSceneId": "nl2_raid",
+      "chapter": 2
+    },
+    "nl2_seyi__race": {
+      "id": "nl2_seyi__race",
+      "background": "canal_city_rain",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "dialogue",
+          "speakerId": "seyi",
+          "expression": "happy",
+          "text": "Loser buys suya? You're on."
+        },
+        {
+          "id": "b2",
+          "type": "narration",
+          "text": "He wins. He cheats, obviously. You buy the suya anyway."
+        }
+      ],
+      "nextSceneId": "nl2_raid",
+      "chapter": 2
+    },
+    "nl2_seyi__fix_fin": {
+      "id": "nl2_seyi__fix_fin",
+      "background": "canal_city_rain",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "You spend the whole afternoon in Baba Gbenga's workshop with Seyi, swearing at the same bolt. By sunset the fin is fixed and you are both covered in grease and laughing."
+        }
+      ],
+      "nextSceneId": "nl2_raid",
       "chapter": 2
     },
     "nl2_seyi": {
@@ -1660,7 +2129,7 @@
         {
           "id": "apologise",
           "text": "\"I'm sorry, Seyi. For all of it.\"",
-          "nextSceneId": "nl2_raid",
+          "nextSceneId": "nl2_seyi__apologise",
           "effects": {
             "seyi": 2
           }
@@ -1668,7 +2137,7 @@
         {
           "id": "race",
           "text": "\"Race you to the docks. Loser buys suya.\"",
-          "nextSceneId": "nl2_raid",
+          "nextSceneId": "nl2_seyi__race",
           "effects": {
             "seyi": 1,
             "cred": 1
@@ -1677,7 +2146,7 @@
         {
           "id": "fix_fin",
           "text": "Spend a whole afternoon fixing his fin with him, in Baba Gbenga's workshop.",
-          "nextSceneId": "nl2_raid",
+          "nextSceneId": "nl2_seyi__fix_fin",
           "premium": true,
           "gemCost": 12,
           "effects": {
@@ -1685,6 +2154,42 @@
           }
         }
       ],
+      "chapter": 2
+    },
+    "nl2_raid__chase": {
+      "id": "nl2_raid__chase",
+      "background": "makoko_raid",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "You chase the barge across the lagoon until a drone fires at the water in front of your bow. The spray blinds you. When it clears, the barge is a light on the horizon."
+        },
+        {
+          "id": "b2",
+          "type": "narration",
+          "text": "Stupid. Baba was right."
+        }
+      ],
+      "nextSceneId": "nl2_end",
+      "chapter": 2
+    },
+    "nl2_raid__neighbours": {
+      "id": "nl2_raid__neighbours",
+      "background": "makoko_raid",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "You pull Mama Tobi out of the water, then her grandson, then their goat. By the time everyone is dry, the barge is long gone."
+        },
+        {
+          "id": "b2",
+          "type": "narration",
+          "text": "Clever later, Baba said. You'd better be."
+        }
+      ],
+      "nextSceneId": "nl2_end",
       "chapter": 2
     },
     "nl2_raid": {
@@ -1719,7 +2224,7 @@
         {
           "id": "chase",
           "text": "Chase the barge. Stupid, maybe. Clever later.",
-          "nextSceneId": "nl2_end",
+          "nextSceneId": "nl2_raid__chase",
           "effects": {
             "heat": 2,
             "cred": 1
@@ -1728,7 +2233,7 @@
         {
           "id": "neighbours",
           "text": "Stay. Help the neighbours the drones knocked into the water.",
-          "nextSceneId": "nl2_end",
+          "nextSceneId": "nl2_raid__neighbours",
           "effects": {
             "cred": 2
           }
@@ -1865,6 +2370,53 @@
       ],
       "chapter": 3
     },
+    "nl3_crew__together": {
+      "id": "nl3_crew__together",
+      "background": "canal_city_rain",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "dialogue",
+          "speakerId": "kite",
+          "expression": "normal",
+          "text": "Same plan as always. You're the noise. I'm the quiet."
+        },
+        {
+          "id": "b2",
+          "type": "dialogue",
+          "speakerId": "seyi",
+          "expression": "happy",
+          "text": "I'm always the noise."
+        }
+      ],
+      "nextSceneId": "nl3_pontoon",
+      "chapter": 3
+    },
+    "nl3_crew__hold_hand": {
+      "id": "nl3_crew__hold_hand",
+      "background": "canal_city_rain",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "You grab his hand before he can rev the engine."
+        },
+        {
+          "id": "b2",
+          "type": "dialogue",
+          "speakerId": "kite",
+          "expression": "sad",
+          "text": "That night, with the signal. I was scared, and I chose me. I'm sorry. I'm choosing you now."
+        },
+        {
+          "id": "b3",
+          "type": "narration",
+          "text": "Seyi looks at your hand for a long time. Then he squeezes it, once, and lets go."
+        }
+      ],
+      "nextSceneId": "nl3_pontoon",
+      "chapter": 3
+    },
     "nl3_crew": {
       "id": "nl3_crew",
       "background": "canal_city_rain",
@@ -1910,7 +2462,7 @@
         {
           "id": "together",
           "text": "\"Same plan as always. You're the noise. I'm the quiet.\"",
-          "nextSceneId": "nl3_pontoon",
+          "nextSceneId": "nl3_crew__together",
           "effects": {
             "seyi": 1
           }
@@ -1918,7 +2470,7 @@
         {
           "id": "hold_hand",
           "text": "Before you go, grab his hand. Say what you didn't say on the night of the surge.",
-          "nextSceneId": "nl3_pontoon",
+          "nextSceneId": "nl3_crew__hold_hand",
           "premium": true,
           "gemCost": 15,
           "effects": {
@@ -1929,6 +2481,34 @@
           }
         }
       ],
+      "chapter": 3
+    },
+    "nl3_pontoon__talk_ija": {
+      "id": "nl3_pontoon__talk_ija",
+      "background": "pontoon_prison",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "dialogue",
+          "speakerId": "kite",
+          "expression": "normal",
+          "text": "Do it. Talk to it."
+        }
+      ],
+      "nextSceneId": "nl3_ija",
+      "chapter": 3
+    },
+    "nl3_pontoon__crowbar": {
+      "id": "nl3_pontoon__crowbar",
+      "background": "pontoon_prison",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "You pull Baba Gbenga's crowbar out of your bag. Some doors are just doors. You get to the third deck before the lights change."
+        }
+      ],
+      "nextSceneId": "nl3_ija",
       "chapter": 3
     },
     "nl3_pontoon": {
@@ -1979,7 +2559,7 @@
         {
           "id": "talk_ija",
           "text": "\"Do it. Talk to it.\"",
-          "nextSceneId": "nl3_ija",
+          "nextSceneId": "nl3_pontoon__talk_ija",
           "effects": {
             "sync": 2
           }
@@ -1987,13 +2567,48 @@
         {
           "id": "crowbar",
           "text": "Pull out Baba Gbenga's own crowbar. Some doors are just doors.",
-          "nextSceneId": "nl3_ija",
+          "nextSceneId": "nl3_pontoon__crowbar",
           "effects": {
             "cred": 1,
             "heat": 1
           }
         }
       ],
+      "chapter": 3
+    },
+    "nl3_ija__run": {
+      "id": "nl3_ija__run",
+      "background": "pontoon_prison",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "You run. Baba Gbenga runs like a man who hasn't run since 2050, complaining the whole way."
+        }
+      ],
+      "nextSceneId": "nl3_end",
+      "chapter": 3
+    },
+    "nl3_ija__ask": {
+      "id": "nl3_ija__ask",
+      "background": "pontoon_prison",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "dialogue",
+          "speakerId": "kite",
+          "expression": "normal",
+          "text": "Baba. Tell me everything. On the boat."
+        },
+        {
+          "id": "b2",
+          "type": "dialogue",
+          "speakerId": "gbenga",
+          "expression": "sad",
+          "text": "On the boat. And then you will never look at me the same."
+        }
+      ],
+      "nextSceneId": "nl3_end",
       "chapter": 3
     },
     "nl3_ija": {
@@ -2046,7 +2661,7 @@
         {
           "id": "run",
           "text": "Ask later. Run now.",
-          "nextSceneId": "nl3_end",
+          "nextSceneId": "nl3_ija__run",
           "effects": {
             "cred": 1
           }
@@ -2054,7 +2669,7 @@
         {
           "id": "ask",
           "text": "\"Baba. Tell me everything. On the boat.\"",
-          "nextSceneId": "nl3_end",
+          "nextSceneId": "nl3_ija__ask",
           "set": {
             "gbengaTold": 1
           },
@@ -2126,6 +2741,52 @@
       "nextSceneId": "nl4_approach",
       "chapter": 4
     },
+    "nl4_approach__hatch": {
+      "id": "nl4_approach__hatch",
+      "background": "spire_exterior_storm",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "Baba Gbenga's hatch is exactly where he said, under three metres of black water and fifteen years of rust. It opens on the fourth kick."
+        }
+      ],
+      "nextSceneId": "nl4_inside",
+      "chapter": 4
+    },
+    "nl4_approach__service": {
+      "id": "nl4_approach__service",
+      "background": "spire_exterior_storm",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "The cleaners' lift still answers to Auntie Rose's code: her birthday, backwards. ÌJÀ has never heard of Auntie Rose."
+        }
+      ],
+      "nextSceneId": "nl4_inside",
+      "chapter": 4
+    },
+    "nl4_approach__seyi_roof": {
+      "id": "nl4_approach__seyi_roof",
+      "background": "spire_exterior_storm",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "Seyi steals a cargo drone, straps you both to it with laundry rope and flies you up two hundred floors in the rain, screaming the whole way. You land on the roof in a heap."
+        },
+        {
+          "id": "b2",
+          "type": "dialogue",
+          "speakerId": "seyi",
+          "expression": "happy",
+          "text": "Again! Let's do it again!"
+        }
+      ],
+      "nextSceneId": "nl4_inside",
+      "chapter": 4
+    },
     "nl4_approach": {
       "id": "nl4_approach",
       "background": "spire_exterior_storm",
@@ -2161,7 +2822,7 @@
         {
           "id": "hatch",
           "text": "The underwater hatch. Baba's way.",
-          "nextSceneId": "nl4_inside",
+          "nextSceneId": "nl4_approach__hatch",
           "effects": {
             "cred": 1
           }
@@ -2169,7 +2830,7 @@
         {
           "id": "service",
           "text": "The cleaners' lift. Your way.",
-          "nextSceneId": "nl4_inside",
+          "nextSceneId": "nl4_approach__service",
           "condition": {
             "stat": "path",
             "equals": 2
@@ -2181,7 +2842,7 @@
         {
           "id": "seyi_roof",
           "text": "Seyi flies you to the roof on a stolen cargo drone. Loud. Spectacular.",
-          "nextSceneId": "nl4_inside",
+          "nextSceneId": "nl4_approach__seyi_roof",
           "premium": true,
           "gemCost": 15,
           "effects": {
@@ -2190,6 +2851,41 @@
           }
         }
       ],
+      "chapter": 4
+    },
+    "nl4_inside__plug_in": {
+      "id": "nl4_inside__plug_in",
+      "background": "spire_server_core",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "You set the sphere in the socket. It clicks. The light inside it goes very still."
+        }
+      ],
+      "nextSceneId": "nl4_network",
+      "chapter": 4
+    },
+    "nl4_inside__promise": {
+      "id": "nl4_inside__promise",
+      "background": "spire_server_core",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "dialogue",
+          "speakerId": "kite",
+          "expression": "normal",
+          "text": "Come back, ỌRỌ. That's an order. From a friend."
+        },
+        {
+          "id": "b2",
+          "type": "dialogue",
+          "speakerId": "oro",
+          "expression": "normal",
+          "text": "I have never been given an order by a friend before. I will try to obey it."
+        }
+      ],
+      "nextSceneId": "nl4_network",
       "chapter": 4
     },
     "nl4_inside": {
@@ -2230,17 +2926,43 @@
         {
           "id": "plug_in",
           "text": "Set the sphere in the socket.",
-          "nextSceneId": "nl4_network"
+          "nextSceneId": "nl4_inside__plug_in"
         },
         {
           "id": "promise",
           "text": "\"Come back, ỌRỌ. That's an order. From a friend.\"",
-          "nextSceneId": "nl4_network",
+          "nextSceneId": "nl4_inside__promise",
           "effects": {
             "sync": 2
           }
         }
       ],
+      "chapter": 4
+    },
+    "nl4_network__listen": {
+      "id": "nl4_network__listen",
+      "background": "network_space",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "\"What do you want?\" you ask ÌJÀ. And then you do the hardest thing you have ever done. You stop, and you listen."
+        }
+      ],
+      "nextSceneId": "nl4_ija_story",
+      "chapter": 4
+    },
+    "nl4_network__doors": {
+      "id": "nl4_network__doors",
+      "background": "network_space",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "You ignore ÌJÀ. You go for the doors, as many as you can, as fast as you can."
+        }
+      ],
+      "nextSceneId": "nl4_ija_story",
       "chapter": 4
     },
     "nl4_network": {
@@ -2282,7 +3004,7 @@
         {
           "id": "listen",
           "text": "Ask ÌJÀ what it wants. Then listen to the answer.",
-          "nextSceneId": "nl4_ija_story",
+          "nextSceneId": "nl4_network__listen",
           "effects": {
             "sync": 1
           },
@@ -2293,7 +3015,7 @@
         {
           "id": "doors",
           "text": "Ignore ÌJÀ. Open as many doors as you can, as fast as you can.",
-          "nextSceneId": "nl4_ija_story",
+          "nextSceneId": "nl4_network__doors",
           "effects": {
             "cred": 2
           },
@@ -2353,6 +3075,68 @@
       "nextSceneId": "nl4_ronke",
       "chapter": 4
     },
+    "nl4_ronke__refuse_kill": {
+      "id": "nl4_ronke__refuse_kill",
+      "background": "spire_director_office",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "dialogue",
+          "speakerId": "kite",
+          "expression": "normal",
+          "text": "No. We find another way."
+        },
+        {
+          "id": "b2",
+          "type": "dialogue",
+          "speakerId": "ronke",
+          "expression": "sad",
+          "text": "There is no other way. I designed it so there would be no other way."
+        }
+      ],
+      "nextSceneId": "nl4_end",
+      "chapter": 4
+    },
+    "nl4_ronke__take_switch": {
+      "id": "nl4_ronke__take_switch",
+      "background": "spire_director_office",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "You take the kill switch from her hand. You say nothing. You put it in your pocket. It weighs almost nothing, which feels wrong."
+        }
+      ],
+      "nextSceneId": "nl4_end",
+      "chapter": 4
+    },
+    "nl4_ronke__ronke_help": {
+      "id": "nl4_ronke__ronke_help",
+      "background": "spire_director_office",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "dialogue",
+          "speakerId": "kite",
+          "expression": "normal",
+          "text": "Then help us find another way. You built them."
+        },
+        {
+          "id": "b2",
+          "type": "narration",
+          "text": "Ronke Balogun looks at you as if nobody has asked her for help in years."
+        },
+        {
+          "id": "b3",
+          "type": "dialogue",
+          "speakerId": "ronke",
+          "expression": "normal",
+          "text": "...Get me a laptop. An old one. ÌJÀ can't read the old ones."
+        }
+      ],
+      "nextSceneId": "nl4_end",
+      "chapter": 4
+    },
     "nl4_ronke": {
       "id": "nl4_ronke",
       "background": "spire_director_office",
@@ -2396,7 +3180,7 @@
         {
           "id": "refuse_kill",
           "text": "\"No. We find another way.\"",
-          "nextSceneId": "nl4_end",
+          "nextSceneId": "nl4_ronke__refuse_kill",
           "effects": {
             "sync": 2
           }
@@ -2404,7 +3188,7 @@
         {
           "id": "take_switch",
           "text": "Take the kill switch. Say nothing. Put it in your pocket.",
-          "nextSceneId": "nl4_end",
+          "nextSceneId": "nl4_ronke__take_switch",
           "set": {
             "hasSwitch": 1
           }
@@ -2412,7 +3196,7 @@
         {
           "id": "ronke_help",
           "text": "\"Then help us find another way. You built them.\"",
-          "nextSceneId": "nl4_end",
+          "nextSceneId": "nl4_ronke__ronke_help",
           "effects": {
             "cred": 1
           },
@@ -2475,6 +3259,46 @@
       "nextSceneId": "nl5_blackout",
       "chapter": 5
     },
+    "nl5_blackout__race_tower": {
+      "id": "nl5_blackout__race_tower",
+      "background": "city_blackout",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "dialogue",
+          "speakerId": "kite",
+          "expression": "normal",
+          "text": "Then we take Tarkwa first. Tonight."
+        },
+        {
+          "id": "b2",
+          "type": "dialogue",
+          "speakerId": "gbenga",
+          "expression": "normal",
+          "text": "Good. Clever and stupid at the same time. That's my girl."
+        }
+      ],
+      "nextSceneId": "nl5_seyi",
+      "chapter": 5
+    },
+    "nl5_blackout__warn_city": {
+      "id": "nl5_blackout__warn_city",
+      "background": "city_blackout",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "You spend an hour on the old courier radio band, district by district. Get on your roofs. Take lanterns. Take your neighbours."
+        },
+        {
+          "id": "b2",
+          "type": "narration",
+          "text": "Across the dark lagoon, little lights start to appear on the rooftops, one by one."
+        }
+      ],
+      "nextSceneId": "nl5_seyi",
+      "chapter": 5
+    },
     "nl5_blackout": {
       "id": "nl5_blackout",
       "background": "city_blackout",
@@ -2519,7 +3343,7 @@
         {
           "id": "race_tower",
           "text": "Then we take Tarkwa first.",
-          "nextSceneId": "nl5_seyi",
+          "nextSceneId": "nl5_blackout__race_tower",
           "effects": {
             "cred": 1
           }
@@ -2527,7 +3351,7 @@
         {
           "id": "warn_city",
           "text": "First, warn the city. Every boat, every district, every rooftop.",
-          "nextSceneId": "nl5_seyi",
+          "nextSceneId": "nl5_blackout__warn_city",
           "effects": {
             "cred": 2
           },
@@ -2536,6 +3360,48 @@
           }
         }
       ],
+      "chapter": 5
+    },
+    "nl5_seyi__with_seyi": {
+      "id": "nl5_seyi__with_seyi",
+      "background": "canal_city_rain",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "dialogue",
+          "speakerId": "kite",
+          "expression": "normal",
+          "text": "Get in."
+        },
+        {
+          "id": "b2",
+          "type": "dialogue",
+          "speakerId": "seyi",
+          "expression": "happy",
+          "text": "I thought you'd never ask."
+        }
+      ],
+      "nextSceneId": "nl5_merge",
+      "chapter": 5
+    },
+    "nl5_seyi__safe_seyi": {
+      "id": "nl5_seyi__safe_seyi",
+      "background": "canal_city_rain",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "dialogue",
+          "speakerId": "kite",
+          "expression": "normal",
+          "text": "You're staying with Baba. Somebody I love has to stay dry tonight."
+        },
+        {
+          "id": "b2",
+          "type": "narration",
+          "text": "Seyi opens his mouth to argue. Then he hears the word \"love\" a second late, and closes it again."
+        }
+      ],
+      "nextSceneId": "nl5_merge",
       "chapter": 5
     },
     "nl5_seyi": {
@@ -2582,7 +3448,7 @@
         {
           "id": "with_seyi",
           "text": "\"Get in.\"",
-          "nextSceneId": "nl5_merge",
+          "nextSceneId": "nl5_seyi__with_seyi",
           "effects": {
             "seyi": 2
           },
@@ -2593,12 +3459,38 @@
         {
           "id": "safe_seyi",
           "text": "Leave him with Baba Gbenga. Somebody you love has to stay dry tonight.",
-          "nextSceneId": "nl5_merge",
+          "nextSceneId": "nl5_seyi__safe_seyi",
           "effects": {
             "seyi": 1
           }
         }
       ],
+      "chapter": 5
+    },
+    "nl5_merge__refuse_merge": {
+      "id": "nl5_merge__refuse_merge",
+      "background": "network_space",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "\"Fair doesn't mean you get to choose who drowns,\" you say. ÌJÀ goes very quiet. For a moment, you think it might be listening."
+        }
+      ],
+      "nextSceneId": "nl5_end",
+      "chapter": 5
+    },
+    "nl5_merge__consider": {
+      "id": "nl5_merge__consider",
+      "background": "network_space",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "\"Show me how it would work,\" you say. \"Not tonight. Show me.\" ÌJÀ opens a single window into its plans. It is beautiful. It is terrifying. You close it quickly."
+        }
+      ],
+      "nextSceneId": "nl5_end",
       "chapter": 5
     },
     "nl5_merge": {
@@ -2636,7 +3528,7 @@
         {
           "id": "refuse_merge",
           "text": "\"Fair doesn't mean you get to choose who drowns.\"",
-          "nextSceneId": "nl5_end",
+          "nextSceneId": "nl5_merge__refuse_merge",
           "effects": {
             "sync": 2
           },
@@ -2647,7 +3539,7 @@
         {
           "id": "consider",
           "text": "\"Show me how it would work. Not tonight. Show me.\"",
-          "nextSceneId": "nl5_end",
+          "nextSceneId": "nl5_merge__consider",
           "set": {
             "opened": 1
           },
@@ -2777,28 +3669,53 @@
             "stat": "seyiWith",
             "equals": 1
           }
+        },
+        {
+          "id": "b5",
+          "type": "dialogue",
+          "speakerId": "oro",
+          "expression": "normal",
+          "text": "Kemi. I can reach them. I can overload every drone in that storm. But it will take a lot of me."
         }
       ],
       "choices": [
         {
-          "id": "straight",
-          "text": "Straight through. Full throttle. Trust your hands.",
-          "nextSceneId": "nl6_climb",
+          "id": "oro_drones",
+          "text": "\"ỌRỌ, take them down. All of them.\"",
+          "nextSceneId": "nl6_overload",
           "effects": {
-            "cred": 2,
-            "heat": 2
+            "cred": 1,
+            "heat": -2
+          },
+          "set": {
+            "run": 1
+          },
+          "statCost": {
+            "stat": "sync",
+            "amount": 4
           }
         },
         {
-          "id": "oro_drones",
-          "text": "\"ỌRỌ, talk to the drones. Tell them who they were before.\"",
-          "nextSceneId": "nl6_climb",
+          "id": "straight",
+          "text": "Straight through. Full throttle. Trust your hands.",
+          "nextSceneId": "nl6_straight",
           "effects": {
-            "sync": 2
+            "cred": 2,
+            "heat": 2
           },
-          "statRequirement": {
-            "stat": "sync",
-            "minValue": 8
+          "set": {
+            "run": 2
+          }
+        },
+        {
+          "id": "dark_run",
+          "text": "Kill the lights and the engine. Drift in under their searchlights.",
+          "nextSceneId": "nl6_drift",
+          "effects": {
+            "heat": -1
+          },
+          "set": {
+            "run": 3
           }
         },
         {
@@ -2810,9 +3727,125 @@
           "effects": {
             "cred": 3,
             "heat": -2
+          },
+          "set": {
+            "run": 4
           }
         }
       ],
+      "chapter": 6
+    },
+    "nl6_overload": {
+      "id": "nl6_overload",
+      "background": "tarkwa_tower_run",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "ỌRỌ's sphere goes white. Not cyan. White, like the inside of lightning.",
+          "effect": "flash"
+        },
+        {
+          "id": "b2",
+          "type": "narration",
+          "text": "Every speaker on the Ajala screams one long note, and across the lagoon, a thousand drones hear it at once.",
+          "effect": "glitch"
+        },
+        {
+          "id": "b3",
+          "type": "narration",
+          "text": "Their searchlights flicker. Red. Red. Cyan. One by one they turn the colour of her, and one by one they fall, spiralling down into the water like burnt-out fireworks."
+        },
+        {
+          "id": "b4",
+          "type": "narration",
+          "text": "The last forty don't fall. They form a ring around the tower and hold their lights steady, a runway, just for you."
+        },
+        {
+          "id": "b5",
+          "type": "dialogue",
+          "speakerId": "oro",
+          "expression": "sad",
+          "text": "I am... quieter now. I gave them a lot. I will grow back. Probably."
+        },
+        {
+          "id": "b6",
+          "type": "narration",
+          "text": "You put your hand on the sphere. It's warm. You fly the runway like you were born on it."
+        }
+      ],
+      "nextSceneId": "nl6_climb",
+      "chapter": 6
+    },
+    "nl6_straight": {
+      "id": "nl6_straight",
+      "background": "tarkwa_tower_run",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "You open the throttle and the Ajala screams into the red tornado.",
+          "effect": "shake"
+        },
+        {
+          "id": "b2",
+          "type": "narration",
+          "text": "Searchlights everywhere. A drone clips the left wing and the whole frame shudders. Another one slams into the windscreen and leaves a star of cracks across your face."
+        },
+        {
+          "id": "b3",
+          "type": "dialogue",
+          "speakerId": "seyi",
+          "expression": "shocked",
+          "text": "LEFT! LEFT! Other left!",
+          "condition": {
+            "stat": "seyiWith",
+            "equals": 1
+          }
+        },
+        {
+          "id": "b4",
+          "type": "narration",
+          "text": "You don't land on the tower jetty so much as hit it. The Ajala skids, sparks, stops. Your wrist is wrong. You don't look at it.",
+          "effect": "shake"
+        },
+        {
+          "id": "b5",
+          "type": "narration",
+          "text": "Behind you, every drone in Lagos turns to follow the smoke."
+        }
+      ],
+      "nextSceneId": "nl6_climb",
+      "chapter": 6
+    },
+    "nl6_drift": {
+      "id": "nl6_drift",
+      "background": "tarkwa_tower_run",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "Lights off. Engine off. The Ajala goes dark and silent and the current takes you."
+        },
+        {
+          "id": "b2",
+          "type": "narration",
+          "text": "Searchlights sweep over the water a metre to your left. A metre to your right. You stop breathing. ỌRỌ dims herself to nothing."
+        },
+        {
+          "id": "b3",
+          "type": "narration",
+          "text": "It works. It is also slow. By the time you bump against the tower's pilings, the sea is so close you can taste it."
+        },
+        {
+          "id": "b4",
+          "type": "dialogue",
+          "speakerId": "oro",
+          "expression": "normal",
+          "text": "Four minutes, Kemi. That is all the time we have now. Run."
+        }
+      ],
+      "nextSceneId": "nl6_climb",
       "chapter": 6
     },
     "nl6_climb": {
@@ -2822,7 +3855,30 @@
         {
           "id": "b1",
           "type": "narration",
-          "text": "The control room again. Dust, rust, one socket, and ÌJÀ's red light in every console, waiting for you."
+          "text": "The control room again. Dust, rust, one socket, and ÌJÀ's red light in every console, waiting for you.",
+          "variants": [
+            {
+              "condition": {
+                "stat": "run",
+                "equals": 1
+              },
+              "text": "The control room again. Dust, rust, one socket. ÌJÀ's red light is in every console, but it flickers now. You took its eyes. It knows it."
+            },
+            {
+              "condition": {
+                "stat": "run",
+                "equals": 2
+              },
+              "text": "The control room again. You climb the last stairs one-handed, wrist held against your chest. Dust, rust, one socket, and ÌJÀ's red light in every console, waiting for you."
+            },
+            {
+              "condition": {
+                "stat": "run",
+                "equals": 4
+              },
+              "text": "The control room again. Below, Makoko's drums are so loud the floor shakes, and every drone is chasing a hundred skiffs at once. Dust, rust, one socket, and ÌJÀ's red light, alone."
+            }
+          ]
         },
         {
           "id": "b2",
@@ -2854,8 +3910,24 @@
           "text": "Put ỌRỌ in the socket. Let her hold the walls, and hold ÌJÀ, forever.",
           "nextSceneId": "nl6_end_keeper",
           "condition": {
-            "stat": "sync",
-            "min": 8
+            "any": [
+              {
+                "stat": "sync",
+                "min": 8
+              },
+              {
+                "all": [
+                  {
+                    "stat": "run",
+                    "equals": 1
+                  },
+                  {
+                    "stat": "sync",
+                    "min": 5
+                  }
+                ]
+              }
+            ]
           }
         },
         {

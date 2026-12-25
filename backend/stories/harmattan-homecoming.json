@@ -382,6 +382,48 @@
       "nextSceneId": "hh_airport",
       "chapter": 1
     },
+    "hh_airport__hug_ike": {
+      "id": "hh_airport__hug_ike",
+      "background": "enugu_airport_harmattan",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "You drop both bags on the pavement and hold him. He smells of dust and cologne and the Camry's air freshener. He holds on longer than you do."
+        },
+        {
+          "id": "b2",
+          "type": "dialogue",
+          "speakerId": "ike",
+          "expression": "sad",
+          "text": "Welcome home, Ada m. I'm sorry it's like this."
+        }
+      ],
+      "nextSceneId": "hh_drive",
+      "chapter": 1
+    },
+    "hh_airport__who_somebody": {
+      "id": "hh_airport__who_somebody",
+      "background": "enugu_airport_harmattan",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "dialogue",
+          "speakerId": "nneka",
+          "expression": "normal",
+          "text": "See who?"
+        },
+        {
+          "id": "b2",
+          "type": "dialogue",
+          "speakerId": "ike",
+          "expression": "normal",
+          "text": "Somebody. Business. Get in the car, the sun is hot."
+        }
+      ],
+      "nextSceneId": "hh_drive",
+      "chapter": 1
+    },
     "hh_airport": {
       "id": "hh_airport",
       "background": "enugu_airport_harmattan",
@@ -437,7 +479,7 @@
         {
           "id": "hug_ike",
           "text": "Drop your bags and hug him. It has been six years.",
-          "nextSceneId": "hh_drive",
+          "nextSceneId": "hh_airport__hug_ike",
           "effects": {
             "family": 1
           }
@@ -445,12 +487,61 @@
         {
           "id": "who_somebody",
           "text": "\"See who?\"",
-          "nextSceneId": "hh_drive",
+          "nextSceneId": "hh_airport__who_somebody",
           "effects": {
             "resolve": 1
           }
         }
       ],
+      "chapter": 1
+    },
+    "hh_drive__send_money": {
+      "id": "hh_drive__send_money",
+      "background": "car_road_harmattan",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "You open your banking app and send it before you can think. Four million naira. Your savings for a deposit on a house in Decatur."
+        },
+        {
+          "id": "b2",
+          "type": "dialogue",
+          "speakerId": "ike",
+          "expression": "happy",
+          "text": "Ada m. God bless you. I'll show you every receipt."
+        }
+      ],
+      "nextSceneId": "hh_compound",
+      "chapter": 1
+    },
+    "hh_drive__see_budget": {
+      "id": "hh_drive__see_budget",
+      "background": "car_road_harmattan",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "dialogue",
+          "speakerId": "nneka",
+          "expression": "normal",
+          "text": "Send me the budget. Line by line. Then I'll send it."
+        },
+        {
+          "id": "b2",
+          "type": "dialogue",
+          "speakerId": "ike",
+          "expression": "sad",
+          "text": "Line by line? Nneka, this is a burial, not an audit."
+        },
+        {
+          "id": "b3",
+          "type": "dialogue",
+          "speakerId": "nneka",
+          "expression": "normal",
+          "text": "Then it should be easy."
+        }
+      ],
+      "nextSceneId": "hh_compound",
       "chapter": 1
     },
     "hh_drive": {
@@ -507,7 +598,7 @@
         {
           "id": "send_money",
           "text": "Open your banking app. Send it now. He's your brother.",
-          "nextSceneId": "hh_compound",
+          "nextSceneId": "hh_drive__send_money",
           "effects": {
             "family": 1
           }
@@ -515,12 +606,25 @@
         {
           "id": "see_budget",
           "text": "\"Send me the budget. Line by line. Then I'll send it.\"",
-          "nextSceneId": "hh_compound",
+          "nextSceneId": "hh_drive__see_budget",
           "effects": {
             "resolve": 1
           }
         }
       ],
+      "chapter": 1
+    },
+    "hh_compound__keep_sealed": {
+      "id": "hh_compound__keep_sealed",
+      "background": "father_parlour",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "You slide the envelope into your blouse, against your skin. Mama nods once, as if you have passed a test she didn't tell you about."
+        }
+      ],
+      "nextSceneId": "hh_umunna",
       "chapter": 1
     },
     "hh_compound": {
@@ -598,7 +702,7 @@
         {
           "id": "keep_sealed",
           "text": "Keep it sealed, as he asked.",
-          "nextSceneId": "hh_umunna",
+          "nextSceneId": "hh_compound__keep_sealed",
           "effects": {
             "roots": 1
           }
@@ -698,6 +802,33 @@
       "nextSceneId": "hh_umunna",
       "chapter": 1
     },
+    "hh_umunna__refuse_sign": {
+      "id": "hh_umunna__refuse_sign",
+      "background": "ube_tree_meeting",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "dialogue",
+          "speakerId": "nneka",
+          "expression": "normal",
+          "text": "I will not sign anything until my father is buried."
+        },
+        {
+          "id": "b2",
+          "type": "narration",
+          "text": "The ube tree goes quiet. Uncle Obiora's smile stays exactly where it is."
+        },
+        {
+          "id": "b3",
+          "type": "dialogue",
+          "speakerId": "obiora",
+          "expression": "normal",
+          "text": "Of course, my daughter. Of course. After the burial. We have time."
+        }
+      ],
+      "nextSceneId": "hh_chidi",
+      "chapter": 1
+    },
     "hh_umunna": {
       "id": "hh_umunna",
       "background": "ube_tree_meeting",
@@ -764,7 +895,7 @@
         {
           "id": "refuse_sign",
           "text": "\"I will not sign anything until my father is buried.\"",
-          "nextSceneId": "hh_chidi",
+          "nextSceneId": "hh_umunna__refuse_sign",
           "effects": {
             "resolve": 2
           }
@@ -798,6 +929,39 @@
           }
         }
       ],
+      "chapter": 1
+    },
+    "hh_chidi__ask_legal": {
+      "id": "hh_chidi__ask_legal",
+      "background": "compound_evening_veranda",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "You hand him Uncle's paper. He reads it twice under the veranda bulb, and his face changes the second time."
+        },
+        {
+          "id": "b2",
+          "type": "dialogue",
+          "speakerId": "chidi",
+          "expression": "normal",
+          "text": "Nneka. Did anybody explain what this is? This isn't a family agreement. This is a sale."
+        }
+      ],
+      "nextSceneId": "hh_adaku",
+      "chapter": 1
+    },
+    "hh_chidi__just_talk": {
+      "id": "hh_chidi__just_talk",
+      "background": "compound_evening_veranda",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "You don't talk about land. You talk about the mango tree, and Atlanta, and the teacher who made you both kneel in the sun in Primary Four. You laugh until the generator goes off."
+        }
+      ],
+      "nextSceneId": "hh_adaku",
       "chapter": 1
     },
     "hh_chidi": {
@@ -873,7 +1037,7 @@
         {
           "id": "ask_legal",
           "text": "Ask him to look at Uncle Obiora's paper. As a lawyer.",
-          "nextSceneId": "hh_adaku",
+          "nextSceneId": "hh_chidi__ask_legal",
           "effects": {
             "chidi": 1,
             "resolve": 1
@@ -885,7 +1049,7 @@
         {
           "id": "just_talk",
           "text": "Don't talk about land tonight. Just talk.",
-          "nextSceneId": "hh_adaku",
+          "nextSceneId": "hh_chidi__just_talk",
           "effects": {
             "chidi": 2
           }
@@ -942,6 +1106,46 @@
         }
       ],
       "nextSceneId": "hh_adaku",
+      "chapter": 1
+    },
+    "hh_adaku__ask_leave": {
+      "id": "hh_adaku__ask_leave",
+      "background": "compound_gate_morning",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "dialogue",
+          "speakerId": "nneka",
+          "expression": "normal",
+          "text": "Please. Give us one day. The family needs to talk."
+        },
+        {
+          "id": "b2",
+          "type": "narration",
+          "text": "Adaku nods. She picks up her bag and walks to the bus stop at the end of the road. She sits there all day. You can see her from every window."
+        }
+      ],
+      "nextSceneId": "hh_mama_truth",
+      "chapter": 1
+    },
+    "hh_adaku__ask_proof": {
+      "id": "hh_adaku__ask_proof",
+      "background": "compound_gate_morning",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "dialogue",
+          "speakerId": "nneka",
+          "expression": "normal",
+          "text": "Do you have any proof of this?"
+        },
+        {
+          "id": "b2",
+          "type": "narration",
+          "text": "Adaku opens her bag without a word and hands you a photo: your father, younger, holding a baby girl in a yellow dress. On the back, in his headmaster handwriting: \"Adaku, one year.\""
+        }
+      ],
+      "nextSceneId": "hh_mama_truth",
       "chapter": 1
     },
     "hh_adaku": {
@@ -1013,7 +1217,7 @@
         {
           "id": "ask_leave",
           "text": "\"Please. Give us one day. The family needs to talk.\"",
-          "nextSceneId": "hh_mama_truth",
+          "nextSceneId": "hh_adaku__ask_leave",
           "effects": {
             "family": 1,
             "resolve": 1
@@ -1022,12 +1226,47 @@
         {
           "id": "ask_proof",
           "text": "\"Do you have any proof of this?\"",
-          "nextSceneId": "hh_mama_truth",
+          "nextSceneId": "hh_adaku__ask_proof",
           "effects": {
             "resolve": 1
           }
         }
       ],
+      "chapter": 1
+    },
+    "hh_mama_truth__hold_hand": {
+      "id": "hh_mama_truth__hold_hand",
+      "background": "mama_bedroom_night",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "You sit beside her and hold her hand. Neither of you says anything. After a while, she rests her head on your shoulder, the way you used to rest yours on hers."
+        }
+      ],
+      "nextSceneId": "hh_atlanta",
+      "chapter": 1
+    },
+    "hh_mama_truth__why_secret": {
+      "id": "hh_mama_truth__why_secret",
+      "background": "mama_bedroom_night",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "dialogue",
+          "speakerId": "nneka",
+          "expression": "sad",
+          "text": "Why didn't you ever tell us?"
+        },
+        {
+          "id": "b2",
+          "type": "dialogue",
+          "speakerId": "mama",
+          "expression": "sad",
+          "text": "Because you loved him, and I wanted you to keep loving him. That was my gift to him. Maybe it was a mistake."
+        }
+      ],
+      "nextSceneId": "hh_atlanta",
       "chapter": 1
     },
     "hh_mama_truth": {
@@ -1088,7 +1327,7 @@
         {
           "id": "hold_hand",
           "text": "Sit beside her. Hold her hand. Say nothing.",
-          "nextSceneId": "hh_atlanta",
+          "nextSceneId": "hh_mama_truth__hold_hand",
           "effects": {
             "family": 2,
             "roots": 1
@@ -1097,13 +1336,44 @@
         {
           "id": "why_secret",
           "text": "\"Why didn't you ever tell us?\"",
-          "nextSceneId": "hh_atlanta",
+          "nextSceneId": "hh_mama_truth__why_secret",
           "effects": {
             "resolve": 1,
             "family": 1
           }
         }
       ],
+      "chapter": 1
+    },
+    "hh_atlanta__ask_leave": {
+      "id": "hh_atlanta__ask_leave",
+      "background": "compound_evening_veranda",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "A long pause. You can hear Denise deciding."
+        },
+        {
+          "id": "b2",
+          "type": "narration",
+          "text": "\"Two weeks. Unpaid. I'll fight for it. Don't make me regret it, honey.\""
+        }
+      ],
+      "nextSceneId": "hh_wake",
+      "chapter": 1
+    },
+    "hh_atlanta__call_later": {
+      "id": "hh_atlanta__call_later",
+      "background": "compound_evening_veranda",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "\"Okay,\" Denise says, very gently. \"Bury your daddy. Call me Sunday.\" You don't know whether that was a yes."
+        }
+      ],
+      "nextSceneId": "hh_wake",
       "chapter": 1
     },
     "hh_atlanta": {
@@ -1147,7 +1417,7 @@
         {
           "id": "ask_leave",
           "text": "\"I need two more weeks. Unpaid if I have to. My family needs me.\"",
-          "nextSceneId": "hh_wake",
+          "nextSceneId": "hh_atlanta__ask_leave",
           "effects": {
             "roots": 1,
             "resolve": 1
@@ -1167,12 +1437,52 @@
         {
           "id": "call_later",
           "text": "\"Let me bury my father first. I'll call you Sunday.\"",
-          "nextSceneId": "hh_wake",
+          "nextSceneId": "hh_atlanta__call_later",
           "effects": {
             "resolve": 1
           }
         }
       ],
+      "chapter": 1
+    },
+    "hh_wake__forgive_ike": {
+      "id": "hh_wake__forgive_ike",
+      "background": "wake_keeping_night",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "You sit on the next bucket and put your arm around him. He cries into your shoulder like he did when he was seven and broke Papa's radio."
+        },
+        {
+          "id": "b2",
+          "type": "dialogue",
+          "speakerId": "nneka",
+          "expression": "normal",
+          "text": "We'll fix it. Together."
+        }
+      ],
+      "nextSceneId": "hh_burial",
+      "chapter": 1
+    },
+    "hh_wake__blame_ike": {
+      "id": "hh_wake__blame_ike",
+      "background": "wake_keeping_night",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "dialogue",
+          "speakerId": "nneka",
+          "expression": "angry",
+          "text": "You sold Papa's memory for two million naira."
+        },
+        {
+          "id": "b2",
+          "type": "narration",
+          "text": "Ike flinches as if you have slapped him. He doesn't argue. That is somehow worse."
+        }
+      ],
+      "nextSceneId": "hh_burial",
       "chapter": 1
     },
     "hh_wake": {
@@ -1220,7 +1530,7 @@
         {
           "id": "forgive_ike",
           "text": "Sit on the next bucket. Put your arm around him. \"We'll fix it.\"",
-          "nextSceneId": "hh_burial",
+          "nextSceneId": "hh_wake__forgive_ike",
           "effects": {
             "family": 2
           }
@@ -1228,7 +1538,7 @@
         {
           "id": "blame_ike",
           "text": "\"You sold Papa's memory for two million naira.\"",
-          "nextSceneId": "hh_burial",
+          "nextSceneId": "hh_wake__blame_ike",
           "effects": {
             "resolve": 1,
             "family": -1
@@ -1282,6 +1592,32 @@
       "nextSceneId": "hh_burial",
       "chapter": 1
     },
+    "hh_burial__speak_flaws": {
+      "id": "hh_burial__speak_flaws",
+      "background": "burial_ground",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "You tell them about the man who read the newspaper aloud to the whole house every morning, and who also never once said sorry first. The man who was hard, and fair, and sometimes neither. The old men nod. Mama closes her eyes."
+        }
+      ],
+      "nextSceneId": "hh_after",
+      "chapter": 1
+    },
+    "hh_burial__speak_chief": {
+      "id": "hh_burial__speak_chief",
+      "background": "burial_ground",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "You tell them about Chief Emeka Okonkwo, headmaster, elder, the man who paid half the village's school fees. It's all true. It isn't the whole truth. Everybody claps."
+        }
+      ],
+      "nextSceneId": "hh_after",
+      "chapter": 1
+    },
     "hh_burial": {
       "id": "hh_burial",
       "background": "burial_ground",
@@ -1315,7 +1651,7 @@
         {
           "id": "speak_flaws",
           "text": "Speak about him as he really was. The good and the hard.",
-          "nextSceneId": "hh_after",
+          "nextSceneId": "hh_burial__speak_flaws",
           "effects": {
             "roots": 2
           }
@@ -1323,7 +1659,7 @@
         {
           "id": "speak_chief",
           "text": "Speak about the Chief everybody respected: the headmaster, the elder.",
-          "nextSceneId": "hh_after",
+          "nextSceneId": "hh_burial__speak_chief",
           "effects": {
             "family": 1
           }
@@ -1715,6 +2051,32 @@
       "nextSceneId": "hh2_home",
       "chapter": 2
     },
+    "hh2_atlanta__quit": {
+      "id": "hh2_atlanta__quit",
+      "background": "atlanta_icu",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "You walk into your manager's office still wearing your scrubs. Ten minutes later you walk out without a job and with a plane ticket on your phone. Your hands are shaking. You feel lighter than you have in six years."
+        }
+      ],
+      "nextSceneId": "hh2_letter",
+      "chapter": 2
+    },
+    "hh2_atlanta__leave_unpaid": {
+      "id": "hh2_atlanta__leave_unpaid",
+      "background": "atlanta_icu",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "Six weeks, unpaid. Denise signs it with a sigh and a hug. \"Keep the door open, honey,\" she says. \"Just don't forget where it is.\""
+        }
+      ],
+      "nextSceneId": "hh2_letter",
+      "chapter": 2
+    },
     "hh2_atlanta": {
       "id": "hh2_atlanta",
       "background": "atlanta_icu",
@@ -1744,7 +2106,7 @@
         {
           "id": "quit",
           "text": "Walk into your manager's office and resign. You're going home.",
-          "nextSceneId": "hh2_letter",
+          "nextSceneId": "hh2_atlanta__quit",
           "effects": {
             "roots": 2,
             "resolve": 1
@@ -1756,7 +2118,7 @@
         {
           "id": "leave_unpaid",
           "text": "Ask for six weeks unpaid. Keep the door open.",
-          "nextSceneId": "hh2_letter",
+          "nextSceneId": "hh2_atlanta__leave_unpaid",
           "effects": {
             "roots": 1
           }
@@ -1792,10 +2154,46 @@
           "type": "dialogue",
           "speakerId": "adaku",
           "expression": "normal",
-          "text": "Nneka. I found something in my mother's room. I'm getting the bus. Don't tell Uncle."
+          "text": "Nneka. I found something in my mother's room. I'm getting the bus. Don't tell Uncle.",
+          "phone": true
         }
       ],
       "nextSceneId": "hh2_letter",
+      "chapter": 2
+    },
+    "hh2_letter__hug_adaku": {
+      "id": "hh2_letter__hug_adaku",
+      "background": "father_study_lamp",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "You put your arms around your sister. She stiffens for a second, then holds on so hard you both nearly fall off the chair."
+        }
+      ],
+      "nextSceneId": "hh2_hill",
+      "chapter": 2
+    },
+    "hh2_letter__hard_question": {
+      "id": "hh2_letter__hard_question",
+      "background": "father_study_lamp",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "dialogue",
+          "speakerId": "nneka",
+          "expression": "angry",
+          "text": "He used you. He used all of us. And now we're supposed to clean it up?"
+        },
+        {
+          "id": "b2",
+          "type": "dialogue",
+          "speakerId": "adaku",
+          "expression": "sad",
+          "text": "Yes. But he also trusted us to. I think that's the only apology he knew how to give."
+        }
+      ],
+      "nextSceneId": "hh2_hill",
       "chapter": 2
     },
     "hh2_letter": {
@@ -1832,7 +2230,7 @@
         {
           "id": "hug_adaku",
           "text": "Put your arms around your sister.",
-          "nextSceneId": "hh2_hill",
+          "nextSceneId": "hh2_letter__hug_adaku",
           "effects": {
             "family": 2
           },
@@ -1843,12 +2241,59 @@
         {
           "id": "hard_question",
           "text": "\"He used you. He used all of us. And we're supposed to clean it up?\"",
-          "nextSceneId": "hh2_hill",
+          "nextSceneId": "hh2_letter__hard_question",
           "effects": {
             "resolve": 2
           }
         }
       ],
+      "chapter": 2
+    },
+    "hh2_hill__promise": {
+      "id": "hh2_hill__promise",
+      "background": "ugwu_oma_hill",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "dialogue",
+          "speakerId": "nneka",
+          "expression": "normal",
+          "text": "Nobody is moving you, Nne. I promise you that."
+        },
+        {
+          "id": "b2",
+          "type": "narration",
+          "text": "Nne Ugo holds your face in her rough hands, the way she did when you were six and burnt the abacha."
+        }
+      ],
+      "nextSceneId": "hh2_chidi",
+      "chapter": 2
+    },
+    "hh2_hill__honest": {
+      "id": "hh2_hill__honest",
+      "background": "ugwu_oma_hill",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "dialogue",
+          "speakerId": "nneka",
+          "expression": "normal",
+          "text": "I don't know yet, Nne. But I won't lie to you."
+        },
+        {
+          "id": "b2",
+          "type": "dialogue",
+          "speakerId": "nneka",
+          "expression": "normal",
+          "text": "And I won't let anybody else lie to you either."
+        },
+        {
+          "id": "b3",
+          "type": "narration",
+          "text": "Nne Ugo nods slowly. \"That is a start,\" she says."
+        }
+      ],
+      "nextSceneId": "hh2_chidi",
       "chapter": 2
     },
     "hh2_hill": {
@@ -1902,7 +2347,7 @@
         {
           "id": "promise",
           "text": "\"Nobody is moving you, Nne. I promise you that.\"",
-          "nextSceneId": "hh2_chidi",
+          "nextSceneId": "hh2_hill__promise",
           "effects": {
             "roots": 2,
             "family": 1
@@ -1914,13 +2359,57 @@
         {
           "id": "honest",
           "text": "\"I don't know yet, Nne. But I won't lie to you.\"",
-          "nextSceneId": "hh2_chidi",
+          "nextSceneId": "hh2_hill__honest",
           "effects": {
             "resolve": 1,
             "roots": 1
           }
         }
       ],
+      "chapter": 2
+    },
+    "hh2_chidi__fight": {
+      "id": "hh2_chidi__fight",
+      "background": "compound_evening_veranda",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "dialogue",
+          "speakerId": "nneka",
+          "expression": "normal",
+          "text": "Then we fight it. In court, in the umunna, everywhere."
+        },
+        {
+          "id": "b2",
+          "type": "dialogue",
+          "speakerId": "chidi",
+          "expression": "happy",
+          "text": "I was hoping you'd say that. I already started the paperwork."
+        }
+      ],
+      "nextSceneId": "hh2_end",
+      "chapter": 2
+    },
+    "hh2_chidi__talk_uncle": {
+      "id": "hh2_chidi__talk_uncle",
+      "background": "compound_evening_veranda",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "dialogue",
+          "speakerId": "nneka",
+          "expression": "normal",
+          "text": "Let me talk to Uncle first. Family to family."
+        },
+        {
+          "id": "b2",
+          "type": "dialogue",
+          "speakerId": "chidi",
+          "expression": "sad",
+          "text": "Talk to him. But don't sign anything. Don't drink anything he pours. I'm only half joking."
+        }
+      ],
+      "nextSceneId": "hh2_end",
       "chapter": 2
     },
     "hh2_chidi": {
@@ -1966,7 +2455,7 @@
         {
           "id": "fight",
           "text": "\"Then we fight it. In court, in the umunna, everywhere.\"",
-          "nextSceneId": "hh2_end",
+          "nextSceneId": "hh2_chidi__fight",
           "effects": {
             "resolve": 1,
             "chidi": 1
@@ -1978,7 +2467,7 @@
         {
           "id": "talk_uncle",
           "text": "\"Let me talk to Uncle first. Family to family.\"",
-          "nextSceneId": "hh2_end",
+          "nextSceneId": "hh2_chidi__talk_uncle",
           "effects": {
             "family": 1
           }
@@ -2001,6 +2490,7 @@
           "speakerId": "ike",
           "expression": "sad",
           "text": "Nneka. I'm at Uncle's house. I came to give him back his two million. I didn't have it all, but I came.",
+          "phone": true,
           "condition": {
             "stat": "recordedUncle",
             "equals": 1
@@ -2012,6 +2502,7 @@
           "speakerId": "ike",
           "expression": "sad",
           "text": "Nneka. I'm at Uncle's house. I came to tell him I'm out. I don't want his money.",
+          "phone": true,
           "condition": {
             "stat": "recordedUncle",
             "equals": 0
@@ -2022,14 +2513,16 @@
           "type": "dialogue",
           "speakerId": "ike",
           "expression": "shocked",
-          "text": "There's a man here from Greenrock. I heard them. He said if Adaku doesn't sign by Sunday, \"the company will handle the problem.\""
+          "text": "There's a man here from Greenrock. I heard them. He said if Adaku doesn't sign by Sunday, \"the company will handle the problem.\"",
+          "phone": true
         },
         {
           "id": "b5",
           "type": "dialogue",
           "speakerId": "ike",
           "expression": "sad",
-          "text": "Uncle didn't say anything. He just poured him another drink."
+          "text": "Uncle didn't say anything. He just poured him another drink.",
+          "phone": true
         }
       ],
       "chapterEnd": true,
@@ -2054,6 +2547,53 @@
       ],
       "pov": "nneka",
       "nextSceneId": "hh3_ike",
+      "chapter": 3
+    },
+    "hh3_ike__forgive": {
+      "id": "hh3_ike__forgive",
+      "background": "compound_gate_morning",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "You sit on the bonnet beside him. The metal is cold from the harmattan night."
+        },
+        {
+          "id": "b2",
+          "type": "dialogue",
+          "speakerId": "nneka",
+          "expression": "normal",
+          "text": "You're my brother. That's the end of it."
+        },
+        {
+          "id": "b3",
+          "type": "dialogue",
+          "speakerId": "ike",
+          "expression": "sad",
+          "text": "It's not the end of it. But thank you."
+        }
+      ],
+      "nextSceneId": "hh3_meeting",
+      "chapter": 3
+    },
+    "hh3_ike__witness": {
+      "id": "hh3_ike__witness",
+      "background": "compound_gate_morning",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "dialogue",
+          "speakerId": "nneka",
+          "expression": "normal",
+          "text": "Then you'll stand up today and tell them what Uncle paid you."
+        },
+        {
+          "id": "b2",
+          "type": "narration",
+          "text": "Ike swallows. Then he nods, once, like a man agreeing to his own surgery."
+        }
+      ],
+      "nextSceneId": "hh3_meeting",
       "chapter": 3
     },
     "hh3_ike": {
@@ -2084,7 +2624,7 @@
         {
           "id": "forgive",
           "text": "Sit on the bonnet beside him. \"You're my brother. That's the end of it.\"",
-          "nextSceneId": "hh3_meeting",
+          "nextSceneId": "hh3_ike__forgive",
           "effects": {
             "family": 2
           },
@@ -2095,7 +2635,7 @@
         {
           "id": "witness",
           "text": "\"Then you'll stand up today and tell them what Uncle paid you.\"",
-          "nextSceneId": "hh3_meeting",
+          "nextSceneId": "hh3_ike__witness",
           "effects": {
             "resolve": 1
           },
@@ -2104,6 +2644,95 @@
           }
         }
       ],
+      "chapter": 3
+    },
+    "hh3_meeting__law": {
+      "id": "hh3_meeting__law",
+      "background": "ube_tree_meeting",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "dialogue",
+          "speakerId": "chidi",
+          "expression": "normal",
+          "text": "With respect to the umunna: in 2014, the Supreme Court of Nigeria ruled that a daughter inherits from her father. Every daughter. Any custom that says otherwise is void."
+        },
+        {
+          "id": "b2",
+          "type": "narration",
+          "text": "Murmurs. One old man says, loudly, that Abuja does not know Amaeze. Another tells him to keep quiet."
+        }
+      ],
+      "nextSceneId": "hh3_mama",
+      "chapter": 3
+    },
+    "hh3_meeting__memory": {
+      "id": "hh3_meeting__memory",
+      "background": "ube_tree_meeting",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "dialogue",
+          "speakerId": "nneka",
+          "expression": "normal",
+          "text": "Every year, under this tree, my father told you the same thing: this hill feeds Amaeze, Umuezi and Ogbu. It is not for sale. Some of you were here. Some of you agreed with him."
+        },
+        {
+          "id": "b2",
+          "type": "narration",
+          "text": "Three old men look at the ground. One of them nods."
+        }
+      ],
+      "nextSceneId": "hh3_mama",
+      "chapter": 3
+    },
+    "hh3_meeting__ike_speaks": {
+      "id": "hh3_meeting__ike_speaks",
+      "background": "ube_tree_meeting",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "dialogue",
+          "speakerId": "nneka",
+          "expression": "normal",
+          "text": "Brother. Tell them."
+        },
+        {
+          "id": "b2",
+          "type": "dialogue",
+          "speakerId": "ike",
+          "expression": "sad",
+          "text": "Uncle gave me two million naira last month. Before Papa died. To agree about the land. I took it. I'm ashamed. That's all."
+        },
+        {
+          "id": "b3",
+          "type": "narration",
+          "text": "Uncle Obiora's face goes very still."
+        }
+      ],
+      "nextSceneId": "hh3_mama",
+      "chapter": 3
+    },
+    "hh3_meeting__adaku_speaks": {
+      "id": "hh3_meeting__adaku_speaks",
+      "background": "ube_tree_meeting",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "dialogue",
+          "speakerId": "adaku",
+          "expression": "normal",
+          "text": "My name is Adaku Okonkwo. My mother raised me alone. My father came twice a year and never let me come here. I didn't come for land. I came to bury him."
+        },
+        {
+          "id": "b2",
+          "type": "dialogue",
+          "speakerId": "adaku",
+          "expression": "normal",
+          "text": "But he left me this hill to protect, and I will."
+        }
+      ],
+      "nextSceneId": "hh3_mama",
       "chapter": 3
     },
     "hh3_meeting": {
@@ -2139,7 +2768,7 @@
         {
           "id": "law",
           "text": "Nod to Chidi. Let him tell them what the Supreme Court said in 2014: daughters inherit.",
-          "nextSceneId": "hh3_mama",
+          "nextSceneId": "hh3_meeting__law",
           "effects": {
             "resolve": 2,
             "chidi": 1
@@ -2152,7 +2781,7 @@
         {
           "id": "memory",
           "text": "Stand up and speak about Papa. What he told these men, every year, under this tree.",
-          "nextSceneId": "hh3_mama",
+          "nextSceneId": "hh3_meeting__memory",
           "effects": {
             "roots": 2
           }
@@ -2160,7 +2789,7 @@
         {
           "id": "ike_speaks",
           "text": "Look at Ike. \"Brother. Tell them.\"",
-          "nextSceneId": "hh3_mama",
+          "nextSceneId": "hh3_meeting__ike_speaks",
           "effects": {
             "family": 1,
             "resolve": 1
@@ -2173,7 +2802,7 @@
         {
           "id": "adaku_speaks",
           "text": "Squeeze Adaku's hand. \"They should hear it from you.\"",
-          "nextSceneId": "hh3_mama",
+          "nextSceneId": "hh3_meeting__adaku_speaks",
           "premium": true,
           "gemCost": 12,
           "effects": {
@@ -2231,6 +2860,62 @@
       "nextSceneId": "hh3_adaku_night",
       "chapter": 3
     },
+    "hh3_adaku_night__tell_fear": {
+      "id": "hh3_adaku_night__tell_fear",
+      "background": "compound_back_step_night",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "dialogue",
+          "speakerId": "adaku",
+          "expression": "sad",
+          "text": "I'm scared they'll be right. That I don't belong here."
+        },
+        {
+          "id": "b2",
+          "type": "dialogue",
+          "speakerId": "nneka",
+          "expression": "normal",
+          "text": "You were born with his eyes. You belong wherever you decide to sit down."
+        },
+        {
+          "id": "b3",
+          "type": "narration",
+          "text": "She hands you a cup. You drink tea on the back step until the stars fade."
+        }
+      ],
+      "nextSceneId": "hh3_chidi",
+      "chapter": 3
+    },
+    "hh3_adaku_night__joke": {
+      "id": "hh3_adaku_night__joke",
+      "background": "compound_back_step_night",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "dialogue",
+          "speakerId": "adaku",
+          "expression": "happy",
+          "text": "I'm counting how many ways Uncle Obiora could fall in a well."
+        },
+        {
+          "id": "b2",
+          "type": "dialogue",
+          "speakerId": "nneka",
+          "expression": "happy",
+          "text": "How many so far?"
+        },
+        {
+          "id": "b3",
+          "type": "dialogue",
+          "speakerId": "adaku",
+          "expression": "happy",
+          "text": "Eleven. One for each member of the umunna."
+        }
+      ],
+      "nextSceneId": "hh3_chidi",
+      "chapter": 3
+    },
     "hh3_adaku_night": {
       "id": "hh3_adaku_night",
       "background": "compound_back_step_night",
@@ -2243,7 +2928,7 @@
         {
           "id": "b2",
           "type": "narration",
-          "text": "You're twenty-four and you've never had a sister, and the one you have now walked into your life two weeks ago and fought for you in front of eleven old men."
+          "text": "You're twenty-four, and you've never had a sister. The one you have now has known you for two weeks, and she has already fought for you in front of eleven old men."
         },
         {
           "id": "b3",
@@ -2263,7 +2948,7 @@
         {
           "id": "tell_fear",
           "text": "\"I'm scared they'll be right. That I don't belong here.\"",
-          "nextSceneId": "hh3_chidi",
+          "nextSceneId": "hh3_adaku_night__tell_fear",
           "effects": {
             "family": 1
           },
@@ -2274,12 +2959,55 @@
         {
           "id": "joke",
           "text": "\"I'm counting how many ways Uncle Obiora could fall in a well.\"",
-          "nextSceneId": "hh3_chidi",
+          "nextSceneId": "hh3_adaku_night__joke",
           "effects": {
             "resolve": 1
           }
         }
       ],
+      "chapter": 3
+    },
+    "hh3_chidi__kiss": {
+      "id": "hh3_chidi__kiss",
+      "background": "mango_tree_dusk",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "You kiss him under the mango tree. He makes a small, surprised sound, as if he's been waiting twenty years and still wasn't ready."
+        }
+      ],
+      "nextSceneId": "hh3_end",
+      "chapter": 3
+    },
+    "hh3_chidi__honest": {
+      "id": "hh3_chidi__honest",
+      "background": "mango_tree_dusk",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "dialogue",
+          "speakerId": "chidi",
+          "expression": "normal",
+          "text": "To my face. Okay. That's all I wanted."
+        }
+      ],
+      "nextSceneId": "hh3_end",
+      "chapter": 3
+    },
+    "hh3_chidi__friends": {
+      "id": "hh3_chidi__friends",
+      "background": "mango_tree_dusk",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "dialogue",
+          "speakerId": "chidi",
+          "expression": "normal",
+          "text": "Your friend. I can do that. I've had practice."
+        }
+      ],
+      "nextSceneId": "hh3_end",
       "chapter": 3
     },
     "hh3_chidi": {
@@ -2318,7 +3046,7 @@
         {
           "id": "kiss",
           "text": "Kiss him under the mango tree.",
-          "nextSceneId": "hh3_end",
+          "nextSceneId": "hh3_chidi__kiss",
           "effects": {
             "chidi": 3
           }
@@ -2326,7 +3054,7 @@
         {
           "id": "honest",
           "text": "\"I don't know yet. But I'm not running this time. Whatever I decide, I'll tell you to your face.\"",
-          "nextSceneId": "hh3_end",
+          "nextSceneId": "hh3_chidi__honest",
           "effects": {
             "chidi": 2,
             "resolve": 1
@@ -2335,7 +3063,7 @@
         {
           "id": "friends",
           "text": "\"I need my friend right now, Chidi. Just my friend.\"",
-          "nextSceneId": "hh3_end",
+          "nextSceneId": "hh3_chidi__friends",
           "effects": {
             "chidi": 1,
             "family": 1
@@ -2444,6 +3172,45 @@
       ],
       "chapter": 4
     },
+    "hh4_job__resign": {
+      "id": "hh4_job__resign",
+      "background": "father_study_lamp",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "You type it and press send before you can change your mind. Twelve years. One sentence. Then you sit in your father's chair and cry, and you don't know which part you are crying for."
+        }
+      ],
+      "nextSceneId": "hh4_fire",
+      "chapter": 4
+    },
+    "hh4_job__return_date": {
+      "id": "hh4_job__return_date",
+      "background": "father_study_lamp",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "Six weeks from now. You put it in your calendar like an appointment you might not keep."
+        }
+      ],
+      "nextSceneId": "hh4_fire",
+      "chapter": 4
+    },
+    "hh4_job__not_tonight": {
+      "id": "hh4_job__not_tonight",
+      "background": "father_study_lamp",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "You close the laptop. Not tonight. Tonight you are your father's daughter, not anybody's employee."
+        }
+      ],
+      "nextSceneId": "hh4_fire",
+      "chapter": 4
+    },
     "hh4_job": {
       "id": "hh4_job",
       "background": "father_study_lamp",
@@ -2482,7 +3249,7 @@
         {
           "id": "resign",
           "text": "Write back. \"Thank you for everything. I'm staying home.\"",
-          "nextSceneId": "hh4_fire",
+          "nextSceneId": "hh4_job__resign",
           "effects": {
             "roots": 2
           },
@@ -2497,7 +3264,7 @@
         {
           "id": "return_date",
           "text": "Give them a date. Six weeks from now.",
-          "nextSceneId": "hh4_fire",
+          "nextSceneId": "hh4_job__return_date",
           "effects": {
             "resolve": 1
           },
@@ -2509,12 +3276,38 @@
         {
           "id": "not_tonight",
           "text": "Close the laptop. Not tonight.",
-          "nextSceneId": "hh4_fire",
+          "nextSceneId": "hh4_job__not_tonight",
           "effects": {
             "roots": 1
           }
         }
       ],
+      "chapter": 4
+    },
+    "hh4_fire__police": {
+      "id": "hh4_fire__police",
+      "background": "ugwu_oma_night_fire",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "You write the number on your arm in biro, because there is no paper. Tomorrow you will take it to Enugu. Tonight you pass buckets."
+        }
+      ],
+      "nextSceneId": "hh4_results",
+      "chapter": 4
+    },
+    "hh4_fire__rally": {
+      "id": "hh4_fire__rally",
+      "background": "ugwu_oma_night_fire",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "You climb onto a water drum, soot on your face, and speak to everyone in the light of the burning barns. \"This is what they will do to all of us.\" When you climb down, the farmers are not just angry. They are together."
+        }
+      ],
+      "nextSceneId": "hh4_results",
       "chapter": 4
     },
     "hh4_fire": {
@@ -2547,7 +3340,7 @@
         {
           "id": "police",
           "text": "Get the truck's number. Report it in Enugu tomorrow.",
-          "nextSceneId": "hh4_results",
+          "nextSceneId": "hh4_fire__police",
           "effects": {
             "resolve": 1
           }
@@ -2555,7 +3348,7 @@
         {
           "id": "rally",
           "text": "Climb onto a water drum and speak to everyone. \"This is what they'll do to all of us.\"",
-          "nextSceneId": "hh4_results",
+          "nextSceneId": "hh4_fire__rally",
           "effects": {
             "roots": 2,
             "family": 1
@@ -2688,6 +3481,46 @@
       "nextSceneId": "hh5_dinner",
       "chapter": 5
     },
+    "hh5_dinner__lease": {
+      "id": "hh5_dinner__lease",
+      "background": "nike_lake_dinner",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "dialogue",
+          "speakerId": "nneka",
+          "expression": "normal",
+          "text": "We'll talk about a lease. The community keeps the land and a share of every tonne."
+        },
+        {
+          "id": "b2",
+          "type": "narration",
+          "text": "Engineer Okoro's smile stays exactly where it is. His eyes go cold."
+        }
+      ],
+      "nextSceneId": "hh5_adaku",
+      "chapter": 5
+    },
+    "hh5_dinner__refuse": {
+      "id": "hh5_dinner__refuse",
+      "background": "nike_lake_dinner",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "You push the contract back across the white tablecloth, gold pen and all."
+        },
+        {
+          "id": "b2",
+          "type": "dialogue",
+          "speakerId": "nneka",
+          "expression": "normal",
+          "text": "Papa said no for thirty-seven years. I'm not going to undo that over dessert."
+        }
+      ],
+      "nextSceneId": "hh5_adaku",
+      "chapter": 5
+    },
     "hh5_dinner": {
       "id": "hh5_dinner",
       "background": "nike_lake_dinner",
@@ -2730,7 +3563,7 @@
         {
           "id": "lease",
           "text": "\"We'll talk about a lease. The community keeps the land and a share of every tonne.\"",
-          "nextSceneId": "hh5_adaku",
+          "nextSceneId": "hh5_dinner__lease",
           "set": {
             "offer": 2
           },
@@ -2742,7 +3575,7 @@
         {
           "id": "refuse",
           "text": "Push the contract back across the table. \"Papa said no for thirty-seven years.\"",
-          "nextSceneId": "hh5_adaku",
+          "nextSceneId": "hh5_dinner__refuse",
           "set": {
             "offer": 3
           },
@@ -2818,6 +3651,51 @@
       ],
       "chapter": 5
     },
+    "hh5_uncle__forgive_uncle": {
+      "id": "hh5_uncle__forgive_uncle",
+      "background": "compound_evening_veranda",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "You pour him a glass of water. Your hand is steadier than his."
+        },
+        {
+          "id": "b2",
+          "type": "dialogue",
+          "speakerId": "nneka",
+          "expression": "normal",
+          "text": "You can still be that brother, Uncle. Help us protect the farms."
+        },
+        {
+          "id": "b3",
+          "type": "narration",
+          "text": "He looks at the glass for a long time. Then he drinks it."
+        }
+      ],
+      "nextSceneId": "hh5_chidi",
+      "chapter": 5
+    },
+    "hh5_uncle__expose_uncle": {
+      "id": "hh5_uncle__expose_uncle",
+      "background": "compound_evening_veranda",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "dialogue",
+          "speakerId": "nneka",
+          "expression": "angry",
+          "text": "You burned Nne Ugo's yam barns, Uncle. Sorry isn't enough."
+        },
+        {
+          "id": "b2",
+          "type": "narration",
+          "text": "He doesn't deny it. He stands up, very slowly, like an old man, and walks out of the gate without looking back."
+        }
+      ],
+      "nextSceneId": "hh5_chidi",
+      "chapter": 5
+    },
     "hh5_uncle": {
       "id": "hh5_uncle",
       "background": "compound_evening_veranda",
@@ -2854,7 +3732,7 @@
         {
           "id": "forgive_uncle",
           "text": "Pour him a glass of water. Tell him he can still be that brother. Help you protect the farms.",
-          "nextSceneId": "hh5_chidi",
+          "nextSceneId": "hh5_uncle__forgive_uncle",
           "effects": {
             "family": 3
           },
@@ -2865,12 +3743,69 @@
         {
           "id": "expose_uncle",
           "text": "\"You burned Nne Ugo's yam barns, Uncle. Sorry isn't enough.\"",
-          "nextSceneId": "hh5_chidi",
+          "nextSceneId": "hh5_uncle__expose_uncle",
           "effects": {
             "resolve": 2
           }
         }
       ],
+      "chapter": 5
+    },
+    "hh5_chidi__stay": {
+      "id": "hh5_chidi__stay",
+      "background": "mango_tree_dusk",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "dialogue",
+          "speakerId": "nneka",
+          "expression": "normal",
+          "text": "I'm staying."
+        },
+        {
+          "id": "b2",
+          "type": "narration",
+          "text": "Chidi takes off his glasses and cleans them on his shirt, which is what he does when he doesn't trust his face."
+        }
+      ],
+      "nextSceneId": "hh5_end",
+      "chapter": 5
+    },
+    "hh5_chidi__undecided": {
+      "id": "hh5_chidi__undecided",
+      "background": "mango_tree_dusk",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "dialogue",
+          "speakerId": "chidi",
+          "expression": "normal",
+          "text": "After the New Yam festival. I'll be here. I'm always here."
+        }
+      ],
+      "nextSceneId": "hh5_end",
+      "chapter": 5
+    },
+    "hh5_chidi__atlanta": {
+      "id": "hh5_chidi__atlanta",
+      "background": "mango_tree_dusk",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "dialogue",
+          "speakerId": "chidi",
+          "expression": "sad",
+          "text": "For a while."
+        },
+        {
+          "id": "b2",
+          "type": "dialogue",
+          "speakerId": "chidi",
+          "expression": "normal",
+          "text": "Then I'll learn how to use WhatsApp video properly. My mother says I hold the phone like a radio."
+        }
+      ],
+      "nextSceneId": "hh5_end",
       "chapter": 5
     },
     "hh5_chidi": {
@@ -2910,7 +3845,7 @@
         {
           "id": "stay",
           "text": "\"I'm staying.\"",
-          "nextSceneId": "hh5_end",
+          "nextSceneId": "hh5_chidi__stay",
           "effects": {
             "chidi": 2,
             "roots": 2
@@ -2922,7 +3857,7 @@
         {
           "id": "undecided",
           "text": "\"Ask me again after the New Yam festival. I'll have an answer.\"",
-          "nextSceneId": "hh5_end",
+          "nextSceneId": "hh5_chidi__undecided",
           "effects": {
             "chidi": 1
           }
@@ -2930,7 +3865,7 @@
         {
           "id": "atlanta",
           "text": "\"I have to go back. For a while. That doesn't mean I'm leaving.\"",
-          "nextSceneId": "hh5_end",
+          "nextSceneId": "hh5_chidi__atlanta",
           "effects": {
             "resolve": 1
           },
@@ -2992,6 +3927,45 @@
       "nextSceneId": "hh6_festival",
       "chapter": 6
     },
+    "hh6_festival__papa": {
+      "id": "hh6_festival__papa",
+      "background": "new_yam_festival",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "You speak about Papa. Thirty-seven years of saying no, to money that would have made him the richest man in the state, so that four hundred families could keep farming. When you finish, nobody claps. They are too quiet."
+        }
+      ],
+      "nextSceneId": "hh6_adaku",
+      "chapter": 6
+    },
+    "hh6_festival__farms": {
+      "id": "hh6_festival__farms",
+      "background": "new_yam_festival",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "You speak about Nne Ugo, and the six yam barns, and the truck with its lights off reversing down the hill at 2 a.m. A green logo on the door. Every head in the square turns to Engineer Okoro."
+        }
+      ],
+      "nextSceneId": "hh6_adaku",
+      "chapter": 6
+    },
+    "hh6_festival__coop_speech": {
+      "id": "hh6_festival__coop_speech",
+      "background": "new_yam_festival",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "You hold up Adaku's plan. Eleven pages, then forty. \"The hill should belong to the people who live on it. All of them.\" Behind you, Adaku is mouthing every word."
+        }
+      ],
+      "nextSceneId": "hh6_adaku",
+      "chapter": 6
+    },
     "hh6_festival": {
       "id": "hh6_festival",
       "background": "new_yam_festival",
@@ -3035,7 +4009,7 @@
         {
           "id": "papa",
           "text": "Speak about Papa. Thirty-seven years of saying no, and why.",
-          "nextSceneId": "hh6_adaku",
+          "nextSceneId": "hh6_festival__papa",
           "effects": {
             "roots": 2
           }
@@ -3043,7 +4017,7 @@
         {
           "id": "farms",
           "text": "Speak about Nne Ugo, and the six yam barns, and the trucks with their lights off.",
-          "nextSceneId": "hh6_adaku",
+          "nextSceneId": "hh6_festival__farms",
           "effects": {
             "resolve": 2
           },
@@ -3055,7 +4029,7 @@
         {
           "id": "coop_speech",
           "text": "Hold up Adaku's plan. \"The hill should belong to the people who live on it. All of them.\"",
-          "nextSceneId": "hh6_adaku",
+          "nextSceneId": "hh6_festival__coop_speech",
           "premium": true,
           "gemCost": 20,
           "effects": {
@@ -3068,6 +4042,32 @@
           }
         }
       ],
+      "chapter": 6
+    },
+    "hh6_adaku__break_yam": {
+      "id": "hh6_adaku__break_yam",
+      "background": "new_yam_festival",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "You step forward and lift the first yam. Your hands are shaking. You break it clean, in one movement, the way your mother broke bread on Sundays."
+        }
+      ],
+      "nextSceneId": "hh6_decision",
+      "chapter": 6
+    },
+    "hh6_adaku__with_nneka": {
+      "id": "hh6_adaku__with_nneka",
+      "background": "new_yam_festival",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "You take Nneka's hand and pull her forward with you. Two hands on one yam. You break it together."
+        }
+      ],
+      "nextSceneId": "hh6_decision",
       "chapter": 6
     },
     "hh6_adaku": {
@@ -3101,7 +4101,7 @@
         {
           "id": "break_yam",
           "text": "Step forward and break the yam.",
-          "nextSceneId": "hh6_decision",
+          "nextSceneId": "hh6_adaku__break_yam",
           "effects": {
             "family": 2,
             "roots": 1
@@ -3113,7 +4113,7 @@
         {
           "id": "with_nneka",
           "text": "Take Nneka's hand. Break it together.",
-          "nextSceneId": "hh6_decision",
+          "nextSceneId": "hh6_adaku__with_nneka",
           "effects": {
             "family": 3
           },

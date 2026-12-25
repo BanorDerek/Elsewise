@@ -1,7 +1,10 @@
 # Elsewise API
 
-Node + Express + Postgres + Redis. Holds player accounts, the gem balance,
+Node + Express + Postgres, with optional Redis. Holds player accounts, the gem balance,
 verified store purchases and synced progress.
+
+To run it on Namecheap shared hosting (api.banorinc.com), follow
+[docs/backend-namecheap.md](../docs/backend-namecheap.md).
 
 ## Run it locally
 

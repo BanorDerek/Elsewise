@@ -30,7 +30,10 @@ export const config = {
     idleTimeoutMillis: 30000,
   },
 
+  // Leave REDIS_HOST unset to run without Redis (one server only): counters
+  // are then kept in memory. Set it when running more than one server.
   redis: {
+    enabled: !!process.env.REDIS_HOST,
     host: process.env.REDIS_HOST || 'localhost',
     port: parseInt(process.env.REDIS_PORT || '6379', 10),
     password: process.env.REDIS_PASSWORD || undefined,

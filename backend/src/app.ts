@@ -7,8 +7,14 @@ import compression from 'compression';
 import { config } from './config/environment';
 import routes from './routes';
 import { pool } from './config/database';
+import { cacheMode } from './config/redis';
+import { runMigrations, seedStories } from './db/setup';
 
 const app = express();
+
+// Behind a proxy (cPanel/Passenger, a load balancer): use the caller's real
+// IP for rate limiting, not the proxy's.
+app.set('trust proxy', 1);
 
 // Middleware
 app.use(helmet());
@@ -30,6 +36,7 @@ app.get('/health', (_req, res) => {
     status: 'ok',
     timestamp: new Date().toISOString(),
     environment: config.nodeEnv,
+    cache: cacheMode,
   });
 });
 
@@ -53,12 +60,23 @@ app.use((err: any, _req: any, res: any, _next: any) => {
   });
 });
 
-// Start server
+// Start server. With AUTO_MIGRATE=true (hosts with no shell, like cPanel),
+// new migrations run and the story catalog refreshes before it listens.
 const PORT = config.port;
-app.listen(PORT, () => {
-  console.log(`🚀 Server running on port ${PORT}`);
-  console.log(`📦 Environment: ${config.nodeEnv}`);
-  console.log(`🔗 http://localhost:${PORT}`);
+async function start() {
+  if (process.env.AUTO_MIGRATE === 'true') {
+    await runMigrations();
+    console.log(`🌱 Stories in catalog: ${await seedStories(() => {})}`);
+  }
+  app.listen(PORT, () => {
+    console.log(`🚀 Server running on port ${PORT}`);
+    console.log(`📦 Environment: ${config.nodeEnv}`);
+    console.log(`🗄️  Cache: ${cacheMode}`);
+  });
+}
+start().catch((error) => {
+  console.error('❌ Startup failed:', error);
+  process.exit(1);
 });
 
 // Graceful shutdown
