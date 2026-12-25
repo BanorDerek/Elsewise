@@ -249,6 +249,14 @@
       "hidden": true
     },
     {
+      "id": "escape",
+      "label": "How Zainab got out of the server room",
+      "color": "#888",
+      "icon": "mask",
+      "hidden": true,
+      "description": "1 bluffed Martins, 2 ran, 3 fire alarm"
+    },
+    {
       "id": "copying",
       "label": "Kept the drive copying",
       "color": "#888",
@@ -432,6 +440,32 @@
       "nextSceneId": "ff_intro",
       "chapter": 1
     },
+    "ff_intro__listen_desk": {
+      "id": "ff_intro__listen_desk",
+      "background": "third_mainland_morning",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "You put one earbud in and turn your face to the screen, as if you are listening to music. Your hands rest on the keyboard. They don't type."
+        }
+      ],
+      "nextSceneId": "ff_voicenote",
+      "chapter": 1
+    },
+    "ff_intro__listen_private": {
+      "id": "ff_intro__listen_private",
+      "background": "third_mainland_morning",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "You lock the stall, sit on the closed lid and press play."
+        }
+      ],
+      "nextSceneId": "ff_voicenote",
+      "chapter": 1
+    },
     "ff_intro": {
       "id": "ff_intro",
       "background": "third_mainland_morning",
@@ -507,7 +541,7 @@
         {
           "id": "listen_desk",
           "text": "Put in one earbud and play the voice note right here at your desk.",
-          "nextSceneId": "ff_voicenote",
+          "nextSceneId": "ff_intro__listen_desk",
           "effects": {
             "nerve": 1,
             "suspicion": 1
@@ -516,12 +550,59 @@
         {
           "id": "listen_private",
           "text": "Go to the bathroom. Lock the stall. Listen there.",
-          "nextSceneId": "ff_voicenote",
+          "nextSceneId": "ff_intro__listen_private",
           "effects": {
             "evidence": 1
           }
         }
       ],
+      "chapter": 1
+    },
+    "ff_voicenote__lie_tobi": {
+      "id": "ff_voicenote__lie_tobi",
+      "background": "office_bathroom",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "dialogue",
+          "speakerId": "zainab",
+          "expression": "normal",
+          "text": "No. Nothing since Friday."
+        },
+        {
+          "id": "b2",
+          "type": "narration",
+          "text": "Tobi nods slowly. He picks up the laptop bag from under Funmi's desk and doesn't look at you again."
+        }
+      ],
+      "nextSceneId": "ff_dashboard",
+      "chapter": 1
+    },
+    "ff_voicenote__question_tobi": {
+      "id": "ff_voicenote__question_tobi",
+      "background": "office_bathroom",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "dialogue",
+          "speakerId": "zainab",
+          "expression": "normal",
+          "text": "Why does IT need her laptop at 8 a.m. on a Monday?"
+        },
+        {
+          "id": "b2",
+          "type": "dialogue",
+          "speakerId": "tobi",
+          "expression": "normal",
+          "text": "Because somebody upstairs asked for it at 7:58. I don't ask why. I just carry laptops."
+        },
+        {
+          "id": "b3",
+          "type": "narration",
+          "text": "He takes the bag. At the lift, he looks back at you once."
+        }
+      ],
+      "nextSceneId": "ff_dashboard",
       "chapter": 1
     },
     "ff_voicenote": {
@@ -538,21 +619,24 @@
           "type": "dialogue",
           "speakerId": "funmi",
           "expression": "sad",
-          "text": "Zee. If you're hearing this, I'm okay. I need you to believe that. But I can't come back."
+          "text": "Zee. If you're hearing this, I'm okay. I need you to believe that. But I can't come back.",
+          "phone": true
         },
         {
           "id": "b3",
           "type": "dialogue",
           "speakerId": "funmi",
           "expression": "normal",
-          "text": "Don't trust the dashboard. Pull the raw logs for the dormant pool. Look at 3:14. Every night, 3:14."
+          "text": "Don't trust the dashboard. Pull the raw logs for the dormant pool. Look at 3:14. Every night, 3:14.",
+          "phone": true
         },
         {
           "id": "b4",
           "type": "dialogue",
           "speakerId": "funmi",
           "expression": "sad",
-          "text": "And whatever you do, don't go to the fourth floor alone. Promise me."
+          "text": "And whatever you do, don't go to the fourth floor alone. Promise me.",
+          "phone": true
         },
         {
           "id": "b5",
@@ -593,7 +677,7 @@
         {
           "id": "lie_tobi",
           "text": "\"No. Nothing since Friday.\" Keep your face still.",
-          "nextSceneId": "ff_dashboard",
+          "nextSceneId": "ff_voicenote__lie_tobi",
           "effects": {
             "nerve": 1
           }
@@ -613,13 +697,52 @@
         {
           "id": "question_tobi",
           "text": "\"Why does IT need her laptop at 8 a.m. on a Monday?\"",
-          "nextSceneId": "ff_dashboard",
+          "nextSceneId": "ff_voicenote__question_tobi",
           "effects": {
             "nerve": 1,
             "evidence": 1
           }
         }
       ],
+      "chapter": 1
+    },
+    "ff_dashboard__screenshot": {
+      "id": "ff_dashboard__screenshot",
+      "background": "dashboard_screen",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "Click. Click. Click. You keep the phone below the desk with the screen dimmed. Your heart is louder than the shutter."
+        }
+      ],
+      "nextSceneId": "ff_ceo",
+      "chapter": 1
+    },
+    "ff_dashboard__export_drive": {
+      "id": "ff_dashboard__export_drive",
+      "background": "dashboard_screen",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "The progress bar crawls. 40%. 70%. 100%. You pull the flash drive and drop your keys back into your bag as if they are just keys."
+        }
+      ],
+      "nextSceneId": "ff_ceo",
+      "chapter": 1
+    },
+    "ff_dashboard__mirror_script": {
+      "id": "ff_dashboard__mirror_script",
+      "background": "dashboard_screen",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "Twelve lines of code and a hidden folder called \"Christmas photos 2021\". Every night at 3:15, it will quietly copy everything. Funmi would be proud. Funmi would also be terrified."
+        }
+      ],
+      "nextSceneId": "ff_ceo",
       "chapter": 1
     },
     "ff_dashboard": {
@@ -688,7 +811,7 @@
         {
           "id": "screenshot",
           "text": "Take photos of the screen with your phone. Quick and quiet.",
-          "nextSceneId": "ff_ceo",
+          "nextSceneId": "ff_dashboard__screenshot",
           "effects": {
             "evidence": 1,
             "suspicion": 1
@@ -697,7 +820,7 @@
         {
           "id": "export_drive",
           "text": "Export the full log to the flash drive on your keychain.",
-          "nextSceneId": "ff_ceo",
+          "nextSceneId": "ff_dashboard__export_drive",
           "effects": {
             "evidence": 2,
             "suspicion": 2
@@ -709,7 +832,7 @@
         {
           "id": "mirror_script",
           "text": "Write a tiny script that quietly copies the logs to a hidden folder every night.",
-          "nextSceneId": "ff_ceo",
+          "nextSceneId": "ff_dashboard__mirror_script",
           "premium": true,
           "gemCost": 15,
           "effects": {
@@ -720,6 +843,96 @@
           }
         }
       ],
+      "chapter": 1
+    },
+    "ff_ceo__say_no": {
+      "id": "ff_ceo__say_no",
+      "background": "payvault_open_office",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "dialogue",
+          "speakerId": "zainab",
+          "expression": "normal",
+          "text": "No, sir. Nothing."
+        },
+        {
+          "id": "b2",
+          "type": "dialogue",
+          "speakerId": "obiano",
+          "expression": "happy",
+          "text": "Good. If you do, tell her we miss her."
+        },
+        {
+          "id": "b3",
+          "type": "narration",
+          "text": "He taps your desk twice and moves on. You don't breathe until he reaches the lifts."
+        }
+      ],
+      "nextSceneId": "ff_lunch",
+      "chapter": 1
+    },
+    "ff_ceo__mention_message": {
+      "id": "ff_ceo__mention_message",
+      "background": "payvault_open_office",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "dialogue",
+          "speakerId": "zainab",
+          "expression": "normal",
+          "text": "Just one strange message, sir. I think she was upset."
+        },
+        {
+          "id": "b2",
+          "type": "dialogue",
+          "speakerId": "obiano",
+          "expression": "normal",
+          "text": "Upset? Poor woman. What did she say?"
+        },
+        {
+          "id": "b3",
+          "type": "dialogue",
+          "speakerId": "zainab",
+          "expression": "normal",
+          "text": "Only that she was tired, sir."
+        },
+        {
+          "id": "b4",
+          "type": "narration",
+          "text": "He smiles. You can feel him filing your face away for later."
+        }
+      ],
+      "nextSceneId": "ff_lunch",
+      "chapter": 1
+    },
+    "ff_ceo__ask_lekki": {
+      "id": "ff_ceo__ask_lekki",
+      "background": "payvault_open_office",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "dialogue",
+          "speakerId": "zainab",
+          "expression": "normal",
+          "text": "Sir, what is Lekki Horizon Limited?"
+        },
+        {
+          "id": "b2",
+          "type": "dialogue",
+          "speakerId": "obiano",
+          "expression": "happy",
+          "text": "A client, Zainab. One of thousands. Why?"
+        },
+        {
+          "id": "b3",
+          "type": "dialogue",
+          "speakerId": "zainab",
+          "expression": "normal",
+          "text": "It came up in a report, sir. Nothing important."
+        }
+      ],
+      "nextSceneId": "ff_lunch",
       "chapter": 1
     },
     "ff_ceo": {
@@ -779,7 +992,7 @@
         {
           "id": "say_no",
           "text": "Smile. \"No, sir. Nothing.\"",
-          "nextSceneId": "ff_lunch",
+          "nextSceneId": "ff_ceo__say_no",
           "effects": {
             "nerve": 1
           }
@@ -787,7 +1000,7 @@
         {
           "id": "mention_message",
           "text": "\"Just one strange message, sir. I think she was upset.\"",
-          "nextSceneId": "ff_lunch",
+          "nextSceneId": "ff_ceo__mention_message",
           "effects": {
             "suspicion": 2
           }
@@ -795,7 +1008,7 @@
         {
           "id": "ask_lekki",
           "text": "\"Sir, what is Lekki Horizon Limited?\"",
-          "nextSceneId": "ff_lunch",
+          "nextSceneId": "ff_ceo__ask_lekki",
           "effects": {
             "suspicion": 3,
             "evidence": 1
@@ -809,6 +1022,50 @@
           }
         }
       ],
+      "chapter": 1
+    },
+    "ff_lunch__plan_fourth": {
+      "id": "ff_lunch__plan_fourth",
+      "background": "buka_lunch",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "dialogue",
+          "speakerId": "tobi",
+          "expression": "sad",
+          "text": "You're going to get us both fired."
+        },
+        {
+          "id": "b2",
+          "type": "dialogue",
+          "speakerId": "tobi",
+          "expression": "normal",
+          "text": "...Fine. My server badge works until eleven. Text me."
+        }
+      ],
+      "nextSceneId": "ff_lobby",
+      "chapter": 1
+    },
+    "ff_lunch__protect_tobi": {
+      "id": "ff_lunch__protect_tobi",
+      "background": "buka_lunch",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "dialogue",
+          "speakerId": "zainab",
+          "expression": "normal",
+          "text": "Stop digging, Tobi. Whatever this is, it already took Funmi."
+        },
+        {
+          "id": "b2",
+          "type": "dialogue",
+          "speakerId": "tobi",
+          "expression": "sad",
+          "text": "Too late. I already dug."
+        }
+      ],
+      "nextSceneId": "ff_lobby",
       "chapter": 1
     },
     "ff_lunch": {
@@ -874,7 +1131,7 @@
         {
           "id": "plan_fourth",
           "text": "Ask him to help you get onto the fourth floor tonight.",
-          "nextSceneId": "ff_lobby",
+          "nextSceneId": "ff_lunch__plan_fourth",
           "effects": {
             "trustTobi": 1
           },
@@ -885,7 +1142,7 @@
         {
           "id": "protect_tobi",
           "text": "Tell him to stop digging. This is too dangerous for both of you.",
-          "nextSceneId": "ff_lobby",
+          "nextSceneId": "ff_lunch__protect_tobi",
           "effects": {
             "trustTobi": 1
           }
@@ -905,6 +1162,66 @@
           }
         }
       ],
+      "chapter": 1
+    },
+    "ff_lobby__take_card": {
+      "id": "ff_lobby__take_card",
+      "background": "tower_lobby",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "You close your hand around the card and keep walking. At the lifts, Halima peels away toward the exit without another word."
+        }
+      ],
+      "nextSceneId": "ff_townhall",
+      "chapter": 1
+    },
+    "ff_lobby__tell_halima": {
+      "id": "ff_lobby__tell_halima",
+      "background": "tower_lobby",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "You talk all the way across the lobby, into the lift, up three floors and back down again. Halima listens without writing anything down."
+        },
+        {
+          "id": "b2",
+          "type": "dialogue",
+          "speakerId": "halima",
+          "expression": "normal",
+          "text": "3:14. That's what Funmi kept saying. Call me tonight."
+        }
+      ],
+      "nextSceneId": "ff_townhall",
+      "chapter": 1
+    },
+    "ff_lobby__refuse_card": {
+      "id": "ff_lobby__refuse_card",
+      "background": "tower_lobby",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "dialogue",
+          "speakerId": "zainab",
+          "expression": "normal",
+          "text": "Anyone can print a card."
+        },
+        {
+          "id": "b2",
+          "type": "dialogue",
+          "speakerId": "halima",
+          "expression": "normal",
+          "text": "True. Keep it anyway. You can throw it away later."
+        },
+        {
+          "id": "b3",
+          "type": "narration",
+          "text": "She drops it into your bag before you can stop her."
+        }
+      ],
+      "nextSceneId": "ff_townhall",
       "chapter": 1
     },
     "ff_lobby": {
@@ -970,7 +1287,7 @@
         {
           "id": "take_card",
           "text": "Take the card. Say nothing.",
-          "nextSceneId": "ff_townhall",
+          "nextSceneId": "ff_lobby__take_card",
           "set": {
             "halimaCard": 1
           }
@@ -978,7 +1295,7 @@
         {
           "id": "tell_halima",
           "text": "Tell her everything: the voice note, 3:14, Lekki Horizon.",
-          "nextSceneId": "ff_townhall",
+          "nextSceneId": "ff_lobby__tell_halima",
           "set": {
             "halimaCard": 1,
             "toldHalima": 1
@@ -991,12 +1308,38 @@
         {
           "id": "refuse_card",
           "text": "Refuse it. Anyone can print a card.",
-          "nextSceneId": "ff_townhall",
+          "nextSceneId": "ff_lobby__refuse_card",
           "effects": {
             "nerve": 1
           }
         }
       ],
+      "chapter": 1
+    },
+    "ff_townhall__record_speech": {
+      "id": "ff_townhall__record_speech",
+      "background": "payvault_open_office",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "You keep clapping with one hand and hold your phone low with the other. Red dot. Recording."
+        }
+      ],
+      "nextSceneId": "ff_night",
+      "chapter": 1
+    },
+    "ff_townhall__blend_in": {
+      "id": "ff_townhall__blend_in",
+      "background": "payvault_open_office",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "You eat two shawarmas, laugh at the right jokes and take a selfie with Acquisitions. Nobody looks at you twice. That was the point."
+        }
+      ],
+      "nextSceneId": "ff_night",
       "chapter": 1
     },
     "ff_townhall": {
@@ -1061,7 +1404,7 @@
         {
           "id": "record_speech",
           "text": "Keep clapping, and quietly record the rest of the speech on your phone.",
-          "nextSceneId": "ff_night",
+          "nextSceneId": "ff_townhall__record_speech",
           "effects": {
             "evidence": 1,
             "nerve": 1
@@ -1078,12 +1421,38 @@
         {
           "id": "blend_in",
           "text": "Blend in. Eat the shawarma, laugh at the jokes, and give them nothing.",
-          "nextSceneId": "ff_night",
+          "nextSceneId": "ff_townhall__blend_in",
           "effects": {
             "suspicion": -1
           }
         }
       ],
+      "chapter": 1
+    },
+    "ff_locker__take_list": {
+      "id": "ff_locker__take_list",
+      "background": "office_night_empty",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "You photograph both sides, roll it up and screw the handle back on. The ugly orange umbrella goes back behind the water dispenser, exactly where she left it."
+        }
+      ],
+      "nextSceneId": "ff_night",
+      "chapter": 1
+    },
+    "ff_locker__keep_list": {
+      "id": "ff_locker__keep_list",
+      "background": "office_night_empty",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "You fold the list small and tuck it into your bra. If something happens to you tonight, whoever finds you will find it too."
+        }
+      ],
+      "nextSceneId": "ff_night",
       "chapter": 1
     },
     "ff_locker": {
@@ -1118,7 +1487,7 @@
         {
           "id": "take_list",
           "text": "Photograph it and put it back exactly where it was.",
-          "nextSceneId": "ff_night",
+          "nextSceneId": "ff_locker__take_list",
           "effects": {
             "evidence": 2
           }
@@ -1126,7 +1495,7 @@
         {
           "id": "keep_list",
           "text": "Take the original. If something happens to you, someone should find it on you.",
-          "nextSceneId": "ff_night",
+          "nextSceneId": "ff_locker__keep_list",
           "effects": {
             "evidence": 2,
             "suspicion": 1,
@@ -1216,6 +1585,40 @@
       ],
       "chapter": 1
     },
+    "ff_fourth__bluff_sule": {
+      "id": "ff_fourth__bluff_sule",
+      "background": "fourth_floor_server_room",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "dialogue",
+          "speakerId": "zainab",
+          "expression": "normal",
+          "text": "Mr. Obiano sent me to collect a file."
+        },
+        {
+          "id": "b2",
+          "type": "dialogue",
+          "speakerId": "sule",
+          "expression": "sad",
+          "text": "At this hour, my daughter?"
+        },
+        {
+          "id": "b3",
+          "type": "narration",
+          "text": "He looks at the scarf in your hand. He looks at your face. Then he lowers the torch."
+        },
+        {
+          "id": "b4",
+          "type": "dialogue",
+          "speakerId": "sule",
+          "expression": "normal",
+          "text": "Collect it quickly and go. I didn't see you."
+        }
+      ],
+      "nextSceneId": "ff_escape",
+      "chapter": 1
+    },
     "ff_fourth": {
       "id": "ff_fourth",
       "background": "fourth_floor_server_room",
@@ -1281,13 +1684,26 @@
         {
           "id": "bluff_sule",
           "text": "Bluff: \"Mr. Obiano sent me to collect a file.\"",
-          "nextSceneId": "ff_escape",
+          "nextSceneId": "ff_fourth__bluff_sule",
           "effects": {
             "suspicion": 2,
             "nerve": 1
           }
         }
       ],
+      "chapter": 1
+    },
+    "ff_fourth_tobi__pretend_tobi": {
+      "id": "ff_fourth_tobi__pretend_tobi",
+      "background": "fourth_floor_server_room",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "You take the folder and say nothing. Neither does he. You walk down twelve flights of stairs side by side without a single word."
+        }
+      ],
+      "nextSceneId": "ff_escape",
       "chapter": 1
     },
     "ff_fourth_tobi": {
@@ -1347,7 +1763,7 @@
         {
           "id": "pretend_tobi",
           "text": "Pretend you didn't see it. Take the folder and leave.",
-          "nextSceneId": "ff_escape",
+          "nextSceneId": "ff_fourth_tobi__pretend_tobi",
           "effects": {
             "evidence": 2,
             "nerve": 1,
@@ -1355,6 +1771,53 @@
           }
         }
       ],
+      "chapter": 1
+    },
+    "ff_tobi_truth__trust_tobi": {
+      "id": "ff_tobi_truth__trust_tobi",
+      "background": "fourth_floor_server_room",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "dialogue",
+          "speakerId": "zainab",
+          "expression": "normal",
+          "text": "I believe you. We'll get out of this together."
+        },
+        {
+          "id": "b2",
+          "type": "dialogue",
+          "speakerId": "tobi",
+          "expression": "sad",
+          "text": "Together. Okay."
+        },
+        {
+          "id": "b3",
+          "type": "narration",
+          "text": "He deletes all six messages in front of you."
+        }
+      ],
+      "nextSceneId": "ff_escape",
+      "chapter": 1
+    },
+    "ff_tobi_truth__doubt_tobi": {
+      "id": "ff_tobi_truth__doubt_tobi",
+      "background": "fourth_floor_server_room",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "dialogue",
+          "speakerId": "zainab",
+          "expression": "normal",
+          "text": "We'll see, Tobi."
+        },
+        {
+          "id": "b2",
+          "type": "narration",
+          "text": "He nods, as if he expected nothing more."
+        }
+      ],
+      "nextSceneId": "ff_escape",
       "chapter": 1
     },
     "ff_tobi_truth": {
@@ -1392,7 +1855,7 @@
         {
           "id": "trust_tobi",
           "text": "Believe him. Tell him you'll get out of this together.",
-          "nextSceneId": "ff_escape",
+          "nextSceneId": "ff_tobi_truth__trust_tobi",
           "effects": {
             "trustTobi": 3
           },
@@ -1403,7 +1866,7 @@
         {
           "id": "doubt_tobi",
           "text": "Take the folder. \"We'll see, Tobi.\"",
-          "nextSceneId": "ff_escape",
+          "nextSceneId": "ff_tobi_truth__doubt_tobi",
           "effects": {
             "trustTobi": -1,
             "nerve": 1
@@ -1440,14 +1903,16 @@
           "type": "dialogue",
           "speakerId": "funmi",
           "expression": "sad",
-          "text": "Zee. Don't say my name."
+          "text": "Zee. Don't say my name.",
+          "phone": true
         },
         {
           "id": "b5",
           "type": "dialogue",
           "speakerId": "funmi",
           "expression": "normal",
-          "text": "They're checking who opened the dormant pool today. Tell me it wasn't you."
+          "text": "They're checking who opened the dormant pool today. Tell me it wasn't you.",
+          "phone": true
         },
         {
           "id": "b6",
@@ -1461,13 +1926,60 @@
           "type": "dialogue",
           "speakerId": "funmi",
           "expression": "sad",
-          "text": "I'm safe as long as I stay gone. Listen. It isn't theft, Zee. It isn't stealing. It's hiding."
+          "text": "I'm safe as long as I stay gone. Listen. It isn't theft, Zee. It isn't stealing. It's hiding.",
+          "phone": true
         },
         {
           "id": "b8",
           "type": "narration",
           "text": "The line goes dead.",
           "effect": "glitch"
+        }
+      ],
+      "nextSceneId": "ff_morning",
+      "chapter": 1
+    },
+    "ff_escape__keep_driving": {
+      "id": "ff_escape__keep_driving",
+      "background": "bridge_car_night",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "You keep both hands on the wheel and your speed exactly on the limit. At the Adekunle exit, the SUV turns off. You don't feel any better."
+        }
+      ],
+      "nextSceneId": "ff_morning",
+      "chapter": 1
+    },
+    "ff_escape__call_halima": {
+      "id": "ff_escape__call_halima",
+      "background": "bridge_car_night",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "dialogue",
+          "speakerId": "halima",
+          "expression": "normal",
+          "text": "Keep driving. Don't go home. Go to the Eko Hotel car park and sit under the lights. I'm sending someone."
+        },
+        {
+          "id": "b2",
+          "type": "narration",
+          "text": "You sit under the lights until 3 a.m., watching every car that comes in."
+        }
+      ],
+      "nextSceneId": "ff_morning",
+      "chapter": 1
+    },
+    "ff_escape__lose_them": {
+      "id": "ff_escape__lose_them",
+      "background": "bridge_car_night",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "You swing across two lanes at the last second, into the Lekki toll queue, between a trailer and a danfo. By the time the SUV turns around, you are three hundred cars away."
         }
       ],
       "nextSceneId": "ff_morning",
@@ -1506,7 +2018,7 @@
         {
           "id": "keep_driving",
           "text": "Keep driving. Eyes on the mirror. Don't give them a reason.",
-          "nextSceneId": "ff_morning",
+          "nextSceneId": "ff_escape__keep_driving",
           "effects": {
             "nerve": 1
           }
@@ -1514,7 +2026,7 @@
         {
           "id": "call_halima",
           "text": "Call the number on Agent Halima's card.",
-          "nextSceneId": "ff_morning",
+          "nextSceneId": "ff_escape__call_halima",
           "condition": {
             "stat": "halimaCard",
             "equals": 1
@@ -1529,7 +2041,7 @@
         {
           "id": "lose_them",
           "text": "Swing off at the last second and lose them in the Lekki toll traffic.",
-          "nextSceneId": "ff_morning",
+          "nextSceneId": "ff_escape__lose_them",
           "premium": true,
           "gemCost": 20,
           "effects": {
@@ -1757,6 +2269,45 @@
       "nextSceneId": "ff2_funmi",
       "chapter": 2
     },
+    "ff2_funmi__direct": {
+      "id": "ff2_funmi__direct",
+      "background": "safehouse_ibadan",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "You buy a SIM from a boy at the junction, type one message, and drop the SIM in the gutter before you can change your mind."
+        }
+      ],
+      "nextSceneId": "ff2_zee",
+      "chapter": 2
+    },
+    "ff2_funmi__via_halima": {
+      "id": "ff2_funmi__via_halima",
+      "background": "safehouse_ibadan",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "You call Halima from your sister's phone. \"Tell her I'm alive,\" you say. \"Tell her not to come looking. Not yet.\""
+        }
+      ],
+      "nextSceneId": "ff2_zee",
+      "chapter": 2
+    },
+    "ff2_funmi__wait": {
+      "id": "ff2_funmi__wait",
+      "background": "safehouse_ibadan",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "You write the message three times and delete it three times. Taiwo climbs into your lap and asks why you're crying. You say it's the pepper."
+        }
+      ],
+      "nextSceneId": "ff2_zee",
+      "chapter": 2
+    },
     "ff2_funmi": {
       "id": "ff2_funmi",
       "background": "safehouse_ibadan",
@@ -1819,7 +2370,7 @@
         {
           "id": "direct",
           "text": "Message Zee directly. New SIM, one message, then destroy it.",
-          "nextSceneId": "ff2_zee",
+          "nextSceneId": "ff2_funmi__direct",
           "set": {
             "contact": 1
           },
@@ -1830,7 +2381,7 @@
         {
           "id": "via_halima",
           "text": "Go through Halima. Slower, but safer for Zee.",
-          "nextSceneId": "ff2_zee",
+          "nextSceneId": "ff2_funmi__via_halima",
           "set": {
             "contact": 2
           }
@@ -1838,7 +2389,7 @@
         {
           "id": "wait",
           "text": "Wait. Every message is a risk to your children.",
-          "nextSceneId": "ff2_zee",
+          "nextSceneId": "ff2_funmi__wait",
           "set": {
             "contact": 3
           }
@@ -1876,6 +2427,34 @@
       "nextSceneId": "ff2_path_inside",
       "chapter": 2
     },
+    "ff2_path_whistle__wear_wire": {
+      "id": "ff2_path_whistle__wear_wire",
+      "background": "fcu_office",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "You clip the pen into your blazer pocket. It weighs nothing. It feels like a brick."
+        }
+      ],
+      "nextSceneId": "ff2_site",
+      "chapter": 2
+    },
+    "ff2_path_whistle__no_wire": {
+      "id": "ff2_path_whistle__no_wire",
+      "background": "fcu_office",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "dialogue",
+          "speakerId": "halima",
+          "expression": "normal",
+          "text": "Then remember everything. Every word, every name, every time."
+        }
+      ],
+      "nextSceneId": "ff2_site",
+      "chapter": 2
+    },
     "ff2_path_whistle": {
       "id": "ff2_path_whistle",
       "background": "fcu_office",
@@ -1910,7 +2489,7 @@
         {
           "id": "wear_wire",
           "text": "Take the pen.",
-          "nextSceneId": "ff2_site",
+          "nextSceneId": "ff2_path_whistle__wear_wire",
           "effects": {
             "nerve": 1,
             "evidence": 1
@@ -1919,12 +2498,61 @@
         {
           "id": "no_wire",
           "text": "\"I'll go back. No wire. If they find it, I'm dead.\"",
-          "nextSceneId": "ff2_site",
+          "nextSceneId": "ff2_path_whistle__no_wire",
           "effects": {
             "suspicion": -1
           }
         }
       ],
+      "chapter": 2
+    },
+    "ff2_path_inside__accept_role": {
+      "id": "ff2_path_inside__accept_role",
+      "background": "obiano_office",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "dialogue",
+          "speakerId": "zainab",
+          "expression": "normal",
+          "text": "Thank you, sir. I accept."
+        },
+        {
+          "id": "b2",
+          "type": "dialogue",
+          "speakerId": "obiano",
+          "expression": "happy",
+          "text": "Wonderful. Welcome to the family."
+        },
+        {
+          "id": "b3",
+          "type": "narration",
+          "text": "He shakes your hand. His palm is dry. Yours isn't."
+        }
+      ],
+      "nextSceneId": "ff2_site",
+      "chapter": 2
+    },
+    "ff2_path_inside__ask_time": {
+      "id": "ff2_path_inside__ask_time",
+      "background": "obiano_office",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "dialogue",
+          "speakerId": "zainab",
+          "expression": "normal",
+          "text": "Let me think about it, sir."
+        },
+        {
+          "id": "b2",
+          "type": "dialogue",
+          "speakerId": "obiano",
+          "expression": "normal",
+          "text": "Of course. Take the weekend. Only the weekend."
+        }
+      ],
+      "nextSceneId": "ff2_site",
       "chapter": 2
     },
     "ff2_path_inside": {
@@ -1961,7 +2589,7 @@
         {
           "id": "accept_role",
           "text": "Accept. Inside the Risk office, you'll see everything.",
-          "nextSceneId": "ff2_site",
+          "nextSceneId": "ff2_path_inside__accept_role",
           "effects": {
             "evidence": 2,
             "suspicion": -1
@@ -1973,12 +2601,38 @@
         {
           "id": "ask_time",
           "text": "\"Let me think about it, sir.\"",
-          "nextSceneId": "ff2_site",
+          "nextSceneId": "ff2_path_inside__ask_time",
           "effects": {
             "nerve": 1
           }
         }
       ],
+      "chapter": 2
+    },
+    "ff2_path_leak__lie_low": {
+      "id": "ff2_path_leak__lie_low",
+      "background": "yaba_flat_night",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "You stay in Halima's spare room for three days, eating her terrible noodles and watching strangers argue about you online."
+        }
+      ],
+      "nextSceneId": "ff2_site",
+      "chapter": 2
+    },
+    "ff2_path_leak__interview": {
+      "id": "ff2_path_leak__interview",
+      "background": "yaba_flat_night",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "One interview, with one journalist you trust. You say Funmi's name once, and you don't cry. The clip gets two million views by morning."
+        }
+      ],
+      "nextSceneId": "ff2_site",
       "chapter": 2
     },
     "ff2_path_leak": {
@@ -2015,7 +2669,7 @@
         {
           "id": "lie_low",
           "text": "Lie low. Let the story do the work.",
-          "nextSceneId": "ff2_site",
+          "nextSceneId": "ff2_path_leak__lie_low",
           "effects": {
             "suspicion": -1
           }
@@ -2023,13 +2677,26 @@
         {
           "id": "interview",
           "text": "Give one interview. On your terms.",
-          "nextSceneId": "ff2_site",
+          "nextSceneId": "ff2_path_leak__interview",
           "effects": {
             "nerve": 2,
             "suspicion": 1
           }
         }
       ],
+      "chapter": 2
+    },
+    "ff2_site__photo_plot": {
+      "id": "ff2_site__photo_plot",
+      "background": "lekki_plot",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "You photograph the fence, the plot number, the sleeping guard, and Martins' smiling face three storeys tall. He looks very pleased with himself."
+        }
+      ],
+      "nextSceneId": "ff2_tobi",
       "chapter": 2
     },
     "ff2_site": {
@@ -2062,7 +2729,7 @@
         {
           "id": "photo_plot",
           "text": "Photograph everything: fence, plot number, billboard.",
-          "nextSceneId": "ff2_tobi",
+          "nextSceneId": "ff2_site__photo_plot",
           "effects": {
             "evidence": 1
           }
@@ -2101,6 +2768,39 @@
         }
       ],
       "nextSceneId": "ff2_tobi",
+      "chapter": 2
+    },
+    "ff2_tobi__trust_tobi": {
+      "id": "ff2_tobi__trust_tobi",
+      "background": "buka_lunch",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "You tell him everything: Halima, the plot, Lekki Horizon. He listens to all of it with his food going cold."
+        },
+        {
+          "id": "b2",
+          "type": "dialogue",
+          "speakerId": "tobi",
+          "expression": "sad",
+          "text": "Thank God. I thought I was the only one."
+        }
+      ],
+      "nextSceneId": "ff2_message",
+      "chapter": 2
+    },
+    "ff2_tobi__test_tobi": {
+      "id": "ff2_tobi__test_tobi",
+      "background": "buka_lunch",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "You tell him Halima is meeting you at the Ikeja mall on Saturday. It isn't true. Now you wait, and see who turns up."
+        }
+      ],
+      "nextSceneId": "ff2_message",
       "chapter": 2
     },
     "ff2_tobi": {
@@ -2151,7 +2851,7 @@
         {
           "id": "trust_tobi",
           "text": "Tell him the truth: Halima, the plot, Lekki Horizon, all of it.",
-          "nextSceneId": "ff2_message",
+          "nextSceneId": "ff2_tobi__trust_tobi",
           "effects": {
             "trustTobi": 2
           }
@@ -2159,7 +2859,7 @@
         {
           "id": "test_tobi",
           "text": "Tell him one small lie, and watch whether it comes back.",
-          "nextSceneId": "ff2_message",
+          "nextSceneId": "ff2_tobi__test_tobi",
           "effects": {
             "nerve": 1
           },
@@ -2259,6 +2959,70 @@
       "nextSceneId": "ff3_market",
       "chapter": 3
     },
+    "ff3_market__hug": {
+      "id": "ff3_market__hug",
+      "background": "epe_fish_market",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "You throw your arms around her, catfish and all. She smells of the lagoon and smoke, and she is real."
+        },
+        {
+          "id": "b2",
+          "type": "dialogue",
+          "speakerId": "funmi",
+          "expression": "happy",
+          "text": "Zee. You're squashing the fish."
+        }
+      ],
+      "nextSceneId": "ff3_scheme",
+      "chapter": 3
+    },
+    "ff3_market__angry": {
+      "id": "ff3_market__angry",
+      "background": "epe_fish_market",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "dialogue",
+          "speakerId": "zainab",
+          "expression": "angry",
+          "text": "Eight days, Funmi. Eight days I thought you were dead."
+        },
+        {
+          "id": "b2",
+          "type": "dialogue",
+          "speakerId": "funmi",
+          "expression": "sad",
+          "text": "I know. I'm sorry. Sit down. Eat something first, then shout at me properly."
+        }
+      ],
+      "nextSceneId": "ff3_scheme",
+      "chapter": 3
+    },
+    "ff3_market__twins": {
+      "id": "ff3_market__twins",
+      "background": "epe_fish_market",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "dialogue",
+          "speakerId": "zainab",
+          "expression": "normal",
+          "text": "Are the twins okay?"
+        },
+        {
+          "id": "b2",
+          "type": "dialogue",
+          "speakerId": "funmi",
+          "expression": "happy",
+          "text": "They're with my sister. They think I'm on a work trip. Taiwo has decided I'm a spy."
+        }
+      ],
+      "nextSceneId": "ff3_scheme",
+      "chapter": 3
+    },
     "ff3_market": {
       "id": "ff3_market",
       "background": "epe_fish_market",
@@ -2296,7 +3060,7 @@
         {
           "id": "hug",
           "text": "Throw your arms around her. Catfish and all.",
-          "nextSceneId": "ff3_scheme",
+          "nextSceneId": "ff3_market__hug",
           "effects": {
             "nerve": 1
           },
@@ -2307,7 +3071,7 @@
         {
           "id": "angry",
           "text": "\"Eight days, Funmi. Eight days I thought you were dead.\"",
-          "nextSceneId": "ff3_scheme",
+          "nextSceneId": "ff3_market__angry",
           "effects": {
             "nerve": 1
           }
@@ -2315,7 +3079,7 @@
         {
           "id": "twins",
           "text": "\"Are the twins okay?\"",
-          "nextSceneId": "ff3_scheme",
+          "nextSceneId": "ff3_market__twins",
           "set": {
             "funmiBond": 1
           }
@@ -2371,6 +3135,36 @@
         }
       ],
       "nextSceneId": "ff3_plans",
+      "chapter": 3
+    },
+    "ff3_plans__funmi_plan": {
+      "id": "ff3_plans__funmi_plan",
+      "background": "epe_fish_market",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "dialogue",
+          "speakerId": "funmi",
+          "expression": "happy",
+          "text": "Good. That's my girl."
+        }
+      ],
+      "nextSceneId": "ff3_funmi_alone",
+      "chapter": 3
+    },
+    "ff3_plans__halima_plan": {
+      "id": "ff3_plans__halima_plan",
+      "background": "epe_fish_market",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "dialogue",
+          "speakerId": "funmi",
+          "expression": "sad",
+          "text": "Then pray nobody in that office has Martins' phone number."
+        }
+      ],
+      "nextSceneId": "ff3_funmi_alone",
       "chapter": 3
     },
     "ff3_plans": {
@@ -2438,7 +3232,7 @@
         {
           "id": "funmi_plan",
           "text": "Funmi's plan. Catch him in the room with the money moving.",
-          "nextSceneId": "ff3_funmi_alone",
+          "nextSceneId": "ff3_plans__funmi_plan",
           "set": {
             "plan": 1
           },
@@ -2449,7 +3243,7 @@
         {
           "id": "halima_plan",
           "text": "Halima's plan. Warrant, raid, by the book.",
-          "nextSceneId": "ff3_funmi_alone",
+          "nextSceneId": "ff3_plans__halima_plan",
           "set": {
             "plan": 2
           },
@@ -2458,6 +3252,19 @@
           }
         }
       ],
+      "chapter": 3
+    },
+    "ff3_funmi_alone__move_now": {
+      "id": "ff3_funmi_alone__move_now",
+      "background": "epe_fish_market",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "You leave the catfish, the umbrella and Iya Basira's goodbye. By noon you are in a new room in Ikorodu with a fan that doesn't work."
+        }
+      ],
+      "nextSceneId": "ff3_tobi",
       "chapter": 3
     },
     "ff3_funmi_alone": {
@@ -2486,7 +3293,7 @@
         {
           "id": "move_now",
           "text": "Leave now. New safe house before noon.",
-          "nextSceneId": "ff3_tobi",
+          "nextSceneId": "ff3_funmi_alone__move_now",
           "effects": {
             "suspicion": -1
           }
@@ -2530,6 +3337,49 @@
       "nextSceneId": "ff3_tobi",
       "chapter": 3
     },
+    "ff3_tobi__go_halima": {
+      "id": "ff3_tobi__go_halima",
+      "background": "payvault_side_gate_night",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "dialogue",
+          "speakerId": "halima",
+          "expression": "normal",
+          "text": "Give me until tomorrow night. If he's on that island, we'll get him."
+        }
+      ],
+      "nextSceneId": "ff3_end",
+      "chapter": 3
+    },
+    "ff3_tobi__go_sule": {
+      "id": "ff3_tobi__go_sule",
+      "background": "payvault_side_gate_night",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "dialogue",
+          "speakerId": "sule",
+          "expression": "happy",
+          "text": "My in-law, Kazeem. Fisherman. He can find Ilashe with his eyes closed. He has done it drunk."
+        }
+      ],
+      "nextSceneId": "ff3_end",
+      "chapter": 3
+    },
+    "ff3_tobi__both": {
+      "id": "ff3_tobi__both",
+      "background": "payvault_side_gate_night",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "Halima brings the law. Kazeem brings a canoe. Baba Sule brings tea."
+        }
+      ],
+      "nextSceneId": "ff3_end",
+      "chapter": 3
+    },
     "ff3_tobi": {
       "id": "ff3_tobi",
       "background": "payvault_side_gate_night",
@@ -2566,7 +3416,7 @@
         {
           "id": "go_halima",
           "text": "Take it to Halima. She has boats, officers, a warrant.",
-          "nextSceneId": "ff3_end",
+          "nextSceneId": "ff3_tobi__go_halima",
           "effects": {
             "evidence": 1
           }
@@ -2574,7 +3424,7 @@
         {
           "id": "go_sule",
           "text": "\"Baba, do you know someone with a boat?\"",
-          "nextSceneId": "ff3_end",
+          "nextSceneId": "ff3_tobi__go_sule",
           "effects": {
             "nerve": 1
           },
@@ -2585,7 +3435,7 @@
         {
           "id": "both",
           "text": "Both. Halima for the law, Baba Sule's in-law for the boat nobody will see coming.",
-          "nextSceneId": "ff3_end",
+          "nextSceneId": "ff3_tobi__both",
           "premium": true,
           "gemCost": 15,
           "effects": {
@@ -2613,21 +3463,24 @@
           "type": "dialogue",
           "speakerId": "halima",
           "expression": "sad",
-          "text": "Zainab. They hit Epe two hours after you left. Six men. The catfish lady was gone already, thank God."
+          "text": "Zainab. They hit Epe two hours after you left. Six men. The catfish lady was gone already, thank God.",
+          "phone": true
         },
         {
           "id": "b3",
           "type": "dialogue",
           "speakerId": "halima",
           "expression": "angry",
-          "text": "I told one person where we were meeting. One. My boss, the Deputy Director, because procedure says I have to."
+          "text": "I told one person where we were meeting. One. My boss, the Deputy Director, because procedure says I have to.",
+          "phone": true
         },
         {
           "id": "b4",
           "type": "dialogue",
           "speakerId": "halima",
           "expression": "sad",
-          "text": "I've worked for that man for eleven years."
+          "text": "I've worked for that man for eleven years.",
+          "phone": true
         },
         {
           "id": "b5",
@@ -2716,6 +3569,45 @@
       "nextSceneId": "ff4_ilashe",
       "chapter": 4
     },
+    "ff4_ilashe__quiet": {
+      "id": "ff4_ilashe__quiet",
+      "background": "ilashe_beach_night",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "You pull the window out of its frame with your bare hands. Tobi slides out on his stomach, gasping. Nobody wakes up."
+        }
+      ],
+      "nextSceneId": "ff4_tobi",
+      "chapter": 4
+    },
+    "ff4_ilashe__laptop": {
+      "id": "ff4_ilashe__laptop",
+      "background": "ilashe_beach_night",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "Upstairs, Obiano's laptop is open on the dining table. You take it. On the way down, you pass a photo of two children on a beach. You don't let yourself look at it for long."
+        }
+      ],
+      "nextSceneId": "ff4_tobi",
+      "chapter": 4
+    },
+    "ff4_ilashe__flare": {
+      "id": "ff4_ilashe__flare",
+      "background": "ilashe_beach_night",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "Across the beach, Kazeem's flare goes up, red and hissing. Both guards run towards it, shouting. You walk Tobi out through the front gate."
+        }
+      ],
+      "nextSceneId": "ff4_tobi",
+      "chapter": 4
+    },
     "ff4_ilashe": {
       "id": "ff4_ilashe",
       "background": "ilashe_beach_night",
@@ -2750,7 +3642,7 @@
         {
           "id": "quiet",
           "text": "Get him out the basement window. Fast and quiet.",
-          "nextSceneId": "ff4_tobi",
+          "nextSceneId": "ff4_ilashe__quiet",
           "effects": {
             "nerve": 1
           }
@@ -2758,7 +3650,7 @@
         {
           "id": "laptop",
           "text": "Halima gets Tobi. You go upstairs for Obiano's laptop.",
-          "nextSceneId": "ff4_tobi",
+          "nextSceneId": "ff4_ilashe__laptop",
           "effects": {
             "evidence": 2,
             "suspicion": 2
@@ -2767,7 +3659,7 @@
         {
           "id": "flare",
           "text": "Kazeem lights a flare on the far side of the beach. Every guard runs toward it.",
-          "nextSceneId": "ff4_tobi",
+          "nextSceneId": "ff4_ilashe__flare",
           "premium": true,
           "gemCost": 12,
           "effects": {
@@ -2780,6 +3672,41 @@
           }
         }
       ],
+      "chapter": 4
+    },
+    "ff4_tobi__thank_tobi": {
+      "id": "ff4_tobi__thank_tobi",
+      "background": "ilashe_beach_night",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "You hold his hand all the way back across the lagoon. He doesn't let go once, not even when he falls asleep."
+        }
+      ],
+      "nextSceneId": "ff4_call",
+      "chapter": 4
+    },
+    "ff4_tobi__sorry_tobi": {
+      "id": "ff4_tobi__sorry_tobi",
+      "background": "ilashe_beach_night",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "dialogue",
+          "speakerId": "zainab",
+          "expression": "sad",
+          "text": "I tested you. At the buka. I'm sorry. You didn't deserve that."
+        },
+        {
+          "id": "b2",
+          "type": "dialogue",
+          "speakerId": "tobi",
+          "expression": "happy",
+          "text": "You were right to. I'd have tested me too. But you owe me jollof."
+        }
+      ],
+      "nextSceneId": "ff4_call",
       "chapter": 4
     },
     "ff4_tobi": {
@@ -2826,7 +3753,7 @@
         {
           "id": "thank_tobi",
           "text": "Hold his hand all the way back across the lagoon.",
-          "nextSceneId": "ff4_call",
+          "nextSceneId": "ff4_tobi__thank_tobi",
           "effects": {
             "trustTobi": 3
           }
@@ -2834,7 +3761,7 @@
         {
           "id": "sorry_tobi",
           "text": "\"I tested you. I'm sorry. You didn't deserve that.\"",
-          "nextSceneId": "ff4_call",
+          "nextSceneId": "ff4_tobi__sorry_tobi",
           "effects": {
             "trustTobi": 2,
             "nerve": 1
@@ -2845,6 +3772,26 @@
           }
         }
       ],
+      "chapter": 4
+    },
+    "ff4_call__refuse": {
+      "id": "ff4_call__refuse",
+      "background": "yaba_flat_night",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "dialogue",
+          "speakerId": "zainab",
+          "expression": "normal",
+          "text": "No, sir."
+        },
+        {
+          "id": "b2",
+          "type": "narration",
+          "text": "You hang up. Your hand is shaking. Ten seconds later, a text: \"You'll want to hear this before Friday.\" You don't answer."
+        }
+      ],
+      "nextSceneId": "ff4_funmi",
       "chapter": 4
     },
     "ff4_call": {
@@ -2861,14 +3808,16 @@
           "type": "dialogue",
           "speakerId": "obiano",
           "expression": "sad",
-          "text": "Zainab. I know you were at my beach house last night. I'm not calling about that."
+          "text": "Zainab. I know you were at my beach house last night. I'm not calling about that.",
+          "phone": true
         },
         {
           "id": "b3",
           "type": "dialogue",
           "speakerId": "obiano",
           "expression": "normal",
-          "text": "I want to make a deal. Come and see me. Alone. Today."
+          "text": "I want to make a deal. Come and see me. Alone. Today.",
+          "phone": true
         }
       ],
       "choices": [
@@ -2883,7 +3832,7 @@
         {
           "id": "refuse",
           "text": "\"No, sir.\" Hang up.",
-          "nextSceneId": "ff4_funmi",
+          "nextSceneId": "ff4_call__refuse",
           "effects": {
             "suspicion": 1
           }
@@ -2903,6 +3852,80 @@
           }
         }
       ],
+      "chapter": 4
+    },
+    "ff4_meeting__deal": {
+      "id": "ff4_meeting__deal",
+      "background": "obiano_office",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "dialogue",
+          "speakerId": "zainab",
+          "expression": "normal",
+          "text": "Your children for the ledger. Deal."
+        },
+        {
+          "id": "b2",
+          "type": "narration",
+          "text": "He hands you a drive no bigger than a fingernail. His hands are steady. His voice isn't."
+        },
+        {
+          "id": "b3",
+          "type": "dialogue",
+          "speakerId": "obiano",
+          "expression": "sad",
+          "text": "Thank you."
+        }
+      ],
+      "nextSceneId": "ff4_funmi",
+      "chapter": 4
+    },
+    "ff4_meeting__testify": {
+      "id": "ff4_meeting__testify",
+      "background": "obiano_office",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "dialogue",
+          "speakerId": "obiano",
+          "expression": "sad",
+          "text": "My own name."
+        },
+        {
+          "id": "b2",
+          "type": "narration",
+          "text": "He looks out at the lagoon for a long time."
+        },
+        {
+          "id": "b3",
+          "type": "dialogue",
+          "speakerId": "obiano",
+          "expression": "normal",
+          "text": "Yes. Fine. Yes."
+        }
+      ],
+      "nextSceneId": "ff4_funmi",
+      "chapter": 4
+    },
+    "ff4_meeting__no_deal": {
+      "id": "ff4_meeting__no_deal",
+      "background": "obiano_office",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "dialogue",
+          "speakerId": "obiano",
+          "expression": "normal",
+          "text": "Then I hope you're as clever as Funmi says you are."
+        },
+        {
+          "id": "b2",
+          "type": "narration",
+          "text": "You walk out. He doesn't stop you."
+        }
+      ],
+      "nextSceneId": "ff4_funmi",
       "chapter": 4
     },
     "ff4_meeting": {
@@ -2949,7 +3972,7 @@
         {
           "id": "deal",
           "text": "Take the deal. His children for the ledger.",
-          "nextSceneId": "ff4_funmi",
+          "nextSceneId": "ff4_meeting__deal",
           "set": {
             "obianoDeal": 1
           },
@@ -2960,7 +3983,7 @@
         {
           "id": "testify",
           "text": "\"Not just the ledger. You testify. In court. Your own name.\"",
-          "nextSceneId": "ff4_funmi",
+          "nextSceneId": "ff4_meeting__testify",
           "set": {
             "obianoDeal": 1
           },
@@ -2976,13 +3999,46 @@
         {
           "id": "no_deal",
           "text": "\"You sold your bank to a criminal. I don't make deals with you.\"",
-          "nextSceneId": "ff4_funmi",
+          "nextSceneId": "ff4_meeting__no_deal",
           "effects": {
             "nerve": 1,
             "suspicion": 1
           }
         }
       ],
+      "chapter": 4
+    },
+    "ff4_funmi__tell_truth": {
+      "id": "ff4_funmi__tell_truth",
+      "background": "safehouse_ibadan",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "You tell Bisi everything, from 3:14 to the man in the canoe. She doesn't interrupt once. At the end she only says, \"Then come back. That's all. Come back.\""
+        }
+      ],
+      "nextSceneId": "ff4_end",
+      "chapter": 4
+    },
+    "ff4_funmi__protect": {
+      "id": "ff4_funmi__protect",
+      "background": "safehouse_ibadan",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "dialogue",
+          "speakerId": "funmi",
+          "expression": "normal",
+          "text": "It's just work, Bisi. Kiss them for me in the morning."
+        },
+        {
+          "id": "b2",
+          "type": "narration",
+          "text": "Bisi kisses your forehead the way your mother used to. She doesn't believe you. She lets you pretend."
+        }
+      ],
+      "nextSceneId": "ff4_end",
       "chapter": 4
     },
     "ff4_funmi": {
@@ -3010,7 +4066,7 @@
         {
           "id": "tell_truth",
           "text": "Tell her everything. If something happens, someone in this family should know why.",
-          "nextSceneId": "ff4_end",
+          "nextSceneId": "ff4_funmi__tell_truth",
           "set": {
             "funmiTold": 1
           }
@@ -3018,7 +4074,7 @@
         {
           "id": "protect",
           "text": "\"It's just work, Bisi. Kiss them for me in the morning.\"",
-          "nextSceneId": "ff4_end"
+          "nextSceneId": "ff4_funmi__protect"
         }
       ],
       "chapter": 4
@@ -3111,6 +4167,32 @@
       "nextSceneId": "ff5_fourth",
       "chapter": 5
     },
+    "ff5_fourth__hide": {
+      "id": "ff5_fourth__hide",
+      "background": "fourth_floor_server_room",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "You pull the drive at 6% and dive behind the racks. You can hear your own heartbeat over the servers."
+        }
+      ],
+      "nextSceneId": "ff5_funmi",
+      "chapter": 5
+    },
+    "ff5_fourth__keep_copying": {
+      "id": "ff5_fourth__keep_copying",
+      "background": "fourth_floor_server_room",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "You leave the drive blinking and press yourself into the gap behind the racks. 9%. 11%. Footsteps."
+        }
+      ],
+      "nextSceneId": "ff5_funmi",
+      "chapter": 5
+    },
     "ff5_fourth": {
       "id": "ff5_fourth",
       "background": "fourth_floor_server_room",
@@ -3142,7 +4224,7 @@
         {
           "id": "hide",
           "text": "Pull the drive. Hide behind the racks.",
-          "nextSceneId": "ff5_funmi",
+          "nextSceneId": "ff5_fourth__hide",
           "effects": {
             "suspicion": -1
           }
@@ -3150,7 +4232,7 @@
         {
           "id": "keep_copying",
           "text": "Leave the drive in. Hide, and pray the copy finishes.",
-          "nextSceneId": "ff5_funmi",
+          "nextSceneId": "ff5_fourth__keep_copying",
           "effects": {
             "evidence": 2,
             "nerve": 1
@@ -3160,6 +4242,32 @@
           }
         }
       ],
+      "chapter": 5
+    },
+    "ff5_funmi__warn": {
+      "id": "ff5_funmi__warn",
+      "background": "stakeout_car_night",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "Two rings. Hang up. Twelve floors up, Zee's phone buzzes twice against her hip."
+        }
+      ],
+      "nextSceneId": "ff5_confront",
+      "chapter": 5
+    },
+    "ff5_funmi__film": {
+      "id": "ff5_funmi__film",
+      "background": "stakeout_car_night",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "You hold the phone against the window and film everything: plates, faces, the white Hilux. Every second goes straight to Halima's cloud folder."
+        }
+      ],
+      "nextSceneId": "ff5_confront",
       "chapter": 5
     },
     "ff5_funmi": {
@@ -3209,7 +4317,7 @@
         {
           "id": "warn",
           "text": "Call Zee. Two rings, hang up. The signal for \"get out.\"",
-          "nextSceneId": "ff5_confront",
+          "nextSceneId": "ff5_funmi__warn",
           "effects": {
             "nerve": 1
           }
@@ -3228,7 +4336,7 @@
         {
           "id": "film",
           "text": "Film the convoy, plates, faces, the Hilux. Live, to a cloud folder only Halima can open.",
-          "nextSceneId": "ff5_confront",
+          "nextSceneId": "ff5_funmi__film",
           "premium": true,
           "gemCost": 15,
           "effects": {
@@ -3293,22 +4401,29 @@
       "choices": [
         {
           "id": "talk",
-          "text": "Step out. Talk. Every second you talk, the drive copies.",
-          "nextSceneId": "ff5_end",
+          "text": "Step out and bluff. Tell him the EFCC already has a copy.",
+          "nextSceneId": "ff5_bluff",
           "effects": {
-            "evidence": 1
+            "evidence": 2,
+            "suspicion": -1
           },
-          "statRequirement": {
+          "set": {
+            "escape": 1
+          },
+          "statCost": {
             "stat": "nerve",
-            "minValue": 5
+            "amount": 4
           }
         },
         {
           "id": "run",
           "text": "Grab the drive and run for the stairs.",
-          "nextSceneId": "ff5_end",
+          "nextSceneId": "ff5_run",
           "effects": {
-            "nerve": 1
+            "suspicion": 2
+          },
+          "set": {
+            "escape": 2
           }
         },
         {
@@ -3320,9 +4435,98 @@
           "effects": {
             "evidence": 1,
             "suspicion": -2
+          },
+          "set": {
+            "escape": 3
           }
         }
       ],
+      "chapter": 5
+    },
+    "ff5_bluff": {
+      "id": "ff5_bluff",
+      "background": "fourth_floor_server_room",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "You step out from behind the racks. Your hands are shaking. Your voice, somehow, is not."
+        },
+        {
+          "id": "b2",
+          "type": "dialogue",
+          "speakerId": "zainab",
+          "expression": "normal",
+          "text": "Good evening, Mr. Martins. Before your friends do anything, you should know the EFCC got a copy of that ledger at 11:52. Timestamped. If I don't walk out of this building, it goes public at midnight."
+        },
+        {
+          "id": "b3",
+          "type": "narration",
+          "text": "It is not true. Not yet. You hold his eyes and you let him see nothing at all."
+        },
+        {
+          "id": "b4",
+          "type": "narration",
+          "text": "Behind you, the drive blinks. 78%. 84%. 91%."
+        },
+        {
+          "id": "b5",
+          "type": "dialogue",
+          "speakerId": "martins",
+          "expression": "normal",
+          "text": "You are bluffing, Miss Bello."
+        },
+        {
+          "id": "b6",
+          "type": "dialogue",
+          "speakerId": "zainab",
+          "expression": "normal",
+          "text": "Then call it. Call it, and find out."
+        },
+        {
+          "id": "b7",
+          "type": "narration",
+          "text": "He doesn't. Three long seconds. The drive reaches 100%. You pull it out, slowly, and put it in your pocket while he watches.",
+          "effect": "pulse"
+        },
+        {
+          "id": "b8",
+          "type": "narration",
+          "text": "Your knees will give out later. Not now."
+        }
+      ],
+      "nextSceneId": "ff5_end",
+      "chapter": 5
+    },
+    "ff5_run": {
+      "id": "ff5_run",
+      "background": "fourth_floor_server_room",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "You lunge for the port and pull the drive. 61%. It will have to be enough.",
+          "effect": "shake"
+        },
+        {
+          "id": "b2",
+          "type": "narration",
+          "text": "A bodyguard gets a hand on your bag strap. You twist out of it, and your phone goes skidding across the floor under the racks. You leave it. You have to leave it."
+        },
+        {
+          "id": "b3",
+          "type": "dialogue",
+          "speakerId": "martins",
+          "expression": "angry",
+          "text": "Get her!"
+        },
+        {
+          "id": "b4",
+          "type": "narration",
+          "text": "You run for the stairwell door with heavy feet slamming the floor behind you."
+        }
+      ],
+      "nextSceneId": "ff5_end",
       "chapter": 5
     },
     "ff5_end": {
@@ -3341,10 +4545,31 @@
           "variants": [
             {
               "condition": {
+                "stat": "escape",
+                "equals": 1
+              },
+              "text": "You walk to the stairwell door. Not fast. Martins is already on his phone, calling someone to check whether the EFCC really has a copy. You start running the second the door closes behind you."
+            },
+            {
+              "condition": {
                 "stat": "funmiIn",
                 "equals": 1
               },
               "text": "The stairwell door bangs open and Funmi walks in. \"Kayode. You've put on weight.\" Every head turns. In that half second, you pull the drive and run."
+            },
+            {
+              "condition": {
+                "stat": "escape",
+                "equals": 2
+              },
+              "text": "A hand closes on your shoulder and slips off. You are through the stairwell door with a bodyguard one step behind you."
+            },
+            {
+              "condition": {
+                "stat": "escape",
+                "equals": 3
+              },
+              "text": "The alarm screams. Every sprinkler on the floor opens at once and the server room turns into a monsoon. In the chaos, you pull the drive and run."
             }
           ]
         },

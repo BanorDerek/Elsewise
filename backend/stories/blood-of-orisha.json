@@ -116,6 +116,14 @@
       "description": "1 black dress, 2 Grandma's iro and buba, 3 red gown"
     },
     {
+      "id": "dada",
+      "label": "How Amaka stopped Dàda",
+      "color": "#888",
+      "icon": "mask",
+      "hidden": true,
+      "description": "1 crescent blast, 2 shield, 3 rushed him"
+    },
+    {
       "id": "folakeTrust",
       "label": "Folake trusts Amaka",
       "color": "#888",
@@ -374,6 +382,50 @@
       "nextSceneId": "bo1_box",
       "chapter": 1
     },
+    "bo1_box__wear_it": {
+      "id": "bo1_box__wear_it",
+      "background": "ikoyi_bedroom_night",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "The chain is cold for one second, then warm, as if it has been waiting for your neck."
+        },
+        {
+          "id": "b2",
+          "type": "narration",
+          "text": "The hum settles under your collarbone, steady, like a second heartbeat."
+        }
+      ],
+      "nextSceneId": "bo1_flicker",
+      "chapter": 1
+    },
+    "bo1_box__box_it": {
+      "id": "bo1_box__box_it",
+      "background": "ikoyi_bedroom_night",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "You close the lid and push the box to the far end of the bed. The hum doesn't care. It carries on through the wood."
+        }
+      ],
+      "nextSceneId": "bo1_flicker",
+      "chapter": 1
+    },
+    "bo1_box__record_it": {
+      "id": "bo1_box__record_it",
+      "background": "ikoyi_bedroom_night",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "You set up the recorder on the pillow, headphones on, levels up. Your hands are shaking. Your hands never shake at work."
+        }
+      ],
+      "nextSceneId": "bo1_flicker",
+      "chapter": 1
+    },
     "bo1_box": {
       "id": "bo1_box",
       "background": "ikoyi_bedroom_night",
@@ -429,7 +481,7 @@
         {
           "id": "wear_it",
           "text": "Put it on. She asked you to.",
-          "nextSceneId": "bo1_flicker",
+          "nextSceneId": "bo1_box__wear_it",
           "set": {
             "wearing": 1
           },
@@ -440,7 +492,7 @@
         {
           "id": "box_it",
           "text": "Close the box. You're tired, and this is too strange.",
-          "nextSceneId": "bo1_flicker",
+          "nextSceneId": "bo1_box__box_it",
           "effects": {
             "bond": 0
           }
@@ -448,7 +500,7 @@
         {
           "id": "record_it",
           "text": "Get your field recorder. If it makes a sound, you can measure it.",
-          "nextSceneId": "bo1_flicker",
+          "nextSceneId": "bo1_box__record_it",
           "effects": {
             "bond": 1,
             "evidence": 1
@@ -524,6 +576,7 @@
           "speakerId": "folake",
           "expression": "normal",
           "text": "Amaka. Did you open the box?",
+          "phone": true,
           "background": "phone_in_hand"
         },
         {
@@ -532,6 +585,7 @@
           "speakerId": "folake",
           "expression": "sad",
           "text": "Don't tell anyone what's in it. Not your friends. Not the police. Promise me.",
+          "phone": true,
           "background": "phone_in_hand"
         }
       ],
@@ -635,6 +689,87 @@
       "nextSceneId": "bo1_funeral",
       "chapter": 1
     },
+    "bo1_funeral__tell_tunde": {
+      "id": "bo1_funeral__tell_tunde",
+      "background": "church_interior",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "dialogue",
+          "speakerId": "amaka",
+          "expression": "normal",
+          "text": "There's a box. Grandma left me a pendant. It hums, Tunde. And Aunty Folake told me not to tell anyone, especially the police."
+        },
+        {
+          "id": "b2",
+          "type": "dialogue",
+          "speakerId": "tunde",
+          "expression": "normal",
+          "text": "Then it's a good thing I'm not here as police."
+        },
+        {
+          "id": "b3",
+          "type": "narration",
+          "text": "He writes nothing down. He just listens, the way he used to when you were children and you told him your mother's rules."
+        }
+      ],
+      "nextSceneId": "bo1_cemetery",
+      "chapter": 1
+    },
+    "bo1_funeral__deflect_tunde": {
+      "id": "bo1_funeral__deflect_tunde",
+      "background": "church_interior",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "dialogue",
+          "speakerId": "amaka",
+          "expression": "normal",
+          "text": "She was eighty-one, Tunde. Her heart stopped."
+        },
+        {
+          "id": "b2",
+          "type": "dialogue",
+          "speakerId": "tunde",
+          "expression": "sad",
+          "text": "Maybe."
+        },
+        {
+          "id": "b3",
+          "type": "narration",
+          "text": "He nods slowly. He doesn't believe you. Worse, you can tell he doesn't believe it either."
+        }
+      ],
+      "nextSceneId": "bo1_cemetery",
+      "chapter": 1
+    },
+    "bo1_funeral__ask_why": {
+      "id": "bo1_funeral__ask_why",
+      "background": "church_interior",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "dialogue",
+          "speakerId": "amaka",
+          "expression": "normal",
+          "text": "Why are you asking me that?"
+        },
+        {
+          "id": "b2",
+          "type": "dialogue",
+          "speakerId": "tunde",
+          "expression": "normal",
+          "text": "Because her death certificate was signed in four hours. I've never seen one signed in four hours."
+        },
+        {
+          "id": "b3",
+          "type": "narration",
+          "text": "He says it quietly, and then he walks away before you can ask anything else."
+        }
+      ],
+      "nextSceneId": "bo1_cemetery",
+      "chapter": 1
+    },
     "bo1_funeral": {
       "id": "bo1_funeral",
       "background": "church_interior",
@@ -689,7 +824,7 @@
         {
           "id": "tell_tunde",
           "text": "Tell him about the box, the hum, Folake's warning.",
-          "nextSceneId": "bo1_cemetery",
+          "nextSceneId": "bo1_funeral__tell_tunde",
           "effects": {
             "tunde": 2,
             "heat": 1
@@ -698,7 +833,7 @@
         {
           "id": "deflect_tunde",
           "text": "\"She was eighty-one, Tunde. Her heart stopped.\"",
-          "nextSceneId": "bo1_cemetery",
+          "nextSceneId": "bo1_funeral__deflect_tunde",
           "effects": {
             "tunde": -1
           }
@@ -706,7 +841,7 @@
         {
           "id": "ask_why",
           "text": "\"Why are you asking me that?\"",
-          "nextSceneId": "bo1_cemetery",
+          "nextSceneId": "bo1_funeral__ask_why",
           "effects": {
             "tunde": 1,
             "evidence": 1
@@ -812,6 +947,51 @@
       "nextSceneId": "bo1_reception",
       "chapter": 1
     },
+    "bo1_reception__polite": {
+      "id": "bo1_reception__polite",
+      "background": "reception_hall",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "dialogue",
+          "speakerId": "amaka",
+          "expression": "normal",
+          "text": "Thank you. That's very kind of the Senator."
+        },
+        {
+          "id": "b2",
+          "type": "narration",
+          "text": "You walk away with a smile fixed on your face. Behind you, you can feel the aide watching you all the way to the door."
+        }
+      ],
+      "nextSceneId": "bo1_suya",
+      "chapter": 1
+    },
+    "bo1_reception__cold": {
+      "id": "bo1_reception__cold",
+      "background": "reception_hall",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "dialogue",
+          "speakerId": "amaka",
+          "expression": "normal",
+          "text": "My grandmother never mentioned the Senator. Not once."
+        },
+        {
+          "id": "b2",
+          "type": "narration",
+          "text": "The aide's smile doesn't move at all. That is somehow worse."
+        },
+        {
+          "id": "b3",
+          "type": "narration",
+          "text": "\"Then he will be delighted to tell you about her himself,\" he says, and slides a business card into your hand."
+        }
+      ],
+      "nextSceneId": "bo1_suya",
+      "chapter": 1
+    },
     "bo1_reception": {
       "id": "bo1_reception",
       "background": "reception_hall",
@@ -857,12 +1037,12 @@
         {
           "id": "polite",
           "text": "Thank him politely and walk away.",
-          "nextSceneId": "bo1_suya"
+          "nextSceneId": "bo1_reception__polite"
         },
         {
           "id": "cold",
           "text": "\"My grandmother never mentioned the Senator. Not once.\"",
-          "nextSceneId": "bo1_suya",
+          "nextSceneId": "bo1_reception__cold",
           "effects": {
             "heat": 1,
             "bond": 1
@@ -1004,6 +1184,32 @@
       "nextSceneId": "bo1_case_file",
       "chapter": 1
     },
+    "bo1_case_file__official": {
+      "id": "bo1_case_file__official",
+      "background": "law_office",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "You type the request at 2:40 a.m. and send it before you can talk yourself out of it. Request: autopsy to be reopened. Reason: irregularities."
+        }
+      ],
+      "nextSceneId": "bo1_end",
+      "chapter": 1
+    },
+    "bo1_case_file__quiet": {
+      "id": "bo1_case_file__quiet",
+      "background": "law_office",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "You photocopy every page on the old machine in the corridor, one page at a time, wincing every time it clunks. The copy goes into a brown envelope. The envelope goes under your shirt."
+        }
+      ],
+      "nextSceneId": "bo1_end",
+      "chapter": 1
+    },
     "bo1_case_file": {
       "id": "bo1_case_file",
       "background": "law_office",
@@ -1042,7 +1248,7 @@
         {
           "id": "official",
           "text": "Write it up officially. Request the autopsy be reopened.",
-          "nextSceneId": "bo1_end",
+          "nextSceneId": "bo1_case_file__official",
           "effects": {
             "evidence": 1,
             "heat": 2
@@ -1051,7 +1257,7 @@
         {
           "id": "quiet",
           "text": "Copy the file quietly. Don't tell anyone yet.",
-          "nextSceneId": "bo1_end",
+          "nextSceneId": "bo1_case_file__quiet",
           "effects": {
             "evidence": 2
           }
@@ -1168,6 +1374,60 @@
       "nextSceneId": "bo2_study",
       "chapter": 2
     },
+    "bo2_study__believe": {
+      "id": "bo2_study__believe",
+      "background": "professor_study",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "dialogue",
+          "speakerId": "amaka",
+          "expression": "normal",
+          "text": "I believe you. I saw her. The first one. In my window."
+        },
+        {
+          "id": "b2",
+          "type": "narration",
+          "text": "The professor sits down very slowly, as if his knees have decided for him."
+        },
+        {
+          "id": "b3",
+          "type": "dialogue",
+          "speakerId": "professor",
+          "expression": "sad",
+          "text": "Then it is later than I thought."
+        }
+      ],
+      "nextSceneId": "bo2_journal",
+      "chapter": 2
+    },
+    "bo2_study__skeptic": {
+      "id": "bo2_study__skeptic",
+      "background": "professor_study",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "dialogue",
+          "speakerId": "amaka",
+          "expression": "normal",
+          "text": "Professor, with respect, I mix concerts. I don't do spirits."
+        },
+        {
+          "id": "b2",
+          "type": "dialogue",
+          "speakerId": "professor",
+          "expression": "normal",
+          "text": "Neither did I. For thirty years. Then your grandmother let me hold it."
+        },
+        {
+          "id": "b3",
+          "type": "narration",
+          "text": "The crescent hums in your palm, as if it is laughing at you."
+        }
+      ],
+      "nextSceneId": "bo2_journal",
+      "chapter": 2
+    },
     "bo2_study": {
       "id": "bo2_study",
       "background": "professor_study",
@@ -1232,7 +1492,7 @@
         {
           "id": "believe",
           "text": "\"I believe you. I saw her. The first one. In my window.\"",
-          "nextSceneId": "bo2_journal",
+          "nextSceneId": "bo2_study__believe",
           "effects": {
             "bond": 2
           }
@@ -1240,7 +1500,7 @@
         {
           "id": "skeptic",
           "text": "\"Professor, with respect, I mix concerts. I don't do spirits.\"",
-          "nextSceneId": "bo2_journal",
+          "nextSceneId": "bo2_study__skeptic",
           "effects": {
             "kunle": 1
           }
@@ -1336,6 +1596,46 @@
       "nextSceneId": "bo2_tunde_boss",
       "chapter": 2
     },
+    "bo2_tunde_boss__pawn_alone": {
+      "id": "bo2_tunde_boss__pawn_alone",
+      "background": "law_office",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "You don't tell anyone. You sign out at six like a man going home, and drive the other way, to Ọ̀jọ́."
+        }
+      ],
+      "nextSceneId": "bo2_pawnshop",
+      "chapter": 2
+    },
+    "bo2_tunde_boss__pawn_call": {
+      "id": "bo2_tunde_boss__pawn_call",
+      "background": "law_office",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "Amaka picks up on the first ring."
+        },
+        {
+          "id": "b2",
+          "type": "dialogue",
+          "speakerId": "amaka",
+          "expression": "normal",
+          "text": "Her notebook? Grandma never let anyone touch that notebook."
+        },
+        {
+          "id": "b3",
+          "type": "dialogue",
+          "speakerId": "tunde",
+          "expression": "normal",
+          "text": "Then I'll get it back for her. I'll call you from the shop."
+        }
+      ],
+      "nextSceneId": "bo2_pawnshop",
+      "chapter": 2
+    },
     "bo2_tunde_boss": {
       "id": "bo2_tunde_boss",
       "background": "law_office",
@@ -1375,7 +1675,7 @@
         {
           "id": "pawn_alone",
           "text": "Go to the pawnshop alone. Tonight.",
-          "nextSceneId": "bo2_pawnshop",
+          "nextSceneId": "bo2_tunde_boss__pawn_alone",
           "effects": {
             "evidence": 1
           }
@@ -1383,12 +1683,51 @@
         {
           "id": "pawn_call",
           "text": "Call Amaka first. She should know.",
-          "nextSceneId": "bo2_pawnshop",
+          "nextSceneId": "bo2_tunde_boss__pawn_call",
           "effects": {
             "tunde": 2
           }
         }
       ],
+      "chapter": 2
+    },
+    "bo2_pawnshop__take_half": {
+      "id": "bo2_pawnshop__take_half",
+      "background": "pawn_shop",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "Evidence bag. Label. Date, time, signature. If this ever reaches a courtroom, nobody will be able to say you planted it."
+        }
+      ],
+      "nextSceneId": "bo2_eze_gone",
+      "chapter": 2
+    },
+    "bo2_pawnshop__give_amaka": {
+      "id": "bo2_pawnshop__give_amaka",
+      "background": "pawn_shop",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "You wrap it in a clean handkerchief instead of an evidence bag. Some things belong to a family before they belong to a case."
+        }
+      ],
+      "nextSceneId": "bo2_eze_gone",
+      "chapter": 2
+    },
+    "bo2_pawnshop__warrant": {
+      "id": "bo2_pawnshop__warrant",
+      "background": "pawn_shop",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "You leave it on the counter and tell Alhaji Bello you will be back tomorrow, with paper. He promises to keep it safe. He looks at the door when he says it."
+        }
+      ],
+      "nextSceneId": "bo2_eze_gone",
       "chapter": 2
     },
     "bo2_pawnshop": {
@@ -1438,7 +1777,7 @@
         {
           "id": "take_half",
           "text": "Bag it as evidence. Chain of custody, properly.",
-          "nextSceneId": "bo2_eze_gone",
+          "nextSceneId": "bo2_pawnshop__take_half",
           "effects": {
             "journal": 1,
             "evidence": 2
@@ -1447,7 +1786,7 @@
         {
           "id": "give_amaka",
           "text": "Take it to Amaka. It's her grandmother's, not the state's.",
-          "nextSceneId": "bo2_eze_gone",
+          "nextSceneId": "bo2_pawnshop__give_amaka",
           "effects": {
             "journal": 1,
             "tunde": 2,
@@ -1457,7 +1796,7 @@
         {
           "id": "warrant",
           "text": "Do it by the book: leave it, come back tomorrow with a warrant.",
-          "nextSceneId": "bo2_eze_gone",
+          "nextSceneId": "bo2_pawnshop__warrant",
           "effects": {
             "evidence": 1
           }
@@ -1479,14 +1818,16 @@
           "type": "dialogue",
           "speakerId": "professor",
           "expression": "shocked",
-          "text": "Amaka. There are men outside my office. Three of them. They've been there twenty minutes."
+          "text": "Amaka. There are men outside my office. Three of them. They've been there twenty minutes.",
+          "phone": true
         },
         {
           "id": "b3",
           "type": "dialogue",
           "speakerId": "professor",
           "expression": "normal",
-          "text": "Listen to me. Whatever happens, the full moon is not in a museum anymore. It was sold in London last year to a company called Crescent Holdings. Find out who owns..."
+          "text": "Listen to me. Whatever happens, the full moon is not in a museum anymore. It was sold in London last year to a company called Crescent Holdings. Find out who owns...",
+          "phone": true
         },
         {
           "id": "b4",
@@ -1672,6 +2013,80 @@
       "nextSceneId": "bo3_road",
       "chapter": 3
     },
+    "bo3_road__thank_kunle": {
+      "id": "bo3_road__thank_kunle",
+      "background": "amaka_kunle_driving",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "dialogue",
+          "speakerId": "amaka",
+          "expression": "normal",
+          "text": "Thank you for telling me. That's what matters."
+        },
+        {
+          "id": "b2",
+          "type": "dialogue",
+          "speakerId": "kunle",
+          "expression": "sad",
+          "text": "I'm deleting them now. Watch me. Gone. All gone."
+        },
+        {
+          "id": "b3",
+          "type": "narration",
+          "text": "He drives the next ten kilometres with both hands on the wheel and his eyes wet, and you pretend not to notice."
+        }
+      ],
+      "nextSceneId": "bo3_rearview",
+      "chapter": 3
+    },
+    "bo3_road__angry_kunle": {
+      "id": "bo3_road__angry_kunle",
+      "background": "amaka_kunle_driving",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "dialogue",
+          "speakerId": "amaka",
+          "expression": "angry",
+          "text": "You didn't delete them? Kunle!"
+        },
+        {
+          "id": "b2",
+          "type": "dialogue",
+          "speakerId": "kunle",
+          "expression": "sad",
+          "text": "I know! I know. I'm deleting them. Look, I'm deleting them."
+        },
+        {
+          "id": "b3",
+          "type": "narration",
+          "text": "In the back seat, Baba Àdìó says nothing at all, which is somehow the loudest thing in the car."
+        }
+      ],
+      "nextSceneId": "bo3_rearview",
+      "chapter": 3
+    },
+    "bo3_road__use_it": {
+      "id": "bo3_road__use_it",
+      "background": "amaka_kunle_driving",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "dialogue",
+          "speakerId": "kunle",
+          "expression": "shocked",
+          "text": "Lie to a senator? Amaka. I love it."
+        },
+        {
+          "id": "b2",
+          "type": "narration",
+          "text": "He types with one thumb while overtaking a trailer: \"Good evening. They are going to Ibadan.\""
+        }
+      ],
+      "nextSceneId": "bo3_rearview",
+      "chapter": 3
+    },
     "bo3_road": {
       "id": "bo3_road",
       "background": "amaka_kunle_driving",
@@ -1691,7 +2106,7 @@
         {
           "id": "b3",
           "type": "narration",
-          "text": "Kunle has been quiet since Ìbàdàn junction. Too quiet. He keeps checking his phone."
+          "text": "Kunle has been quiet since Berger. Too quiet. He keeps checking his phone."
         },
         {
           "id": "b4",
@@ -1719,7 +2134,7 @@
         {
           "id": "thank_kunle",
           "text": "\"Thank you for telling me. That's what matters.\"",
-          "nextSceneId": "bo3_rearview",
+          "nextSceneId": "bo3_road__thank_kunle",
           "effects": {
             "kunle": 2
           }
@@ -1727,7 +2142,7 @@
         {
           "id": "angry_kunle",
           "text": "\"You didn't delete them? Kunle!\"",
-          "nextSceneId": "bo3_rearview",
+          "nextSceneId": "bo3_road__angry_kunle",
           "effects": {
             "kunle": -1,
             "bond": 1
@@ -1736,7 +2151,7 @@
         {
           "id": "use_it",
           "text": "\"Answer them. Tell them we're going to Ibadan. Let them chase shadows.\"",
-          "nextSceneId": "bo3_rearview",
+          "nextSceneId": "bo3_road__use_it",
           "premium": true,
           "gemCost": 12,
           "effects": {
@@ -1745,6 +2160,37 @@
           }
         }
       ],
+      "chapter": 3
+    },
+    "bo3_rearview__back_roads": {
+      "id": "bo3_rearview__back_roads",
+      "background": "amaka_kunle_rareview",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "Kunle swings off the expressway onto red laterite, the Corolla bouncing like a danfo. Dust everywhere. Goats everywhere."
+        },
+        {
+          "id": "b2",
+          "type": "narration",
+          "text": "When you check the mirror again, the SUV is gone."
+        }
+      ],
+      "nextSceneId": "bo3_spring",
+      "chapter": 3
+    },
+    "bo3_rearview__stay_calm": {
+      "id": "bo3_rearview__stay_calm",
+      "background": "amaka_kunle_rareview",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "You stay on the expressway. The SUV stays behind you, never closer, never further, all the way to the turning for Ìgbó-Àrà. Then it simply drives past."
+        }
+      ],
+      "nextSceneId": "bo3_spring",
       "chapter": 3
     },
     "bo3_rearview": {
@@ -1781,7 +2227,7 @@
         {
           "id": "back_roads",
           "text": "\"Kunle, take the farm road. The red one. Now.\"",
-          "nextSceneId": "bo3_spring",
+          "nextSceneId": "bo3_rearview__back_roads",
           "effects": {
             "kunle": 1
           }
@@ -1789,7 +2235,7 @@
         {
           "id": "stay_calm",
           "text": "Stay on the expressway. They won't try anything in daylight.",
-          "nextSceneId": "bo3_spring",
+          "nextSceneId": "bo3_rearview__stay_calm",
           "effects": {
             "heat": 1
           }
@@ -2018,6 +2464,51 @@
       ],
       "chapter": 3
     },
+    "bo3_tunde__tell_amaka": {
+      "id": "bo3_tunde__tell_amaka",
+      "background": "law_office",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "You call Amaka from the car park and tell her everything: the visitor log, Dàda, the suspension."
+        },
+        {
+          "id": "b2",
+          "type": "dialogue",
+          "speakerId": "amaka",
+          "expression": "normal",
+          "text": "So they're scared."
+        },
+        {
+          "id": "b3",
+          "type": "dialogue",
+          "speakerId": "tunde",
+          "expression": "normal",
+          "text": "They're scared."
+        }
+      ],
+      "nextSceneId": "bo3_folake",
+      "chapter": 3
+    },
+    "bo3_tunde__protect_amaka": {
+      "id": "bo3_tunde__protect_amaka",
+      "background": "law_office",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "You start to call Amaka. You stop. She is burying her grandmother and being followed by a senator. She doesn't need your problems too."
+        },
+        {
+          "id": "b2",
+          "type": "narration",
+          "text": "You put the phone face down on the passenger seat and start the engine."
+        }
+      ],
+      "nextSceneId": "bo3_folake",
+      "chapter": 3
+    },
     "bo3_tunde": {
       "id": "bo3_tunde",
       "background": "law_office",
@@ -2048,7 +2539,7 @@
         {
           "id": "tell_amaka",
           "text": "Call Amaka. Tell her everything: the visitor log, Dàda, the suspension.",
-          "nextSceneId": "bo3_folake",
+          "nextSceneId": "bo3_tunde__tell_amaka",
           "effects": {
             "tunde": 2,
             "evidence": 1
@@ -2057,13 +2548,87 @@
         {
           "id": "protect_amaka",
           "text": "Don't drag her further in. Work it alone.",
-          "nextSceneId": "bo3_folake",
+          "nextSceneId": "bo3_tunde__protect_amaka",
           "effects": {
             "evidence": 2,
             "tunde": -1
           }
         }
       ],
+      "chapter": 3
+    },
+    "bo3_folake__forgive": {
+      "id": "bo3_folake__forgive",
+      "background": "folake_house",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "dialogue",
+          "speakerId": "amaka",
+          "expression": "normal",
+          "text": "You were eight, Aunty. You weren't a coward. You were a child."
+        },
+        {
+          "id": "b2",
+          "type": "narration",
+          "text": "Folake puts her face in her hands. You sit beside her on the sofa until the candle in front of Grandma's photo burns down."
+        }
+      ],
+      "nextSceneId": "bo3_end",
+      "chapter": 3
+    },
+    "bo3_folake__demand": {
+      "id": "bo3_folake__demand",
+      "background": "folake_house",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "dialogue",
+          "speakerId": "amaka",
+          "expression": "angry",
+          "text": "I need the dark moon. Tonight. Where is it?"
+        },
+        {
+          "id": "b2",
+          "type": "dialogue",
+          "speakerId": "folake",
+          "expression": "sad",
+          "text": "Not tonight, Amaka. Not on the phone, not in this house. They are listening to everything now."
+        },
+        {
+          "id": "b3",
+          "type": "narration",
+          "text": "She looks at the ceiling as she says it, and you suddenly understand that she means it literally."
+        }
+      ],
+      "nextSceneId": "bo3_end",
+      "chapter": 3
+    },
+    "bo3_folake__teach_me": {
+      "id": "bo3_folake__teach_me",
+      "background": "folake_house",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "dialogue",
+          "speakerId": "folake",
+          "expression": "sad",
+          "text": "Everything? I was eight."
+        },
+        {
+          "id": "b2",
+          "type": "dialogue",
+          "speakerId": "amaka",
+          "expression": "normal",
+          "text": "Then everything an eight-year-old remembers."
+        },
+        {
+          "id": "b3",
+          "type": "narration",
+          "text": "She teaches you the casters' song, properly, in tune. She makes you sing it back three times. On the third time, the crescent hums along."
+        }
+      ],
+      "nextSceneId": "bo3_end",
       "chapter": 3
     },
     "bo3_folake": {
@@ -2142,7 +2707,7 @@
         {
           "id": "forgive",
           "text": "Sit beside her. \"You were eight, Aunty. You weren't a coward. You were a child.\"",
-          "nextSceneId": "bo3_end",
+          "nextSceneId": "bo3_folake__forgive",
           "effects": {
             "folakeTrust": 2,
             "bond": 1
@@ -2151,7 +2716,7 @@
         {
           "id": "demand",
           "text": "\"I need the dark moon. Tonight. Where is it?\"",
-          "nextSceneId": "bo3_end",
+          "nextSceneId": "bo3_folake__demand",
           "effects": {
             "folakeTrust": -1
           }
@@ -2159,7 +2724,7 @@
         {
           "id": "teach_me",
           "text": "\"Then teach me. Everything she taught you before you left. Please.\"",
-          "nextSceneId": "bo3_end",
+          "nextSceneId": "bo3_folake__teach_me",
           "premium": true,
           "gemCost": 15,
           "effects": {
@@ -2177,7 +2742,7 @@
         {
           "id": "b1",
           "type": "narration",
-          "text": "Folake's phone rings on the coffee table. No name. An Abuja number."
+          "text": "Folake's phone rings on the coffee table. No name. A number she doesn't know."
         },
         {
           "id": "b2",
@@ -2189,21 +2754,24 @@
           "type": "dialogue",
           "speakerId": "senator",
           "expression": "normal",
-          "text": "Folake. It's been a long time. Thirty-five years? You were a little girl in plaits."
+          "text": "Folake. It's been a long time. Thirty-five years? You were a little girl in plaits.",
+          "phone": true
         },
         {
           "id": "b4",
           "type": "dialogue",
           "speakerId": "senator",
           "expression": "happy",
-          "text": "I hear your niece has been travelling. Please, bring her to dinner. Saturday. My house in Ikoyi. Eight o'clock."
+          "text": "I hear your niece has been travelling. Please, bring her to dinner. Saturday. My house in Ikoyi. Eight o'clock.",
+          "phone": true
         },
         {
           "id": "b5",
           "type": "dialogue",
           "speakerId": "senator",
           "expression": "normal",
-          "text": "I would hate for her to make the same mistake her grandmother made. Good night."
+          "text": "I would hate for her to make the same mistake her grandmother made. Good night.",
+          "phone": true
         }
       ],
       "chapterEnd": true,
@@ -2415,6 +2983,53 @@
       ],
       "chapter": 4
     },
+    "bo4_dinner__play_along": {
+      "id": "bo4_dinner__play_along",
+      "background": "senator_dining",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "dialogue",
+          "speakerId": "amaka",
+          "expression": "happy",
+          "text": "A studio. That's very generous, Senator."
+        },
+        {
+          "id": "b2",
+          "type": "narration",
+          "text": "He smiles. He likes being told he is generous. Under the table, your hand is shaking so hard you have to hold your own knee."
+        }
+      ],
+      "nextSceneId": "bo4_dada",
+      "chapter": 4
+    },
+    "bo4_dinner__accuse": {
+      "id": "bo4_dinner__accuse",
+      "background": "senator_dining",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "dialogue",
+          "speakerId": "amaka",
+          "expression": "angry",
+          "text": "You sent Dàda to the hospital the night before my grandmother died."
+        },
+        {
+          "id": "b2",
+          "type": "narration",
+          "text": "Aunty Folake goes grey. The servants freeze. The Senator only sighs, like a man whose dinner guest has used the wrong fork."
+        },
+        {
+          "id": "b3",
+          "type": "dialogue",
+          "speakerId": "senator",
+          "expression": "normal",
+          "text": "Your grandmother had many visitors, Amaka. She was a very loved woman."
+        }
+      ],
+      "nextSceneId": "bo4_dada",
+      "chapter": 4
+    },
     "bo4_dinner": {
       "id": "bo4_dinner",
       "background": "senator_dining",
@@ -2494,7 +3109,7 @@
         {
           "id": "play_along",
           "text": "Smile. \"A studio. That's very generous, Senator.\"",
-          "nextSceneId": "bo4_dada",
+          "nextSceneId": "bo4_dinner__play_along",
           "effects": {
             "heat": -1
           }
@@ -2502,7 +3117,7 @@
         {
           "id": "accuse",
           "text": "\"You sent Dàda to the hospital the night before my grandmother died.\"",
-          "nextSceneId": "bo4_dada",
+          "nextSceneId": "bo4_dinner__accuse",
           "effects": {
             "heat": 3,
             "bond": 1
@@ -2577,6 +3192,32 @@
       "nextSceneId": "bo4_dada",
       "chapter": 4
     },
+    "bo4_dada__photograph": {
+      "id": "bo4_dada__photograph",
+      "background": "mansion_hallway_night",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "Click. Click. Click. You put every page back exactly where it was, the corners lined up with the dust marks, the way they taught you in training."
+        }
+      ],
+      "nextSceneId": "bo4_caught",
+      "chapter": 4
+    },
+    "bo4_dada__take_it": {
+      "id": "bo4_dada__take_it",
+      "background": "mansion_hallway_night",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "You fold the originals into your jacket. Photos can be called fakes. Paper with a pharmacy stamp is harder to argue with."
+        }
+      ],
+      "nextSceneId": "bo4_caught",
+      "chapter": 4
+    },
     "bo4_dada": {
       "id": "bo4_dada",
       "background": "mansion_hallway_night",
@@ -2616,7 +3257,7 @@
         {
           "id": "photograph",
           "text": "Photograph everything. Put it back exactly as it was.",
-          "nextSceneId": "bo4_caught",
+          "nextSceneId": "bo4_dada__photograph",
           "effects": {
             "evidence": 2
           }
@@ -2624,7 +3265,7 @@
         {
           "id": "take_it",
           "text": "Take the originals. Photos can be called fakes.",
-          "nextSceneId": "bo4_caught",
+          "nextSceneId": "bo4_dada__take_it",
           "effects": {
             "evidence": 3,
             "heat": 2
@@ -2656,6 +3297,67 @@
       "nextSceneId": "bo4_distraction",
       "chapter": 4
     },
+    "bo4_distraction__smash_case": {
+      "id": "bo4_distraction__smash_case",
+      "background": "senator_dining",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "You stand, take two steps and shove the glass case with both hands. It hits the marble and explodes."
+        },
+        {
+          "id": "b2",
+          "type": "narration",
+          "text": "Every alarm in the house goes off at once. Somewhere, a dog starts barking. The Senator does not move. He is looking only at the full moon, rolling across the floor."
+        }
+      ],
+      "nextSceneId": "bo4_escape",
+      "chapter": 4
+    },
+    "bo4_distraction__faint": {
+      "id": "bo4_distraction__faint",
+      "background": "senator_dining",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "You put a hand to your forehead, sway, and go down, taking the tablecloth, the wine and the Senator's soup with you."
+        },
+        {
+          "id": "b2",
+          "type": "dialogue",
+          "speakerId": "folake",
+          "expression": "shocked",
+          "text": "Somebody help her! She hasn't eaten since the funeral!"
+        },
+        {
+          "id": "b3",
+          "type": "narration",
+          "text": "It is a terrible performance. It works anyway."
+        }
+      ],
+      "nextSceneId": "bo4_escape",
+      "chapter": 4
+    },
+    "bo4_distraction__kunle_horn": {
+      "id": "bo4_distraction__kunle_horn",
+      "background": "senator_dining",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "You type under the table without looking. Thirty seconds later, outside the gate, a car horn starts and does not stop."
+        },
+        {
+          "id": "b2",
+          "type": "narration",
+          "text": "Every guard in the house runs toward it."
+        }
+      ],
+      "nextSceneId": "bo4_escape",
+      "chapter": 4
+    },
     "bo4_distraction": {
       "id": "bo4_distraction",
       "background": "senator_dining",
@@ -2685,7 +3387,7 @@
         {
           "id": "smash_case",
           "text": "Knock the glass case off the plinth. Every alarm in Ikoyi.",
-          "nextSceneId": "bo4_escape",
+          "nextSceneId": "bo4_distraction__smash_case",
           "effects": {
             "heat": 2,
             "tunde": 1,
@@ -2695,7 +3397,7 @@
         {
           "id": "faint",
           "text": "Faint. Dramatically. Take the tablecloth with you.",
-          "nextSceneId": "bo4_escape",
+          "nextSceneId": "bo4_distraction__faint",
           "effects": {
             "folakeTrust": 1,
             "tunde": 1
@@ -2704,7 +3406,7 @@
         {
           "id": "kunle_horn",
           "text": "Text Kunle: \"HORN. NOW. Don't stop.\"",
-          "nextSceneId": "bo4_escape",
+          "nextSceneId": "bo4_distraction__kunle_horn",
           "condition": {
             "stat": "wearing",
             "equals": 0
@@ -2715,6 +3417,60 @@
           }
         }
       ],
+      "chapter": 4
+    },
+    "bo4_escape__patch_lip": {
+      "id": "bo4_escape__patch_lip",
+      "background": "car_escape_night",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "You take the handkerchief and press it to his lip yourself. He goes very still."
+        },
+        {
+          "id": "b2",
+          "type": "dialogue",
+          "speakerId": "tunde",
+          "expression": "happy",
+          "text": "That's... thank you."
+        },
+        {
+          "id": "b3",
+          "type": "dialogue",
+          "speakerId": "kunle",
+          "expression": "normal",
+          "text": "Please. I am driving. Nobody needs to be romantic in my car."
+        }
+      ],
+      "nextSceneId": "bo4_end",
+      "chapter": 4
+    },
+    "bo4_escape__scold": {
+      "id": "bo4_escape__scold",
+      "background": "car_escape_night",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "dialogue",
+          "speakerId": "amaka",
+          "expression": "angry",
+          "text": "You were supposed to be gone ten minutes, not thirty!"
+        },
+        {
+          "id": "b2",
+          "type": "dialogue",
+          "speakerId": "tunde",
+          "expression": "happy",
+          "text": "I got distracted. By evidence. And a man with a gun."
+        },
+        {
+          "id": "b3",
+          "type": "narration",
+          "text": "You hit his arm. He laughs. Then you both stop laughing, because you nearly lost him."
+        }
+      ],
+      "nextSceneId": "bo4_end",
       "chapter": 4
     },
     "bo4_escape": {
@@ -2764,7 +3520,7 @@
         {
           "id": "patch_lip",
           "text": "Take the handkerchief. Hold it to his lip yourself.",
-          "nextSceneId": "bo4_end",
+          "nextSceneId": "bo4_escape__patch_lip",
           "effects": {
             "tunde": 2
           }
@@ -2772,7 +3528,7 @@
         {
           "id": "scold",
           "text": "\"You were supposed to be gone ten minutes, not thirty!\"",
-          "nextSceneId": "bo4_end",
+          "nextSceneId": "bo4_escape__scold",
           "effects": {
             "tunde": 1,
             "kunle": 1
@@ -2930,6 +3686,37 @@
       ],
       "chapter": 5
     },
+    "bo5_cathedral__together": {
+      "id": "bo5_cathedral__together",
+      "background": "church_interior",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "You hold them together, one in each hand. For a second, nothing. Then the crescent starts to hum again, louder than before, and the dark moon goes from cold to cool."
+        },
+        {
+          "id": "b2",
+          "type": "narration",
+          "text": "Somewhere very far away, something turns over in its sleep."
+        }
+      ],
+      "nextSceneId": "bo5_warehouse",
+      "chapter": 5
+    },
+    "bo5_cathedral__separate": {
+      "id": "bo5_cathedral__separate",
+      "background": "church_interior",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "You wrap the dark moon back in Grandma's choir robe and put it in a different pocket from the crescent. The hum comes back, slowly. You breathe again."
+        }
+      ],
+      "nextSceneId": "bo5_warehouse",
+      "chapter": 5
+    },
     "bo5_cathedral": {
       "id": "bo5_cathedral",
       "background": "church_interior",
@@ -2971,7 +3758,7 @@
         {
           "id": "together",
           "text": "Hold both keys together. Make the crescent sing again.",
-          "nextSceneId": "bo5_warehouse",
+          "nextSceneId": "bo5_cathedral__together",
           "effects": {
             "bond": 2
           }
@@ -2979,7 +3766,7 @@
         {
           "id": "separate",
           "text": "Wrap the dark moon back in her robe. Keep them apart until you need them.",
-          "nextSceneId": "bo5_warehouse",
+          "nextSceneId": "bo5_cathedral__separate",
           "effects": {
             "kunle": 1
           }
@@ -3136,6 +3923,66 @@
       "nextSceneId": "bo5_bench",
       "chapter": 5
     },
+    "bo5_bench__kiss": {
+      "id": "bo5_bench__kiss",
+      "background": "freedom_park_bench",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "You kiss him. It tastes of the night air and something you should have done twenty years ago."
+        },
+        {
+          "id": "b2",
+          "type": "dialogue",
+          "speakerId": "tunde",
+          "expression": "happy",
+          "text": "I fell out of a tree for that."
+        }
+      ],
+      "nextSceneId": "bo5_plan",
+      "chapter": 5
+    },
+    "bo5_bench__hands": {
+      "id": "bo5_bench__hands",
+      "background": "freedom_park_bench",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "You take his hand. Neither of you says anything. You stay like that until the park lamps click off at midnight."
+        }
+      ],
+      "nextSceneId": "bo5_plan",
+      "chapter": 5
+    },
+    "bo5_bench__friends": {
+      "id": "bo5_bench__friends",
+      "background": "freedom_park_bench",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "dialogue",
+          "speakerId": "amaka",
+          "expression": "normal",
+          "text": "Next to me. As my friend. I need my friend tomorrow."
+        },
+        {
+          "id": "b2",
+          "type": "dialogue",
+          "speakerId": "tunde",
+          "expression": "normal",
+          "text": "Then that's what you'll have."
+        },
+        {
+          "id": "b3",
+          "type": "narration",
+          "text": "He means it. You can tell, because he doesn't look disappointed. Only a little bit."
+        }
+      ],
+      "nextSceneId": "bo5_plan",
+      "chapter": 5
+    },
     "bo5_bench": {
       "id": "bo5_bench",
       "background": "freedom_park_bench",
@@ -3183,7 +4030,7 @@
         {
           "id": "kiss",
           "text": "Kiss him.",
-          "nextSceneId": "bo5_plan",
+          "nextSceneId": "bo5_bench__kiss",
           "set": {
             "romance": 1
           },
@@ -3194,7 +4041,7 @@
         {
           "id": "hands",
           "text": "Take his hand and hold it until the lamps go off.",
-          "nextSceneId": "bo5_plan",
+          "nextSceneId": "bo5_bench__hands",
           "set": {
             "romance": 2
           },
@@ -3205,7 +4052,7 @@
         {
           "id": "friends",
           "text": "\"Next to me. As my friend. I need my friend tomorrow.\"",
-          "nextSceneId": "bo5_plan",
+          "nextSceneId": "bo5_bench__friends",
           "set": {
             "romance": 3
           },
@@ -3215,6 +4062,61 @@
           }
         }
       ],
+      "chapter": 5
+    },
+    "bo5_plan__real_keys": {
+      "id": "bo5_plan__real_keys",
+      "background": "folake_house",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "dialogue",
+          "speakerId": "amaka",
+          "expression": "normal",
+          "text": "I'm the keeper. I take the real keys."
+        },
+        {
+          "id": "b2",
+          "type": "narration",
+          "text": "Baba Àdìó nods once, the way he must have nodded at your grandmother a hundred times."
+        }
+      ],
+      "nextSceneId": "bo5_end",
+      "chapter": 5
+    },
+    "bo5_plan__fakes": {
+      "id": "bo5_plan__fakes",
+      "background": "folake_house",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "Baba Àdìó works all afternoon in Folake's back yard over a charcoal fire. By evening, two false keys are cooling on a towel. Kunle's jacket gets a new lining."
+        }
+      ],
+      "nextSceneId": "bo5_end",
+      "chapter": 5
+    },
+    "bo5_plan__stream": {
+      "id": "bo5_plan__stream",
+      "background": "folake_house",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "dialogue",
+          "speakerId": "tunde",
+          "expression": "normal",
+          "text": "I'll stream every second of it. If he does anything, the whole country watches."
+        },
+        {
+          "id": "b2",
+          "type": "dialogue",
+          "speakerId": "kunle",
+          "expression": "happy",
+          "text": "Finally. My face on national television."
+        }
+      ],
+      "nextSceneId": "bo5_end",
       "chapter": 5
     },
     "bo5_plan": {
@@ -3260,7 +4162,7 @@
         {
           "id": "real_keys",
           "text": "Take the real keys. You're the keeper. This is your job.",
-          "nextSceneId": "bo5_end",
+          "nextSceneId": "bo5_plan__real_keys",
           "set": {
             "plan": 1
           },
@@ -3271,7 +4173,7 @@
         {
           "id": "fakes",
           "text": "Take Baba Àdìó's fakes. Keep the real keys hidden until the last moment.",
-          "nextSceneId": "bo5_end",
+          "nextSceneId": "bo5_plan__fakes",
           "set": {
             "plan": 2
           },
@@ -3283,7 +4185,7 @@
         {
           "id": "stream",
           "text": "Take the real keys, and let Tunde stream every second.",
-          "nextSceneId": "bo5_end",
+          "nextSceneId": "bo5_plan__stream",
           "set": {
             "plan": 3
           },
@@ -3410,6 +4312,191 @@
             "stat": "plan",
             "equals": 2
           }
+        },
+        {
+          "id": "b9",
+          "type": "dialogue",
+          "speakerId": "senator",
+          "expression": "angry",
+          "text": "Dàda. Help her decide."
+        },
+        {
+          "id": "b10",
+          "type": "narration",
+          "text": "Dàda lifts the gun. Not at you. At Aunty Folake, who smiles at him politely, the way she smiles at strangers.",
+          "effect": "shake"
+        },
+        {
+          "id": "b11",
+          "type": "narration",
+          "text": "Under your shirt, the crescent burns. Every keeper who ever wore it is awake, and waiting to see what you do."
+        }
+      ],
+      "choices": [
+        {
+          "id": "blast",
+          "text": "Call on the crescent. Let every keeper before you strike through your hand.",
+          "nextSceneId": "bo6_blast",
+          "effects": {
+            "folakeTrust": 1
+          },
+          "set": {
+            "dada": 1
+          },
+          "statCost": {
+            "stat": "bond",
+            "amount": 4
+          }
+        },
+        {
+          "id": "shield",
+          "text": "Step in front of Folake. Hold the crescent up like a shield.",
+          "nextSceneId": "bo6_shield",
+          "effects": {
+            "folakeTrust": 1,
+            "heat": 1
+          },
+          "set": {
+            "dada": 2
+          }
+        },
+        {
+          "id": "rush",
+          "text": "Throw yourself at Dàda before he can fire.",
+          "nextSceneId": "bo6_rush",
+          "effects": {
+            "heat": 2
+          },
+          "set": {
+            "dada": 3
+          }
+        }
+      ],
+      "chapter": 6
+    },
+    "bo6_blast": {
+      "id": "bo6_blast",
+      "background": "lagoon_shrine_eclipse",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "You don't decide to do it. You just open your hand."
+        },
+        {
+          "id": "b2",
+          "type": "narration",
+          "text": "Light comes out of the crescent like a struck match the size of a house. White, then gold, then the deep brass colour of the bronze itself.",
+          "effect": "flash"
+        },
+        {
+          "id": "b3",
+          "type": "narration",
+          "text": "It hits Dàda in the chest and lifts him off his feet. He lands in the shallows ten metres away. The gun goes somewhere at the bottom of Lekki lagoon and stays there.",
+          "effect": "shake"
+        },
+        {
+          "id": "b4",
+          "type": "narration",
+          "text": "For one second you hear them: a hundred women's voices, laughing, the way your grandmother laughed when she won at ludo."
+        },
+        {
+          "id": "b5",
+          "type": "dialogue",
+          "speakerId": "senator",
+          "expression": "shocked",
+          "text": "That is not possible. The keeper does not fight. The keeper opens."
+        },
+        {
+          "id": "b6",
+          "type": "dialogue",
+          "speakerId": "amaka",
+          "expression": "angry",
+          "text": "This keeper does both."
+        },
+        {
+          "id": "b7",
+          "type": "narration",
+          "text": "The crescent cools against your skin. It feels lighter. It cost you something. You can feel the gap where it was."
+        },
+        {
+          "id": "b8",
+          "type": "dialogue",
+          "speakerId": "folake",
+          "expression": "confused",
+          "text": "That was very bright, dear.",
+          "condition": {
+            "stat": "folakeTrust",
+            "min": 2
+          }
+        }
+      ],
+      "nextSceneId": "bo6_tunde",
+      "chapter": 6
+    },
+    "bo6_shield": {
+      "id": "bo6_shield",
+      "background": "lagoon_shrine_eclipse",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "You step in front of Aunty Folake and hold up the crescent, and you are absolutely sure you are about to die."
+        },
+        {
+          "id": "b2",
+          "type": "narration",
+          "text": "The gun goes off. The crescent flares. The bullet hits something that is not quite air and spins away into the dark.",
+          "effect": "flash"
+        },
+        {
+          "id": "b3",
+          "type": "narration",
+          "text": "The second shot does not miss completely. It tears across your upper arm, hot and then cold. You stay standing. You don't know how.",
+          "effect": "shake"
+        },
+        {
+          "id": "b4",
+          "type": "dialogue",
+          "speakerId": "amaka",
+          "expression": "angry",
+          "text": "You will have to shoot through me. And I don't think it will let you."
+        },
+        {
+          "id": "b5",
+          "type": "narration",
+          "text": "Dàda looks at the gun as if it has betrayed him. He doesn't fire again. But he doesn't drop it either."
+        }
+      ],
+      "nextSceneId": "bo6_tunde",
+      "chapter": 6
+    },
+    "bo6_rush": {
+      "id": "bo6_rush",
+      "background": "lagoon_shrine_eclipse",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "You run. Three steps on wet rock. You hit Dàda at the waist and the two of you go down hard.",
+          "effect": "shake"
+        },
+        {
+          "id": "b2",
+          "type": "narration",
+          "text": "The gun fires once into the sky. Somewhere behind you, Kunle screams a word your grandmother would have washed his mouth out for."
+        },
+        {
+          "id": "b3",
+          "type": "narration",
+          "text": "Dàda is twice your size. He rolls, pins you, and his forearm is across your throat, and the moon is still going dark above his head."
+        },
+        {
+          "id": "b4",
+          "type": "dialogue",
+          "speakerId": "senator",
+          "expression": "normal",
+          "text": "Don't hurt her hands. I need her hands."
         }
       ],
       "nextSceneId": "bo6_tunde",
@@ -3445,11 +4532,47 @@
         {
           "id": "b4",
           "type": "narration",
-          "text": "Dàda's gun hand is drifting toward Amaka. The moon is three-quarters gone."
+          "text": "Dàda's gun hand is drifting toward Amaka. The moon is three-quarters gone.",
+          "variants": [
+            {
+              "condition": {
+                "stat": "dada",
+                "equals": 1
+              },
+              "text": "Dàda is on his back in the shallows, gun gone, groaning. Amaka did that. With light. You are going to need a very long time to process this. The moon is three-quarters gone."
+            },
+            {
+              "condition": {
+                "stat": "dada",
+                "equals": 2
+              },
+              "text": "Amaka is bleeding. She is standing in front of her aunt with her arm running red and the pendant blazing, and Dàda still has the gun. The moon is three-quarters gone."
+            },
+            {
+              "condition": {
+                "stat": "dada",
+                "equals": 3
+              },
+              "text": "Dàda has Amaka pinned on the rock with his arm across her throat. Her heels are kicking. The moon is three-quarters gone."
+            }
+          ]
         }
       ],
       "pov": "tunde",
       "choices": [
+        {
+          "id": "secure",
+          "text": "Get to Dàda before he gets up. Tie his hands with your belt.",
+          "nextSceneId": "bo6_ritual",
+          "effects": {
+            "tunde": 1,
+            "evidence": 1
+          },
+          "condition": {
+            "stat": "dada",
+            "equals": 1
+          }
+        },
         {
           "id": "move_now",
           "text": "Move now. Take Dàda down before the moon goes dark.",
@@ -3457,6 +4580,12 @@
           "effects": {
             "tunde": 1,
             "heat": 1
+          },
+          "condition": {
+            "not": {
+              "stat": "dada",
+              "equals": 1
+            }
           }
         },
         {
@@ -3470,6 +4599,39 @@
       ],
       "chapter": 6
     },
+    "bo6_ritual__refuse": {
+      "id": "bo6_ritual__refuse",
+      "background": "lagoon_shrine_eclipse",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "dialogue",
+          "speakerId": "amaka",
+          "expression": "angry",
+          "text": "You're not her. You've never been her. She would never ask me for anything."
+        }
+      ],
+      "nextSceneId": "bo6_turn",
+      "chapter": 6
+    },
+    "bo6_ritual__name_it": {
+      "id": "bo6_ritual__name_it",
+      "background": "lagoon_shrine_eclipse",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "You say it. The name from the journal, the one Grandma underlined three times. It comes out of your mouth like a stone."
+        },
+        {
+          "id": "b2",
+          "type": "narration",
+          "text": "The thousand voices stop. For one second, there is only one, and it sounds afraid."
+        }
+      ],
+      "nextSceneId": "bo6_turn",
+      "chapter": 6
+    },
     "bo6_ritual": {
       "id": "bo6_ritual",
       "background": "lagoon_shrine_eclipse",
@@ -3479,6 +4641,20 @@
           "type": "narration",
           "text": "Below the platform, a shout, a scuffle, a gun skittering across the rock into the lagoon. Tunde has Dàda face-down on the stone.",
           "variants": [
+            {
+              "condition": {
+                "stat": "dada",
+                "equals": 1
+              },
+              "text": "In the shallows, Tunde sits on a groaning Dàda and ties his wrists with a belt. The gun is at the bottom of the lagoon, where you sent it. The Senator is alone now, and he knows it."
+            },
+            {
+              "condition": {
+                "stat": "dada",
+                "equals": 3
+              },
+              "text": "The weight comes off your throat all at once. Tunde has Dàda by the collar and drives him face-first into the rock, and the gun goes skittering into the lagoon. You breathe. It hurts. You breathe anyway."
+            },
             {
               "condition": {
                 "stat": "tunde",
@@ -3523,7 +4699,7 @@
         {
           "id": "refuse",
           "text": "\"You're not her. You've never been her.\"",
-          "nextSceneId": "bo6_turn",
+          "nextSceneId": "bo6_ritual__refuse",
           "effects": {
             "bond": 1
           }
@@ -3531,7 +4707,7 @@
         {
           "id": "name_it",
           "text": "Say the name from Grandma's journal. The real one.",
-          "nextSceneId": "bo6_turn",
+          "nextSceneId": "bo6_ritual__name_it",
           "effects": {
             "bond": 3
           },

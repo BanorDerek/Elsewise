@@ -93,6 +93,14 @@
       "description": "How exposed the crew is. Higher is worse."
     },
     {
+      "id": "getaway",
+      "label": "How Osaro got the queen back",
+      "color": "#888",
+      "icon": "mask",
+      "hidden": true,
+      "description": "1 crew moved as one, 2 fought for her, 3 stalled Rennick"
+    },
+    {
       "id": "recruited",
       "label": "Who she called first",
       "color": "#888",
@@ -551,6 +559,28 @@
       ],
       "chapter": 1
     },
+    "bj_efe__promise": {
+      "id": "bj_efe__promise",
+      "background": "efe_kitchen",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "dialogue",
+          "speakerId": "osaro",
+          "expression": "normal",
+          "text": "I promise, Auntie. It goes home."
+        },
+        {
+          "id": "b2",
+          "type": "dialogue",
+          "speakerId": "efe",
+          "expression": "normal",
+          "text": "Good. Now eat. Nobody commits a crime on an empty stomach in my kitchen."
+        }
+      ],
+      "nextSceneId": "bj_crew",
+      "chapter": 1
+    },
     "bj_efe": {
       "id": "bj_efe",
       "background": "efe_kitchen",
@@ -598,7 +628,7 @@
         {
           "id": "promise",
           "text": "\"I promise, Auntie. It goes home.\"",
-          "nextSceneId": "bj_crew",
+          "nextSceneId": "bj_efe__promise",
           "effects": {
             "crew": 1
           }
@@ -757,6 +787,32 @@
       ],
       "chapter": 1
     },
+    "bj_replica__all_night": {
+      "id": "bj_replica__all_night",
+      "background": "replica_workshop",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "You work until the trains stop and start again. Every bead. Every pit. Every place where five hundred years of hands have worn the bronze smooth. At dawn, Bisi finds you asleep with a brush still in your hand."
+        }
+      ],
+      "nextSceneId": "bj_ashcombe",
+      "chapter": 1
+    },
+    "bj_replica__good_enough": {
+      "id": "bj_replica__good_enough",
+      "background": "replica_workshop",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "You put the brush down at midnight. Good enough. You lie awake until three anyway, thinking about Voss and her shopping."
+        }
+      ],
+      "nextSceneId": "bj_ashcombe",
+      "chapter": 1
+    },
     "bj_replica": {
       "id": "bj_replica",
       "background": "replica_workshop",
@@ -804,7 +860,7 @@
         {
           "id": "all_night",
           "text": "Work all night on the patina. Every bead. Every pit.",
-          "nextSceneId": "bj_ashcombe",
+          "nextSceneId": "bj_replica__all_night",
           "effects": {
             "planQuality": 2
           }
@@ -812,7 +868,7 @@
         {
           "id": "good_enough",
           "text": "Good enough. Sleep matters too, and time is short.",
-          "nextSceneId": "bj_ashcombe",
+          "nextSceneId": "bj_replica__good_enough",
           "effects": {
             "risk": 1
           }
@@ -869,6 +925,80 @@
       "nextSceneId": "bj_ashcombe",
       "chapter": 1
     },
+    "bj_ashcombe__bite_tongue": {
+      "id": "bj_ashcombe__bite_tongue",
+      "background": "auction_basement",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "dialogue",
+          "speakerId": "osaro",
+          "expression": "normal",
+          "text": "She's extraordinary, Sir Julian."
+        },
+        {
+          "id": "b2",
+          "type": "narration",
+          "text": "You say nothing else. You smile until your face aches. He pats the crate once more and leaves, pleased with his conversation."
+        }
+      ],
+      "nextSceneId": "bj_voss",
+      "chapter": 1
+    },
+    "bj_ashcombe__correct_him": {
+      "id": "bj_ashcombe__correct_him",
+      "background": "auction_basement",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "dialogue",
+          "speakerId": "osaro",
+          "expression": "normal",
+          "text": "The city burned because the soldiers set it on fire, sir. She didn't need saving from them."
+        },
+        {
+          "id": "b2",
+          "type": "narration",
+          "text": "Sir Julian's smile doesn't move. He looks at you the way you might look at a painting that has started to talk."
+        },
+        {
+          "id": "b3",
+          "type": "dialogue",
+          "speakerId": "ashcombe",
+          "expression": "normal",
+          "text": "How very passionate. Do carry on with the photographs."
+        }
+      ],
+      "nextSceneId": "bj_voss",
+      "chapter": 1
+    },
+    "bj_ashcombe__ask_buyer_ashcombe": {
+      "id": "bj_ashcombe__ask_buyer_ashcombe",
+      "background": "auction_basement",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "dialogue",
+          "speakerId": "osaro",
+          "expression": "happy",
+          "text": "Is the new guardian someone who will let people see her?"
+        },
+        {
+          "id": "b2",
+          "type": "dialogue",
+          "speakerId": "ashcombe",
+          "expression": "normal",
+          "text": "Oh, I shouldn't think so. Very private man. Swiss, I believe. Or Swiss money, at any rate."
+        },
+        {
+          "id": "b3",
+          "type": "narration",
+          "text": "He laughs at his own joke all the way up the stairs."
+        }
+      ],
+      "nextSceneId": "bj_voss",
+      "chapter": 1
+    },
     "bj_ashcombe": {
       "id": "bj_ashcombe",
       "background": "auction_basement",
@@ -888,7 +1018,7 @@
           "type": "dialogue",
           "speakerId": "ashcombe",
           "expression": "happy",
-          "text": "Ah, the conservator. Do be careful with her. She has been in my family for a hundred and twenty-seven years."
+          "text": "Ah, the conservator. Do be careful with her. She has been in my family for a hundred and twenty-nine years."
         },
         {
           "id": "b4",
@@ -914,7 +1044,7 @@
         {
           "id": "bite_tongue",
           "text": "Smile. \"She's extraordinary, Sir Julian.\" Say nothing else.",
-          "nextSceneId": "bj_voss",
+          "nextSceneId": "bj_ashcombe__bite_tongue",
           "effects": {
             "cover": 1
           }
@@ -922,7 +1052,7 @@
         {
           "id": "correct_him",
           "text": "\"The city burned because the soldiers set it on fire, sir. She didn't need saving from them.\"",
-          "nextSceneId": "bj_voss",
+          "nextSceneId": "bj_ashcombe__correct_him",
           "effects": {
             "cover": -1,
             "crew": 1
@@ -931,12 +1061,66 @@
         {
           "id": "ask_buyer_ashcombe",
           "text": "Ask, lightly: \"Is the new guardian someone who will let people see her?\"",
-          "nextSceneId": "bj_voss",
+          "nextSceneId": "bj_ashcombe__ask_buyer_ashcombe",
           "effects": {
             "planQuality": 1
           }
         }
       ],
+      "chapter": 1
+    },
+    "bj_voss__client_piece": {
+      "id": "bj_voss__client_piece",
+      "background": "auction_basement",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "dialogue",
+          "speakerId": "osaro",
+          "expression": "normal",
+          "text": "I've been restoring a client's Victorian doorknocker. Very dull."
+        },
+        {
+          "id": "b2",
+          "type": "dialogue",
+          "speakerId": "voss",
+          "expression": "normal",
+          "text": "How dull."
+        },
+        {
+          "id": "b3",
+          "type": "narration",
+          "text": "She writes something in a small black notebook. She doesn't let you see what."
+        }
+      ],
+      "nextSceneId": "bj_marcus",
+      "chapter": 1
+    },
+    "bj_voss__charm_voss": {
+      "id": "bj_voss__charm_voss",
+      "background": "auction_basement",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "dialogue",
+          "speakerId": "osaro",
+          "expression": "happy",
+          "text": "You notice everything. Do you ever get a day off?"
+        },
+        {
+          "id": "b2",
+          "type": "dialogue",
+          "speakerId": "voss",
+          "expression": "normal",
+          "text": "Not since 2009."
+        },
+        {
+          "id": "b3",
+          "type": "narration",
+          "text": "For half a second, something like a smile. Then it's gone."
+        }
+      ],
+      "nextSceneId": "bj_marcus",
       "chapter": 1
     },
     "bj_voss": {
@@ -977,7 +1161,7 @@
         {
           "id": "client_piece",
           "text": "\"I've been restoring a client's Victorian doorknocker. Very dull.\"",
-          "nextSceneId": "bj_marcus",
+          "nextSceneId": "bj_voss__client_piece",
           "effects": {
             "cover": 1
           }
@@ -985,7 +1169,7 @@
         {
           "id": "charm_voss",
           "text": "Smile. \"You notice everything. Do you ever get a day off?\"",
-          "nextSceneId": "bj_marcus",
+          "nextSceneId": "bj_voss__charm_voss",
           "effects": {
             "cover": 1,
             "risk": 1
@@ -1148,6 +1332,52 @@
       "nextSceneId": "bj_gala",
       "chapter": 1
     },
+    "bj_gala__fire_alarm": {
+      "id": "bj_gala__fire_alarm",
+      "background": "gala_ballroom",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "You touch your earpiece twice. Somewhere upstairs, an alarm starts screaming. A hundred people in black tie stampede politely towards the exits."
+        }
+      ],
+      "nextSceneId": "bj_swap",
+      "chapter": 1
+    },
+    "bj_gala__wait_speech": {
+      "id": "bj_gala__wait_speech",
+      "background": "gala_ballroom",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "You wait. The speech goes on for eleven more minutes. Then fireworks bloom over the garden, and every guest drifts out to the terrace with a glass in hand."
+        }
+      ],
+      "nextSceneId": "bj_swap",
+      "chapter": 1
+    },
+    "bj_gala__ashcombe_tour": {
+      "id": "bj_gala__ashcombe_tour",
+      "background": "gala_ballroom",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "dialogue",
+          "speakerId": "osaro",
+          "expression": "happy",
+          "text": "Sir Julian, darling, would you show me the piece yourself? I simply must see her up close."
+        },
+        {
+          "id": "b2",
+          "type": "narration",
+          "text": "He is delighted. He leads you to the vault personally, unlocks it with his own key and talks for ten minutes about his grandfather. You don't hear a word."
+        }
+      ],
+      "nextSceneId": "bj_swap",
+      "chapter": 1
+    },
     "bj_gala": {
       "id": "bj_gala",
       "background": "gala_ballroom",
@@ -1182,7 +1412,7 @@
         {
           "id": "fire_alarm",
           "text": "Signal Bisi to trip the fire alarm.",
-          "nextSceneId": "bj_swap",
+          "nextSceneId": "bj_gala__fire_alarm",
           "effects": {
             "risk": 1
           }
@@ -1190,7 +1420,7 @@
         {
           "id": "wait_speech",
           "text": "Wait. When the speech ends, everyone goes to the terrace for the fireworks.",
-          "nextSceneId": "bj_swap",
+          "nextSceneId": "bj_gala__wait_speech",
           "effects": {
             "planQuality": 1
           }
@@ -1198,7 +1428,7 @@
         {
           "id": "ashcombe_tour",
           "text": "Ask Sir Julian, in your best posh accent, to show you the piece himself.",
-          "nextSceneId": "bj_swap",
+          "nextSceneId": "bj_gala__ashcombe_tour",
           "premium": true,
           "gemCost": 10,
           "effects": {
@@ -1207,6 +1437,32 @@
           }
         }
       ],
+      "chapter": 1
+    },
+    "bj_van__roadworks": {
+      "id": "bj_van__roadworks",
+      "background": "m25_night_van",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "You walk up to the van in a hard hat and a high-vis vest. \"Safety inspection, lads. Won't take a minute.\" Both guards get out to stretch their legs. Nobody checks the back."
+        }
+      ],
+      "nextSceneId": "bj_swap",
+      "chapter": 1
+    },
+    "bj_van__fuel_stop": {
+      "id": "bj_van__fuel_stop",
+      "background": "m25_night_van",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "You let them go. Forty minutes later, the van pulls into Heston services with an empty tank, and two guards go in for a full English breakfast."
+        }
+      ],
+      "nextSceneId": "bj_swap",
       "chapter": 1
     },
     "bj_van": {
@@ -1245,7 +1501,7 @@
         {
           "id": "roadworks",
           "text": "Keep up the roadworks act. Swap it during the \"safety inspection.\"",
-          "nextSceneId": "bj_swap",
+          "nextSceneId": "bj_van__roadworks",
           "effects": {
             "risk": 1
           }
@@ -1253,12 +1509,38 @@
         {
           "id": "fuel_stop",
           "text": "Let them go. Bisi's drone has already disabled the van's fuel gauge. They'll stop at Heston services.",
-          "nextSceneId": "bj_swap",
+          "nextSceneId": "bj_van__fuel_stop",
           "effects": {
             "planQuality": 1
           }
         }
       ],
+      "chapter": 1
+    },
+    "bj_sewer__push_on": {
+      "id": "bj_sewer__push_on",
+      "background": "victorian_sewer",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "You cut the grate with water at your chest, cold enough to stop your heart. It gives on the third try."
+        }
+      ],
+      "nextSceneId": "bj_swap",
+      "chapter": 1
+    },
+    "bj_sewer__wait_signal": {
+      "id": "bj_sewer__wait_signal",
+      "background": "victorian_sewer",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "You wait in the dark, water rising past your waist, counting. Then Bisi: \"Loop's running, babe. Go.\""
+        }
+      ],
+      "nextSceneId": "bj_swap",
       "chapter": 1
     },
     "bj_sewer": {
@@ -1287,7 +1569,7 @@
         {
           "id": "push_on",
           "text": "Push on. Cut the grate now.",
-          "nextSceneId": "bj_swap",
+          "nextSceneId": "bj_sewer__push_on",
           "effects": {
             "risk": 1
           }
@@ -1295,7 +1577,7 @@
         {
           "id": "wait_signal",
           "text": "Wait for the signal that the vault camera loop is running.",
-          "nextSceneId": "bj_swap",
+          "nextSceneId": "bj_sewer__wait_signal",
           "effects": {
             "planQuality": 1
           }
@@ -1590,6 +1872,32 @@
       "nextSceneId": "bj2_mark",
       "chapter": 2
     },
+    "bj2_mark__efe_now": {
+      "id": "bj2_mark__efe_now",
+      "background": "replica_workshop",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "You drive to Peckham at 3 a.m. with the bronze wrapped in a towel on the passenger seat."
+        }
+      ],
+      "nextSceneId": "bj2_efe",
+      "chapter": 2
+    },
+    "bj2_mark__call_benin": {
+      "id": "bj2_mark__call_benin",
+      "background": "replica_workshop",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "Your mother picks up on the fifth ring, half asleep. When you say \"1994\" and \"Papa Nosa\", she goes very quiet."
+        }
+      ],
+      "nextSceneId": "bj2_efe",
+      "chapter": 2
+    },
     "bj2_mark": {
       "id": "bj2_mark",
       "background": "replica_workshop",
@@ -1629,7 +1937,7 @@
         {
           "id": "efe_now",
           "text": "Go to Auntie Efe. Now. In the middle of the night.",
-          "nextSceneId": "bj2_efe",
+          "nextSceneId": "bj2_mark__efe_now",
           "effects": {
             "crew": 1
           }
@@ -1637,7 +1945,7 @@
         {
           "id": "call_benin",
           "text": "Call your mother in Benin City. Wake her up. Ask about 1994.",
-          "nextSceneId": "bj2_efe",
+          "nextSceneId": "bj2_mark__call_benin",
           "set": {
             "askedMum": 1
           },
@@ -1646,6 +1954,55 @@
           }
         }
       ],
+      "chapter": 2
+    },
+    "bj2_efe__forgive_efe": {
+      "id": "bj2_efe__forgive_efe",
+      "background": "efe_kitchen",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "You take her hand across the table."
+        },
+        {
+          "id": "b2",
+          "type": "dialogue",
+          "speakerId": "osaro",
+          "expression": "normal",
+          "text": "You kept his promise. Now help me keep mine."
+        },
+        {
+          "id": "b3",
+          "type": "dialogue",
+          "speakerId": "efe",
+          "expression": "sad",
+          "text": "For thirty years I have been waiting for somebody to say that."
+        }
+      ],
+      "nextSceneId": "bj2_police",
+      "chapter": 2
+    },
+    "bj2_efe__angry_efe": {
+      "id": "bj2_efe__angry_efe",
+      "background": "efe_kitchen",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "dialogue",
+          "speakerId": "osaro",
+          "expression": "angry",
+          "text": "You let me risk prison for a copy, Auntie."
+        },
+        {
+          "id": "b2",
+          "type": "dialogue",
+          "speakerId": "efe",
+          "expression": "sad",
+          "text": "I let you risk prison for the truth. I didn't know it was a copy until you did. Sit down. Drink your tea. Then shout."
+        }
+      ],
+      "nextSceneId": "bj2_police",
       "chapter": 2
     },
     "bj2_efe": {
@@ -1699,7 +2056,7 @@
         {
           "id": "forgive_efe",
           "text": "Take her hand. \"You kept his promise. Now help me keep mine.\"",
-          "nextSceneId": "bj2_police",
+          "nextSceneId": "bj2_efe__forgive_efe",
           "effects": {
             "crew": 2
           }
@@ -1707,13 +2064,73 @@
         {
           "id": "angry_efe",
           "text": "\"You let me risk prison for a copy, Auntie.\"",
-          "nextSceneId": "bj2_police",
+          "nextSceneId": "bj2_efe__angry_efe",
           "effects": {
             "planQuality": 1,
             "crew": -1
           }
         }
       ],
+      "chapter": 2
+    },
+    "bj2_police__nothing": {
+      "id": "bj2_police__nothing",
+      "background": "police_interview",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "dialogue",
+          "speakerId": "osaro",
+          "expression": "normal",
+          "text": "I'd like a lawyer, please."
+        },
+        {
+          "id": "b2",
+          "type": "narration",
+          "text": "DS Okafor-Lee nods as if she expected nothing else. \"Of course. Take your time.\" She doesn't stop watching your hands."
+        }
+      ],
+      "nextSceneId": "bj2_bisi",
+      "chapter": 2
+    },
+    "bj2_police__truth_half": {
+      "id": "bj2_police__truth_half",
+      "background": "police_interview",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "dialogue",
+          "speakerId": "osaro",
+          "expression": "normal",
+          "text": "The piece in that case was a copy long before Friday. Test the alloy. It's modern."
+        },
+        {
+          "id": "b2",
+          "type": "narration",
+          "text": "DS Okafor-Lee stops writing. She looks at you for a long time. \"Now that,\" she says, \"is interesting.\""
+        }
+      ],
+      "nextSceneId": "bj2_bisi",
+      "chapter": 2
+    },
+    "bj2_police__perform": {
+      "id": "bj2_police__perform",
+      "background": "police_interview",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "dialogue",
+          "speakerId": "osaro",
+          "expression": "angry",
+          "text": "This is a disaster for the house! Thirty years of reputation! Who would do this?"
+        },
+        {
+          "id": "b2",
+          "type": "narration",
+          "text": "You are magnificent. Somewhere, a drama teacher feels a disturbance. DS Okafor-Lee writes \"very upset\" in her notebook and underlines it."
+        }
+      ],
+      "nextSceneId": "bj2_bisi",
       "chapter": 2
     },
     "bj2_police": {
@@ -1754,7 +2171,7 @@
         {
           "id": "nothing",
           "text": "Say nothing useful. Ask for a lawyer.",
-          "nextSceneId": "bj2_bisi",
+          "nextSceneId": "bj2_police__nothing",
           "effects": {
             "cover": 1
           }
@@ -1762,7 +2179,7 @@
         {
           "id": "truth_half",
           "text": "Tell her half the truth: the original was a copy long before Friday.",
-          "nextSceneId": "bj2_bisi",
+          "nextSceneId": "bj2_police__truth_half",
           "effects": {
             "planQuality": 1,
             "risk": 1
@@ -1774,7 +2191,7 @@
         {
           "id": "perform",
           "text": "Perform a flawless, outraged professional. \"This is a disaster for the house!\"",
-          "nextSceneId": "bj2_bisi",
+          "nextSceneId": "bj2_police__perform",
           "premium": true,
           "gemCost": 10,
           "effects": {
@@ -1782,6 +2199,32 @@
           }
         }
       ],
+      "chapter": 2
+    },
+    "bj2_bisi__dig_deeper": {
+      "id": "bj2_bisi__dig_deeper",
+      "background": "bisi_den",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "You open a fresh energy drink and go deeper. Shell company. Shell company. Shell company. Then, at 4 a.m., a name that isn't a shell at all."
+        }
+      ],
+      "nextSceneId": "bj2_found",
+      "chapter": 2
+    },
+    "bj2_bisi__cover_tracks": {
+      "id": "bj2_bisi__cover_tracks",
+      "background": "bisi_den",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "First, the crew. You wipe every camera, every card payment, every phone ping from Thursday night. Then, and only then, you go hunting."
+        }
+      ],
+      "nextSceneId": "bj2_found",
       "chapter": 2
     },
     "bj2_bisi": {
@@ -1814,7 +2257,7 @@
         {
           "id": "dig_deeper",
           "text": "Keep digging. Find where the real one is.",
-          "nextSceneId": "bj2_found",
+          "nextSceneId": "bj2_bisi__dig_deeper",
           "effects": {
             "planQuality": 2
           }
@@ -1822,7 +2265,7 @@
         {
           "id": "cover_tracks",
           "text": "First, cover the crew's tracks. Every camera, every card payment, every phone.",
-          "nextSceneId": "bj2_found",
+          "nextSceneId": "bj2_bisi__cover_tracks",
           "effects": {
             "risk": -2,
             "cover": 1
@@ -1941,6 +2384,50 @@
       ],
       "chapter": 3
     },
+    "bj3_marcus__marcus_yes": {
+      "id": "bj3_marcus__marcus_yes",
+      "background": "geneva_lake",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "dialogue",
+          "speakerId": "osaro",
+          "expression": "normal",
+          "text": "Get on the plane."
+        },
+        {
+          "id": "b2",
+          "type": "dialogue",
+          "speakerId": "marcus",
+          "expression": "happy",
+          "text": "Already packing. I'll bring the good coffee."
+        }
+      ],
+      "nextSceneId": "bj3_freeport",
+      "chapter": 3
+    },
+    "bj3_marcus__marcus_no": {
+      "id": "bj3_marcus__marcus_no",
+      "background": "geneva_lake",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "dialogue",
+          "speakerId": "osaro",
+          "expression": "normal",
+          "text": "Not this time, Marcus. Stay safe."
+        },
+        {
+          "id": "b2",
+          "type": "dialogue",
+          "speakerId": "marcus",
+          "expression": "sad",
+          "text": "Understood. If you change your mind, I'm one flight away."
+        }
+      ],
+      "nextSceneId": "bj3_freeport",
+      "chapter": 3
+    },
     "bj3_marcus": {
       "id": "bj3_marcus",
       "background": "geneva_lake",
@@ -2007,7 +2494,7 @@
         {
           "id": "marcus_yes",
           "text": "\"Get on the plane.\"",
-          "nextSceneId": "bj3_freeport",
+          "nextSceneId": "bj3_marcus__marcus_yes",
           "effects": {
             "crew": 2,
             "planQuality": 2
@@ -2019,12 +2506,52 @@
         {
           "id": "marcus_no",
           "text": "\"Not this time, Marcus. Stay safe.\"",
-          "nextSceneId": "bj3_freeport",
+          "nextSceneId": "bj3_marcus__marcus_no",
           "effects": {
             "risk": -1
           }
         }
       ],
+      "chapter": 3
+    },
+    "bj3_freeport__approach_voss": {
+      "id": "bj3_freeport__approach_voss",
+      "background": "geneva_freeport",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "You walk straight up to her. She turns before you reach her, as if she heard you coming in the next country."
+        },
+        {
+          "id": "b2",
+          "type": "dialogue",
+          "speakerId": "voss",
+          "expression": "normal",
+          "text": "Ms. Igbinedion. Of course. Coffee?"
+        }
+      ],
+      "nextSceneId": "bj3_voss",
+      "chapter": 3
+    },
+    "bj3_freeport__follow_voss": {
+      "id": "bj3_freeport__follow_voss",
+      "background": "geneva_freeport",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "You follow her along the Rhône, three bridges and a tram stop. At the fourth bridge, she stops, turns round and waves at you."
+        },
+        {
+          "id": "b2",
+          "type": "dialogue",
+          "speakerId": "voss",
+          "expression": "normal",
+          "text": "You're terrible at this. Let's get a coffee."
+        }
+      ],
+      "nextSceneId": "bj3_voss",
       "chapter": 3
     },
     "bj3_freeport": {
@@ -2066,7 +2593,7 @@
         {
           "id": "approach_voss",
           "text": "Walk straight up to her.",
-          "nextSceneId": "bj3_voss",
+          "nextSceneId": "bj3_freeport__approach_voss",
           "effects": {
             "risk": 1
           }
@@ -2074,12 +2601,47 @@
         {
           "id": "follow_voss",
           "text": "Follow her. See where she goes.",
-          "nextSceneId": "bj3_voss",
+          "nextSceneId": "bj3_freeport__follow_voss",
           "effects": {
             "planQuality": 1
           }
         }
       ],
+      "chapter": 3
+    },
+    "bj3_voss__partner_voss": {
+      "id": "bj3_voss__partner_voss",
+      "background": "geneva_cafe",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "You shake her hand. Her grip is dry and firm, like a contract."
+        }
+      ],
+      "nextSceneId": "bj3_end",
+      "chapter": 3
+    },
+    "bj3_voss__wary_voss": {
+      "id": "bj3_voss__wary_voss",
+      "background": "geneva_cafe",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "dialogue",
+          "speakerId": "osaro",
+          "expression": "normal",
+          "text": "You caught me in a vault a month ago, Ms. Voss. Forgive me if I keep you at arm's length."
+        },
+        {
+          "id": "b2",
+          "type": "dialogue",
+          "speakerId": "voss",
+          "expression": "normal",
+          "text": "I'd think less of you if you didn't."
+        }
+      ],
+      "nextSceneId": "bj3_end",
       "chapter": 3
     },
     "bj3_voss": {
@@ -2140,7 +2702,7 @@
         {
           "id": "partner_voss",
           "text": "Shake her hand.",
-          "nextSceneId": "bj3_end",
+          "nextSceneId": "bj3_voss__partner_voss",
           "effects": {
             "planQuality": 2
           },
@@ -2150,8 +2712,8 @@
         },
         {
           "id": "wary_voss",
-          "text": "\"You were holding a gun on me a month ago.\" Keep her at arm's length.",
-          "nextSceneId": "bj3_end",
+          "text": "\"You caught me in a vault a month ago.\" Keep her at arm's length.",
+          "nextSceneId": "bj3_voss__wary_voss",
           "effects": {
             "cover": 1
           }
@@ -2230,6 +2792,48 @@
       "nextSceneId": "bj4_dinner",
       "chapter": 4
     },
+    "bj4_dinner__play_along": {
+      "id": "bj4_dinner__play_along",
+      "background": "rennick_dinner",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "dialogue",
+          "speakerId": "osaro",
+          "expression": "happy",
+          "text": "Tell me more about the job."
+        },
+        {
+          "id": "b2",
+          "type": "narration",
+          "text": "He does. For forty minutes. Pension, private jet, a studio in Zurich. You nod at all the right moments. You don't touch your wine."
+        }
+      ],
+      "nextSceneId": "bj4_bisi",
+      "chapter": 4
+    },
+    "bj4_dinner__refuse": {
+      "id": "bj4_dinner__refuse",
+      "background": "rennick_dinner",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "dialogue",
+          "speakerId": "osaro",
+          "expression": "angry",
+          "text": "My grandfather's hands built your fortune. I'd rather starve."
+        },
+        {
+          "id": "b2",
+          "type": "dialogue",
+          "speakerId": "rennick",
+          "expression": "normal",
+          "text": "That can be arranged, Ms. Igbinedion. But let's have dessert first."
+        }
+      ],
+      "nextSceneId": "bj4_bisi",
+      "chapter": 4
+    },
     "bj4_dinner": {
       "id": "bj4_dinner",
       "background": "rennick_dinner",
@@ -2270,7 +2874,7 @@
         {
           "id": "play_along",
           "text": "Smile. \"Tell me more about the job.\"",
-          "nextSceneId": "bj4_bisi",
+          "nextSceneId": "bj4_dinner__play_along",
           "effects": {
             "cover": 2
           },
@@ -2281,7 +2885,7 @@
         {
           "id": "refuse",
           "text": "\"My grandfather's hands built your fortune. I'd rather starve.\"",
-          "nextSceneId": "bj4_bisi",
+          "nextSceneId": "bj4_dinner__refuse",
           "effects": {
             "crew": 1,
             "risk": 1
@@ -2301,6 +2905,32 @@
           }
         }
       ],
+      "chapter": 4
+    },
+    "bj4_bisi__trace_back": {
+      "id": "bj4_bisi__trace_back",
+      "background": "geneva_hotel",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "You crack your knuckles and follow the intruder home, hop by hop, like a fox following a chicken back to its coop."
+        }
+      ],
+      "nextSceneId": "bj4_traced",
+      "chapter": 4
+    },
+    "bj4_bisi__feed_lies": {
+      "id": "bj4_bisi__feed_lies",
+      "background": "geneva_hotel",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "You leave the door open, just a little. Then you start typing the most beautiful lie of your career."
+        }
+      ],
+      "nextSceneId": "bj4_traced",
       "chapter": 4
     },
     "bj4_bisi": {
@@ -2338,7 +2968,7 @@
         {
           "id": "trace_back",
           "text": "Trace them back. Two can play.",
-          "nextSceneId": "bj4_traced",
+          "nextSceneId": "bj4_bisi__trace_back",
           "effects": {
             "planQuality": 2
           },
@@ -2349,7 +2979,7 @@
         {
           "id": "feed_lies",
           "text": "Leave the door open. Feed them a fake plan.",
-          "nextSceneId": "bj4_traced",
+          "nextSceneId": "bj4_bisi__feed_lies",
           "effects": {
             "risk": -2
           },
@@ -2473,6 +3103,45 @@
       "nextSceneId": "bj5_van",
       "chapter": 5
     },
+    "bj5_van__loop": {
+      "id": "bj5_van__loop",
+      "background": "getaway_van_night",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "Old-school loops, one camera at a time. Slow. Boring. Perfect."
+        }
+      ],
+      "nextSceneId": "bj5_inside",
+      "chapter": 5
+    },
+    "bj5_van__marcus_blind": {
+      "id": "bj5_van__marcus_blind",
+      "background": "getaway_van_night",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "You wait for Marcus's blind spot. Ninety seconds every twelve minutes. You count every one of them out loud."
+        }
+      ],
+      "nextSceneId": "bj5_inside",
+      "chapter": 5
+    },
+    "bj5_van__own_it": {
+      "id": "bj5_van__own_it",
+      "background": "getaway_van_night",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "You take over the whole building. Every screen in the Freeport lobby now shows a looping video of a cat playing the piano. The guards are too busy laughing to notice anything else."
+        }
+      ],
+      "nextSceneId": "bj5_inside",
+      "chapter": 5
+    },
     "bj5_van": {
       "id": "bj5_van",
       "background": "getaway_van_night",
@@ -2505,7 +3174,7 @@
         {
           "id": "loop",
           "text": "Loop the cameras the old way. Slow. Safe.",
-          "nextSceneId": "bj5_inside",
+          "nextSceneId": "bj5_van__loop",
           "effects": {
             "risk": -1
           }
@@ -2513,7 +3182,7 @@
         {
           "id": "marcus_blind",
           "text": "Use Marcus's blind spot. Ninety seconds every twelve minutes.",
-          "nextSceneId": "bj5_inside",
+          "nextSceneId": "bj5_van__marcus_blind",
           "condition": {
             "stat": "marcusIn",
             "equals": 1
@@ -2525,7 +3194,7 @@
         {
           "id": "own_it",
           "text": "Take over the whole building. Every screen. Show off.",
-          "nextSceneId": "bj5_inside",
+          "nextSceneId": "bj5_van__own_it",
           "premium": true,
           "gemCost": 15,
           "effects": {
@@ -2534,6 +3203,39 @@
           }
         }
       ],
+      "chapter": 5
+    },
+    "bj5_inside__distract": {
+      "id": "bj5_inside__distract",
+      "background": "freeport_vault",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "You catch Auntie Efe's eye across the vault and touch your left earring. She nods, very slightly, and pushes the cake trolley forward."
+        }
+      ],
+      "nextSceneId": "bj5_swap",
+      "chapter": 5
+    },
+    "bj5_inside__question": {
+      "id": "bj5_inside__question",
+      "background": "freeport_vault",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "dialogue",
+          "speakerId": "osaro",
+          "expression": "normal",
+          "text": "Mr. Rennick, the patina on the left cheek. Is that original, or a later restoration? It looks almost Victorian."
+        },
+        {
+          "id": "b2",
+          "type": "narration",
+          "text": "Every buyer turns to hear his answer. Rennick smiles, and starts a long, loving lecture. Behind them, Auntie Efe pushes the trolley forward."
+        }
+      ],
+      "nextSceneId": "bj5_swap",
       "chapter": 5
     },
     "bj5_inside": {
@@ -2578,7 +3280,7 @@
         {
           "id": "distract",
           "text": "Signal Auntie Efe. Time for the cakes.",
-          "nextSceneId": "bj5_swap",
+          "nextSceneId": "bj5_inside__distract",
           "effects": {
             "crew": 1
           }
@@ -2586,12 +3288,47 @@
         {
           "id": "question",
           "text": "Ask Rennick a long, expert question about the patina. Keep every eye on him.",
-          "nextSceneId": "bj5_swap",
+          "nextSceneId": "bj5_inside__question",
           "effects": {
             "cover": 1
           }
         }
       ],
+      "chapter": 5
+    },
+    "bj5_swap__bluff": {
+      "id": "bj5_swap__bluff",
+      "background": "freeport_vault",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "dialogue",
+          "speakerId": "osaro",
+          "expression": "normal",
+          "text": "Mr. Rennick, your guests are waiting."
+        },
+        {
+          "id": "b2",
+          "type": "dialogue",
+          "speakerId": "rennick",
+          "expression": "happy",
+          "text": "Let them wait. This is much more interesting."
+        }
+      ],
+      "nextSceneId": "bj5_end",
+      "chapter": 5
+    },
+    "bj5_swap__voss_signal": {
+      "id": "bj5_swap__voss_signal",
+      "background": "freeport_vault",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "You tap your earring twice. Voss's signal. Somewhere outside the vault, a phone starts ringing."
+        }
+      ],
+      "nextSceneId": "bj5_end",
       "chapter": 5
     },
     "bj5_swap": {
@@ -2636,7 +3373,7 @@
         {
           "id": "bluff",
           "text": "Step between them. \"Mr. Rennick, your guests are waiting.\"",
-          "nextSceneId": "bj5_end",
+          "nextSceneId": "bj5_swap__bluff",
           "effects": {
             "cover": 1
           }
@@ -2644,7 +3381,7 @@
         {
           "id": "voss_signal",
           "text": "Tap your earring twice. Voss's signal.",
-          "nextSceneId": "bj5_end",
+          "nextSceneId": "bj5_swap__voss_signal",
           "condition": {
             "stat": "vossAlly",
             "equals": 1
@@ -2730,6 +3467,45 @@
       "nextSceneId": "bj6_ghost",
       "chapter": 6
     },
+    "bj6_ghost__take_back": {
+      "id": "bj6_ghost__take_back",
+      "background": "getaway_van_night",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "You go for the cameras. One. Two. Ten. All of them. On the last one, his hacker types \"how?\" into the log file. You type back a smiley face."
+        }
+      ],
+      "nextSceneId": "bj6_vault",
+      "chapter": 6
+    },
+    "bj6_ghost__door": {
+      "id": "bj6_ghost__door",
+      "background": "getaway_van_night",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "Forget the cameras. You find the vault door's override and press it."
+        }
+      ],
+      "nextSceneId": "bj6_vault",
+      "chapter": 6
+    },
+    "bj6_ghost__broadcast": {
+      "id": "bj6_ghost__broadcast",
+      "background": "getaway_van_night",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "You find every buyer's phone number in Rennick's guest list, and Interpol's tip line, and you go live."
+        }
+      ],
+      "nextSceneId": "bj6_vault",
+      "chapter": 6
+    },
     "bj6_ghost": {
       "id": "bj6_ghost",
       "background": "getaway_van_night",
@@ -2767,7 +3543,7 @@
         {
           "id": "take_back",
           "text": "Take the cameras back. All of them.",
-          "nextSceneId": "bj6_vault",
+          "nextSceneId": "bj6_ghost__take_back",
           "effects": {
             "planQuality": 1
           }
@@ -2775,7 +3551,7 @@
         {
           "id": "door",
           "text": "Forget the cameras. Open the vault door.",
-          "nextSceneId": "bj6_vault",
+          "nextSceneId": "bj6_ghost__door",
           "effects": {
             "risk": 1
           },
@@ -2786,7 +3562,7 @@
         {
           "id": "broadcast",
           "text": "Stream the vault, live, to every buyer's phone, and to Interpol.",
-          "nextSceneId": "bj6_vault",
+          "nextSceneId": "bj6_ghost__broadcast",
           "premium": true,
           "gemCost": 20,
           "set": {
@@ -2843,9 +3619,155 @@
             "stat": "vossCalled",
             "equals": 1
           }
+        },
+        {
+          "id": "b6",
+          "type": "narration",
+          "text": "His two very large men step between you and the plinth. One of them cracks his neck. The queen is three metres away. It might as well be Benin City."
         }
       ],
       "pov": "osaro",
+      "choices": [
+        {
+          "id": "crew_now",
+          "text": "Trust your crew. One word: \"Now.\"",
+          "nextSceneId": "bj6_crew",
+          "effects": {
+            "risk": -2
+          },
+          "set": {
+            "getaway": 1
+          },
+          "statCost": {
+            "stat": "crew",
+            "amount": 3
+          }
+        },
+        {
+          "id": "fight",
+          "text": "Go through them. Get to the queen.",
+          "nextSceneId": "bj6_fight",
+          "effects": {
+            "risk": 2
+          },
+          "set": {
+            "getaway": 2
+          }
+        },
+        {
+          "id": "stall",
+          "text": "\"Let me hold her one last time. Then we can talk about the job.\"",
+          "nextSceneId": "bj6_stall",
+          "effects": {
+            "cover": 1
+          },
+          "set": {
+            "getaway": 3
+          }
+        }
+      ],
+      "chapter": 6
+    },
+    "bj6_crew": {
+      "id": "bj6_crew",
+      "background": "freeport_vault",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "dialogue",
+          "speakerId": "osaro",
+          "expression": "normal",
+          "text": "Now."
+        },
+        {
+          "id": "b2",
+          "type": "narration",
+          "text": "The lights die. All of them. Bisi, in your ear: \"You're welcome.\"",
+          "effect": "flash"
+        },
+        {
+          "id": "b3",
+          "type": "narration",
+          "text": "In the dark, a crack, and a grown man howling. Auntie Efe's walking stick has found his knee. She has been practising on a bag of yams since Tuesday."
+        },
+        {
+          "id": "b4",
+          "type": "narration",
+          "text": "The second man reaches for you and catches a cake crate full in the face instead. Forty years of catering. Perfect aim.",
+          "effect": "shake"
+        },
+        {
+          "id": "b5",
+          "type": "narration",
+          "text": "By the time the emergency lights come up red, the queen is in your arms, and your crew is standing around you like a wall."
+        },
+        {
+          "id": "b6",
+          "type": "dialogue",
+          "speakerId": "efe",
+          "expression": "happy",
+          "text": "You see? Teamwork. Your grandfather never believed in it either."
+        }
+      ],
+      "nextSceneId": "bj6_choice",
+      "chapter": 6
+    },
+    "bj6_fight": {
+      "id": "bj6_fight",
+      "background": "freeport_vault",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "You go for the gap between them. You almost make it.",
+          "effect": "shake"
+        },
+        {
+          "id": "b2",
+          "type": "narration",
+          "text": "A fist like a bag of cement catches you under the ribs. The floor comes up and hits you too. You taste blood and floor polish."
+        },
+        {
+          "id": "b3",
+          "type": "narration",
+          "text": "You get up anyway. You get one hand on the queen, then both, and you hold on while the second man tries to pull her away and Rennick shouts \"Careful! CAREFUL! She is worth more than both of you!\""
+        },
+        {
+          "id": "b4",
+          "type": "narration",
+          "text": "That's the only reason they stop. Not for you. For her."
+        }
+      ],
+      "nextSceneId": "bj6_choice",
+      "chapter": 6
+    },
+    "bj6_stall": {
+      "id": "bj6_stall",
+      "background": "freeport_vault",
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": "Rennick smiles. He loves this part. The part where people give up."
+        },
+        {
+          "id": "b2",
+          "type": "dialogue",
+          "speakerId": "rennick",
+          "expression": "happy",
+          "text": "Of course. Feel the weight of her. Then feel the weight of my offer."
+        },
+        {
+          "id": "b3",
+          "type": "narration",
+          "text": "His man lifts the queen off the plinth and puts her in your arms like a baby at a christening."
+        },
+        {
+          "id": "b4",
+          "type": "narration",
+          "text": "Rennick thinks he's watching you surrender. He isn't. He's watching you get exactly what you wanted."
+        }
+      ],
       "nextSceneId": "bj6_choice",
       "chapter": 6
     },
@@ -2856,7 +3778,16 @@
         {
           "id": "b1",
           "type": "narration",
-          "text": "The queen is in your arms. She's heavier than the copy. She's warm."
+          "text": "The queen is in your arms. She's heavier than the copy. She's warm.",
+          "variants": [
+            {
+              "condition": {
+                "stat": "getaway",
+                "equals": 2
+              },
+              "text": "The queen is in your arms. She's heavier than the copy. She's warm. Your ribs are on fire every time you breathe."
+            }
+          ]
         },
         {
           "id": "b2",
@@ -2872,8 +3803,16 @@
           "condition": {
             "all": [
               {
-                "stat": "crew",
-                "min": 6
+                "any": [
+                  {
+                    "stat": "crew",
+                    "min": 6
+                  },
+                  {
+                    "stat": "getaway",
+                    "equals": 1
+                  }
+                ]
               },
               {
                 "any": [
