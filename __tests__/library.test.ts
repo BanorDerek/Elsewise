@@ -83,6 +83,31 @@ describe('library', () => {
     expect(library.getMetadata('neon-lagoon')?.downloadedVersion).toBe(2);
   });
 
+  it('a story you hide disappears, even on phones that downloaded it', async () => {
+    let { library, server } = freshApp();
+    await library.initialize();
+    await library.download('neon-lagoon');
+    server.hide('neon-lagoon');
+    server.hide('the-bronze-job');
+    await library.refresh();
+    const ids = () => library.getAllMetadata().map(m => m.id);
+    expect(ids()).not.toContain('neon-lagoon');
+    expect(ids()).not.toContain('the-bronze-job');
+    expect(library.getLoadedStory('neon-lagoon')).toBeNull();
+    expect(await library.download('the-bronze-job')).not.toEqual({ ok: true });
+    // Still hidden after a restart with no internet.
+    library = new StoryStorageService();
+    server.setOnline(false);
+    await library.initialize();
+    expect(ids()).not.toContain('neon-lagoon');
+    expect(library.getLoadedStory('neon-lagoon')).toBeNull();
+    // Shown again: back, and still downloaded.
+    server.setOnline(true);
+    server.show('neon-lagoon');
+    await library.refresh();
+    expect(await library.action('neon-lagoon')).toEqual({ kind: 'play' });
+  });
+
   it('removing a download frees it but keeps the built-in story', async () => {
     const { library } = freshApp();
     await library.initialize();

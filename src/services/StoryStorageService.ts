@@ -119,6 +119,8 @@ async function online(): Promise<boolean> {
 
 export class StoryStorageService {
   private catalog: CatalogEntry[] = [];
+  /** True once a story list has come from the server (now or on an earlier launch). */
+  private catalogKnown = false;
   private saved: Record<string, SavedStory> = {};
   /** Built-in stories plus every downloaded story, ready to play. */
   private loaded = new Map<string, Story>(BUILTIN_STORIES.map(s => [s.id, s]));
@@ -146,6 +148,7 @@ export class StoryStorageService {
           AsyncStorage.getItem(SAVED_KEY),
         ]);
         this.catalog = catalog ? JSON.parse(catalog) : [];
+        this.catalogKnown = !!catalog;
         this.saved = saved ? JSON.parse(saved) : {};
       } catch (e) {
         console.warn('[Library] could not read the saved library', e);
@@ -185,6 +188,7 @@ export class StoryStorageService {
         }>('/catalog');
         if (!res.ok || !res.body?.data?.stories) return;
         this.catalog = res.body.data.stories;
+        this.catalogKnown = true;
         await AsyncStorage.setItem(CATALOG_KEY, JSON.stringify(this.catalog));
         this.emit();
         void this.updateSavedStories();
@@ -210,9 +214,12 @@ export class StoryStorageService {
       byId.set(e.id, toMetadata(e, this.saved[e.id]));
     for (const s of BUILTIN_STORIES)
       if (!byId.has(s.id)) byId.set(s.id, builtinMetadata(s));
+    // A downloaded story the server no longer lists (you hid it) disappears too.
+    // Its file stays, so it comes back without a new download if you show it again.
+    // Only before any list has ever arrived do downloads show on their own.
     for (const id of Object.keys(this.saved)) {
       const story = this.loaded.get(id);
-      if (!byId.has(id) && story) {
+      if (!byId.has(id) && story && !this.catalogKnown) {
         byId.set(id, {
           ...builtinMetadata(story),
           accessType: 'free',
@@ -239,7 +246,17 @@ export class StoryStorageService {
 
   /** A story that's ready to play (built in or downloaded), or null. */
   getLoadedStory(storyId: string): Story | null {
+    if (!this.isListed(storyId)) return null;
     return this.loaded.get(storyId) ?? null;
+  }
+
+  /** Built in, on the server's list, or downloaded before any list arrived. */
+  private isListed(storyId: string): boolean {
+    return (
+      BUILTIN_STORIES.some(s => s.id === storyId) ||
+      !this.catalogKnown ||
+      this.catalog.some(e => e.id === storyId)
+    );
   }
 
   /** Same, for callers that already wait: makes sure the library has loaded first. */

@@ -41,13 +41,15 @@ test('the catalog lists published stories with their group and version', async (
   const byId = Object.fromEntries(r.body.data.stories.map((s: any) => [s.id, s]));
   assert.equal(byId['owambe-season'].group, 'builtin');
   assert.equal(byId[PAID].owned, byId[PAID].group !== 'paid');
-  assert.ok(byId['neon-lagoon'].version >= 1);
+  for (const st of r.body.data.stories) assert.ok(st.version >= 1);
 });
 
-test('free stories download without an account', async () => {
-  const free = await call('/catalog/neon-lagoon/content');
+test('free stories download without an account', async (t) => {
+  const one = (await call('/catalog')).body.data.stories.find((x: any) => x.group === 'free');
+  if (!one) return t.skip('no free story is published');
+  const free = await call(`/catalog/${one.id}/content`);
   assert.equal(free.status, 200);
-  assert.equal(free.body.data.story.id, 'neon-lagoon');
+  assert.equal(free.body.data.story.id, one.id);
 });
 
 test('paid stories need unlocking', async (t) => {
@@ -94,4 +96,15 @@ test('a store purchase unlocks the story, and replaying it is harmless', async (
   assert.equal((await call('/gems/balance', undefined, token)).body.data.balance, gems);
   const bogus = await call('/catalog/purchase', { platform: 'dev', productId: 'com.example.nothing', proof }, token);
   assert.equal(bogus.status, 404);
+});
+
+test('a hidden story is gone from every list and cannot be downloaded', async (t) => {
+  const hidden = process.env.HIDDEN_STORY;
+  if (!hidden) return t.skip('set HIDDEN_STORY to a story you hid');
+  const { token } = await newPlayer();
+  const lists = [await call('/catalog'), await call('/stories'), await call('/stories/metadata'), await call('/stories/accessible', undefined, token)];
+  for (const l of lists) assert.ok(!JSON.stringify(l.body).includes(`"${hidden}"`), 'listed somewhere');
+  for (const p of [`/catalog/${hidden}/content`, `/stories/${hidden}`, `/stories/${hidden}/full`]) {
+    assert.equal((await call(p, undefined, token)).status, 404, p);
+  }
 });

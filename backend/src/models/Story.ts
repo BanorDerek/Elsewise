@@ -28,14 +28,14 @@ export interface StoryMetadata {
 export class StoryModel {
   static async findAll(): Promise<StoryMetadata[]> {
     const result = await query(
-      'SELECT * FROM stories WHERE is_active = true ORDER BY created_at ASC'
+      "SELECT * FROM stories WHERE is_active = true AND status = 'published' AND (release_at IS NULL OR release_at <= NOW()) ORDER BY sort_order, created_at"
     );
     return result.rows;
   }
 
   static async findById(id: string): Promise<StoryMetadata | null> {
     const result = await query(
-      'SELECT * FROM stories WHERE id = $1 AND is_active = true',
+      "SELECT * FROM stories WHERE id = $1 AND is_active = true AND status = 'published' AND (release_at IS NULL OR release_at <= NOW())",
       [id]
     );
     return result.rows[0] || null;
