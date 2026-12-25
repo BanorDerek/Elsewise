@@ -133,14 +133,16 @@ real gem prices.
   in, with SQL in phpPgAdmin).
 - Deploys never change a story's group, price, order or visibility after it
   first arrives. `backend/catalog.defaults.json` only sets where a story starts.
-- Owambe Season Part 1 is built into the app. Part 2 starts paid: 150 gems, or
-  the store product `com.banorinc.elsewise.story.owambe_season_2`.
+- Owambe Season Part 1 is built into the app. Part 2 starts paid: 150 gems.
 
-### Paid stories in the App Store and Google Play
+### Selling a story for real money (not used yet)
 
-For each story you sell for real money, create a **non-consumable** product
+Paid stories are unlocked with gems, and readers buy gems with real money, so
+no story needs its own store product. If you ever want a "Buy for $X" button
+on one story, create a **non-consumable** product
 (App Store Connect) / **one-time product** (Google Play Console) with the
-story's product id, e.g. `com.banorinc.elsewise.story.owambe_season_2`.
+story's product id, e.g. `com.banorinc.elsewise.story.owambe_season_2`, then
+set that id on the story. The button appears only on stories that have one.
 Story product ids must start with `com.banorinc.elsewise.story.`. Readers who
 reinstall or change phones get their stories back with **Settings → Restore
 purchases**.

@@ -2,7 +2,8 @@
 //
 // The story catalog against a running server (development mode, with
 // IAP_DEV_PURCHASES=true and the default catalog: owambe-season-2 is paid,
-// 150 gems or the store product below):
+// 150 gems). The store-purchase test runs only when some story has a store
+// product id set (none do by default):
 //   BASE_URL=http://localhost:3000/api npx tsx --test test/catalog.smoke.test.ts
 
 import { test } from 'node:test';
@@ -11,7 +12,6 @@ import { randomUUID } from 'node:crypto';
 
 const BASE = process.env.BASE_URL ?? 'http://localhost:3000/api';
 const PAID = 'owambe-season-2';
-const PRODUCT = 'com.banorinc.elsewise.story.owambe_season_2';
 
 async function call(path: string, body?: unknown, token?: string) {
   const res = await fetch(`${BASE}${path}`, {
@@ -66,8 +66,12 @@ test('unlocking with gems charges once and opens the download', async () => {
   assert.equal(listed.body.data.stories.find((s: any) => s.id === PAID).owned, true);
 });
 
-test('a store purchase unlocks the story, and replaying it is harmless', async () => {
+test('a store purchase unlocks the story, and replaying it is harmless', async (t) => {
   const { token, gems } = await newPlayer();
+  const sold = (await call('/catalog', undefined, token)).body.data.stories.find((s: any) => s.productId);
+  if (!sold) return t.skip('no story is sold for real money');
+  const PAID = sold.id as string;
+  const PRODUCT = sold.productId as string;
   const proof = `dev-${randomUUID()}`;
   const a = await call('/catalog/purchase', { platform: 'dev', productId: PRODUCT, proof }, token);
   const b = await call('/catalog/purchase', { platform: 'dev', productId: PRODUCT, proof }, token);
