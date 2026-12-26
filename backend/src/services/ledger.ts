@@ -123,14 +123,15 @@ export const Ledger = {
     productId: string;
     gems: number;
     environment?: string;
+    purchaseToken?: string;
   }): Promise<LedgerResult> {
     return withTransaction(async (c) => {
       const inserted = await c.query(
-        `INSERT INTO store_transactions (user_id, platform, store_transaction_id, product_id, gems, environment)
-         VALUES ($1, $2, $3, $4, $5, $6)
+        `INSERT INTO store_transactions (user_id, platform, store_transaction_id, product_id, gems, environment, purchase_token)
+         VALUES ($1, $2, $3, $4, $5, $6, $7)
          ON CONFLICT (platform, store_transaction_id) DO NOTHING
          RETURNING user_id`,
-        [args.userId, args.platform, args.storeTransactionId, args.productId, args.gems, args.environment ?? null],
+        [args.userId, args.platform, args.storeTransactionId, args.productId, args.gems, args.environment ?? null, args.purchaseToken ?? null],
       );
       if (!inserted.rowCount) {
         const balance = (await balanceOf(c, args.userId)) ?? 0;
@@ -186,14 +187,15 @@ export const Ledger = {
     storeTransactionId: string;
     productId: string;
     environment?: string;
+    purchaseToken?: string;
   }): Promise<{ owned: true; duplicate: boolean }> {
     return withTransaction(async (c) => {
       const inserted = await c.query(
-        `INSERT INTO store_transactions (user_id, platform, store_transaction_id, product_id, gems, environment, story_id)
-         VALUES ($1, $2, $3, $4, 0, $5, $6)
+        `INSERT INTO store_transactions (user_id, platform, store_transaction_id, product_id, gems, environment, story_id, purchase_token)
+         VALUES ($1, $2, $3, $4, 0, $5, $6, $7)
          ON CONFLICT (platform, store_transaction_id) DO NOTHING
          RETURNING user_id`,
-        [args.userId, args.platform, args.storeTransactionId, args.productId, args.environment ?? null, args.storyId],
+        [args.userId, args.platform, args.storeTransactionId, args.productId, args.environment ?? null, args.storyId, args.purchaseToken ?? null],
       );
       const added = await c.query(
         `INSERT INTO purchases (user_id, story_id, price, source, reference) VALUES ($1, $2, 0, 'store', $3)
@@ -201,6 +203,49 @@ export const Ledger = {
         [args.userId, args.storyId, `${args.platform}:${args.storeTransactionId}`],
       );
       return { owned: true, duplicate: !inserted.rowCount && !added.rowCount };
+    });
+  },
+
+  /**
+   * Apple or Google refunded a purchase: take its gems back (as many as the
+   * player still has; never below zero) and lock a refunded story again.
+   * Once per purchase. Finds it by store transaction id or Google purchase token.
+   */
+  refundStorePurchase(args: {
+    platform: 'ios' | 'android';
+    storeTransactionId?: string;
+    purchaseToken?: string;
+  }): Promise<{ found: boolean; alreadyRefunded?: boolean; gemsTaken?: number; storyLocked?: string | null }> {
+    return withTransaction(async (c) => {
+      const row = await c.query(
+        `SELECT id, user_id, gems, story_id, store_transaction_id, refunded_at FROM store_transactions
+          WHERE platform = $1 AND (store_transaction_id = $2 OR (purchase_token IS NOT NULL AND purchase_token = $3))
+          LIMIT 1 FOR UPDATE`,
+        [args.platform, args.storeTransactionId ?? '', args.purchaseToken ?? ''],
+      );
+      const t = row.rows[0];
+      if (!t) return { found: false };
+      if (t.refunded_at) return { found: true, alreadyRefunded: true };
+      await c.query('UPDATE store_transactions SET refunded_at = NOW() WHERE id = $1', [t.id]);
+
+      let gemsTaken = 0;
+      if (t.gems > 0) {
+        const balance = (await balanceOf(c, t.user_id)) ?? 0;
+        gemsTaken = Math.min(balance, t.gems);
+        if (gemsTaken > 0) {
+          await applyMovement(c, {
+            userId: t.user_id,
+            amount: -gemsTaken,
+            reason: 'store_refund',
+            idempotencyKey: `refund:${args.platform}:${t.store_transaction_id}`,
+            metadata: { purchasedGems: t.gems },
+          });
+        }
+      }
+      if (t.story_id) {
+        await c.query(`DELETE FROM purchases WHERE user_id = $1 AND story_id = $2 AND source = 'store'`, [t.user_id, t.story_id]);
+      }
+      return { found: true, gemsTaken, storyLocked: t.story_id ?? null };
     });
   },
 

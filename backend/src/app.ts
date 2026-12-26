@@ -9,6 +9,7 @@ import routes from './routes';
 import { pool } from './config/database';
 import { cacheMode } from './config/redis';
 import { runMigrations, seedStories } from './db/setup';
+import { startGoogleRefundChecks } from './services/refunds';
 
 const app = express();
 
@@ -77,6 +78,7 @@ async function start() {
     await runMigrations();
     console.log(`🌱 Stories updated: ${await seedStories()}`);
   }
+  startGoogleRefundChecks();
   app.listen(PORT, () => {
     console.log(`🚀 Server running on port ${PORT}`);
     console.log(`📦 Environment: ${config.nodeEnv}`);

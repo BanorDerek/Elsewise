@@ -46,6 +46,7 @@ export class PurchaseController {
         productId: verified.productId,
         gems: product.gems + product.bonus,
         environment: verified.environment,
+        purchaseToken: verified.purchaseToken,
       });
       if (!result.ok) {
         return res.status(HTTP_STATUS.BAD_REQUEST).json({ success: false, error: { message: result.reason } });

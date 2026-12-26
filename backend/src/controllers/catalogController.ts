@@ -98,6 +98,7 @@ export class CatalogController {
         storeTransactionId: verified.storeTransactionId,
         productId: verified.productId,
         environment: verified.environment,
+        purchaseToken: verified.purchaseToken,
       });
       return res.json({ success: true, data: { storyId: story.id, owned: true, duplicate: result.duplicate } });
     } catch (e) {

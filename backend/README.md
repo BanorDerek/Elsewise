@@ -51,13 +51,15 @@ overwritten. See `catalog.defaults.json` for where a new story starts.
 
 ## In-app purchases
 
+Step-by-step for the consoles: [../docs/release-setup.md](../docs/release-setup.md).
+
 1. Create four **consumable** products with these exact ids in App Store Connect and in the Play Console. The gem amounts live in `src/utils/constants.ts` (`GEM_PRODUCTS`).
    - `com.banorinc.elsewise.gems.small`: 50 gems
    - `com.banorinc.elsewise.gems.medium`: 120 + 20 bonus
    - `com.banorinc.elsewise.gems.large`: 300 + 50 bonus
    - `com.banorinc.elsewise.gems.mega`: 800 + 150 bonus
-2. **iOS:** put `AppleRootCA-G3.cer` in `certs/apple/`, and set `APPLE_BUNDLE_ID`. For production, also set `APPLE_APP_ID` (the numeric id in App Store Connect) and `APPLE_ENVIRONMENT=Production`.
-3. **Android:** create a Google Cloud service account, give it access in Play Console → Users and permissions, and enable the Google Play Android Developer API. Save its JSON key and point `GOOGLE_SERVICE_ACCOUNT_FILE` at it. Never commit the key.
+2. **iOS:** Apple's root certificate (`certs/apple/AppleRootCA-G3.cer`) and the app id are included. Sandbox (TestFlight and Apple's reviewers) and Production purchases are both accepted. Set the App Store Server Notifications URL to `/api/purchases/apple/notifications` so refunds take gems back.
+3. **Android:** (also checks Google Play for refunds every 6 hours) create a Google Cloud service account, give it access in Play Console → Users and permissions, and enable the Google Play Android Developer API. Save its JSON key and point `GOOGLE_SERVICE_ACCOUNT_FILE` at it. Never commit the key.
 4. **Local testing without a store:** set `IAP_DEV_PURCHASES=true` here, and `DEV_PURCHASES=true` in the app's `.env`. The server always refuses dev purchases when `NODE_ENV=production`.
 
 ## Tests
