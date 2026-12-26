@@ -23,6 +23,12 @@ target 'Elsewise' do
     :app_path => "#{Pod::Config.instance.installation_root}/.."
   )
 
+  # Google Sign-In's AppCheckCore (Swift) imports these two, which only work
+  # from Swift when they generate module maps. Just these two, not
+  # use_modular_headers! everywhere (that breaks other pods).
+  pod 'GoogleUtilities', :modular_headers => true
+  pod 'RecaptchaInterop', :modular_headers => true
+
   post_install do |installer|
     react_native_post_install(
       installer,
