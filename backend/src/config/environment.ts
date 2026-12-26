@@ -59,11 +59,16 @@ export const config = {
     apple: {
       bundleId: process.env.APPLE_BUNDLE_ID || 'com.banorinc.elsewise',
       /** Numeric App Store app id. Required to verify production purchases. */
-      appAppleId: process.env.APPLE_APP_ID ? parseInt(process.env.APPLE_APP_ID, 10) : undefined,
+      appAppleId: parseInt(process.env.APPLE_APP_ID || '6852210349', 10),
       /** Folder holding Apple root certificates (.cer), e.g. AppleRootCA-G3.cer. */
       rootCertsDir: process.env.APPLE_ROOT_CERTS_DIR || './certs/apple',
-      /** 'Sandbox' while testing, 'Production' when live. */
-      environment: (process.env.APPLE_ENVIRONMENT || 'Sandbox') as 'Sandbox' | 'Production',
+      /**
+       * Accept TestFlight / sandbox purchases. Keep this on even when live:
+       * Apple's reviewers buy with sandbox accounts on the live build.
+       */
+      acceptSandbox: process.env.APPLE_ACCEPT_SANDBOX !== 'false',
+      /** Ask Apple whether its certificates were revoked (OCSP). Only tests turn this off. */
+      onlineChecks: process.env.APPLE_ONLINE_CHECKS !== 'false' || nodeEnv === 'production',
     },
     google: {
       packageName: process.env.ANDROID_PACKAGE_NAME || 'com.banorinc.elsewise',

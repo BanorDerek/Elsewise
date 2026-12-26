@@ -10,7 +10,7 @@
     "seed": "tsx scripts/seed.ts",
     "typecheck": "tsc --noEmit",
     "test:smoke": "tsx --test test/economy.smoke.test.ts",
-    "package": "npm run build && rm -f elsewise-api.zip && zip -rq elsewise-api.zip dist migrations stories catalog.defaults.json shop.packs.json package.json package-lock.json && echo 'Made elsewise-api.zip'",
+    "package": "npm run build && rm -f elsewise-api.zip && zip -rq elsewise-api.zip dist migrations stories catalog.defaults.json shop.packs.json certs/apple/AppleRootCA-G3.cer certs/apple/README.md package.json package-lock.json && echo 'Made elsewise-api.zip'",
     "test:memory": "tsx --test test/memoryStore.test.ts"
   },
   "keywords": [

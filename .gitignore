@@ -57,3 +57,5 @@ backend/.env
 
 # Cloudflare R2 upload key (never commit)
 .env.r2
+# Private Apple keys on the server only (the public root certificate is kept).
+backend/certs/apple/*.p8
