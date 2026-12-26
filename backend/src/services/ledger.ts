@@ -118,7 +118,7 @@ export const Ledger = {
   /** Credit a verified store purchase exactly once per store transaction id. */
   creditStorePurchase(args: {
     userId: string;
-    platform: 'ios' | 'android' | 'dev';
+    platform: 'ios' | 'android' | 'dev' | 'paystack';
     storeTransactionId: string;
     productId: string;
     gems: number;

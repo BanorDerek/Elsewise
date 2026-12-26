@@ -1,0 +1,9 @@
+{
+  "currency": "NGN",
+  "packs": [
+    { "id": "small", "name": "Handful of gems", "gems": 50, "bonus": 0, "price": 2500 },
+    { "id": "medium", "name": "Pouch of gems", "gems": 120, "bonus": 20, "price": 5000 },
+    { "id": "large", "name": "Chest of gems", "gems": 300, "bonus": 50, "price": 10000 },
+    { "id": "mega", "name": "Vault of gems", "gems": 800, "bonus": 150, "price": 25000 }
+  ]
+}

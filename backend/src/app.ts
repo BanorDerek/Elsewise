@@ -21,7 +21,15 @@ app.use(helmet());
 app.use(cors());
 app.use(compression());
 // Big enough for a cloud save (every story's progress); see MAX_SAVE_BYTES.
-app.use(express.json({ limit: '3mb' }));
+app.use(
+  express.json({
+    limit: '3mb',
+    // Paystack signs the exact bytes it sends; keep them to check the signature.
+    verify: (req, _res, buf) => {
+      (req as express.Request & { rawBody?: Buffer }).rawBody = buf;
+    },
+  }),
+);
 app.use(express.urlencoded({ extended: true }));
 
 // Logging
