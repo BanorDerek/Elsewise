@@ -13,6 +13,7 @@ import RewardedAdService from '../services/RewardedAdService';
 import RemoteArtService from '../services/RemoteArtService';
 import SoundService, { SoundSettings } from '../services/SoundService';
 import { APP_NAME } from '../brand';
+import AccountSection from '../components/AccountSection';
 
 type Props = {
   onClose: () => void;
@@ -201,6 +202,8 @@ export default function SettingsScreen({ onClose }: Props) {
       </View>
 
       <ScrollView contentContainerStyle={styles.content}>
+        <AccountSection theme={theme} isDarkMode={isDarkMode} />
+
         <View style={[styles.section, { backgroundColor: theme.surface, borderColor: theme.border }]}>
           <Text style={[styles.sectionTitle, { color: theme.textMuted }]}>Sound</Text>
           <SettingItem

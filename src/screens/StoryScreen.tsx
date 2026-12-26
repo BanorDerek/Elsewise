@@ -31,6 +31,7 @@ import { radius } from '../theme/tokens';
 import { FlashEffect, GlitchEffect, ShakeEffect, PulseEffect, FadeEffect } from '../components/ScreenEffects';
 import { CurtainTransition } from '../components/transitions';
 import StoryStorageService from '../services/StoryStorageService';
+import AccountService from '../services/AccountService';
 import UserDataService from '../services/UserDataService';
 import ContinuePlayingService from '../services/ContinuePlayingService';
 import { timedChoicesEnabled } from '../services/TimedChoicesSetting';
@@ -242,6 +243,8 @@ export default function StoryScreen({ storyId, onExit, onGemPurchase }: Props) {
       setShowSummary(true);
       void UserDataService.claimChapterReward(storyId, scene.endingId ?? scene.id);
       void ContinuePlayingService.refresh();
+      AccountService.uploadSoon();
+      void AccountService.maybeNudge('chapter');
       return;
     }
     engine.advance();
@@ -249,6 +252,8 @@ export default function StoryScreen({ storyId, onExit, onGemPurchase }: Props) {
       // First time through each chapter earns a small reward on the server.
       void UserDataService.claimChapterReward(storyId, `chapter-${scene.chapter ?? 1}`);
       void ContinuePlayingService.refresh();
+      AccountService.uploadSoon();
+      void AccountService.maybeNudge('chapter');
     }
   }, [engine, storyId]);
 

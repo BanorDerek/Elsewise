@@ -9,6 +9,12 @@ jest.mock('@react-native-async-storage/async-storage', () => {
     removeItem: jest.fn(async (k) => void store.delete(k)),
     getAllKeys: jest.fn(async () => [...store.keys()]),
     getMany: jest.fn(async (keys) => Object.fromEntries(keys.map((k) => [k, store.get(k) ?? null]))),
+    setMany: jest.fn(async (entries) => {
+      for (const [k, v] of Object.entries(entries)) store.set(k, v);
+    }),
+    removeMany: jest.fn(async (keys) => {
+      for (const k of keys) store.delete(k);
+    }),
     clear: jest.fn(async () => store.clear()),
   };
   return { __esModule: true, default: api, ...api };
@@ -109,3 +115,35 @@ jest.mock('react-native-file-access', () => {
 jest.mock('react-native-audio-api', () =>
   require(require('path').join(__dirname, 'node_modules/react-native-audio-api/lib/commonjs/mock/index.js')),
 );
+
+// Sign in with Apple: tests set performRequest's answer.
+jest.mock('@invertase/react-native-apple-authentication', () => {
+  const AppleButton = () => null;
+  AppleButton.Style = { WHITE: 'White', BLACK: 'Black', WHITE_OUTLINE: 'WhiteOutline' };
+  AppleButton.Type = { CONTINUE: 'Continue', SIGN_IN: 'SignIn' };
+  const appleAuth = {
+    isSupported: true,
+    performRequest: jest.fn(async () => ({ identityToken: 'apple-token', authorizationCode: 'apple-code', user: 'apple-user' })),
+    Operation: { LOGIN: 1 },
+    Scope: { EMAIL: 0, FULL_NAME: 1 },
+    Error: { CANCELED: '1001' },
+  };
+  return { __esModule: true, default: appleAuth, appleAuth, AppleButton };
+});
+
+// Google sign-in: tests set signIn's answer.
+jest.mock('@react-native-google-signin/google-signin', () => {
+  const statusCodes = { SIGN_IN_CANCELLED: 'SIGN_IN_CANCELLED', IN_PROGRESS: 'IN_PROGRESS', PLAY_SERVICES_NOT_AVAILABLE: 'PLAY_SERVICES_NOT_AVAILABLE' };
+  return {
+    __esModule: true,
+    GoogleSignin: {
+      configure: jest.fn(),
+      hasPlayServices: jest.fn(async () => true),
+      signIn: jest.fn(async () => ({ type: 'success', data: { idToken: 'google-token', user: { email: 'a@b.c' } } })),
+      signOut: jest.fn(async () => null),
+    },
+    statusCodes,
+    isErrorWithCode: (e) => !!e && typeof e === 'object' && 'code' in e,
+    isSuccessResponse: (r) => r?.type === 'success',
+  };
+});

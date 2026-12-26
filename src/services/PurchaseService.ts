@@ -28,6 +28,7 @@ import {
   type PurchaseError,
 } from 'react-native-iap';
 import { DEV_PURCHASES, GEM_PACKAGES } from '../config';
+import AccountService from './AccountService';
 import UserDataService from './UserDataService';
 import StoryStorageService from './StoryStorageService';
 
@@ -190,6 +191,7 @@ class PurchaseService {
         console.warn('[Purchases] finishTransaction failed', e);
       }
     }
+    if (outcome.status === 'success' && !story) void AccountService.maybeNudge('purchase');
     this.settle(purchase.productId, outcome);
   }
 
