@@ -74,6 +74,17 @@ export const config = {
     devPurchases: process.env.IAP_DEV_PURCHASES === 'true' && nodeEnv !== 'production',
   },
 
+  // Gem shop website (banorinc.com/elsewise), paid with Paystack.
+  paystack: {
+    /** sk_test_… while testing, sk_live_… when live. Only ever on the server. */
+    secretKey: process.env.PAYSTACK_SECRET_KEY || '',
+    apiUrl: process.env.PAYSTACK_API_URL || 'https://api.paystack.co',
+    /** Where Paystack sends the buyer back after paying. */
+    shopUrl: process.env.SHOP_URL || 'https://banorinc.com/elsewise',
+    /** Gem packs and Naira prices. */
+    packsFile: process.env.SHOP_PACKS_FILE || './shop.packs.json',
+  },
+
   // Optional sign-in (players start as guests and can link these).
   signIn: {
     apple: {
