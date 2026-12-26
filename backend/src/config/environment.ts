@@ -74,6 +74,30 @@ export const config = {
     devPurchases: process.env.IAP_DEV_PURCHASES === 'true' && nodeEnv !== 'production',
   },
 
+  // Optional sign-in (players start as guests and can link these).
+  signIn: {
+    apple: {
+      /** Who Apple tokens may be issued to: the iOS bundle id, plus a Services ID if Android uses Apple sign-in. */
+      audiences: (process.env.APPLE_SIGNIN_AUDIENCES || process.env.APPLE_BUNDLE_ID || 'com.banorinc.elsewise')
+        .split(',')
+        .map((s) => s.trim())
+        .filter(Boolean),
+      /** For revoking Sign in with Apple when an account is deleted (Apple requires it). */
+      teamId: process.env.APPLE_TEAM_ID || '',
+      keyId: process.env.APPLE_SIGNIN_KEY_ID || '',
+      keyFile: process.env.APPLE_SIGNIN_KEY_FILE || '',
+    },
+    google: {
+      /** OAuth client ids whose tokens are accepted: the iOS client and the Web client (used by Android). */
+      clientIds: (process.env.GOOGLE_SIGNIN_CLIENT_IDS || '')
+        .split(',')
+        .map((s) => s.trim())
+        .filter(Boolean),
+    },
+    /** Fake "dev" sign-in for local tests. Never in production. */
+    devProvider: process.env.AUTH_DEV_SIGNIN === 'true' && nodeEnv !== 'production',
+  },
+
   ads: {
     /** Gems for one finished rewarded ad. */
     rewardGems: parseInt(process.env.ADS_REWARD_GEMS || '5', 10),

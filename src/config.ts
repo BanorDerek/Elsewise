@@ -43,3 +43,12 @@ export const ADMOB_REWARDED_ANDROID: string = Config.ADMOB_REWARDED_ANDROID || '
  * ADS_DEV_REWARDS=true). Ignored in release builds.
  */
 export const DEV_AD_REWARDS = __DEV__ && Config.DEV_AD_REWARDS === 'true';
+
+/**
+ * Google sign-in. OAuth client ids from Google Cloud → APIs & Services →
+ * Credentials (they're public ids, not secrets). The Web client id is what
+ * Android signs in with; iOS also needs its own iOS client id. Leave empty to
+ * hide "Continue with Google".
+ */
+export const GOOGLE_WEB_CLIENT_ID: string = Config.GOOGLE_WEB_CLIENT_ID || '';
+export const GOOGLE_IOS_CLIENT_ID: string = Config.GOOGLE_IOS_CLIENT_ID || '';

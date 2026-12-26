@@ -123,6 +123,11 @@ New migrations run by themselves on restart, because `AUTO_MIGRATE` is `true`.
 Run `npm run stories:export` every time a story changes, so the server knows the
 real gem prices.
 
+## Accounts
+
+Readers start as guests and can link Apple, Google or Game Center. The keys
+and ids the server needs for that are in [accounts-setup.md](accounts-setup.md).
+
 ## Stories: how they reach readers
 
 - Every story in the repo goes up with each deploy. On restart the server

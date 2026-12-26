@@ -43,19 +43,6 @@ export class UserModel {
   }
 
   /** Anonymous account tied to one install of the app. */
-  static async findOrCreateByDevice(deviceId: string): Promise<User> {
-    const existing = await query('SELECT * FROM users WHERE device_id = $1 AND is_active = true', [deviceId]);
-    if (existing.rows[0]) return existing.rows[0];
-    const result = await query(
-      `INSERT INTO users (id, device_id, gems, total_gems_earned)
-       VALUES ($1, $2, 100, 100)
-       ON CONFLICT (device_id) DO UPDATE SET last_active_at = NOW()
-       RETURNING *`,
-      [randomUUID(), deviceId],
-    );
-    return result.rows[0];
-  }
-
   static async findByEmail(email: string): Promise<User | null> {
     const result = await query(
       'SELECT * FROM users WHERE email = $1 AND is_active = true',

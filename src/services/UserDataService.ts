@@ -155,6 +155,54 @@ class UserDataService {
     return id;
   }
 
+  /** This install's id (the server attaches it to the player's account). */
+  getDeviceId(): Promise<string> {
+    return this.deviceId();
+  }
+
+  /**
+   * Switch this phone to another player's account (signed in with Apple,
+   * Google or Game Center). Spends made here are sent first, so they land on
+   * the account they were made with.
+   */
+  async useSession(token: string, account: { id: string; gems: number }) {
+    await this.sync();
+    this.authToken = token;
+    await AsyncStorage.setItem(AUTH_TOKEN_KEY, token);
+    const user = this.getUserData();
+    user.userId = account.id;
+    user.purchasedStories = [];
+    user.ownedStories = [];
+    this.pending = [];
+    await this.applyServerBalance(account.gems);
+  }
+
+  /** Paid choices and outfits, for the cloud save. */
+  getOwnedItems(): { ownedChoices: string[]; ownedOutfits: string[] } {
+    const u = this.getUserData();
+    return { ownedChoices: [...(u.ownedChoices ?? [])], ownedOutfits: [...(u.ownedOutfits ?? [])] };
+  }
+
+  /** Puts back paid choices and outfits from a cloud save. */
+  async setOwnedItems(items: { ownedChoices?: string[]; ownedOutfits?: string[] }) {
+    const u = this.getUserData();
+    u.ownedChoices = [...new Set(items.ownedChoices ?? [])];
+    u.ownedOutfits = [...new Set(items.ownedOutfits ?? [])];
+    await this.save();
+    this.notify();
+  }
+
+  /** After the account is deleted: start again as a brand-new guest. */
+  async resetToNewGuest() {
+    this.authToken = null;
+    this.pending = [];
+    this.userData = this.newLocalUser();
+    await AsyncStorage.removeItem(AUTH_TOKEN_KEY);
+    await this.save();
+    this.notify();
+    void this.sync();
+  }
+
   /** Signs in anonymously with this install's id. Returns false if offline or the server is down. */
   async ensureSignedIn(): Promise<boolean> {
     if (this.authToken) return true;

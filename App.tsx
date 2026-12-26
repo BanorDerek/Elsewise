@@ -5,7 +5,7 @@
 // where the player left it. Android's back button closes the top layer.
 
 import React, { useCallback, useEffect, useState } from 'react';
-import { BackHandler, Modal, SafeAreaView, View } from 'react-native';
+import { Alert, BackHandler, Modal, SafeAreaView, View } from 'react-native';
 import { ThemeProvider, useTheme } from './src/context/ThemeContext';
 import HomeScreen from './src/screens/HomeScreen';
 import StoryScreen from './src/screens/StoryScreen';
@@ -20,6 +20,8 @@ import RemoteArtService from './src/services/RemoteArtService';
 import SplashOverlay from './src/components/SplashOverlay';
 import StorySheet from './src/components/StorySheet';
 import StoryStorageService from './src/services/StoryStorageService';
+import AccountService from './src/services/AccountService';
+import ContinuePlayingService from './src/services/ContinuePlayingService';
 
 type ModalKind = 'gems' | 'settings' | null;
 
@@ -35,6 +37,7 @@ function AppContent() {
     void UserDataService.initialize();
     void RemoteArtService.initialize();
     void StoryStorageService.initialize();
+    void AccountService.initialize();
     // Starting the store connection early lets it hand back any purchase
     // that was paid for but not yet credited (e.g. the app was closed mid-purchase).
     void PurchaseService.start();
@@ -42,6 +45,37 @@ function AppContent() {
       void PurchaseService.stop();
     };
   }, []);
+
+  // A different player loaded on this phone (signed in on a new phone, or
+  // the account was deleted): refresh what they own and their progress.
+  useEffect(() => {
+    let playerId = AccountService.getAccount()?.id ?? null;
+    return AccountService.subscribe((account) => {
+      const next = account?.id ?? null;
+      if (next === playerId) return;
+      playerId = next;
+      void StoryStorageService.refresh();
+      void ContinuePlayingService.refresh();
+    });
+  }, []);
+
+  // Now and then (after a chapter or a gem purchase) suggest linking an account.
+  useEffect(
+    () =>
+      AccountService.onNudge((reason) =>
+        Alert.alert(
+          'Keep your progress safe',
+          reason === 'purchase'
+            ? "You're reading as a guest. Link Apple, Google or Game Center so your gems are never lost, even on a new phone."
+            : "You're reading as a guest. Link Apple, Google or Game Center so your stories are never lost, even on a new phone.",
+          [
+            { text: 'Not now', style: 'cancel' },
+            { text: 'Link account', onPress: () => setModal('settings') },
+          ],
+        ),
+      ),
+    [],
+  );
 
   const openGems = useCallback(() => setModal('gems'), []);
   const openSettings = useCallback(() => setModal('settings'), []);

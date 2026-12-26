@@ -7,6 +7,7 @@ import StoryCover from '../components/ui/StoryCover';
 import StoryStorageService from '../services/StoryStorageService';
 import UserDataService from '../services/UserDataService';
 import ContinuePlayingService, { ContinueEntry } from '../services/ContinuePlayingService';
+import AccountService from '../services/AccountService';
 import { StoryMetadata } from '../engine/types';
 import FeaturedStoryHero from '../components/FeaturedStoryHero';
 import TopBar from '../components/TopBar';
@@ -144,9 +145,14 @@ export default function HomeScreen({ onSelectStory, activeTab, onTabPress, onGem
       setFeaturedStory(allStories.find((s) => s.id === featuredId) ?? null);
       setSections(organizeStoriesByType(allStories));
     });
+    // Another player loaded on this phone: their stories in progress.
+    const offAccount = AccountService.subscribe(() => {
+      void ContinuePlayingService.refresh().then(setContinueEntries);
+    });
     return () => {
       offUser();
       offLibrary();
+      offAccount();
     };
   }, [loadStories]);
 
