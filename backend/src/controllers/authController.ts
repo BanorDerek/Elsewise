@@ -80,31 +80,6 @@ export class AuthController {
     }
   }
 
-  /**
-   * Sign in with the app's install id. Creates an account with the starting
-   * gems the first time. Lets gems and purchases live on the server without
-   * asking the player to make an account.
-   */
-  static async device(req: Request, res: Response) {
-    try {
-      const { error, value } = Joi.object({
-        deviceId: Joi.string().pattern(/^[A-Za-z0-9-]{16,100}$/).required(),
-      }).validate(req.body);
-      if (error) {
-        return res.status(HTTP_STATUS.BAD_REQUEST).json({ success: false, error: { message: error.details[0].message } });
-      }
-      const user = await UserModel.findOrCreateByDevice(value.deviceId);
-      const token = signToken(user);
-      return res.status(HTTP_STATUS.OK).json({
-        success: true,
-        data: { token, user: { id: user.id, gems: user.gems } },
-      });
-    } catch (error) {
-      console.error('Device sign-in error:', error);
-      return res.status(HTTP_STATUS.INTERNAL_SERVER_ERROR).json({ success: false, error: { message: 'Internal server error' } });
-    }
-  }
-
   static async login(req: Request, res: Response) {
     try {
       // Validate input
